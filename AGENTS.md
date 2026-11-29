@@ -1,9 +1,7 @@
 # AGENTS.md — operating rules for every agent (GPT and Claude)
 
-**Status: DRAFT, 29 November 2026. Not in force until the owner merges it (TASK-036).** Written
-after the owner asked (29/11/2026) for one consolidated rule set that lets GPT and Claude change,
-upgrade and deploy CasaRay, stopping only for major risk (TASK-034 and TASK-035 record the two
-choices the owner made).
+**Status: shared workflow proposed for adoption under TASK-036.** Codex and Claude
+work on the same V3 release line. TASK-034 and TASK-035 govern live promotion.
 
 This is the one file an agent reads first. It is short on purpose. Where older text elsewhere
 disagrees with it, **this file wins** and the older text is being removed (section 10).
@@ -11,15 +9,15 @@ disagrees with it, **this file wins** and the older text is being removed (secti
 ## 1. What this repository is now
 
 - **CasaRay V3 is the build target.** It is built by a generator into `dashboards/casaray_v3*`,
-  gated by tests, and applied to the Green by hand today (the deploy pack). Authorised paths on the
+  gated by tests and released through section 6. Authorised paths on the
   build line: `design/casaray-v3/`, `src/casaray_v3/`, `scripts/v3/`, `tests/v3/`,
   `docs/casaray-v3/`, `dashboards/casaray_v3*`, plus the register under `docs/project-tasks/`.
 - **V2 and the legacy dashboard are frozen.** They are reference, rollback baseline and recovery
   work only. Do not rebuild V3 features in them. `ha-deploy` and `recovery/*` change only for
   recovery work the owner names.
-- **The Green is not reachable from an agent session.** No `/config`, no supervisor, no route to
-  the instance. The Home Assistant connector reads exposed entity states only. Never claim
-  something is live on the strength of the repository.
+- **Home Assistant MCP is the dashboard access path for equipped sessions.** Verify tools
+  in the current session. Codex has verified dashboard reads and a reversible write to
+  `casaray-v3-mockup-preview`. Dashboard access does not grant host or device permissions.
 
 ## 2. Branches and pull requests
 
@@ -32,6 +30,11 @@ disagrees with it, **this file wins** and the older text is being removed (secti
   competing integration PRs and a decision-ID collision.
 - **One release candidate at a time.** The candidate is the one named in TASK-029. Do not open a
   rival.
+- **One agent owns each active task.** Before editing, check the register and open PRs by
+  task ID. Claim the task in the existing PR or open one draft from a task branch.
+  Put the current agent, scope, branch and next action in the PR description. The other
+  agent can review or work a distinct task. Transfer ownership in that same PR after
+  pushing the handoff commit. See [the shared workflow](docs/casaray-v3/WORKFLOW.md).
 - **Numbers.** Decision IDs come from `tasks.py` and nothing else. A `V3-nnn` number is the next
   one free across **all** open branches (`git grep` them), not on yours alone.
 - Commit tracking records with the work they describe.
@@ -88,6 +91,11 @@ The owner chose this on 29/11/2026 (TASK-035). **It takes effect only when this 
 deploy path exists (`design/casaray-v3/HOST_PULL_DEPLOY_DESIGN.md`) and preview acceptance has been
 defined and approved.** Until then nothing goes live without the owner, by hand, using the deploy pack.
 
+MCP can shorten preview and read-back work now. Replacing the approved live Path D
+with MCP requires an explicit update to TASK-034. Read and write capability alone
+does not activate standing approval. Follow the [shared workflow](docs/casaray-v3/WORKFLOW.md)
+for the release record, preview checks and rollback procedure.
+
 An agent may promote a routine upgrade to the live dashboard only when **all** hold:
 
 - all four gates passed on the release tree;
@@ -101,9 +109,9 @@ against a fresh entity export; a failed preflight; or any theme or kiosk change.
 
 ## 7. Rules worth keeping (all agents)
 
-- **Never invent an entity ID.** Verify it against the entity export. The 05/09 export is stale:
-  six IDs the working dashboard uses were reported missing from the instance on 20/11 (the deploy pack
-  lists them). A fresh export from Developer Tools → States is an open task.
+- **Never invent an entity ID.** Verify changed bindings against live Home Assistant or
+  a current registry export. The September export is historical. The November comparison
+  is tracked by TASK-037. Similar names alone do not establish device identity.
 - **Never show a reassuring state you cannot see.** "Closed", "Clear", "Normal" need a third
   branch. No `float(0)` or other sentinel as a fallback. A count says what **answered**.
 - **No secrets** in any tracked file, document or screenshot. The gate fails the build on one.
@@ -111,8 +119,9 @@ against a fresh entity export; a failed preflight; or any theme or kiosk change.
   hook. **A GPT or other agent is not covered by that file**: the rule binds it by instruction, and
   the owner should set the equivalent restriction in that product.
 - **History is append-only.** Fix a decision record with a `NOTE`, never an edit.
-- **A passing gate is not a render.** Offline checks prove the config is well-formed. Only the
-  device shows the page. Never write "deployed" or "live" before the owner reports it.
+- **Record apply and render evidence separately.** A fresh MCP read-back verifies
+  stored configuration. On-device acceptance verifies layout and interaction.
+  Repository checks verify neither.
 - **Preserve what works:** entity IDs, navigation, the language toggle, camera behaviour and the
   honest "No data / Offline" treatment.
 - **Truth about state:** keep repository evidence apart from what the owner reported about the live
@@ -135,7 +144,8 @@ check against the build branch, and the Control Center build and tests. A docs-o
 - **Design decisions:** `design/casaray-v3/DECISIONS.md`. **V2 tracking** (`PROJECT_STATE.md`) is
   for V2 only: it is about 45k tokens, so load only the sections your task needs (its Context
   Loading Strategy) and never read it end to end.
-- **Hand-over:** run `tasks.py handover` and commit before the session ends.
+- **Hand-over:** run `tasks.py handover` when register decisions changed. Commit the
+  work and update the existing task PR with the handoff fields in the shared workflow.
 - Writing the register and its history is Tier 0 once this file is merged (this resolves TASK-016).
 
 ## 10. What this file replaces

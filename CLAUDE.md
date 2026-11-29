@@ -81,10 +81,8 @@ language toggle.
 
 ### Deployment
 
-**This section describes the V2 line only.** V3 reaches the Green by the owner's
-hand paste today (the deploy pack), and by the host pull deploy once the owner
-installs it (`AGENTS.md` section 6,
-`design/casaray-v3/HOST_PULL_DEPLOY_DESIGN.md`).
+**This section describes the V2 line only.** For V3, follow `AGENTS.md`
+section 6 and [the shared workflow](docs/casaray-v3/WORKFLOW.md).
 
 `CFG-003` is **RESOLVED**: pushes reach the host clone at `/config/deez_repo`,
 and CasaRay has been deployed and seen rendering.
@@ -245,9 +243,9 @@ skill is loaded. Full rules: its `references/lifecycle.md`.
    wall iPad stays `IN_PROGRESS`.
 7. **Keep what was said.** Denied tasks and paused context are never deleted or
    rewritten; correct a mistake with a later `NOTE` row.
-8. **End of a session.** Run `tasks.py handover` and commit the register and history
-   with the work. A cloud container is reclaimed when the session ends; uncommitted
-   register changes are lost.
+8. **End of a session.** Follow [the shared workflow](docs/casaray-v3/WORKFLOW.md)
+   for the PR handoff. When a register decision changes, run `tasks.py handover`
+   and commit the register and history with the work.
 9. **Weekly audit.** The Routine's *Items requiring approval* comes from
    `tasks.py digest`. It reports and records new needs; it never decides.
 10. **Writing the register.** Writing `docs/project-tasks/` and the Control Center

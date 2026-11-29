@@ -61,8 +61,9 @@ but not its push steps: follow `AGENTS.md`. If the rules are unsettled, say why 
 If `docs/project-tasks/TASK_REGISTER.md` exists the report gains one **TASKS** line:
 how many decisions are awaiting the owner, and how much is in progress, ready,
 blocked or paused, for the project this branch identifies. It is the start-of-session
-half of the handover: the previous session's open questions are in front of you
-before you plan anything.
+half of the register handover. For V3, check the existing task PR for its branch,
+current agent and next action before editing. Follow the shared workflow linked
+from `AGENTS.md` for claims and transfers.
 
 - It **counts**; it does not rank, ask or record. For the ranked list and the
   Approve / Deny / Pause questions, run the `owner-decisions` skill ("Update me").

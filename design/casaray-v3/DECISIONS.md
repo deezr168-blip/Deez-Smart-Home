@@ -8,7 +8,7 @@ and `ha-deploy` are unaffected by everything here.
 
 ## V3-033 · 29/11/26 · The Parents' room gets its blind (cover.aqara_roller_shade_driver_e1_6)
 
-**Status:** **owner decision, 29/11/26** (TASK-038, DEC-141). The owner reported the Parents'
+**Status:** **owner decision, 29/11/26** (TASK-038, DEC-142). The owner reported the Parents'
 room board had no blind; picked the entity and the control set from a selection. Repository only:
 **this does not authorise applying it to the Green** (TASK-029), and no other new control.
 It adds a control to a tile, so it is Tier 3 (`AGENTS.md` section 4): the owner merges it.
