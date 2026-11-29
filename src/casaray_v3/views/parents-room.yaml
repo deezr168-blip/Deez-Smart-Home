@@ -83,7 +83,7 @@ sections:
   - span: 1
     heading: h.entertainment
     cards:
-      - {c: media, entity: media_player.55_qled_4k_ai_qa55q7faawxxy}
+      - {c: media, entity: media_player.55_qled_4k_ai_qa55q7faawxxy_2}
   - span: 1
     heading: h.television
     cards:

@@ -13,8 +13,8 @@ sections:
     heading: pv.lights_control
     cards:
       # each light: its tile while it answers, else the named No data card of the same size
-      - {c: preview_tile, kind: light, entity: light.living_room, name_key: pv.light_living}
-      - {c: preview_tile, kind: light, entity: light.dining, name_key: pv.light_dining}
+      - {c: preview_tile, kind: light, entity: light.living_room_living_room, name_key: pv.light_living}
+      - {c: preview_tile, kind: light, entity: light.dining_dining, name_key: pv.light_dining}
       - {c: preview_tile, kind: light, entity: light.bedroom_bedroom, name_key: pv.light_ray}
       # Ray's room NightLight (export "NightLight", ok); light.master_bedroom_nightlight is a dead duplicate
       - {c: preview_tile, kind: light, entity: light.bedroom_nightlight, name_key: pv.light_night}
@@ -24,7 +24,7 @@ sections:
       - {c: preview_mode, label_key: pv.mode_normal, rows: 2, icon: mdi:white-balance-sunny, note_key: pv.not_set_up}
       - {c: preview_mode, label_key: pv.mode_day, rows: 2, icon: mdi:weather-sunset-up, note_key: pv.not_set_up}
       - {c: preview_mode, label_key: pv.mode_night, icon: mdi:weather-night, note_key: pv.night_does, rows: 2,
-         action: light.turn_on, target: [light.living_room, light.bedroom_bedroom, light.dining],
+         action: light.turn_on, target: [light.living_room_living_room, light.bedroom_bedroom, light.dining_dining],
          data: {brightness_pct: 10}}
       - {c: preview_about, title_key: pv.about_title, body_key: pv.about_body}
     # the three modes at 2 rows each keep the scene column level with the four light tiles

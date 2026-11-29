@@ -23,9 +23,9 @@ sections:
         columns: full
         parts:
           - c: chip_cameras
-            ents: [camera.front_door_live_view, camera.smart_pet_feeder,
+            ents: [camera.front_door_live_view, camera.dining_room_smart_pet_feeder,
                    camera.tapo_c200_stockroom_hd_stream_direct, camera.tapo_c425_north_wall_hd_stream_direct,
-                   camera.tapo_c420_east_wall_hd_stream_direct, camera.tapo_c420_south_wall_hd_stream_direct]
+                   camera.out_door_tapo_c420_east_wall_hd_stream_direct, camera.out_door_tapo_c420_south_wall_hd_stream_direct]
 
   # The grid: half the band each (12 of 24) on the wall iPad, the full width
   # on a phone; every slot four rows, picture or Offline card alike.
@@ -35,17 +35,17 @@ sections:
       - {c: camera_card, entity: camera.front_door_live_view, name_key: room.front_door,
          columns: 12, rows: 4, full_screen: more-info, offline: true, battery: sensor.front_door_battery}
       - {c: camera_card, entity: camera.tapo_c425_north_wall_hd_stream_direct, name_key: room.north_wall,
-         columns: 12, rows: 4, full_screen: more-info, offline: true, battery: sensor.tapo_c425_north_wall_battery}
+         columns: 12, rows: 4, full_screen: more-info, offline: true, battery: sensor.tapo_c425_north_wall_battery_2}
       # East wall: the battery reading comes from the camera's second device
       # record (export name "Tapo C420 - East Wall Battery"); its stream entity
       # is the Tapo Control one, unavailable since at least 05/09.
-      - {c: camera_card, entity: camera.tapo_c420_east_wall_hd_stream_direct, name_key: room.east_wall,
+      - {c: camera_card, entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, name_key: room.east_wall,
          columns: 12, rows: 4, full_screen: more-info, offline: true, battery: sensor.tapo_camera_bcca_battery}
-      - {c: camera_card, entity: camera.tapo_c420_south_wall_hd_stream_direct, name_key: room.south_wall,
+      - {c: camera_card, entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, name_key: room.south_wall,
          columns: 12, rows: 4, full_screen: more-info, offline: true, battery: sensor.tapo_c420_south_wall_battery}
       - {c: camera_card, entity: camera.tapo_c200_stockroom_hd_stream_direct, name_key: room.stockroom,
          columns: 12, rows: 4, full_screen: more-info, offline: true}
-      - {c: camera_card, entity: camera.smart_pet_feeder, name_key: room.pet_feeder,
+      - {c: camera_card, entity: camera.dining_room_smart_pet_feeder, name_key: room.pet_feeder,
          columns: 12, rows: 4, full_screen: more-info, offline: true}
       - {c: note, key: cam.live_note, columns: full}
 
@@ -57,17 +57,17 @@ sections:
         cams:
           - {entity: camera.front_door_live_view, name_key: room.front_door}
           - {entity: camera.tapo_c425_north_wall_hd_stream_direct, name_key: room.north_wall}
-          - {entity: camera.tapo_c420_east_wall_hd_stream_direct, name_key: room.east_wall}
-          - {entity: camera.tapo_c420_south_wall_hd_stream_direct, name_key: room.south_wall}
+          - {entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, name_key: room.east_wall}
+          - {entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, name_key: room.south_wall}
           - {entity: camera.tapo_c200_stockroom_hd_stream_direct, name_key: room.stockroom}
-          - {entity: camera.smart_pet_feeder, name_key: room.pet_feeder}
+          - {entity: camera.dining_room_smart_pet_feeder, name_key: room.pet_feeder}
       - {c: note, key: cam.alert_note}
   - span: 1
     heading: h.camera_batteries
     cards:
       - {c: sensor_tile, entity: sensor.front_door_battery, name: {t: room.front_door}, columns: 12}
       - {c: sensor_tile, entity: sensor.living_room_ringring_battery, columns: 12}
-      - {c: sensor_tile, entity: sensor.tapo_c425_north_wall_battery, name: {t: room.north_wall}, columns: 12}
+      - {c: sensor_tile, entity: sensor.tapo_c425_north_wall_battery_2, name: {t: room.north_wall}, columns: 12}
       - {c: sensor_tile, entity: sensor.tapo_camera_bcca_battery, name: {t: room.east_wall}, columns: 12}
       - {c: sensor_tile, entity: sensor.tapo_c420_south_wall_battery, name: {t: room.south_wall}, columns: 12}
       - {c: sensor_tile, entity: sensor.front_door_last_activity, columns: 12}
@@ -79,15 +79,15 @@ sections:
     cards:
       - {c: readonly_tile, entity: switch.front_door_motion_detection, columns: 12,
          name: {c: fmt, key: cam.motion_of, name: {t: room.front_door}}}
-      - {c: readonly_tile, entity: switch.smart_pet_feeder_privacy_mode, columns: 12,
+      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_privacy_mode, columns: 12,
          name: {c: fmt, key: cam.privacy_of, name: {t: room.pet_feeder}}}
       - {c: readonly_tile, entity: switch.tapo_c200_stockroom_privacy, columns: 12,
          name: {c: fmt, key: cam.privacy_of, name: {t: room.stockroom}}}
       - {c: readonly_tile, entity: switch.tapo_c425_north_wall_privacy, columns: 12,
          name: {c: fmt, key: cam.privacy_of, name: {t: room.north_wall}}}
-      - {c: readonly_tile, entity: switch.tapo_c420_east_wall_privacy, columns: 12,
+      - {c: readonly_tile, entity: switch.out_door_tapo_c420_east_wall_privacy, columns: 12,
          name: {c: fmt, key: cam.privacy_of, name: {t: room.east_wall}}}
-      - {c: readonly_tile, entity: switch.tapo_c420_south_wall_privacy, columns: 12,
+      - {c: readonly_tile, entity: switch.out_door_tapo_c420_south_wall_privacy, columns: 12,
          name: {c: fmt, key: cam.privacy_of, name: {t: room.south_wall}}}
       - {c: note, key: cam.privacy_note, columns: full}
 

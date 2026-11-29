@@ -24,8 +24,8 @@ import validate_dashboard as V  # noqa: E402
 
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 CAMS = ["camera.front_door_live_view", "camera.tapo_c425_north_wall_hd_stream_direct",
-        "camera.tapo_c420_east_wall_hd_stream_direct", "camera.tapo_c420_south_wall_hd_stream_direct",
-        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.smart_pet_feeder"]
+        "camera.out_door_tapo_c420_east_wall_hd_stream_direct", "camera.out_door_tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.dining_room_smart_pet_feeder"]
 
 
 def view(path, code="en"):
@@ -117,7 +117,7 @@ class CameraSlots(unittest.TestCase):
             self.assertIn(p, targets)
 
     def test_offline_card_says_offline_and_what_the_battery_says(self):
-        s = dict(self.states, **{"camera.tapo_c420_east_wall_hd_stream_direct": "unavailable",
+        s = dict(self.states, **{"camera.out_door_tapo_c420_east_wall_hd_stream_direct": "unavailable",
                                  "sensor.tapo_camera_bcca_battery": "100"})
         out = "\n".join(R.render_view(view("cameras"), s, {}))
         self.assertIn("**East wall** · **Offline**\nNo stream from Home Assistant · Battery 100%", out)

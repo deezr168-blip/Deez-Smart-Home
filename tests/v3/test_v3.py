@@ -163,7 +163,7 @@ class Honesty(unittest.TestCase):
 
     def test_cameras_say_state_in_words(self):
         s = dict(self.states, **{"camera.front_door_live_view": "unknown",
-                                 "camera.smart_pet_feeder": "unavailable",
+                                 "camera.dining_room_smart_pet_feeder": "unavailable",
                                  "camera.tapo_c425_north_wall_hd_stream_direct": "idle"})
         out = render(dash("en"), "cameras", s)
         self.assertIn("Front door — **State unknown**", out)
@@ -512,7 +512,7 @@ class RoomsBatch(unittest.TestCase):
         for p, e in [("kitchen", "switch.k_coffee_p100_led"), ("kitchen", "switch.lg_fridge_express_mode"),
                      ("garage", "switch.g_monitor_freezer_p110m_led"),
                      ("parents-room", "switch.master_bedroom_light_sensor_55_qled_4k_ai"),
-                     ("dining", "switch.smart_pet_feeder_time_watermark")]:
+                     ("dining", "switch.dining_room_smart_pet_feeder_time_watermark")]:
             self.assertEqual(self.acts(p, e), ("more-info", "toggle"), e)
             self.assertIn(e, MAN["controls"])
 
@@ -527,9 +527,9 @@ class RoomsBatch(unittest.TestCase):
                  ("parents-room", "switch.bedroom_parents_room_ac_climate_react"),
                  ("parents-room", "switch.bedroom_parents_room_ac_timer"),
                  ("parents-room", "switch.mainroomlight_switch_1"),
-                 ("dining", "switch.dinning_light_switch_1"), ("dining", "switch.smart_pet_feeder_privacy_mode"),
-                 ("dining", "select.smart_pet_feeder_night_vision"),
-                 ("dining", "select.smart_pet_feeder_motion_detection_sensitivity")]
+                 ("dining", "switch.dinning_light_switch_1"), ("dining", "switch.dining_room_smart_pet_feeder_privacy_mode"),
+                 ("dining", "select.dining_room_smart_pet_feeder_night_vision"),
+                 ("dining", "select.dining_room_smart_pet_feeder_motion_detection_sensitivity")]
         for p, e in inert:
             self.assertEqual(self.acts(p, e), ("navigate", "none"), e)
             self.assertTrue(V.protected_switch(e) or V.protected_setting(e), f"{e} must be a gated class")
@@ -549,7 +549,7 @@ class RoomsBatch(unittest.TestCase):
         media = {p: [c["entity"] for c in V.walk_cards(view(dash("en"), p)) if c.get("type") == "media-control"]
                  for p in ("living-room", "parents-room")}
         self.assertEqual(media, {"living-room": ["media_player.living_room_tv_samsung_q9_series_65"],
-                                 "parents-room": ["media_player.55_qled_4k_ai_qa55q7faawxxy"]})
+                                 "parents-room": ["media_player.55_qled_4k_ai_qa55q7faawxxy_2"]})
         self.assertEqual([c["entity"] for c in V.walk_cards(view(dash("en"), "kitchen")) if c.get("type") == "todo-list"],
                          ["todo.shopping_list"])
 
@@ -653,7 +653,7 @@ class RoomsBatch(unittest.TestCase):
         for p, e in [("garage", "switch.g_monitor_freezer_p110m"), ("kitchen", "switch.k_coffee_p100"),
                      ("living-room", "switch.genio_power_board_with_usb_livingroom_socket_1"),
                      ("parents-room", "switch.bedroom_parents_room_ac_timer"),
-                     ("dining", "select.smart_pet_feeder_night_vision"),
+                     ("dining", "select.dining_room_smart_pet_feeder_night_vision"),
                      ("living-room", "switch.living_room_living_hue_hue_sensor_light_sensor_enabled")]:
             bad, prot = V.tile_safety(mutated(p, e), V2_BY, MAN["controls"], "casaray-v2", "casaray-v3")
             self.assertTrue(prot, e)
@@ -778,7 +778,7 @@ class CoreBoards(unittest.TestCase):
 
     def test_batteries_low_list_and_dark(self):
         out = render(dash("en"), "house-health", dict(self.states, **{"sensor.front_door_battery": "12",
-                     "sensor.tapo_c425_north_wall_battery": "29", "sensor.gas_meter_pulse_sensor_battery": "unknown"}))
+                     "sensor.tapo_c425_north_wall_battery_2": "29", "sensor.gas_meter_pulse_sensor_battery": "unknown"}))
         self.assertIn("**Lowest: 12% (Front door)** · 14 of 15 reporting", out)
         self.assertIn("**Under 30%:** Front door, North wall", out)
         dark = render(dash("en"), "house-health", self.dark)

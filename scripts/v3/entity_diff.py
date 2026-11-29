@@ -138,17 +138,20 @@ def analyse(root: Path = ROOT, fresh_path: Path | None = None) -> dict:
                      "change": s[2] if s else "", "sensitive": e.split(".")[0] in SENSITIVE})
     # how many stale IDs changed the same way: the evidence that a device was renamed as a whole
     pat = collections.Counter(r["change"] for r in rows if r["kind"] in ("prefix", "suffix", "tail"))
+    # A name-only match is a guess about a device (an iPhone is not the iPad with a similar name).
+    # Never offer it as a replacement: keep it only as "closest name". Do this FIRST, so that a
+    # guess cannot make a genuine rename look like a collision.
+    for r in rows:
+        r["closest"] = None
+        if r["kind"] == "similar":
+            r["closest"], r["suggestion"], r["kind"], r["change"] = r["suggestion"], None, "none", ""
+    # how many stale IDs changed the same way: the evidence that a device was renamed as a whole
+    pat = collections.Counter(r["change"] for r in rows if r["kind"] in ("prefix", "suffix", "tail"))
     target = collections.Counter(r["suggestion"] for r in rows if r["suggestion"])
     for r in rows:
         r["same_change_count"] = pat[r["change"]] if r["kind"] in ("prefix", "suffix", "tail") else 0
         # two stale IDs pointing at one replacement cannot both be right
         r["collision"] = bool(r["suggestion"]) and target[r["suggestion"]] > 1
-        r["closest"] = None
-        # A name-only match is a guess about a device (an iPhone is not the iPad that has a similar
-        # name). Never offer it as a replacement: keep it only as "closest name".
-        if r["kind"] == "similar":
-            r["closest"], r["suggestion"], r["kind"], r["change"] = r["suggestion"], None, "none", ""
-            r["collision"] = False
     return {"fresh_file": str(fresh_path.relative_to(root)), "old_count": len(old), "fresh_count": len(fresh),
             "referenced": len(refs), "present": len(refs) - len(stale) - len(unknown),
             "stale": rows, "unknown": [{"id": e, "uses": refs[e]} for e in unknown]}

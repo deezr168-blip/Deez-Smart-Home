@@ -25,7 +25,7 @@ import validate_dashboard as V  # noqa: E402
 
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 LOCS = {l["code"]: l for l in MAN["locales"]}
-W = "weather.forecast_home"
+W = "weather.forecast_home_2"
 
 
 def dash(code="en"):

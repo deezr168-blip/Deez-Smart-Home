@@ -119,7 +119,7 @@ controls:
   switch.lg_fridge_express_mode: {v2_view: kitchen, note: fridge express (fast-cool) mode}
   switch.g_monitor_freezer_p110m_led: {v2_view: garage, note: freezer plug's LED (the plug itself stays read-only)}
   switch.master_bedroom_light_sensor_55_qled_4k_ai: {v2_view: parents-room, note: TV's ambient light sensor}
-  switch.smart_pet_feeder_time_watermark: {v2_view: dining, note: pet feeder video timestamp overlay}
+  switch.dining_room_smart_pet_feeder_time_watermark: {v2_view: dining, note: pet feeder video timestamp overlay}
   # CR-V3-19: a helper toggle is gated exactly like a switch.
   input_boolean.guest_mode: {v2_view: people, note: "household guest mode (V2 tile: details on tap, toggle on the icon)"}
 
@@ -190,3 +190,36 @@ preview:
   wallpanel: {c: preview_wallpanel}
   vocabulary:   # the mockups' words for the shared honesty components
     s.no_data: pv.no_data
+
+# Entity IDs the Green renamed. V2 (the pinned baseline) names the OLD ID; the V3 sources use the NEW one,
+# so the migration check compares V2 entities by their current ID. Source: docs/live/ENTITY_DIFF_2026-11-29.md;
+# confirmed by the owner 29/11/2026 (cameras, lights, weather); the rest are prefix or suffix renames of one device.
+entity_renames:
+  binary_sensor.master_bedroom_living_hue_hue_sensor_motion: binary_sensor.living_room_living_hue_hue_sensor_motion
+  binary_sensor.matter_zigbee_hub_problem: binary_sensor.living_room_matter_zigbee_hub_problem
+  camera.smart_pet_feeder: camera.dining_room_smart_pet_feeder
+  camera.tapo_c420_east_wall_hd_stream_direct: camera.out_door_tapo_c420_east_wall_hd_stream_direct
+  camera.tapo_c420_south_wall_hd_stream_direct: camera.out_door_tapo_c420_south_wall_hd_stream_direct
+  light.dining: light.dining_dining
+  light.kogan_tv: light.guests_room_kogan_tv
+  light.living_room: light.living_room_living_room
+  light.smart_pet_feeder_indicator_light: light.dining_room_smart_pet_feeder_indicator_light
+  light.tapo_c420_east_wall_floodlight_timed: light.out_door_tapo_c420_east_wall_floodlight_timed
+  light.tapo_c420_south_wall_floodlight_timed: light.out_door_tapo_c420_south_wall_floodlight_timed
+  media_player.55_qled_4k_ai_qa55q7faawxxy: media_player.55_qled_4k_ai_qa55q7faawxxy_2
+  number.smart_pet_feeder_volume: number.dining_room_smart_pet_feeder_volume
+  remote.55_qled_4k_ai_qa55q7faawxxy: remote.55_qled_4k_ai_qa55q7faawxxy_2
+  select.smart_pet_feeder_motion_detection_sensitivity: select.dining_room_smart_pet_feeder_motion_detection_sensitivity
+  select.smart_pet_feeder_night_vision: select.dining_room_smart_pet_feeder_night_vision
+  sensor.electricity_maps_co2_intensity: sensor.electricity_maps_co2_intensity_2
+  sensor.electricity_maps_grid_fossil_fuel_percentage: sensor.electricity_maps_grid_fossil_fuel_percentage_2
+  sensor.master_bedroom_living_hue_hue_sensor_battery: sensor.living_room_living_hue_hue_sensor_battery
+  sensor.master_bedroom_living_hue_hue_sensor_illuminance: sensor.living_room_living_hue_hue_sensor_illuminance
+  sensor.master_bedroom_living_hue_hue_sensor_temperature: sensor.living_room_living_hue_hue_sensor_temperature
+  sensor.tapo_c425_north_wall_battery: sensor.tapo_c425_north_wall_battery_2
+  switch.smart_pet_feeder_motion_alarm: switch.dining_room_smart_pet_feeder_motion_alarm
+  switch.smart_pet_feeder_privacy_mode: switch.dining_room_smart_pet_feeder_privacy_mode
+  switch.smart_pet_feeder_time_watermark: switch.dining_room_smart_pet_feeder_time_watermark
+  switch.tapo_c420_east_wall_privacy: switch.out_door_tapo_c420_east_wall_privacy
+  switch.tapo_c420_south_wall_privacy: switch.out_door_tapo_c420_south_wall_privacy
+  weather.forecast_home: weather.forecast_home_2

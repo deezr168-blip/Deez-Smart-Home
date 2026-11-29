@@ -34,13 +34,13 @@ sections:
             on_states: ["on"]
           - c: chip_cameras
             ents: [camera.front_door_live_view, camera.tapo_c425_north_wall_hd_stream_direct,
-                   camera.tapo_c420_east_wall_hd_stream_direct, camera.tapo_c420_south_wall_hd_stream_direct,
-                   camera.tapo_c200_stockroom_hd_stream_direct, camera.smart_pet_feeder]
+                   camera.out_door_tapo_c420_east_wall_hd_stream_direct, camera.out_door_tapo_c420_south_wall_hd_stream_direct,
+                   camera.tapo_c200_stockroom_hd_stream_direct, camera.dining_room_smart_pet_feeder]
           - c: chip_count
             label_key: chip.alerting
             entities: [switch.front_door_motion_detection, switch.tapo_c425_north_wall_notifications,
                        switch.tapo_camera_bcca_motion_detection, switch.tapo_c420_south_wall_motion_detection,
-                       switch.tapo_c200_stockroom_notifications, switch.smart_pet_feeder_motion_alarm]
+                       switch.tapo_c200_stockroom_notifications, switch.dining_room_smart_pet_feeder_motion_alarm]
             on_states: ["on"]
           - c: chip_state
             label_key: chip.internet
@@ -59,10 +59,10 @@ sections:
           - {entity: binary_sensor.b_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.backyard}
           - {entity: camera.front_door_live_view, when: offline, key: att.camera_offline, name_key: room.front_door}
           - {entity: camera.tapo_c425_north_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.north_wall}
-          - {entity: camera.tapo_c420_east_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.east_wall}
-          - {entity: camera.tapo_c420_south_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.south_wall}
+          - {entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.east_wall}
+          - {entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.south_wall}
           - {entity: camera.tapo_c200_stockroom_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.stockroom}
-          - {entity: camera.smart_pet_feeder, when: offline, key: att.camera_offline, name_key: room.pet_feeder}
+          - {entity: camera.dining_room_smart_pet_feeder, when: offline, key: att.camera_offline, name_key: room.pet_feeder}
           - {entity: siren.tapo_h200, when: ["on"], key: att.siren_on, name_key: sec.hub}
           - {entity: siren.tapo_c425_north_wall_siren, when: ["on"], key: att.siren_on, name_key: room.north_wall}
           - {entity: siren.tapo_c200_stockroom_siren, when: ["on"], key: att.siren_on, name_key: room.stockroom}
@@ -108,16 +108,16 @@ sections:
         cams:
           - {entity: camera.front_door_live_view, name_key: room.front_door}
           - {entity: camera.tapo_c425_north_wall_hd_stream_direct, name_key: room.north_wall}
-          - {entity: camera.tapo_c420_east_wall_hd_stream_direct, name_key: room.east_wall}
-          - {entity: camera.tapo_c420_south_wall_hd_stream_direct, name_key: room.south_wall}
+          - {entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, name_key: room.east_wall}
+          - {entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, name_key: room.south_wall}
           - {entity: camera.tapo_c200_stockroom_hd_stream_direct, name_key: room.stockroom}
-          - {entity: camera.smart_pet_feeder, name_key: room.pet_feeder}
+          - {entity: camera.dining_room_smart_pet_feeder, name_key: room.pet_feeder}
       - {c: readonly_tile, entity: camera.front_door_live_view, name: {t: room.front_door}, columns: 4, nav: camera-front-door}
       - {c: readonly_tile, entity: camera.tapo_c425_north_wall_hd_stream_direct, name: {t: room.north_wall}, columns: 4, nav: camera-north-wall}
-      - {c: readonly_tile, entity: camera.tapo_c420_east_wall_hd_stream_direct, name: {t: room.east_wall}, columns: 4, nav: camera-east-wall}
-      - {c: readonly_tile, entity: camera.tapo_c420_south_wall_hd_stream_direct, name: {t: room.south_wall}, columns: 4, nav: camera-south-wall}
+      - {c: readonly_tile, entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, name: {t: room.east_wall}, columns: 4, nav: camera-east-wall}
+      - {c: readonly_tile, entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, name: {t: room.south_wall}, columns: 4, nav: camera-south-wall}
       - {c: readonly_tile, entity: camera.tapo_c200_stockroom_hd_stream_direct, name: {t: room.stockroom}, columns: 4, nav: camera-stockroom}
-      - {c: readonly_tile, entity: camera.smart_pet_feeder, name: {t: room.pet_feeder}, columns: 4, nav: camera-pet-feeder}
+      - {c: readonly_tile, entity: camera.dining_room_smart_pet_feeder, name: {t: room.pet_feeder}, columns: 4, nav: camera-pet-feeder}
 
   # BAND 7 — detection settings, read-only; a tap opens the classic controls
   - span: 2
@@ -144,9 +144,9 @@ sections:
          name: {c: fmt, key: det.privacy, name: {t: room.stockroom}}}
       - {c: readonly_tile, entity: switch.tapo_c200_stockroom_notifications, columns: 4, nav: v2-security,
          name: {c: fmt, key: det.alerts, name: {t: room.stockroom}}}
-      - {c: readonly_tile, entity: switch.smart_pet_feeder_privacy_mode, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_privacy_mode, columns: 4, nav: v2-security,
          name: {c: fmt, key: det.privacy, name: {t: room.pet_feeder}}}
-      - {c: readonly_tile, entity: switch.smart_pet_feeder_motion_alarm, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_motion_alarm, columns: 4, nav: v2-security,
          name: {c: fmt, key: det.alarm, name: {t: room.pet_feeder}}}
 
   - c: more_boards

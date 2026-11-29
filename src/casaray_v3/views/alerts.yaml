@@ -33,7 +33,7 @@ sections:
               - {entity: binary_sensor.lg_fridge_door, when: ["on"], key: att.fridge_open}
               - {entity: sensor.front_door_battery, when: "battery<30", key: att.battery_low, name_key: room.front_door}
               - {entity: sensor.living_room_ringring_battery, when: "battery<30", key: att.battery_low, name_key: al.ringring}
-              - {entity: sensor.tapo_c425_north_wall_battery, when: "battery<30", key: att.battery_low, name_key: room.north_wall}
+              - {entity: sensor.tapo_c425_north_wall_battery_2, when: "battery<30", key: att.battery_low, name_key: room.north_wall}
               - {entity: sensor.aqara_roller_shade_driver_e1_battery, when: "battery<30", key: att.battery_low, name_key: ray.shade}
           - label_key: al.information
             checks: &information

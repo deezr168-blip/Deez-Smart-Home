@@ -83,7 +83,29 @@ def prose(ctx, key, columns=12):
 
 # ---------------------------------------------------------------- tiles
 
+def absent_card(ctx, entity, name=None, columns=6, rows="auto", camera=False):
+    """The stand-in for a tile or camera slot whose entity the Green does not have.
+
+    One static card of the same size that names the thing and says No data, and does NOT name the
+    entity: Home Assistant Core errors on an unknown entity, so a tile or a visibility condition
+    for it either draws an empty warning card that only admins can read, or hides the card
+    altogether (V3-025). Nothing is claimed: no state, no 'closed', no number. A camera slot adds
+    'No stream from Home Assistant'. The ID is listed in src/casaray_v3/absent_entities.yaml and
+    leaves the list when the entity returns."""
+    ctx.use(entity)   # it still has a place on the view (the migration accounting), as No data
+    label = name or ctx.absent_label(entity)
+    body = "**" + label + "** · **" + ctx.t("s.no_data") + "**"
+    if camera:
+        body += "\n" + ctx.t("cam.no_stream")
+    # An HTML comment renders as nothing but names the entity this slot stands in for, so the view's
+    # entity accounting (entities_in, the migration check) still sees it and a reviewer can too.
+    body += "\n<!-- absent: " + entity + " -->"
+    return markdown(body, columns, rows)
+
+
 def light_tile(ctx, entity, name=None, columns=6, brightness=True):
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, name, columns, 2 if brightness else 1)
     ctx.use(entity)
     t = {"type": "tile", "entity": entity, "vertical": False,
          "grid_options": grid(columns, 2 if brightness else 1)}
@@ -97,6 +119,8 @@ def light_tile(ctx, entity, name=None, columns=6, brightness=True):
 
 def readonly_tile(ctx, entity, name=None, columns=6, nav=None, state_content=None, vertical=False):
     """State shown, nothing toggled: neither tap nor icon tap can act."""
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, name, columns, 2 if vertical else "auto")
     ctx.use(entity)
     t = {"type": "tile", "entity": entity,
          "tap_action": {"action": "navigate", "navigation_path": ctx.link(nav)} if nav
@@ -122,6 +146,10 @@ def sensor_tile(ctx, entity, name=None, columns=6, nav=None, state_content=None,
     """A reading. Without `nav`, a tap opens its details (history), as a V2
     tile does; only for read-only domains, whose dialog has no control."""
     t = readonly_tile(ctx, entity, name, columns, nav, state_content, vertical)
+    if ctx.is_absent(entity):
+        if rows:
+            t["grid_options"]["rows"] = rows
+        return t
     if rows:
         t["grid_options"]["rows"] = rows
     if not nav and entity.split(".")[0] in READ_ONLY_DOMAINS:
@@ -130,6 +158,8 @@ def sensor_tile(ctx, entity, name=None, columns=6, nav=None, state_content=None,
 
 
 def person_tile(ctx, entity, nav="people", columns=4, rows=2):
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, None, columns, rows)
     t = readonly_tile(ctx, entity, None, columns, nav)
     t["vertical"] = True
     t["grid_options"] = grid(columns, rows)
@@ -538,7 +568,13 @@ def camera_card(ctx, entity, name_key, subview=None, columns=6, rows=4, full_scr
     A camera entity that does not exist at all: frontend 20260826.7 reads it
     as `unknown`, so the twin shows; the newer frontend seen on the Green on
     20/11/26 sends the condition to Core, which errors, and BOTH cards hide
-    (ha_layout.visible). Camera health still names that camera."""
+    (ha_layout.visible). Camera health still names that camera.
+
+    A camera entity the Green is KNOWN not to have (src/casaray_v3/absent_entities.yaml) gets one
+    static No data card in its slot instead (absent_card), so the slot neither vanishes nor draws a
+    broken picture."""
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, ctx.t(name_key), columns, rows, camera=True)
     ctx.use(entity)
     tap = ({"action": "more-info"} if full_screen == "more-info" else
            {"action": "navigate", "navigation_path": ctx.link(subview)})
@@ -711,6 +747,8 @@ def control_tile(ctx, entity, name=None, columns=6, rows=None, features=None):
     the icon toggles only where Home Assistant's tile would. Switches may only
     use this when listed in the manifest's `controls` (gated: provenance on the
     V2 view, never a protected class)."""
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, name, columns, rows if rows else (2 if features else 1))
     ctx.use(entity)
     dom = entity.split(".")[0]
     t = {"type": "tile", "entity": entity,
@@ -989,7 +1027,7 @@ def _attr_deg(ctx, entity, attr, digits=0):
             + " and " + v + " | is_number) else " + jstr(_pair(ctx, "s.no_data")[0]))
 
 
-def preview_header(ctx, title_key, weather="weather.forecast_home"):
+def preview_header(ctx, title_key, weather="weather.forecast_home_2"):
     """The mockups' header band: CasaRay｜page, the preview badge, the weather,
     then the time above the date (DD/MM/YY, repository rule; the mockup's 18/11
     drops the year) with the weekday in both languages."""
@@ -1044,7 +1082,7 @@ def preview_greeting(ctx, columns=12, rows=2):
     return markdown(expr + "## {{ g[0] }}，" + qa + "\n{{ g[1] }}, " + qb, columns, rows)
 
 
-def preview_weather(ctx, entity="weather.forecast_home", columns=12, rows=2):
+def preview_weather(ctx, entity="weather.forecast_home_2", columns=12, rows=2):
     """The mockups' weather card: the temperature large, the condition in both
     languages. While the entity does not answer (or the instance has no such
     entity) it is the named No data card: 天氣 Weather · 無資料 No data."""

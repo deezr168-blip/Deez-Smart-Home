@@ -10,7 +10,7 @@ sections:
   - span: 2
     cards:
       - {c: preview_greeting, columns: 12, rows: 2}
-      - {c: preview_weather, entity: weather.forecast_home, columns: 12, rows: 2}
+      - {c: preview_weather, entity: weather.forecast_home_2, columns: 12, rows: 2}
       # amber while open; a plain line while the sensor is silent (so no banner
       # never stands for "closed" when nothing answered)
       - {c: preview_door_banner, entity: binary_sensor.f_contact_sensor_door, open_key: pv.door_open,
@@ -20,8 +20,8 @@ sections:
     cards:
       # a tile while the light answers; the named No data card of the same size while it
       # does not, or while the instance has no such entity (the 20/11 trial's missing tiles)
-      - {c: preview_tile, entity: light.living_room, name_key: room.living, nav: lighting}
-      - {c: preview_tile, entity: light.dining, name_key: room.dining, nav: lighting}
+      - {c: preview_tile, entity: light.living_room_living_room, name_key: room.living, nav: lighting}
+      - {c: preview_tile, entity: light.dining_dining, name_key: room.dining, nav: lighting}
       - {c: preview_tile, entity: light.bedroom_bedroom, name_key: pv.room_ray, nav: lighting}
   - span: 1
     heading: pv.front_door_cam

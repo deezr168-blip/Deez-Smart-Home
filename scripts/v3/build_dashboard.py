@@ -98,6 +98,10 @@ def load_yaml(path, loader=DupKeyLoader):
 
 
 def load_export(path):
+    """The entity authority: the 05/09 export (names, areas) merged with the newest fresh ID list
+    (docs/live/entity_ids_*.txt, what exists on the Green now). An ID only in the fresh list has no
+    name or availability on record ("n/a"); an ID only in the old export is gone from the Green and
+    is marked "absent". The fresh list only ever ADDS knowledge about existence."""
     ex = {}
     with open(path, encoding="utf-8") as fh:
         lines = fh.readlines()
@@ -105,6 +109,14 @@ def load_export(path):
         parts = line.rstrip("\n").split("|")
         if len(parts) >= 4 and "." in parts[0]:
             ex[parts[0]] = {"name": parts[1], "area": parts[2], "availability": parts[3]}
+    fresh = sorted(Path(path).resolve().parent.glob("entity_ids_*.txt"))
+    if fresh:
+        now = {l.strip() for l in fresh[-1].read_text(encoding="utf-8").splitlines()
+               if l.strip() and not l.startswith("#")}
+        for e in now - set(ex):
+            ex[e] = {"name": e, "area": "", "availability": "n/a"}
+        for e in set(ex) - now:
+            ex[e] = dict(ex[e], availability="absent")
     return ex
 
 
@@ -132,6 +144,17 @@ def dump(obj):
 # ------------------------------------------------------------------ context
 
 class Ctx:
+    # Entity IDs the dashboards name but the Green does not have (src/casaray_v3/absent_entities.yaml):
+    # {entity_id: {"label": friendly name}}. A tile or camera slot for one is a static No data card
+    # (components.absent_card). Set once by build() before any Ctx is used.
+    absent: dict = {}
+
+    def is_absent(self, entity):
+        return entity in self.absent
+
+    def absent_label(self, entity):
+        return (self.absent.get(entity) or {}).get("label") or entity
+
     def __init__(self, locale, catalogues, export, url_base):
         self.locale = locale
         self.cats = catalogues
@@ -383,6 +406,8 @@ WORKING_ROOT_KEYS = ("wallpanel",)   # V3-027: Kiosk Mode stays off the working 
 
 def build(write=True):
     man = load_yaml(SRC / "manifest.yaml")
+    absent_file = SRC / "absent_entities.yaml"
+    Ctx.absent = dict((load_yaml(absent_file).get("entities") or {})) if absent_file.is_file() else {}
     base = man["baseline"]
     v2_path = ROOT / base["file"]
     v2_raw = v2_path.read_bytes()
@@ -467,9 +492,12 @@ def build(write=True):
                 report["views"].append(r)
             for r in report["views"]:
                 if r["kind"] == "native":
-                    v2e = entities_in(v2_views[v2_paths.index(r["path"])]) - {"input_boolean.chinese_dashboard"}
-                    r["migration"] = check_migration(r["path"], v2e, man.get("migration", {}).get(r["path"], {}),
-                                                     report["views"], export)
+                    # V2 names the old ID of a renamed device: compare by the ID the Green has now
+                    ren = man.get("entity_renames", {}) or {}
+                    v2e = {ren.get(e, e) for e in entities_in(v2_views[v2_paths.index(r["path"])])} \
+                        - {"input_boolean.chinese_dashboard"}
+                    declared = {ren.get(k, k): v for k, v in (man.get("migration", {}).get(r["path"], {}) or {}).items()}
+                    r["migration"] = check_migration(r["path"], v2e, declared, report["views"], export)
 
     pv = build_preview(man, cats, export, man["theme"])
     if pv:

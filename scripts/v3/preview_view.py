@@ -50,7 +50,7 @@ VIEWPORTS = {"ipad": (1180, 820), "ipad_chrome": (924, 764), "phone": (390, 844)
 # Demo attributes for the preview only, shown where the fixture has no
 # attribute; never read from a device. Values are illustrative.
 DEMO_ATTRS = {
-    "weather.forecast_home": {"temperature": 10, "humidity": 96, "temperature_unit": "°C"},
+    "weather.forecast_home_2": {"temperature": 10, "humidity": 96, "temperature_unit": "°C"},
     "sensor.casa_monitored_power": {"unit_of_measurement": "W"},
     "sensor.casa_solar_expected_today": {"unit_of_measurement": "kWh"},
     "sensor.g_monitor_freezer_p110m_current_consumption": {"unit_of_measurement": "W"},

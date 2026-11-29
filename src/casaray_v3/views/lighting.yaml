@@ -15,7 +15,7 @@ sections:
         parts:
           - c: chip_count
             label_key: chip.lights
-            entities: [light.living_room, light.dining, light.bedroom_bedroom, light.bedroom_nightlight,
+            entities: [light.living_room_living_room, light.dining_dining, light.bedroom_bedroom, light.bedroom_nightlight,
                        light.living_room_hue_ambiance_spot_1, light.living_room_hue_ambiance_spot_2,
                        light.living_room_hue_ambiance_spot_3, light.living_room_hue_ambiance_spot_4]
             on_states: ["on"]
@@ -24,19 +24,19 @@ sections:
     heading: h.whole_house
     cards:
       - {c: action_button, label_key: act.evening, icon: mdi:weather-sunset, action: light.turn_on,
-         target: light.living_room, data: {brightness_pct: 55}}
+         target: light.living_room_living_room, data: {brightness_pct: 55}}
       - {c: action_button, label_key: act.night, icon: mdi:weather-night, action: light.turn_on,
-         target: [light.living_room, light.bedroom_bedroom, light.dining], data: {brightness_pct: 10}}
+         target: [light.living_room_living_room, light.bedroom_bedroom, light.dining_dining], data: {brightness_pct: 10}}
       - {c: action_button, label_key: act.bright, icon: mdi:white-balance-sunny, action: light.turn_on,
-         target: [light.living_room, light.bedroom_bedroom, light.dining], data: {brightness_pct: 100}}
+         target: [light.living_room_living_room, light.bedroom_bedroom, light.dining_dining], data: {brightness_pct: 100}}
       - {c: action_button, label_key: act.all_off, icon: mdi:lightbulb-group-off-outline, action: light.turn_off,
-         target: [light.living_room, light.dining, light.bedroom_bedroom]}
+         target: [light.living_room_living_room, light.dining_dining, light.bedroom_bedroom]}
 
   - span: 1
     heading: h.room_lights
     cards:
-      - {c: light_tile, entity: light.living_room, name: {t: room.living}}
-      - {c: light_tile, entity: light.dining, name: {t: room.dining}}
+      - {c: light_tile, entity: light.living_room_living_room, name: {t: room.living}}
+      - {c: light_tile, entity: light.dining_dining, name: {t: room.dining}}
       - {c: light_tile, entity: light.bedroom_bedroom, name: {t: room.ray}}
       - {c: light_tile, entity: light.bedroom_nightlight}
       - {c: light_tile, entity: light.living_room_hue_ambiance_spot_1}
@@ -47,12 +47,12 @@ sections:
     heading: h.outdoor_lights
     cards:
       - {c: light_tile, entity: light.tapo_c425_north_wall_floodlight_timed, brightness: false}
-      - {c: light_tile, entity: light.tapo_c420_east_wall_floodlight_timed, brightness: false}
-      - {c: light_tile, entity: light.tapo_c420_south_wall_floodlight_timed, brightness: false}
+      - {c: light_tile, entity: light.out_door_tapo_c420_east_wall_floodlight_timed, brightness: false}
+      - {c: light_tile, entity: light.out_door_tapo_c420_south_wall_floodlight_timed, brightness: false}
       - {c: light_tile, entity: light.tapo_c200_stockroom_floodlight_timed, brightness: false}
       - {c: heading, key: h.indicators, style: subtitle}
-      - {c: light_tile, entity: light.smart_pet_feeder_indicator_light, brightness: false}
-      - {c: light_tile, entity: light.kogan_tv, brightness: false}
+      - {c: light_tile, entity: light.dining_room_smart_pet_feeder_indicator_light, brightness: false}
+      - {c: light_tile, entity: light.guests_room_kogan_tv, brightness: false}
       - {c: heading, key: h.wall_switches, style: subtitle}
       - {c: readonly_tile, entity: switch.mainroomlight_switch_1}
       - {c: readonly_tile, entity: switch.bedroomlight_switch_1}
