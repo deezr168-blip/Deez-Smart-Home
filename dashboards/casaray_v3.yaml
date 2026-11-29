@@ -6,6 +6,26 @@
 # Baseline: dashboards/casaray_v2.yaml sha256 77a4991626d6f8afcd9b78f235c34417d84d9f36c129549a386d8a66c324226c
 # ============================================================================
 title: CasaRay V3 (en)
+wallpanel:
+  enabled: true
+  hide_toolbar: false
+  hide_sidebar: false
+  fullscreen: false
+  idle_time: 120
+  image_url: media-source://media_source/
+  cards:
+    - type: markdown
+      content: |-
+        # {{ now().strftime('%H:%M') }}
+        {{ now().strftime('%d/%m/%y') }}
+    - type: markdown
+      content: |-
+        **Parents' room temperature**
+        ## {{ (((states('sensor.bedroom_motion_sensor_temperature') | float) | round(1)) ~ '°') if states('sensor.bedroom_motion_sensor_temperature') | is_number else "No data" }}
+    - type: markdown
+      content: |-
+        **Front door**
+        ## {{ ("Offline" if states('binary_sensor.f_contact_sensor_door') == 'unavailable' else ("State unknown" if states('binary_sensor.f_contact_sensor_door') in ['unknown','none',''] else ({"on":"Open","off":"Closed"}).get(states('binary_sensor.f_contact_sensor_door'), states('binary_sensor.f_contact_sensor_door')))) }}
 views:
   - title: Home
     path: home
@@ -18,9 +38,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## CasaRay
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -181,7 +202,10 @@ views:
               columns: 6
               rows: 2
           - type: markdown
-            content: '{%- set s = states(''climate.bedroom_parents_room_ac'') -%}**Parents'' air-con**<br>{%- if s == ''unavailable'' -%}Offline · No data{%- elif s in [''unknown'',''none'',''''] -%}State unknown · No data{%- else -%}{{ ({''off'':"Off",''cool'':"Cool",''heat'':"Heat",''fan_only'':"Fan only",''dry'':"Dry",''auto'':"Auto",''heat_cool'':"Heat/cool"}).get(states(''climate.bedroom_parents_room_ac''), states(''climate.bedroom_parents_room_ac'')) }} · Room {{ ((state_attr(''climate.bedroom_parents_room_ac'',''current_temperature'') | float) | round(1) ~ ''°'') if state_attr(''climate.bedroom_parents_room_ac'',''current_temperature'') is number or (state_attr(''climate.bedroom_parents_room_ac'',''current_temperature'') | is_number) else "No data" }}{%- endif -%}'
+            content: |-
+              {%- set s = states('climate.bedroom_parents_room_ac') -%}{%- if s == 'unavailable' -%}**Offline** · No data{%- elif s in ['unknown','none',''] -%}**State unknown** · No data{%- else -%}**{{ "Current: " ~ (({'off':"Off",'cool':"Cool",'heat':"Heat",'fan_only':"Fan only",'dry':"Dry",'auto':"Auto",'heat_cool':"Heat/cool"}).get(states('climate.bedroom_parents_room_ac'), states('climate.bedroom_parents_room_ac'))) }}**
+
+              Room {{ ((state_attr('climate.bedroom_parents_room_ac','current_temperature') | float) | round(1) ~ '°') if state_attr('climate.bedroom_parents_room_ac','current_temperature') is number or (state_attr('climate.bedroom_parents_room_ac','current_temperature') | is_number) else "No data" }} · Target {{ ((state_attr('climate.bedroom_parents_room_ac','temperature') | float) | round(1) ~ '°') if state_attr('climate.bedroom_parents_room_ac','temperature') is number or (state_attr('climate.bedroom_parents_room_ac','temperature') | is_number) else "No data" }}{%- endif -%}
             grid_options:
               columns: 6
               rows: 2
@@ -290,18 +314,52 @@ views:
               columns: 12
               rows: 8
       - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Weather
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:clock-weather-card
+            entity: weather.forecast_home
+            locale: en-au
+            sections:
+              header:
+                rows:
+                  - segments:
+                      - type: icon
+                        icon: mdi:thermometer
+                      - type: weather
+                        attribute: temperature
+                      - type: spacer
+                      - type: weather
+                  - font_size: 4rem
+                    alignment: center
+                    segments:
+                      - type: time
+                        time_pattern: HH:mm
+                  - alignment: center
+                    segments:
+                      - type: icon
+                        icon: mdi:calendar
+                      - type: date
+                        date_pattern: dd/MM/yy
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: <small>This band uses the HACS card Clock Weather Card. Where it says “Custom element doesn't exist”, it is not installed yet; the Outside reading at the top works without it.</small>
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
         column_span: 1
         cards:
           - type: heading
             heading: Right now
             heading_style: title
-            grid_options:
-              columns: 12
-              rows: auto
-          - type: weather-forecast
-            entity: weather.forecast_home
-            show_current: true
-            show_forecast: false
             grid_options:
               columns: 12
               rows: auto
@@ -333,13 +391,30 @@ views:
             content: |-
               {%- set pp = namespace(ok=0) -%}{%- for e in ['sensor.g_monitor_freezer_p110m_current_consumption','sensor.r_energy_monitor_p110m_current_consumption'] -%}{%- if states(e) | is_number -%}{%- set pp.ok = pp.ok + 1 -%}{%- endif -%}{%- endfor -%}**Two monitored plugs**
               {{ (((states('sensor.casa_monitored_power') | float) | round(1) ~ ((' ' ~ state_attr('sensor.casa_monitored_power','unit_of_measurement')) if state_attr('sensor.casa_monitored_power','unit_of_measurement') else '')) if states('sensor.casa_monitored_power') | is_number else "No data") if pp.ok == 2 else "No data" }} · garage freezer and Ray's desk{{ (' <small>' ~ (pp.ok) ~ " of " ~ (2) ~ " reporting" ~ '</small>') if (pp.ok > 0 and pp.ok < 2) else '' }}
-              <small>Two circuits are metered, so this is monitored load — not the whole house.</small>
             grid_options:
               columns: 12
               rows: auto
             tap_action:
               action: navigate
               navigation_path: /casaray-v3/energy
+          - type: tile
+            entity: sensor.casa_solar_expected_today
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/energy
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 12
+              rows: auto
+            name: Solar expected today
+          - type: markdown
+            content: <small>Two circuits are metered, so this is monitored load — not the whole house.</small>
+            grid_options:
+              columns: 12
+              rows: auto
       - type: grid
         column_span: 1
         cards:
@@ -567,19 +642,6 @@ views:
               columns: 6
               rows: auto
             name: Solar today
-          - type: tile
-            entity: sensor.casa_solar_expected_today
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3/energy
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 12
-              rows: auto
-            name: Solar expected today
           - type: markdown
             content: <small>Powerpal and Fronius only — export and whole-house consumption have no verified source (V3-003).</small>
             grid_options:
@@ -596,12 +658,12 @@ views:
               rows: auto
           - type: markdown
             content: |-
-              {%- set s = states('climate.bedroom_parents_room_ac') -%}**Parents' air-con**<br>{%- if s == 'unavailable' -%}Offline · No data{%- elif s in ['unknown','none',''] -%}State unknown · No data{%- else -%}{{ "Current: " ~ (({'off':"Off",'cool':"Cool",'heat':"Heat",'fan_only':"Fan only",'dry':"Dry",'auto':"Auto",'heat_cool':"Heat/cool"}).get(states('climate.bedroom_parents_room_ac'), states('climate.bedroom_parents_room_ac'))) }}
+              {%- set s = states('climate.bedroom_parents_room_ac') -%}{%- if s == 'unavailable' -%}**Offline** · No data{%- elif s in ['unknown','none',''] -%}**State unknown** · No data{%- else -%}**{{ "Current: " ~ (({'off':"Off",'cool':"Cool",'heat':"Heat",'fan_only':"Fan only",'dry':"Dry",'auto':"Auto",'heat_cool':"Heat/cool"}).get(states('climate.bedroom_parents_room_ac'), states('climate.bedroom_parents_room_ac'))) }}**
 
               Room {{ ((state_attr('climate.bedroom_parents_room_ac','current_temperature') | float) | round(1) ~ '°') if state_attr('climate.bedroom_parents_room_ac','current_temperature') is number or (state_attr('climate.bedroom_parents_room_ac','current_temperature') | is_number) else "No data" }} · Target {{ ((state_attr('climate.bedroom_parents_room_ac','temperature') | float) | round(1) ~ '°') if state_attr('climate.bedroom_parents_room_ac','temperature') is number or (state_attr('climate.bedroom_parents_room_ac','temperature') | is_number) else "No data" }}{%- endif -%}
             grid_options:
               columns: 12
-              rows: auto
+              rows: 2
             tap_action:
               action: navigate
               navigation_path: /casaray-v3/climate
@@ -631,32 +693,6 @@ views:
               columns: 6
               rows: auto
             name: Parents' room
-          - type: tile
-            entity: sensor.living_room_living_room_temperature
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3/climate
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Dining
-          - type: tile
-            entity: sensor.presence_multi_sensor_fp300_temperature
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3/climate
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Ray's room
       - type: grid
         column_span: 2
         cards:
@@ -675,7 +711,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/bills
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: People
@@ -686,7 +722,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: House health
@@ -697,7 +733,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Network
@@ -708,7 +744,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Alerts
@@ -719,7 +755,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Entertainment
@@ -730,7 +766,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/entertainment
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Automations
@@ -741,7 +777,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/automations
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Lighting
@@ -752,7 +788,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/lighting
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Weather
@@ -763,7 +799,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/weather
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Rubbish collection
@@ -774,7 +810,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rubbish-collection
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Rooms
@@ -785,7 +821,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -796,8 +832,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Rooms
     path: rooms
     icon: mdi:floor-plan
@@ -809,9 +895,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Rooms
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -1040,8 +1127,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Lighting
             icon: mdi:lightbulb-group-outline
@@ -1051,8 +1138,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/lighting
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Climate
             icon: mdi:thermometer
@@ -1062,8 +1149,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/climate
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -1073,8 +1160,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -1084,8 +1171,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: House health
             icon: mdi:home-heart
@@ -1095,8 +1182,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: People
             icon: mdi:account-group-outline
@@ -1106,8 +1193,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/people
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -1117,8 +1204,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Living room
     path: living-room
     icon: mdi:sofa-outline
@@ -1130,9 +1267,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Living room
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -1880,8 +2018,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Lighting
             icon: mdi:lightbulb-group-outline
@@ -1891,8 +2029,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/lighting
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Cameras
             icon: mdi:cctv
@@ -1902,8 +2040,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/cameras
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -1913,8 +2051,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Dining
             icon: mdi:table-chair
@@ -1924,8 +2062,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/dining
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Kitchen
             icon: mdi:countertop-outline
@@ -1935,8 +2073,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/kitchen
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Entertainment
             icon: mdi:television-classic
@@ -1946,8 +2084,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/entertainment
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -1957,8 +2095,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-living-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Kitchen
     path: kitchen
     icon: mdi:countertop-outline
@@ -1970,9 +2158,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Kitchen
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -2402,8 +2591,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Dining
             icon: mdi:table-chair
@@ -2413,8 +2602,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/dining
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Living room
             icon: mdi:sofa-outline
@@ -2424,8 +2613,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/living-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -2435,8 +2624,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -2446,8 +2635,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -2457,8 +2646,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Network
             icon: mdi:router-wireless
@@ -2468,8 +2657,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -2479,8 +2668,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-kitchen
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Dining
     path: dining
     icon: mdi:table-chair
@@ -2492,9 +2731,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Dining
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -3000,8 +3240,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Lighting
             icon: mdi:lightbulb-group-outline
@@ -3011,8 +3251,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/lighting
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Kitchen
             icon: mdi:countertop-outline
@@ -3022,8 +3262,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/kitchen
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Living room
             icon: mdi:sofa-outline
@@ -3033,8 +3273,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/living-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Cameras
             icon: mdi:cctv
@@ -3044,8 +3284,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/cameras
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -3055,8 +3295,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -3066,8 +3306,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -3077,8 +3317,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-dining
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Parents' room
     path: parents-room
     icon: mdi:bed-outline
@@ -3090,9 +3380,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Parents' room
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -3715,8 +4006,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Climate
             icon: mdi:thermometer
@@ -3726,8 +4017,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/climate
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -3737,8 +4028,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -3748,8 +4039,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: People
             icon: mdi:account-group-outline
@@ -3759,8 +4050,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/people
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Entertainment
             icon: mdi:television-classic
@@ -3770,8 +4061,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/entertainment
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Ray's room
             icon: mdi:bed-king-outline
@@ -3781,8 +4072,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/ray-bedroom
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -3792,8 +4083,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-parents-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Ray's room
     path: ray-bedroom
     icon: mdi:bed-king-outline
@@ -3805,9 +4146,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Ray's room
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -4336,8 +4678,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Lighting
             icon: mdi:lightbulb-group-outline
@@ -4347,8 +4689,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/lighting
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -4358,8 +4700,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -4369,8 +4711,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Guest room
             icon: mdi:bed-single-outline
@@ -4380,8 +4722,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/guest-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Parents' room
             icon: mdi:bed-outline
@@ -4391,8 +4733,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/parents-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -4402,8 +4744,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -4413,8 +4755,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-ray-bedroom
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Garage
     path: garage
     icon: mdi:garage-variant
@@ -4426,9 +4818,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Garage
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -4724,8 +5117,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -4735,8 +5128,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -4746,8 +5139,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Network
             icon: mdi:router-wireless
@@ -4757,8 +5150,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: House health
             icon: mdi:home-heart
@@ -4768,8 +5161,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Kitchen
             icon: mdi:countertop-outline
@@ -4779,8 +5172,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/kitchen
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -4790,8 +5183,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -4801,8 +5194,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-garage
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Guest room
     path: guest-room
     icon: mdi:bed-single-outline
@@ -4814,9 +5257,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Guest room
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -5035,8 +5479,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Network
             icon: mdi:router-wireless
@@ -5046,8 +5490,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Entertainment
             icon: mdi:television-classic
@@ -5057,8 +5501,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/entertainment
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -5068,8 +5512,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Ray's room
             icon: mdi:bed-king-outline
@@ -5079,8 +5523,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/ray-bedroom
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -5090,8 +5534,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -5101,8 +5545,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -5112,8 +5556,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-guest-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Lighting
     path: lighting
     icon: mdi:lightbulb-group-outline
@@ -5125,9 +5619,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Lighting
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -5953,8 +6448,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Living room
             icon: mdi:sofa-outline
@@ -5964,8 +6459,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/living-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Dining
             icon: mdi:table-chair
@@ -5975,8 +6470,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/dining
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Parents' room
             icon: mdi:bed-outline
@@ -5986,8 +6481,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/parents-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Ray's room
             icon: mdi:bed-king-outline
@@ -5997,8 +6492,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/ray-bedroom
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Guest room
             icon: mdi:bed-single-outline
@@ -6008,8 +6503,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/guest-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Garage
             icon: mdi:garage-variant
@@ -6019,8 +6514,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/garage
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -6030,8 +6525,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-lighting
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Climate
     path: climate
     icon: mdi:thermometer
@@ -6043,9 +6588,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Climate
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -6312,8 +6858,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/parents-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Living room
             icon: mdi:sofa-outline
@@ -6323,8 +6869,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/living-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Dining
             icon: mdi:table-chair
@@ -6334,8 +6880,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/dining
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -6345,8 +6891,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: House health
             icon: mdi:home-heart
@@ -6356,8 +6902,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Rooms
             icon: mdi:floor-plan
@@ -6367,8 +6913,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -6378,8 +6924,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -6389,8 +6935,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-climate
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Energy
     path: energy
     icon: mdi:lightning-bolt-outline
@@ -6402,9 +6998,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Energy
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -6877,6 +7474,57 @@ views:
         column_span: 2
         cards:
           - type: heading
+            heading: Power flow
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:power-flow-card-plus
+            entities:
+              solar:
+                entity: sensor.primo_5_0_1_1_ac_power
+                name: Solar
+              grid:
+                entity: sensor.powerpal_gateway_powerpal_power
+                name: Grid import
+              home:
+                name: Home
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:apexcharts-card
+            graph_span: 24h
+            span:
+              start: day
+            header:
+              show: true
+              title: Today
+            now:
+              show: true
+            series:
+              - entity: sensor.primo_5_0_1_1_ac_power
+                name: Solar
+                type: area
+              - entity: sensor.powerpal_gateway_powerpal_power
+                name: Grid import
+                type: area
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '<small>"Home" is solar plus grid import: with no export sensor it reads high while the panels export.</small>'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>This band uses two HACS cards, Power Flow Card Plus and ApexCharts. Where one says “Custom element doesn't exist”, it is not installed yet; every reading above works without it.</small>
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
             heading: More boards
             heading_style: title
             grid_options:
@@ -6891,8 +7539,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/bills
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: House health
             icon: mdi:home-heart
@@ -6902,8 +7550,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Climate
             icon: mdi:thermometer
@@ -6913,8 +7561,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/climate
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Garage
             icon: mdi:garage-variant
@@ -6924,8 +7572,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/garage
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Ray's room
             icon: mdi:bed-king-outline
@@ -6935,8 +7583,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/ray-bedroom
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -6946,8 +7594,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Alerts
             icon: mdi:bell-outline
@@ -6957,8 +7605,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/alerts
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -6968,8 +7616,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - type: sections
     title: Bills
     path: bills
@@ -8823,9 +9521,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Security
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -9371,8 +10070,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/cameras
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Network
             icon: mdi:router-wireless
@@ -9382,8 +10081,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: House health
             icon: mdi:home-heart
@@ -9393,8 +10092,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Alerts
             icon: mdi:bell-outline
@@ -9404,8 +10103,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/alerts
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Rooms
             icon: mdi:floor-plan
@@ -9415,8 +10114,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -9426,8 +10125,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: People
             icon: mdi:account-group-outline
@@ -9437,8 +10136,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/people
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -9448,8 +10147,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Cameras
     path: cameras
     icon: mdi:cctv
@@ -9461,9 +10210,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Cameras
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -10012,6 +10762,56 @@ views:
             grid_options:
               columns: 6
               rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - type: sections
     title: Front Door
     path: camera-front-door
@@ -10243,9 +11043,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## People
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -10578,8 +11379,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Rooms
             icon: mdi:floor-plan
@@ -10589,8 +11390,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -10600,8 +11401,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Network
             icon: mdi:router-wireless
@@ -10611,8 +11412,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: House health
             icon: mdi:home-heart
@@ -10622,8 +11423,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Alerts
             icon: mdi:bell-outline
@@ -10633,8 +11434,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/alerts
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Parents' room
             icon: mdi:bed-outline
@@ -10644,8 +11445,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/parents-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -10655,8 +11456,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-people
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - type: sections
     title: Automations
     path: automations
@@ -11550,9 +12401,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## House health
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -12019,6 +12871,110 @@ views:
         column_span: 2
         cards:
           - type: heading
+            heading: Not answering now
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:auto-entities
+            card:
+              type: entities
+              title: Lights not answering
+            filter:
+              include:
+                - domain: light
+                  state: unavailable
+            sort:
+              method: name
+            else:
+              type: markdown
+              content: |-
+                **Lights not answering**
+
+                <small>Nothing of this kind reports unavailable</small>
+              grid_options:
+                columns: 12
+                rows: auto
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:auto-entities
+            card:
+              type: entities
+              title: Cameras not answering
+            filter:
+              include:
+                - domain: camera
+                  state: unavailable
+            sort:
+              method: name
+            else:
+              type: markdown
+              content: |-
+                **Cameras not answering**
+
+                <small>Nothing of this kind reports unavailable</small>
+              grid_options:
+                columns: 12
+                rows: auto
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:auto-entities
+            card:
+              type: entities
+              title: Switches not answering
+            filter:
+              include:
+                - domain: switch
+                  state: unavailable
+            sort:
+              method: name
+            else:
+              type: markdown
+              content: |-
+                **Switches not answering**
+
+                <small>Nothing of this kind reports unavailable</small>
+              grid_options:
+                columns: 12
+                rows: auto
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:auto-entities
+            card:
+              type: entities
+              title: Sensors not answering
+            filter:
+              include:
+                - domain: sensor
+                  state: unavailable
+                - domain: binary_sensor
+                  state: unavailable
+            sort:
+              method: name
+            else:
+              type: markdown
+              content: |-
+                **Sensors not answering**
+
+                <small>Nothing of this kind reports unavailable</small>
+              grid_options:
+                columns: 12
+                rows: auto
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>These lists use the HACS card auto-entities. Where one says “Custom element doesn't exist”, it is not installed yet; the counts and devices above work without it.</small>
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
             heading: Instrumentation notes
             heading_style: title
             grid_options:
@@ -12051,8 +13007,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Alerts
             icon: mdi:bell-outline
@@ -12062,8 +13018,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/alerts
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Network
             icon: mdi:router-wireless
@@ -12073,8 +13029,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -12084,8 +13040,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -12095,8 +13051,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Rooms
             icon: mdi:floor-plan
@@ -12106,8 +13062,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: People
             icon: mdi:account-group-outline
@@ -12117,8 +13073,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/people
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -12128,8 +13084,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Network
     path: network
     icon: mdi:router-wireless
@@ -12141,9 +13147,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Network
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -12419,8 +13426,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -12430,8 +13437,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Cameras
             icon: mdi:cctv
@@ -12441,8 +13448,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/cameras
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Alerts
             icon: mdi:bell-outline
@@ -12452,8 +13459,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/alerts
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -12463,8 +13470,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Rooms
             icon: mdi:floor-plan
@@ -12474,8 +13481,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Home
             icon: mdi:home-variant-outline
@@ -12485,8 +13492,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -12496,8 +13503,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-network
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Alerts
     path: alerts
     icon: mdi:bell-outline
@@ -12509,9 +13566,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Alerts
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -12670,8 +13728,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: House health
             icon: mdi:home-heart
@@ -12681,8 +13739,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Security
             icon: mdi:shield-home-outline
@@ -12692,8 +13750,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Network
             icon: mdi:router-wireless
@@ -12703,8 +13761,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Parents' room
             icon: mdi:bed-outline
@@ -12714,8 +13772,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/parents-room
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Garage
             icon: mdi:garage-variant
@@ -12725,8 +13783,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/garage
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -12736,8 +13794,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Classic V2 view
             icon: mdi:history
@@ -12747,8 +13805,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-alerts
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - type: sections
     title: CasaRay (V2)
     path: v2-home
@@ -25063,9 +26171,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Weather
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -25195,8 +26304,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energy
             icon: mdi:lightning-bolt-outline
@@ -25206,8 +26315,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Climate
             icon: mdi:thermometer
@@ -25217,8 +26326,58 @@ views:
               action: navigate
               navigation_path: /casaray-v3/climate
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
   - title: Rubbish collection
     path: rubbish-collection
     icon: mdi:trash-can-outline
@@ -25230,9 +26389,10 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            text_only: true
             content: |-
               ## Rubbish
-              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Not deployed</small>
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
             grid_options:
               columns: 6
               rows: 2
@@ -25342,8 +26502,8 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Weather
             icon: mdi:weather-partly-cloudy
@@ -25353,5 +26513,55 @@ views:
               action: navigate
               navigation_path: /casaray-v3/weather
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto

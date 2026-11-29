@@ -1,5 +1,14 @@
-"""V3-023: the shared top bar, and Home's compaction and alignment pass.
+"""V3-023 (PR #21): the shared top bar, and Home's compaction and alignment pass.
 DEVELOPMENT ONLY.
+
+29/11/26, the Route B build merged into PR #21 (owner's choice to put the bin
+schedule on PR #21's Rubbish Collection page): the build's top bar (V3-024)
+and Home are kept, because Route B is the owner-approved candidate. What
+PR #21 adds on top of it is tested here: the gate on every page, new pages
+included; one-height geometry; the current page marked; `header_title`; and
+the More boards band that links the new pages. V3-023's Home wording (the
+air-con's name, the footnote inside the plugs card) is not on the build; PR
+#32 (V3-030) ports that work there, so its tests were retired with it.
 
     python3 -m unittest discover -s tests/v3 -v
 
@@ -49,23 +58,9 @@ class TopBar(unittest.TestCase):
         for code in CODES:
             d = dash(code)
             for p in PAGES:
-                self.assertEqual(V.topbar_problems(view(d, p), spec(p), RAIL), [], (code, p))
-
-    def test_gate_catches_the_bar_it_replaces(self):
-        """69b5164's bar: auto-height wordmark and clock beside two-row named
-        buttons at 2 units, the current one inert but not marked."""
-        old = [{"type": "markdown", "content": "## CasaRay", "grid_options": {"columns": 6, "rows": "auto"}},
-               {"type": "markdown", "content": "## 20:30", "grid_options": {"columns": 6, "rows": "auto"}}]
-        for path, _, icon in C.RAIL:
-            old.append({"type": "button", "name": path, "icon": icon, "show_name": True, "show_icon": True,
-                        "tap_action": {"action": "none"} if path == "home" else
-                        {"action": "navigate", "navigation_path": "/x/" + path},
-                        "grid_options": {"columns": 2, "rows": 2}})
-        v = {"path": "home", "sections": [{"type": "grid", "column_span": 2, "cards": old}]}
-        found = " | ".join(V.topbar_problems(v, {"sections": [{"topbar": True}]}, RAIL))
-        self.assertIn("more than one height", found)
-        self.assertIn("is 2 units (labels need 3)", found)
-        self.assertIn("1 inert and 0 tinted", found)
+                self.assertEqual(V.topbar_problems(view(d, p)), [], (code, p))
+    # The bars this gate must reject (V3-014's icon-only rail, 69b5164's mixed
+    # heights) are proved rejected by the build's test_topbar_v3_024.py.
 
     def test_one_row_on_the_wall_two_on_a_phone(self):
         bar = view(dash(), "home")["sections"][0]
@@ -78,7 +73,7 @@ class TopBar(unittest.TestCase):
             head = view(dash(code), "home")["sections"][0]["cards"][0]["content"]
             self.assertLess(head.index("strftime('%H:%M')"), head.index("strftime('%d/%m/%y')"), code)
             self.assertNotIn("%Y", head, code)
-            self.assertIn(catalogue(code)["app.dev_short"], head, code)
+            self.assertIn(catalogue(code)["app.preview_banner"], head, code)   # the build's marker (V3-024)
 
     def test_current_destination_is_marked_on_rail_pages_only(self):
         for code in CODES:
@@ -104,62 +99,31 @@ class HomeV3023(unittest.TestCase):
     normal, attrs = R.scenarios()["normal"]
     dark = R.scenarios()["dark"][0]
 
-    def ac_cards(self, code="en"):
-        return [c for s in view(dash(code), "home")["sections"] for c in s.get("cards", [])
-                if c.get("type") == "markdown" and AC in c["content"] and "set s = states" in c["content"]]
-
-    def test_one_tap_air_con_names_its_device_and_says_what_answered(self):
-        one_tap = self.ac_cards()[0]
-        env = R.env_for(dict(self.normal, **{AC: "cool"}), {AC: {"current_temperature": 23.3}})
-        self.assertEqual(env.from_string(one_tap["content"]).render(),
-                         "**Parents' air-con**<br>Cool · Room 23.3°")             # positive control
-        for st, want in (("unavailable", "Offline · No data"), ("unknown", "State unknown · No data")):
-            out = R.env_for(dict(self.normal, **{AC: st}), {AC: {"current_temperature": 23.3}}).from_string(
-                one_tap["content"]).render()
-            self.assertEqual(out, "**Parents' air-con**<br>" + want, st)       # a dark AC never shows a stale 23.3
-        yue = R.env_for(self.dark, {}).from_string(self.ac_cards("yue")[0]["content"]).render()
-        self.assertEqual(yue, "**爸媽房冷氣機**<br>離線 · 冇數據")
-
-    def test_other_air_con_cards_are_unchanged(self):
-        """Climate and Parents' room ask for neither option: same card as before."""
-        for p in ("climate", "parents-room"):
-            cards = [c for s in view(dash(), p)["sections"] for c in s.get("cards", [])
-                     if c.get("type") == "markdown" and AC in c.get("content", "")
-                     and "set s = states" in c["content"]]
-            self.assertTrue(cards, p)
-            for c in cards:
-                self.assertNotIn(catalogue("en")["ac.parents_name"], c["content"], p)
-
-    def test_monitored_footnote_sits_inside_the_card_it_qualifies(self):
-        note = catalogue("en")["energy.monitored_note"]
-        cards = [c for s in view(dash(), "home")["sections"] for c in s.get("cards", [])
-                 if c.get("type") == "markdown" and note in c.get("content", "")]
-        self.assertEqual(len(cards), 1)
-        self.assertIn("sensor.casa_monitored_power", cards[0]["content"])
-
     def test_people_at_the_vertical_tile_minimum(self):
         people = [c for s in view(dash(), "home")["sections"] for c in s.get("cards", [])
                   if c.get("entity", "").startswith("person.")]
         self.assertEqual(len(people), 3)
         self.assertEqual({L.effective(c) for c in people}, {(4, 2)})
 
-    def test_more_boards_six_across_on_the_wall_three_on_a_phone(self):
-        band = view(dash(), "home")["sections"][-1]
+    def test_more_boards_links_the_new_pages_in_whole_rows(self):
+        """The build's band (6 units, four across on the wall, two on a phone)
+        with PR #21's four links: 11 boards + the classic link = 12 cells."""
+        band = next(s for s in view(dash(), "home")["sections"]
+                    if any(c.get("type") == "button" and "rubbish-collection" in str(c.get("tap_action"))
+                           for c in s.get("cards", [])))
         buttons = [c for c in band["cards"] if c["type"] == "button"]
         self.assertEqual(len(buttons), 12)
-        self.assertEqual({L.effective(c) for c in buttons}, {(4, 2)})
+        self.assertEqual({L.effective(c) for c in buttons}, {(6, 2)})
         self.assertEqual(L.section_holes(band, 24), 0)
         self.assertEqual(L.section_holes(band, 12), 0)
+        targets = " ".join(str(c["tap_action"]) for c in buttons)
+        for p in ("weather", "rubbish-collection", "lighting", "rooms"):
+            self.assertIn(f"/{p}'", targets, p)
 
     def test_new_strings_exist_in_every_written_catalogue(self):
         for code in ("en", "yue", "km"):
-            for key in ("app.dev_short", "ac.parents_name", "nav.rubbish_short"):
+            for key in ("app.preview_banner", "nav.rubbish_short"):
                 self.assertIn(key, catalogue(code), (code, key))
-        # the short marker is part of each locale's own banner: no new vocabulary
-        for code in CODES:
-            c = catalogue(code)
-            if "app.dev_short" in c:
-                self.assertIn(c["app.dev_short"].lower(), c["app.dev_banner"].lower(), code)
 
 
 if __name__ == "__main__":

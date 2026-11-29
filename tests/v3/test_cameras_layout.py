@@ -1,5 +1,5 @@
-"""V3-014: camera slots, the top bar on band views, and bands that pack with
-visibility applied.  DEVELOPMENT ONLY.
+"""V3-014: camera slots and bands that pack with visibility applied (the top
+bar's tests moved to test_topbar_v3_024.py).  DEVELOPMENT ONLY.
 
     python3 -m unittest discover -s tests/v3 -v
 
@@ -99,36 +99,9 @@ class CameraSlots(unittest.TestCase):
             self.assertEqual(V.C.effective_tile_actions(t)[1], "none", t["entity"])
 
 
-class CompactTopBar(unittest.TestCase):
-    """V3-014 gave the band-grid views an icon-only rail; V3-024 (merging PR #16
-    into PR #21) replaced it, by owner decision, with V3-023's labelled rail on
-    every page. What V3-014 protected still holds on these two views."""
-
-    def test_band_views_get_one_height_top_bar(self):
-        for path in ("home", "cameras"):
-            top = view(path)["sections"][0]
-            btn = [c for c in top["cards"] if c["type"] == "button"]
-            self.assertEqual(len(btn), 6)
-            self.assertTrue(all(c.get("show_name", True) and c.get("name") for c in btn),
-                            "every rail button is named (V3-023)")
-            self.assertEqual(len({L.effective(c)[1] for c in top["cards"]}), 1, path)
-            current = [c for c in btn if c["tap_action"] == {"action": "none"}]
-            self.assertEqual(len(current), 1, "the current page is inert")
-            for units in (24, 12):
-                self.assertEqual(L.place([L.effective(c) for c in top["cards"]], units)[2], 0, (path, units))
-
-    def test_other_views_keep_their_top_bar(self):
-        top = view("lighting")["sections"][0]
-        self.assertFalse(any(c.get("text_only") for c in top["cards"]))
-        self.assertTrue(any(c.get("show_name") for c in top["cards"] if c["type"] == "button"))
-
-    def test_clock_keeps_dd_mm_yy_under_the_time(self):
-        for path in ("home", "cameras"):
-            header = next(c for c in view(path)["sections"][0]["cards"] if c["type"] == "markdown")["content"]
-            time_at, date_at = header.find("%H:%M"), header.find("%d/%m/%y")
-            self.assertTrue(0 <= time_at < date_at, path)
-            self.assertIn("<br>", header[time_at:date_at], "the date sits under the time")
-            self.assertNotIn("%Y", header)
+# The V3-014 compact top bar (six icon-only buttons) was superseded for the
+# release preview by one shared, named top bar on every native view (V3-024):
+# see test_topbar_v3_024.py, which also proves the gate rejects the icon-only bar.
 
 
 class BandsWithVisibility(unittest.TestCase):
