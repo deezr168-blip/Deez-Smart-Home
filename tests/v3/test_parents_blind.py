@@ -15,8 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "v3"))
 
+sys.path.insert(0, str(ROOT / "scripts"))
+
 import build_dashboard as B  # noqa: E402
 import validate_dashboard as V  # noqa: E402
+import reconcile_entities as R  # noqa: E402
 
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 COVER = "cover.aqara_roller_shade_driver_e1_6"
@@ -109,6 +112,17 @@ class ParentsBlind(unittest.TestCase):
         for e in [COVER] + READINGS:
             self.assertIn(e, ex, e)
             self.assertNotEqual(ex[e]["availability"], "absent", e)
+
+    def test_the_ha_validate_reconciler_also_knows_the_fresh_list(self):
+        """ha_validate section 3 reads reconcile_entities. It must accept an ID that only the fresh
+        list has (the _6 blind entities) and still flag one that neither list has."""
+        live = R.load_export(str(ROOT / MAN["entity_authority"]))
+        for e in [COVER] + READINGS:
+            self.assertIn(e, live, e)
+            self.assertEqual(live[e][2], "n/a", e)
+        self.assertNotIn("cover.no_such_blind_anywhere", live)
+        # the old export's own rows are untouched
+        self.assertIn(RAY_COVER, live)
 
 
 if __name__ == "__main__":

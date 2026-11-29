@@ -45,13 +45,28 @@ DOMAINS = {
 
 
 def load_export(path):
-    """{entity_id: (name, area, availability)} from the B1 export."""
+    """{entity_id: (name, area, availability)} from the B1 export, plus any ID that only the
+    newest fresh list (docs/live/entity_ids_*.txt, next to the export) has.
+
+    The fresh list only ADDS: an entity created after 05/09 (a second blind driver, say) exists
+    on the instance and must not be reported as invented. It carries no name or availability, so
+    such an ID reads ("", "", "n/a") and counts in none of the ok / unknown / unavailable totals.
+    An ID only in the old export is left exactly as it was."""
     live = {}
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             parts = line.rstrip("\n").split("|")
             if len(parts) >= 4 and "." in parts[0]:
                 live[parts[0]] = (parts[1], parts[2], parts[3])
+    fresh = sorted(os.path.join(os.path.dirname(path), f)
+                   for f in os.listdir(os.path.dirname(path) or ".")
+                   if re.fullmatch(r"entity_ids_\d{4}-\d{2}-\d{2}\.txt", f))
+    if fresh:
+        with open(fresh[-1], encoding="utf-8") as fh:
+            for line in fh:
+                e = line.strip()
+                if e and not e.startswith("#") and re.fullmatch(r"[a-z_]+\.[a-z0-9_]+", e):
+                    live.setdefault(e, ("", "", "n/a"))
     return live
 
 

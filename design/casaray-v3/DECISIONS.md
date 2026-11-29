@@ -32,7 +32,13 @@ It adds a control to a tile, so it is Tier 3 (`AGENTS.md` section 4): the owner 
 4. **Generator.** `load_export()` now merges the newest `docs/live/entity_ids_*.txt` with the 05/09
    export: an ID only the fresh list has gets availability `n/a` and passes the existence check; an
    ID in the old export but absent from the fresh list is marked `absent`. Without this the
-   `_6` entities, which the old export does not have, could not be used.
+   `_6` entities, which the old export does not have, could not be used. `scripts/reconcile_entities.py`
+   (section 3 of `ha_validate.sh`) takes the same additive merge: it failed this change at first,
+   calling the four `_6` IDs missing, until it learned the fresh list. It only adds knowledge; an ID
+   neither list has is still flagged. `scripts/reconcile_entities.py`
+   (section 3 of `ha_validate.sh`) takes the same additive merge: it failed this change at first,
+   calling the four `_6` IDs missing, until it learned the fresh list. It only adds knowledge; an ID
+   neither list has is still flagged.
 5. **Not done.** Not applied to the Green. PR #39 (the stale-ID fix, a draft) touches the same view
    files; whichever merges second takes the build tip in.
 
