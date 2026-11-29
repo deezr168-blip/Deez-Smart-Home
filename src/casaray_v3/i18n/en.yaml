@@ -168,8 +168,6 @@ weather.unverified_note: "Weather readings haven't been checked against the live
 nav.rubbish: Rubbish collection
 nav.rubbish_short: Rubbish
 h.rubbish_collection: Collection schedule
-rubbish.not_configured: "Collection schedule not connected or verified."
-rubbish.setup_path: "This will show the real dates once it's set up and checked."
 
 lang.label: Language
 
@@ -553,3 +551,21 @@ h.weather: "Weather"
 
 # Clock Weather Card on Home (V3-029)
 weather.needs: "This band uses the HACS card Clock Weather Card. Where it says “Custom element doesn't exist”, it is not installed yet; the Outside reading at the top works without it."
+
+# Rubbish collection bins (V3-031)
+rubbish.preview: "Preview: these dates are not yet checked against the council's Find my Bin Day."
+rubbish.caveat: "Read from the council once a day. Only each bin's next date comes from the council; later dates are calculated, so public-holiday changes don't show."
+rubbish.garbage: "Garbage"
+rubbish.recycling: "Recycling"
+rubbish.garden: "Garden"
+rubbish.street_sweep: "Street sweep"
+rubbish.today: "Today"
+rubbish.tomorrow: "Tomorrow"
+rubbish.in_days: "in {n} days"
+day.mon: "Mon"
+day.tue: "Tue"
+day.wed: "Wed"
+day.thu: "Thu"
+day.fri: "Fri"
+day.sat: "Sat"
+day.sun: "Sun"

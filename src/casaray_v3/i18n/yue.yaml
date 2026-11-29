@@ -167,8 +167,6 @@ weather.unverified_note: "天氣資料仲未同實際系統核實過。"
 nav.rubbish: 垃圾收集
 nav.rubbish_short: 垃圾收集
 h.rubbish_collection: 收垃圾時間表
-rubbish.not_configured: "收垃圾時間表未連接或未核實。"
-rubbish.setup_path: "設定同核實之後，呢版就會顯示實際日期。"
 
 lang.label: 語言
 
@@ -552,3 +550,21 @@ h.weather: "天氣"
 
 # Clock Weather Card on Home (V3-029)
 weather.needs: "呢度用 HACS 卡 Clock Weather Card。如果見到「Custom element doesn't exist」，即係仲未安裝；頂部嘅室外讀數照樣用得。"
+
+# Rubbish collection bins (V3-031)
+rubbish.preview: "預覽版：呢啲日期仲未同市議會嘅 Find my Bin Day 核對。"
+rubbish.caveat: "每日向市議會讀取一次。只有每個垃圾桶嘅下一個日期係市議會提供；之後嘅日期係推算出嚟，所以公眾假期嘅改動唔會顯示。"
+rubbish.garbage: "一般垃圾"
+rubbish.recycling: "回收"
+rubbish.garden: "園林垃圾"
+rubbish.street_sweep: "掃街"
+rubbish.today: "今日"
+rubbish.tomorrow: "聽日"
+rubbish.in_days: "{n} 日後"
+day.mon: "星期一"
+day.tue: "星期二"
+day.wed: "星期三"
+day.thu: "星期四"
+day.fri: "星期五"
+day.sat: "星期六"
+day.sun: "星期日"

@@ -1,23 +1,24 @@
-# V3 Rubbish Collection — new page (CR-V3-20, 18/11/26). No V2 equivalent and
-# no live entity either: nothing in docs/live/states_export_2026-09-05.txt
-# names a bin, a collection day, a council schedule or any waste-domain
-# sensor, and the owner's instruction is explicit that this page must not
-# invent one. So the whole page is a single honest "not configured" state —
-# no fabricated next-collection date, bin colour or weekday — plus the exact
-# contract a future integration would need to fill in, so wiring it up later
-# is a one-entity change here, not a redesign.
+# V3 Rubbish Collection — new page (CR-V3-20, 18/11/26; no V2 equivalent).
 #
-# What a real setup needs, recorded rather than guessed (see
-# design/casaray-v3/DECISIONS.md CR-V3-20 for the same contract):
-#   - one entity reporting the next collection date (e.g. a `sensor` with a
-#     date/datetime state, from a council open-data integration or a
-#     manually kept input_datetime) — verified via the live export or
-#     GetLiveContext before any card is built against it, never assumed.
-#   - optionally, which bin(s) are due that collection (general waste,
-#     recycling, green waste), as an attribute or a second entity.
-# Once that entity exists and is verified, this page's "not configured"
-# card is replaced with the real reading, and the Home reminder described
-# below can be wired with `shown_when()` — not before.
+# V3-031 (29/11/26): the owner chose the City of Greater Dandenong's Find my
+# Bin Day as the source and set up Waste Collection Schedule's Greater Dandenong
+# City Council source in the Home Assistant UI. It reads the same council map
+# service that Find my Bin Day reads. The property is entered only in Home
+# Assistant; it is never in this repository. Four sensors, one per bin type,
+# each with the value template {{ value.date.strftime('%Y-%m-%d') }}, so the
+# state is the next collection date. IDs from the owner's Entities list; states
+# read live through the read-only connector; recorded in
+# docs/live/owner_confirmed_entities_2026-11-29.txt.
+#
+# A PREVIEW until the owner checks the dates and bin types against Find my Bin
+# Day: the page's first note says so. Each card shows No data for anything that
+# is not a date (components.bin_card). Only each bin's next date is the
+# council's; the integration projects the rest weekly or fortnightly, so
+# public-holiday changes do not show (the caveat note).
+#
+# The Home reminder (docs/casaray-v3/proposals/rubbish_reminder_automation.yaml)
+# still points at its placeholder entity and stays unwired until the dates are
+# verified.
 path: rubbish-collection
 title: nav.rubbish
 header_title: nav.rubbish_short   # the full title is wider than the header cell on a phone (V3-023)
@@ -25,14 +26,21 @@ icon: mdi:trash-can-outline
 sections:
   - topbar: true
 
+  # V3-031: the four bins from the Waste Collection Schedule sensors the owner set up
+  # on 29/11/26. A PREVIEW until the owner checks these dates against the council's
+  # Find my Bin Day: the first note says so on the page itself.
   - span: 2
     heading: h.rubbish_collection
     cards:
-      - {c: note, key: rubbish.not_configured}
+      - {c: note, key: rubbish.preview, columns: full}
+      - {c: bin_card, entity: sensor.waste_collection_schedule_bin_garbage, name_key: rubbish.garbage}
+      - {c: bin_card, entity: sensor.waste_collection_schedule_bin_recycling, name_key: rubbish.recycling}
+      - {c: bin_card, entity: sensor.waste_collection_schedule_bin_garden, name_key: rubbish.garden}
+      - {c: bin_card, entity: sensor.waste_collection_schedule_bin_street_sweep, name_key: rubbish.street_sweep}
 
   - span: 2
     cards:
-      - {c: note, key: rubbish.setup_path}
+      - {c: note, key: rubbish.caveat, columns: full}
 
   - c: more_boards
     items:

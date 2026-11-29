@@ -55,7 +55,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 45 | `v2-alerts` | classic | `dashboards/casaray_v2.yaml#alerts` | 15 | — | 3 |
 | 46 | `v2-people` | classic | `dashboards/casaray_v2.yaml#people` | 16 | — | — |
 | 47 | `weather` | new | `views/weather.yaml` | 1 | — | — |
-| 48 | `rubbish-collection` | new | `views/rubbish-collection.yaml` | 0 | — | — |
+| 48 | `rubbish-collection` | new | `views/rubbish-collection.yaml` | 4 | — | — |
 
 ## Native rebuilds: where every V2 entity now lives
 
@@ -156,4 +156,4 @@ Every V2 entity of this view is on its native rebuild.
 | en | `dashboards/casaray_v3.yaml` | `/casaray-v3` | 48 | 0 | 0 |
 | yue | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `/casaray-v3-yue` | 48 | 0 | 0 |
 | km | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `/casaray-v3-km` | 48 | 0 | 0 |
-| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 48 | 343 | 0 |
+| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 48 | 357 | 0 |

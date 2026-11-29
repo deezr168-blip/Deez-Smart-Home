@@ -168,8 +168,6 @@ weather.unverified_note: "ទិន្នន័យអាកាសធាតុម
 nav.rubbish: ការប្រមូលសំរាម
 nav.rubbish_short: សំរាម
 h.rubbish_collection: កាលវិភាគប្រមូលសំរាម
-rubbish.not_configured: "កាលវិភាគប្រមូលសំរាមមិនទាន់ត្រូវបានភ្ជាប់ ឬផ្ទៀងផ្ទាត់ទេ។"
-rubbish.setup_path: "នៅពេលបានតម្លើង និងផ្ទៀងផ្ទាត់ ទំព័រនេះនឹងបង្ហាញកាលបរិច្ឆេទជាក់ស្តែង។"
 
 lang.label: ភាសា
 
@@ -553,3 +551,21 @@ h.weather: "អាកាសធាតុ"
 
 # Clock Weather Card on Home (V3-029) — draft, awaiting native review
 weather.needs: "ផ្នែកនេះប្រើកាត HACS Clock Weather Card។ បើឃើញ «Custom element doesn't exist» មានន័យថាមិនទាន់ដំឡើងទេ ហើយការអាន ខាងក្រៅ នៅខាងលើនៅតែដំណើរការ។"
+
+# Rubbish collection bins (V3-031) — draft, awaiting native review
+rubbish.preview: "កំណែមើលជាមុន៖ កាលបរិច្ឆេទទាំងនេះមិនទាន់បានផ្ទៀងផ្ទាត់ជាមួយ Find my Bin Day របស់ក្រុងនៅឡើយទេ។"
+rubbish.caveat: "អានពីក្រុងម្តងក្នុងមួយថ្ងៃ។ មានតែកាលបរិច្ឆេទបន្ទាប់នៃធុងនីមួយៗប៉ុណ្ណោះដែលមកពីក្រុង។ កាលបរិច្ឆេទក្រោយៗត្រូវបានគណនា ដូច្នេះការផ្លាស់ប្តូរថ្ងៃឈប់សម្រាកសាធារណៈមិនបង្ហាញទេ។"
+rubbish.garbage: "សំរាមទូទៅ"
+rubbish.recycling: "កែច្នៃ"
+rubbish.garden: "សំរាមសួនច្បារ"
+rubbish.street_sweep: "បោសសម្អាតផ្លូវ"
+rubbish.today: "ថ្ងៃនេះ"
+rubbish.tomorrow: "ថ្ងៃស្អែក"
+rubbish.in_days: "{n} ថ្ងៃទៀត"
+day.mon: "ច័ន្ទ"
+day.tue: "អង្គារ"
+day.wed: "ពុធ"
+day.thu: "ព្រហស្បតិ៍"
+day.fri: "សុក្រ"
+day.sat: "សៅរ៍"
+day.sun: "អាទិត្យ"

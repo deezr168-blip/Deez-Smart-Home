@@ -26472,17 +26472,57 @@ views:
               columns: 12
               rows: auto
           - type: markdown
-            content: <small>Collection schedule not connected or verified.</small>
+            content: '<small>Preview: these dates are not yet checked against the council''s Find my Bin Day.</small>'
             grid_options:
-              columns: 12
+              columns: full
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_garbage') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **Garbage**<br>{%- if n is none or n < 0 %}No data{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_recycling') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **Recycling**<br>{%- if n is none or n < 0 %}No data{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_garden') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **Garden**<br>{%- if n is none or n < 0 %}No data{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_street_sweep') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **Street sweep**<br>{%- if n is none or n < 0 %}No data{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+            grid_options:
+              columns: 6
               rows: auto
       - type: grid
         column_span: 2
         cards:
           - type: markdown
-            content: <small>This will show the real dates once it's set up and checked.</small>
+            content: <small>Read from the council once a day. Only each bin's next date comes from the council; later dates are calculated, so public-holiday changes don't show.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
