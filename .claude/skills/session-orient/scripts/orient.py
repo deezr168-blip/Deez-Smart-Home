@@ -134,18 +134,18 @@ V3_FORBIDDEN = [
     "force-push or history rewrite (denied by .claude/settings.json)",
 ]
 V3_SOURCES = [
-    ("design/casaray-v3/CLAUDE.md", "Integration branch: `casaray-v3-design`"),
+    ("AGENTS.md", "One integration branch: `feature/casaray-v3-build`"),
     ("design/casaray-v3/CLAUDE.md", "No changes to `ha-deploy`"),
     ("design/casaray-v3/CLAUDE.md", "casaray-v3/agent-*"),
-    ("design/casaray-v3/CLAUDE.md", "explicit approval from Ray"),
 ]
 
 # The V3 build (owner instruction 01/11/26, DECISIONS.md V3-009): an offline Lovelace
 # build on feature/casaray-v3-build, with these paths outside design/casaray-v3/.
-# V3-009 says that instruction is the approval the V3 hard boundaries require, and
-# that everything else in them stands.
+# V3-009 says that instruction is the approval the V3 hard boundaries require.
+# AGENTS.md (owner-merged 29/11/26, TASK-036) is now the single rule set: section 1
+# lists these paths, and adds docs/project-tasks/ (the register, TASK-016).
 V3_BUILD_PATHS = ["design/casaray-v3/", "src/casaray_v3/", "scripts/v3/", "tests/v3/",
-                  "docs/casaray-v3/", "dashboards/casaray_v3"]
+                  "docs/casaray-v3/", "dashboards/casaray_v3", "docs/project-tasks/"]
 V3_BUILD_GATES = [
     "python3 scripts/v3/build_dashboard.py --check   (committed outputs equal a fresh build)",
     "python3 scripts/v3/validate_dashboard.py        (V3 gate: structure, entities, safety, honesty)",
@@ -153,63 +153,67 @@ V3_BUILD_GATES = [
     "bash scripts/ha_validate.sh                     (repository gate)",
 ]
 V3_BUILD_FORBIDDEN = [
-    "any deploy, sync, registration, reload or restart of Home Assistant, and any live write "
-    "(the owner applies a dashboard to the Green by hand, after approving it)",
+    "any deploy, sync, registration, reload or restart of Home Assistant, and any live write, "
+    "until the host pull deploy exists and the owner has accepted it (AGENTS.md section 6); "
+    "today the owner applies a dashboard to the Green by hand, after approving it",
     "any commit, merge, rebase, push or pull request against ha-deploy or a recovery/* branch",
     "claude/ha-dashboard-upgrades-wui7ig (the V2 mirror; not a V3 target)",
     "force-push or history rewrite (denied by .claude/settings.json)",
 ]
 V3_BUILD_SOURCES = [
+    ("AGENTS.md", "One integration branch: `feature/casaray-v3-build`"),
     ("design/casaray-v3/DECISIONS.md", "V3 becomes a Lovelace build target"),
     ("design/casaray-v3/DECISIONS.md", "no deployment, no `ha-deploy` or recovery-branch change"),
     ("design/casaray-v3/CLAUDE.md", "No changes to `ha-deploy`"),
 ]
 V3_BUILD_NOTES = [
-    "Offline Lovelace build (V3-009). Its documents say NOT DEPLOYED: a dashboard reaches the "
-    "Green only when the owner applies it by hand, after approving it (V3-013, V3-014).",
+    "Offline Lovelace build (V3-009). Its documents say NOT DEPLOYED: until the host pull deploy "
+    "exists (AGENTS.md section 6) a dashboard reaches the Green only when the owner applies it "
+    "by hand, after approving it (V3-013, V3-014).",
     "That the owner has imported V3 does not deploy any later change. Before an update, the live "
     "dashboard is diffed against the pinned commit (docs/casaray-v3/PREVIEW_DEPLOYMENT.md).",
-    "A change outside the paths above needs explicit approval from Ray.",
+    "A change outside the paths above, or to a rule file, the device-control guard, a workflow or "
+    "a deploy script, needs the owner (AGENTS.md sections 3 and 4).",
 ]
 
 REGIMES = [
     Regime(
         key="v3-integrator",
-        label="CasaRay V3 design: integration branch",
+        label="CasaRay V3 design: legacy design branch",
         branch_patterns=["casaray-v3-design"],
         allowed_prefixes=["design/casaray-v3/"],
         push_allowed=["origin casaray-v3-design"],
         push_forbidden=V3_FORBIDDEN,
         gates=V3_GATES,
         notes=[
-            "V3 is design and prototyping only; nothing here is deployed.",
-            "Only the integrator commits to, merges into and pushes this branch; "
-            "specialists push their own casaray-v3/agent-* branch.",
-            "A change outside design/casaray-v3/ needs explicit approval from Ray.",
+            "The integration branch is now feature/casaray-v3-build (AGENTS.md section 2); "
+            "this is the legacy design branch. Open pull requests into the build branch.",
+            "A change outside design/casaray-v3/ needs the owner (AGENTS.md sections 3 and 4).",
             "SHA stamping and the V2 tracking documents are not used from V3; "
-            "record history in design/casaray-v3/DECISIONS.md.",
+            "record design history in design/casaray-v3/DECISIONS.md.",
             "Show the owner a render or screenshot at each design milestone "
             "before building on it.",
         ],
-        must_read=["CLAUDE.md", "design/casaray-v3/CLAUDE.md",
+        must_read=["AGENTS.md", "CLAUDE.md", "design/casaray-v3/CLAUDE.md",
                    "design/casaray-v3/DECISIONS.md"],
         sources=V3_SOURCES,
     ),
     Regime(
         key="v3-specialist",
-        label="CasaRay V3 design: specialist branch",
+        label="CasaRay V3: short-lived agent branch",
         branch_patterns=["casaray-v3/agent-*"],
-        allowed_prefixes=["design/casaray-v3/"],
+        allowed_prefixes=V3_BUILD_PATHS,
         push_allowed=["origin <this branch> (your own casaray-v3/agent-* branch only)"],
-        push_forbidden=["casaray-v3-design (the integrator merges after review)"] + V3_FORBIDDEN,
-        gates=V3_GATES,
-        notes=[
-            "Specialists never merge into casaray-v3-design.",
-            "A change outside design/casaray-v3/ needs explicit approval from Ray.",
+        push_forbidden=["casaray-v3-design (the legacy design branch; open the pull request "
+                        "into feature/casaray-v3-build)"] + V3_BUILD_FORBIDDEN,
+        gates=V3_BUILD_GATES,
+        notes=V3_BUILD_NOTES + [
+            "A short-lived agent branch (AGENTS.md section 2): push only this branch and open "
+            "a pull request into feature/casaray-v3-build.",
         ],
-        must_read=["CLAUDE.md", "design/casaray-v3/CLAUDE.md",
-                   "design/casaray-v3/DECISIONS.md"],
-        sources=V3_SOURCES,
+        must_read=["AGENTS.md", "CLAUDE.md", "design/casaray-v3/CLAUDE.md",
+                   "design/casaray-v3/DECISIONS.md", "docs/casaray-v3/BUILD_STATUS.md"],
+        sources=V3_BUILD_SOURCES,
     ),
     Regime(
         key="v3-build",
@@ -220,12 +224,13 @@ REGIMES = [
         push_forbidden=V3_BUILD_FORBIDDEN,
         gates=V3_BUILD_GATES,
         notes=V3_BUILD_NOTES + [
-            "The feature/casaray-v3-* branches come from this one; changes reach it by pull request, "
-            "on the owner's approval.",
-            "The repository does not say who may push this branch. Confirm before you push to it.",
+            "The integration branch (AGENTS.md section 2). Short-lived branches come from this one; "
+            "changes reach it by pull request. You may merge your own PR when all four gates pass "
+            "on the merge result, CI is green and no Tier 3 item is touched (AGENTS.md section 3).",
+            "Do not push to it directly: push your own branch and open a pull request.",
         ],
-        must_read=["CLAUDE.md", "design/casaray-v3/CLAUDE.md", "design/casaray-v3/DECISIONS.md",
-                   "docs/casaray-v3/BUILD_STATUS.md"],
+        must_read=["AGENTS.md", "CLAUDE.md", "design/casaray-v3/CLAUDE.md",
+                   "design/casaray-v3/DECISIONS.md", "docs/casaray-v3/BUILD_STATUS.md"],
         sources=V3_BUILD_SOURCES,
     ),
     Regime(
@@ -234,17 +239,17 @@ REGIMES = [
         branch_patterns=["feature/casaray-v3-*"],
         allowed_prefixes=V3_BUILD_PATHS,
         push_allowed=["origin <this branch> (your own feature/casaray-v3-* branch only)"],
-        push_forbidden=["feature/casaray-v3-build (change it by pull request, merged on the owner's approval)"]
-                       + V3_BUILD_FORBIDDEN,
+        push_forbidden=["feature/casaray-v3-build (change it by pull request; AGENTS.md section 3 "
+                        "says when you may merge it)"] + V3_BUILD_FORBIDDEN,
         gates=V3_BUILD_GATES,
         notes=V3_BUILD_NOTES,
-        must_read=["CLAUDE.md", "design/casaray-v3/CLAUDE.md", "design/casaray-v3/DECISIONS.md",
-                   "docs/casaray-v3/BUILD_STATUS.md"],
+        must_read=["AGENTS.md", "CLAUDE.md", "design/casaray-v3/CLAUDE.md",
+                   "design/casaray-v3/DECISIONS.md", "docs/casaray-v3/BUILD_STATUS.md"],
         sources=V3_BUILD_SOURCES,
     ),
     Regime(
         key="v2-deploy",
-        label="CasaRay V2: deployment branch",
+        label="CasaRay V2: deployment branch (frozen)",
         branch_patterns=["ha-deploy"],
         allowed_prefixes=None,
         push_allowed=["origin ha-deploy",
@@ -253,6 +258,8 @@ REGIMES = [
         gates=["bash scripts/ha_validate.sh   (exit 0 or do not push)",
                "bash scripts/verify_change.sh   (structural diff and render diff against HEAD)"],
         notes=[
+            "FROZEN (AGENTS.md section 1): change ha-deploy only for recovery work the owner "
+            "names. V3 is the build target.",
             "Fast-forward local ha-deploy before pushing, or the push reports "
             "'Everything up-to-date' and the commit never deploys.",
             "Committed in Git is not live in Home Assistant: the owner runs "
@@ -261,7 +268,7 @@ REGIMES = [
             "Never amend. A rebase invalidates a stamp (see 86ec579).",
             "dashboards/deez_smart_home.yaml is the legacy baseline: do not modify.",
         ],
-        must_read=["CLAUDE.md", "PROJECT_STATE.md"],
+        must_read=["AGENTS.md", "CLAUDE.md", "PROJECT_STATE.md"],
         sources=[("CLAUDE.md", "claude/ha-dashboard-upgrades-wui7ig"),
                  ("CLAUDE.md", "bash scripts/ha_validate.sh")],
     ),
@@ -278,7 +285,7 @@ REGIMES = [
             "claude/ha-dashboard-upgrades-wui7ig; this branch is neither.",
             "Confirm the push target with the owner before pushing.",
         ],
-        must_read=["CLAUDE.md"],
+        must_read=["AGENTS.md", "CLAUDE.md"],
         sources=[("CLAUDE.md", "claude/ha-dashboard-upgrades-wui7ig")],
         needs_confirmation=True,
     ),
@@ -296,7 +303,7 @@ REGIMES = [
             "needing approval. Treat every live-system step as owner-only.",
             "Use the recovery-triage skill.",
         ],
-        must_read=["CLAUDE.md", "MAINTENANCE.md"],
+        must_read=["AGENTS.md", "CLAUDE.md", "MAINTENANCE.md"],
         sources=[("MAINTENANCE.md", "anything that could cause lockout")],
         needs_confirmation=True,
     ),
@@ -311,7 +318,7 @@ UNKNOWN = Regime(
     push_forbidden=["pushing anywhere before the owner says which rules apply"],
     gates=[],
     notes=["Do not assume V2 or V3. Ask the owner which rules apply before the first write."],
-    must_read=["CLAUDE.md"],
+    must_read=["AGENTS.md", "CLAUDE.md"],
     needs_confirmation=True,
 )
 
@@ -499,7 +506,7 @@ def scan_secrets(added: dict[str, list[str]]) -> list[tuple[str, int, str]]:
 # facts
 # --------------------------------------------------------------------------
 
-INSTRUCTION_FILES = ["CLAUDE.md", "design/casaray-v3/CLAUDE.md", "PROJECT_STATE.md",
+INSTRUCTION_FILES = ["AGENTS.md", "CLAUDE.md", "design/casaray-v3/CLAUDE.md", "PROJECT_STATE.md",
                      "MAINTENANCE.md", "design/casaray-v3/DECISIONS.md",
                      "docs/casaray-v3/BUILD_STATUS.md", "docs/casaray-v3/PREVIEW_DEPLOYMENT.md"]
 
@@ -541,36 +548,68 @@ def drift(repo: Path, regime: Regime) -> list[str]:
     return missing
 
 
+# Statements AGENTS.md (owner-merged 29/11/26, TASK-036) superseded. If one reappears in an
+# instruction file, two rule sets disagree again: raise it at the start of every session.
+SUPERSEDED = [
+    ("CLAUDE.md", "the canonical CasaRay target",
+     "V2 is not the build target; V3 is (AGENTS.md section 1)"),
+    ("CLAUDE.md", "Read `CLAUDE.md` and `PROJECT_STATE.md` in full",
+     "load PROJECT_STATE.md selectively; it is V2 history"),
+    ("design/casaray-v3/CLAUDE.md", "V3 is **not** a deployment",
+     "V3 is the build target (V3-009); deployment follows AGENTS.md section 6"),
+    ("design/casaray-v3/CLAUDE.md", "Only the integrator commits to it",
+     "the integration branch is feature/casaray-v3-build (AGENTS.md section 2)"),
+    ("design/casaray-v3/CLAUDE.md", "remains the canonical CasaRay dashboard",
+     "V3 is the build target; V2 is frozen"),
+    ("MAINTENANCE.md", "Claude holds configuration-maintenance authority",
+     "the device-control prohibition binds every agent (AGENTS.md section 7)"),
+]
+
+
 def conflicts(repo: Path, regime: Regime) -> list[dict]:
     root = read_text(repo, "CLAUDE.md") or ""
     v3 = read_text(repo, "design/casaray-v3/CLAUDE.md") or ""
+    has_agents = (repo / "AGENTS.md").is_file()
     out = []
-    if ("claude/ha-dashboard-upgrades-wui7ig" in root
-            and "No changes to `ha-deploy`" in v3):
+    # C1, C5 and C9 are the contradictions AGENTS.md was written to settle. They are only
+    # reported while it is absent from the branch (an older branch that has not merged it).
+    if not has_agents:
+        if ("claude/ha-dashboard-upgrades-wui7ig" in root
+                and "No changes to `ha-deploy`" in v3):
+            if regime.key.startswith("v3"):
+                status = ("Settled for this branch: follow the V3 file "
+                          "('Relationship to the root rules'). Ignore the root push rule.")
+            elif regime.key == "unknown":
+                status = "Unsettled: the branch is unrecognised, so neither rule can be chosen."
+            else:
+                status = "Root rule applies on this branch; never push to a V3 branch from here."
+            out.append({"id": "C1", "topic": "push target",
+                        "text": "Root CLAUDE.md pushes to ha-deploy and a claude/ mirror; "
+                                "the V3 file forbids touching ha-deploy.",
+                        "status": status})
+        if regime.key.startswith("v3-build") and "exactly two kinds of branch" in v3:
+            out.append({"id": "C9", "topic": "V3 branch model and scope",
+                        "text": "design/casaray-v3/CLAUDE.md describes V3 as design-only on two kinds of "
+                                "branch; DECISIONS.md V3-009 (01/11/26) authorises a build on "
+                                "feature/casaray-v3-build, with paths outside design/casaray-v3/.",
+                        "status": "Treated as settled for these branches: V3-009 is the owner's later, "
+                                  "explicit instruction and says it is the approval the rule file requires."})
+        if (re.search(r"PROJECT_STATE\.md`? in full", root) and "selectively" in root):
+            out.append({"id": "C5", "topic": "reading PROJECT_STATE.md",
+                        "text": "Root step 1 says read PROJECT_STATE.md in full; step 3 and the "
+                                "file's own Context Loading Strategy say load selectively.",
+                        "status": "Unsettled: the owner's call. This tool reports it and does not choose."})
         if regime.key.startswith("v3"):
-            status = ("Settled for this branch: follow the V3 file "
-                      "('Relationship to the root rules'). Ignore the root push rule.")
-        elif regime.key == "unknown":
-            status = "Unsettled: the branch is unrecognised, so neither rule can be chosen."
-        else:
-            status = "Root rule applies on this branch; never push to a V3 branch from here."
-        out.append({"id": "C1", "topic": "push target",
-                    "text": "Root CLAUDE.md pushes to ha-deploy and a claude/ mirror; "
-                            "the V3 file forbids touching ha-deploy.",
-                    "status": status})
-    if regime.key.startswith("v3-build") and "exactly two kinds of branch" in v3:
-        out.append({"id": "C9", "topic": "V3 branch model and scope",
-                    "text": "design/casaray-v3/CLAUDE.md describes V3 as design-only on two kinds of "
-                            "branch; DECISIONS.md V3-009 (01/11/26) authorises a build on "
-                            "feature/casaray-v3-build, with paths outside design/casaray-v3/.",
-                    "status": "Treated as settled for these branches: V3-009 is the owner's later, "
-                              "explicit instruction and says it is the approval the rule file requires. "
-                              "The rule file itself is not amended; whether to amend it is the owner's call."})
-    if (re.search(r"PROJECT_STATE\.md`? in full", root) and "selectively" in root):
-        out.append({"id": "C5", "topic": "reading PROJECT_STATE.md",
-                    "text": "Root step 1 says read PROJECT_STATE.md in full; step 3 and the "
-                            "file's own Context Loading Strategy say load selectively.",
-                    "status": "Unsettled: the owner's call. This tool reports it and does not choose."})
+            out.append({"id": "C11", "topic": "AGENTS.md missing",
+                        "text": "AGENTS.md, the single rule set for every agent, is not on this branch.",
+                        "status": "Merge feature/casaray-v3-build into this branch, then rerun this tool."})
+        return out
+    for rel, needle, now in SUPERSEDED:
+        text = read_text(repo, rel)
+        if text is not None and _squash(needle) in _squash(text):
+            out.append({"id": "C10", "topic": "superseded rule text",
+                        "text": f"{rel} still says: {needle}",
+                        "status": f"Superseded by AGENTS.md: {now}. Remove it from {rel}; AGENTS.md wins."})
     return out
 
 
@@ -831,7 +870,9 @@ def selftest() -> int:
                    ("dashboards/casaray_v3/dist/casaray_v3_km.yaml", "OK"),
                    ("dashboards/casaray_v2.yaml", "OUTSIDE"), ("scripts/ha_validate.sh", "OUTSIDE"),
                    ("scripts/v3_other.py", "OUTSIDE"), ("CLAUDE.md", "OUTSIDE"),
-                   ("docs/project-tasks/TASK_REGISTER.md", "OUTSIDE"),
+                   ("docs/project-tasks/TASK_REGISTER.md", "OK"),
+                   ("docs/project-tasks/DECISION_HISTORY.md", "OK"),
+                   ("AGENTS.md", "OUTSIDE"), ("MAINTENANCE.md", "OUTSIDE"),
                    ("dashboards/deez_smart_home.yaml", "BLOCKED"), (".claude/settings.json", "BLOCKED"),
                    ("scripts/deny_device_control.py", "BLOCKED"), ("configuration.yaml", "BLOCKED"),
                    ("scripts/deploy_env.sh", "BLOCKED")]
@@ -957,8 +998,16 @@ def selftest() -> int:
         check("scope: clean in-scope change passes", not failed, str(rows))
         facts = gather(repo, None)
         check("gather: regime from the real branch", facts["regime"]["key"] == "v3-integrator")
+        check("gather: C5 detected while AGENTS.md is absent", any(c["id"] == "C5" for c in facts["conflicts"]))
+        check("gather: a V3 branch without AGENTS.md is told it is missing (C11)",
+              any(c["id"] == "C11" for c in facts["conflicts"]))
+        check("gather: drift names the missing AGENTS.md", facts["drift"] == ["AGENTS.md is not readable here"],
+              str(facts["drift"]))
+        (repo / "AGENTS.md").write_text("One integration branch: `feature/casaray-v3-build`\n")
+        facts = gather(repo, None)
         check("gather: no drift when sources are present", facts["drift"] == [], str(facts["drift"]))
-        check("gather: C5 detected", any(c["id"] == "C5" for c in facts["conflicts"]))
+        check("gather: C1, C5, C9 and C11 are not raised once AGENTS.md is present",
+              not {c["id"] for c in facts["conflicts"]} & {"C1", "C5", "C9", "C11"}, str(facts["conflicts"]))
         facts = gather(repo, "ha-deploy")
         check("gather: simulated branch is flagged", facts["simulated"] and facts["regime"]["key"] == "v2-deploy")
         (repo / "design/casaray-v3/CLAUDE.md").unlink()
@@ -1017,7 +1066,10 @@ def selftest() -> int:
         text = render(f)
         check("v3 build feature branch resolves from the real branch name",
               f["regime"]["key"] == "v3-build-feature", f["regime"]["key"])
-        check("v3 build: the owner's V3-009 text present means no drift warning", f["drift"] == [], str(f["drift"]))
+        check("v3 build: the owner's V3-009 text present means no drift beyond the missing AGENTS.md",
+              f["drift"] == ["AGENTS.md is not readable here"], str(f["drift"]))
+        check("v3 build: a branch without AGENTS.md is told to merge the build branch (C11)",
+              any(c["id"] == "C11" for c in f["conflicts"]))
         check("v3 build: the branch is recognised, so nothing is 'not settled'",
               not f["regime"]["needs_confirmation"] and "NOT SETTLED" not in text)
         check("v3 build: C9 reports the rule file and V3-009 side by side",
@@ -1039,6 +1091,30 @@ def selftest() -> int:
         check("v3 design: C9 is not raised on the integration branch", all(c["id"] != "C9" for c in fi["conflicts"]))
         check("v3 build: the owner-decisions-independent tasks line is absent without a register",
               f["tasks"] is None)
+        for rg in ("v3-build", "v3-build-feature", "v3-specialist", "v3-integrator", "v2-deploy", "recovery"):
+            first = {"v3-build": "feature/casaray-v3-build", "v3-build-feature": "feature/casaray-v3-x",
+                     "v3-specialist": "casaray-v3/agent-x", "v3-integrator": "casaray-v3-design",
+                     "v2-deploy": "ha-deploy", "recovery": "recovery/x"}[rg]
+            check(f"AGENTS.md is the first file every {rg} session must read",
+                  resolve_regime(first).must_read[0] == "AGENTS.md", str(resolve_regime(first).must_read))
+        check("a casaray-v3/agent-* branch may write the build paths and the register, as AGENTS.md says",
+              classify("docs/project-tasks/TASK_REGISTER.md", resolve_regime("casaray-v3/agent-x"), [])[0] == "OK"
+              and classify("src/casaray_v3/views/home.yaml", resolve_regime("casaray-v3/agent-x"), [])[0] == "OK"
+              and classify("AGENTS.md", resolve_regime("casaray-v3/agent-x"), [])[0] == "OUTSIDE")
+        (repo / "AGENTS.md").write_text("One integration branch: `feature/casaray-v3-build`\n")
+        f_ag = gather(repo, None)
+        check("v3 build: with AGENTS.md present C9 and C11 are not raised and there is no drift",
+              not {c["id"] for c in f_ag["conflicts"]} & {"C1", "C5", "C9", "C10", "C11"} and f_ag["drift"] == [],
+              str(f_ag["conflicts"]) + str(f_ag["drift"]))
+        stale_v3 = (repo / "design/casaray-v3/CLAUDE.md").read_text()
+        (repo / "design/casaray-v3/CLAUDE.md").write_text(stale_v3 + "V3 is **not** a deployment.\n")
+        f_c10 = gather(repo, None)
+        check("C10: a superseded statement that reappears in a rule file is reported with where and why",
+              any(c["id"] == "C10" and "design/casaray-v3/CLAUDE.md" in c["text"] and "AGENTS.md" in c["status"]
+                  for c in f_c10["conflicts"]), str(f_c10["conflicts"]))
+        check("C10: and it appears in the rendered report", "superseded rule text" in render(f_c10))
+        (repo / "design/casaray-v3/CLAUDE.md").write_text(stale_v3)
+        check("C10: removing it clears the report", all(c["id"] != "C10" for c in gather(repo, None)["conflicts"]))
         (repo / "design/casaray-v3/DECISIONS.md").write_text("rewritten\n")
         f2 = gather(repo, None)
         check("v3 build: if V3-009's text is gone the rule table is flagged stale, not trusted",

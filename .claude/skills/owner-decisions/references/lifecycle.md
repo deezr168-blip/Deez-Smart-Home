@@ -85,6 +85,12 @@ For a gated task:
 2. The approval must carry a **specific `Scope`** naming the exact action
    (12 characters minimum is the mechanical floor, not the standard). It is
    **single-use**: reopening a finished gated task needs a fresh decision.
+   **The one exception is a standing approval** (`AGENTS.md` section 6): a specific approval
+   for a *named class* of repeated action, such as routine promotions to the live dashboard.
+   Its scope names the class, **the conditions that must all hold and the stop-and-ask
+   triggers**, and says when it takes effect. Record it as an approved task and log each use as
+   a `NOTE` that points back at it. It stays `APPROVED` and is never `DONE`. It never covers a
+   Tier 3 item, and it ends when the owner pauses, denies or reopens it.
 3. A **blanket** answer ("approve everything pending") skips it. The tool applies
    the ungated tasks, leaves the gated ones `AWAITING_DECISION`, and says which.
    It also skips paused tasks (here or in a linked record) and tasks whose

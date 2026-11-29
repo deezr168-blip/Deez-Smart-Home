@@ -151,7 +151,12 @@ schedule, so it is a pending decision in the register and has not been applied.
 
 - Only the owner records an owner decision; `--by` must be `owner` and `--via` a
   channel they used. The tool refuses anything else.
-- A general approval never approves a `safety`, `external` or `protected` task.
+- A general approval never approves a `safety`, `external` or `protected` task. The one
+  exception to *single-use* is a **standing approval** for a named class of repeated action,
+  with its conditions and stop-and-ask triggers in its scope (`lifecycle.md`, *Gates*;
+  `AGENTS.md` section 6). It never covers a Tier 3 item.
+- Writing the register and its history is allowed on V3 and build-line branches without a fresh
+  approval each time (`AGENTS.md` section 9; TASK-016).
 - An approval never lifts a pause, in this register or in any linked record. Only
   the owner resumes, by naming the one task.
 - No purchase, payment, message, upload or share, ever, on the strength of a
