@@ -1578,3 +1578,32 @@ def clock_weather(ctx, entity):
     ]
     return {"type": CLOCK_WEATHER, "entity": entity, "locale": CWC_LOCALE[ctx.locale["code"]],
             "sections": {"header": {"rows": rows}}, "grid_options": grid("full")}
+
+
+# ---------------------------------------------------------------- bin collection (V3-031)
+# Waste Collection Schedule sensors set up by the owner on 29/11/26 (Greater Dandenong City
+# Council source), each with the value template {{ value.date.strftime('%Y-%m-%d') }}, so the
+# state is the bin's next collection date. Anything else is "No data": unavailable, unknown,
+# the sensor's default wording ("Recycling in 11 days"), a bare number (as_datetime would read
+# it as a UNIX timestamp) and a date already past (data not refreshed). A date is never guessed.
+
+WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def bin_card(ctx, entity, name_key, columns=6):
+    """One bin: its name, then the weekday and DD/MM/YY date of its next collection and how
+    far away it is (today, tomorrow, in N days) - or No data."""
+    ctx.use(entity)
+    days = "[" + ", ".join(jstr(ctx.t("day." + d)) for d in WEEKDAYS) + "]"
+    in_n = jstr(ctx.t("rubbish.in_days")).replace("{n}", '" ~ n ~ "')
+    content = (
+        "{%- set s = states('" + entity + "') | string -%}\n"
+        "{%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}\n"
+        "{%- set d = as_datetime(s, none) if ok else none -%}\n"
+        "{%- set n = (d.date() - now().date()).days if d is not none else none -%}\n"
+        "**" + ctx.t(name_key) + "**<br>"
+        "{%- if n is none or n < 0 %}" + ctx.t("s.no_data") + "{%- else %}"
+        "{{ " + days + "[d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · "
+        "{{ " + jstr(ctx.t("rubbish.today")) + " if n == 0 else (" + jstr(ctx.t("rubbish.tomorrow"))
+        + " if n == 1 else " + in_n + ") }}{%- endif %}")
+    return markdown(content, columns)
