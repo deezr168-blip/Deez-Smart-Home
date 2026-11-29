@@ -98,6 +98,10 @@ def load_yaml(path, loader=DupKeyLoader):
 
 
 def load_export(path):
+    """The entity authority: the 05/09 export (names, areas) merged with the newest fresh ID list
+    (docs/live/entity_ids_*.txt, what exists on the Green now). An ID only in the fresh list has no
+    name or availability on record ("n/a"); an ID only in the old export is gone from the Green and
+    is marked "absent". The fresh list only ever ADDS knowledge about existence."""
     ex = {}
     with open(path, encoding="utf-8") as fh:
         lines = fh.readlines()
@@ -105,6 +109,14 @@ def load_export(path):
         parts = line.rstrip("\n").split("|")
         if len(parts) >= 4 and "." in parts[0]:
             ex[parts[0]] = {"name": parts[1], "area": parts[2], "availability": parts[3]}
+    fresh = sorted(Path(path).resolve().parent.glob("entity_ids_*.txt"))
+    if fresh:
+        now = {l.strip() for l in fresh[-1].read_text(encoding="utf-8").splitlines()
+               if l.strip() and not l.startswith("#")}
+        for e in now - set(ex):
+            ex[e] = {"name": e, "area": "", "availability": "n/a"}
+        for e in set(ex) - now:
+            ex[e] = dict(ex[e], availability="absent")
     return ex
 
 

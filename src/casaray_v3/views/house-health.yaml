@@ -66,6 +66,7 @@ sections:
           - {entity: sensor.tapo_c420_south_wall_battery, name_key: room.south_wall}
           - {entity: sensor.tapo_camera_bcca_battery, name_key: room.east_wall}
           - {entity: sensor.aqara_roller_shade_driver_e1_battery, name_key: ray.shade}
+          - {entity: sensor.aqara_roller_shade_driver_e1_battery_6, name_key: room.parents}
           - {entity: sensor.powerpal_gateway_powerpal_battery, name_key: hh.powerpal}
           - {entity: sensor.gas_meter_pulse_sensor_battery, name_key: hh.gas_meter}
           - {entity: sensor.kitchen_electrolux_fridge_battery, name_key: chip.fridge}
@@ -81,6 +82,7 @@ sections:
       - {c: sensor_tile, entity: sensor.tapo_c420_south_wall_battery, name: {t: room.south_wall}}
       - {c: sensor_tile, entity: sensor.tapo_camera_bcca_battery, name: {t: room.east_wall}}
       - {c: sensor_tile, entity: sensor.aqara_roller_shade_driver_e1_battery, name: {t: ray.shade}}
+      - {c: sensor_tile, entity: sensor.aqara_roller_shade_driver_e1_battery_6, name: {t: room.parents}}
       - {c: sensor_tile, entity: sensor.powerpal_gateway_powerpal_battery, name: {t: hh.powerpal}}
       - {c: sensor_tile, entity: sensor.gas_meter_pulse_sensor_battery, name: {t: hh.gas_meter}}
       - {c: sensor_tile, entity: sensor.kitchen_electrolux_fridge_battery, name: {t: chip.fridge}}
