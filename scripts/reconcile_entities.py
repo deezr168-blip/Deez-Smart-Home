@@ -28,6 +28,10 @@ import re
 import sys
 
 EXPORT = "docs/live/states_export_2026-09-05.txt"
+# Entities the owner confirmed after the export was taken (V3-031): same
+# columns, a header saying where the IDs and states came from, and only NEW
+# IDs. A file that restates an export row, or does not say its source, fails.
+SUPPLEMENTS = "docs/live/owner_confirmed_entities_*.txt"
 DEFAULT = ["dashboards/casaray_v2.yaml"]
 
 # `<domain>.turn_on` and friends are service names, not entities. They appear
@@ -53,6 +57,27 @@ def load_export(path):
             if len(parts) >= 4 and "." in parts[0]:
                 live[parts[0]] = (parts[1], parts[2], parts[3])
     return live
+
+
+def load_supplements(live):
+    """{entity_id: (name, area, availability)} from every owner-confirmed
+    supplement, refusing one that restates an export ID or has no source."""
+    import glob
+    extra, problems = {}, []
+    for path in sorted(glob.glob(SUPPLEMENTS)):
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        if "# IDs:" not in text or "# States:" not in text:
+            problems.append(f"{path}: does not say where its IDs and states came from")
+            continue
+        rows = load_export(path)
+        dup = sorted(set(rows) & set(live))
+        if dup:
+            problems.append(f"{path}: restates export IDs {dup}")
+            continue
+        extra.update(rows)
+        print(f"  owner-confirmed: {len(rows)} entities  ({path})")
+    return extra, problems
 
 
 def references(path):
@@ -110,6 +135,13 @@ def main():
                  f"there is nothing to reconcile against without it")
     live = load_export(EXPORT)
     print(f"  export: {len(live)} entities  ({EXPORT})")
+    extra, problems = load_supplements(live)
+    if problems:
+        for p in problems:
+            print(f"    REFUSED  {p}")
+        print("\n  FAIL  an owner-confirmed supplement is not acceptable as written.")
+        return 1
+    live.update(extra)
 
     targets = sys.argv[1:] or DEFAULT
     failed = False
@@ -151,7 +183,8 @@ def main():
               "STALE is in the export and still dead:\n        the export "
               "vouches for a registry row, not for a live entity.")
         return 1
-    print("\n  ok    every entity reference resolves against the export")
+    print("\n  ok    every entity reference resolves against the export"
+          + (" and the owner-confirmed supplements" if extra else ""))
     return 0
 
 
