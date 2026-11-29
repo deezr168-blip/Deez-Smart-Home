@@ -102,15 +102,24 @@ Report these back; they are what TASK-027 is waiting for.
 5. **Weather entity.** Settings → Entities: confirm `weather.forecast_home` is the weather
    entity that answers. The agent's connector cannot see weather entities.
 6. **Photos.** Media → My media holds the photos WallPanel should show.
-7. **The six entity IDs.** The working dashboard uses `light.living_room`, `light.dining`,
-   `camera.tapo_c425_north_wall_hd_stream_direct`, `camera.tapo_c420_east_wall_hd_stream_direct`,
-   `camera.tapo_c420_south_wall_hd_stream_direct` and `camera.smart_pet_feeder`. They are in the
-   05/09 export, but the 20/11 preview trial reported all six **not on the instance**. In
-   Settings → Entities, search each ID and note which exist and what the ones that answer are
-   actually called. A tile whose ID is missing shows an empty box on the wall iPad, and a
-   camera slot whose ID is missing disappears instead of saying Offline. This is existing
-   behaviour of the dashboard, not something Route B introduces, and this deploy does not
-   fix it.
+7. **The entity IDs (checked 29/11 against the fresh entity list).** **73 of the 433 IDs the
+   dashboards use are not on the instance.** The ones you would notice:
+   - `weather.forecast_home`: Home's Weather band and the Outside chip. The instance has
+     `weather.forecast_home_2`.
+   - `light.living_room` and `light.dining`: the instance has `light.living_room_living_room`
+     and `light.dining_dining`.
+   - The East and South wall cameras: renamed with an `out_door_` prefix. The Pet feeder camera:
+     a `dining_room_` prefix.
+   - The **North wall camera has no camera entity at all** (only its battery, signal and four
+     switches remain).
+   - The F and M door sensors, three phone batteries, and the Genio and master-bedroom sockets.
+
+   Full list, with a suggested replacement and the evidence for each:
+   `docs/live/ENTITY_DIFF_2026-11-29.md` (made by `scripts/v3/entity_diff.py`). A tile whose ID is
+   missing shows an empty box on the wall iPad, and a camera slot whose ID is missing disappears
+   instead of saying Offline. **Do not paste this dashboard until the IDs are corrected.**
+   This is the existing behaviour of the dashboard, not something Route B introduced. Correcting
+   the camera and light renames needs your confirmation.
 
 **STOP, and do not paste, if:** you cannot make the rollback copy in step 4, the live dashboard
 is not the one you expected and you do not understand why, storage is too low for the backup
@@ -172,10 +181,9 @@ and this document do not prove a deployment.
 
 - Every card install is the owner's report; nothing was seen by the agent.
 - `weather.forecast_home` is unconfirmed (section 3, item 5).
-- Six entity IDs that the **working** dashboard uses (`light.living_room`, `light.dining`,
-  three `camera.*_stream_direct` IDs and `camera.smart_pet_feeder`) were reported not on the
-  instance on 20/11. The 05/09 export lists them, so they were renamed or lost since. Until
-  they are confirmed in Settings → Entities, expect missing light tiles and missing camera
-  slots whatever dashboard is pasted (section 3, item 7; section 5, check 7).
+- **73 stale entity IDs** (section 3, item 7). They were found on 29/11 by comparing the dashboards
+  with the fresh entity list. Until they are corrected, expect missing light tiles, an empty
+  Weather band and missing camera slots whatever dashboard is pasted. The count is only as good
+  as the list: it was transcribed from a chat paste, and its header says how to check the count.
 - The 14/11 Home approval (`7f16e79`) does not cover this candidate. Deploying it needs the
   owner's own approval at the time.
