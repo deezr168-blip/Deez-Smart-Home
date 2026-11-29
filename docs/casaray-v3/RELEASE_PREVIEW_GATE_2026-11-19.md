@@ -2,6 +2,8 @@
 
 **Status: NOT RELEASED.** Preparation only; this record does not authorise merging a feature PR, writing to Home Assistant, reloading themes, starting automations, or restarting Core.
 
+> **Updated 29/11/2026:** the candidate is now `32af19e` (Route B). Its hashes, the add-on card preflight and the current blockers are in **Gate update for `32af19e`** at the end of this file. The 18/11 hashes below describe `0f90277` only. Do not deploy from them.
+
 ## Release scope and selection
 
 - Target: existing separate storage-mode `/casaray-v3` preview (not the default dashboard). Preserve V2 and its configuration.
@@ -83,6 +85,8 @@ Branch `feature/casaray-v3-release-preview`, from `feature/casaray-v3-build` at 
 
 ### Candidate files (deploy only the English file; the others are for the locale dashboards if asked)
 
+**Superseded on 29/11/2026.** These describe `0f90277`, which was merged into `32af19e` together with PRs #26 and #29. For the current files, see **Gate update for `32af19e`**.
+
 | File | sha256 | Canonical-JSON sha256 prefix | Views |
 |---|---|---|---|
 | `dashboards/casaray_v3.yaml` (English, `/casaray-v3`) | `f6c9c3077e8b05a5278e7f2c23dab156da836ab17bc9afc40fe445697e38c3f5` | `397be34aa8be45a1` | 46 |
@@ -138,3 +142,106 @@ If the preflight copy's canonical hash matches none of these, the live dashboard
 - [ ] On-device acceptance on the wall iPad and the iPhone, per the deployment steps above.
 - [ ] Native review of the Cantonese and Khmer strings. The rail labels fit in the simulation; the wording itself is still a draft.
 - Not blocking, outside navigation: on a phone, Lighting's scene button "Concentrate" clips and five scene names wrap. "Classic V2 view" wraps at a word boundary.
+
+## Gate update for `32af19e` (29 November 2026)
+
+**Status: NOT RELEASED. NOT DEPLOYED.** The candidate is now `feature/casaray-v3-build` at `32af19e`, "Merge PR #31: Route B, PRs #24, #26 and #29 (owner-approved, 27/11)". The merge record says **"Repository only: not deployed"**. No deployment approval is recorded, and this update grants none. It changes no dashboard output.
+
+### What changed since the 18/11 candidate (`0f90277`)
+
+Checked by script in all four locales:
+
+| | Result |
+|---|---|
+| Views | 46 in each locale, same order; 28 byte-identical |
+| PR #24's top bar (all 18 native views) | byte-identical |
+| PR #16's camera slots and Offline cards (12 cards on Cameras) | byte-identical |
+| 15 native pages | only change: a Navbar card appended as the last card of an existing section (V3-028) |
+| Home | Weather band added: Clock Weather Card on `weather.forecast_home` (V3-029), with Right now and Who's home re-measured (V3-028) |
+| Energy | "Power flow" band added: Power Flow Card Plus and ApexCharts (V3-027) |
+| House health | "Not answering now" band added: four auto-entities lists (V3-027) |
+| Dashboard level | `wallpanel:` key added (V3-027). Home Assistant ignores it until WallPanel is installed |
+| New, separate output | `dashboards/casaray_v3/preview/casaray_v3_mockup_preview.yaml`, the `casaray-v3-mockup` preview (PR #26, V3-025/026). **Not part of this release:** see below |
+
+### Validation at `32af19e`
+
+| Gate | Result |
+|---|---|
+| Fresh build in a clean worktree vs committed outputs | **byte-identical**, all five outputs (four locales and the mockup preview) |
+| `python3 scripts/v3/build_dashboard.py --check` | outputs up to date |
+| `python3 scripts/v3/validate_dashboard.py` | **1754 passed, 0 failed**, 30 notes (the export's dark entities, unchanged) |
+| `python3 -m unittest discover -s tests/v3` | **199 tests, 0 failures**, exit 0 (871 s) |
+| `bash scripts/ha_validate.sh` | **PASSED**, 8 sections. 492 warnings: the 470 of 18/11, unchanged, plus 22 of the same per-locale heading class for the three new band headings ("Weather", "Power flow", "Not answering now") |
+
+### Candidate files at `32af19e`
+
+Deploy only the English file to `/casaray-v3`. The other three are for the locale dashboards, if asked.
+
+| File | sha256 | Canonical-JSON prefix | Views |
+|---|---|---|---|
+| `dashboards/casaray_v3.yaml` (English, `/casaray-v3`) | `29743023e62180a6156d9d2eb8e721a971102ca9d85140cf921e9703a0b77f97` | `237e90562837691e` | 46 |
+| `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `c6dd13803e8c30a3535f532c07b6e42505c164ff9ed53698d1d3f008e02d946d` | `c70ac8250c9456bb` | 46 |
+| `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `a787d2b58d568e08e48e88381ec8848eab1638e83a68a8677c9bf7b8535a9643` | `3458afba9fbbf584` | 46 |
+| `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `cb02876b9fd9f97e307eac15785a73a68200b08cbfb535819391a994058bc589` | `cf26532e0c3efb7c` | 46 |
+| `src/casaray_v3/themes/casaray_v3.yaml` (unchanged since 01/11) | `17a51b9015d115e56ce7da7801625f1d1183da781059063c1641d9f40a574e21` | — | — |
+| *Not in this release:* `dashboards/casaray_v3/preview/casaray_v3_mockup_preview.yaml` | `712ff67bb0985771e039b7d620cfd29664ecfab3c76c398ced47314744773e1f` | `e15cb9c5319bd22d` | 8 |
+
+Pin a raw link to `32af19e` (or to any later commit whose outputs still hash as above). Compare a readback on the canonical-JSON prefix, computed as in the 18/11 section.
+
+### Add-on cards: a hard preflight gate (read-only check on the Green)
+
+The English candidate needs these cards to be loaded as dashboard resources. **None is installed by this repository.** The HACS sources and failure modes are already recorded in `docs/casaray-v3/PREVIEW_DEPLOYMENT.md`, "HACS cards the working dashboards use".
+
+| Card (HACS repository) | Used on | On the owner's HACS list (recorded 21/11) | If it is missing |
+|---|---|---|---|
+| Navbar card (`joseluis9595/lovelace-navbar-card`) | the foot of all 18 native pages | listed | "Custom element doesn't exist" at the foot of every native page. The top bar above still navigates |
+| Clock Weather Card (`pkissling/clock-weather-card`) | Home → Weather | listed | an error in that band. The chip strip's Outside reading still answers |
+| Power Flow Card Plus (`flixlix/power-flow-card-plus`) | Energy → Power flow | listed | an error in that band. Every reading above it still works |
+| ApexCharts Card (`RomRider/apexcharts-card`) | Energy → Power flow | **not listed** (V3-029: the owner was installing it) | an error in that band. The native 24 h graph above shows the same two sensors |
+| auto-entities (`thomasloven/lovelace-auto-entities`) | House health → Not answering now | listed | an error in that band. The counts above still work |
+| WallPanel (`j-a-n/lovelace-wallpanel`) | dashboard level (screensaver) | **not listed** | ignored: no screensaver, no error |
+| WebRTC Camera (`custom:webrtc-camera`) | the six V2 camera pages only | listed, as an integration (missing on 02/11: a conflict the list itself flags) | those six pages error. The native camera tap on Cameras and Home does not need it |
+| card-mod (`card_mod` keys) | 23 carried and classic V2 views only (none on a native view) | listed | those views lose their styling but still work |
+
+The list column comes from the owner's HACS screenshots, transcribed in `docs/casaray-v3/HACS_INSTALLED.md` on PR #21's branch (not merged here) and summarised in V3-029 item 6. The screenshots are **undated**, may miss a row or two between screenshots, and conflict with the 02/11 report that `custom_components` was missing. "Listed" means downloaded in HACS. It does not prove the card is registered as a resource or loads on the wall iPad. The connector cannot read dashboard resources, so only the Resources check below settles it.
+
+- **Check (read-only):** Settings → Dashboards → ⋮ → Resources lists one JavaScript module per installed card. Record each of the eight rows as present or absent. Do not type a resource URL by hand; HACS writes these entries.
+- **STOP** if any of the first five cards is absent. Either the owner installs it first, which is a change outside the dashboard and needs its own approval, or the owner decides in so many words to deploy with that band showing an error. A missing WallPanel, WebRTC Camera or card-mod is **not** a stop: record it and go on.
+- **Weather entity:** before relying on the Weather band, confirm in Settings → Entities that `weather.forecast_home` is the entity that answers (V3-029 item 5, still unverified). The connector cannot see weather entities.
+
+### The mockup preview dashboard is out of this release's scope
+
+`casaray-v3-mockup` would be a **new** dashboard. This release only updates the existing `/casaray-v3`. It also sets `kiosk_mode` (hide header and sidebar), which was removed from the working dashboards after the kiosk mode lockout (V3-027), and it needs Kiosk Mode, Bubble Card and Advanced Camera Card, besides six entity IDs still unconfirmed (V3-025 item 13). Creating it needs a separate owner approval and its own preflight. Nothing in this gate covers it.
+
+### Known revisions of `/casaray-v3` (updated)
+
+The live revision is still unknown. Hash the preflight copy as in the 18/11 section and compare it to this list.
+
+| Revision | sha256 (English file) | Canonical-JSON prefix |
+|---|---|---|
+| `8f1ec33`, imported 02/11/26 (reported by Ray) | `04a214e4…` | `d92ec791c7f5bd02` |
+| `7f16e79` = `116c043`, V3-013, approved 14/11/26, application unconfirmed | `dff3399d…` | `10550f25b91e1edc` |
+| `97e9bce`, PR #16 head (never deployed) | `3740755b…` | `f2635dd9380ed608` |
+| `0f90277`, PR #24 candidate of 18/11 (never deployed) | `f6c9c307…` | `397be34aa8be45a1` |
+| `32af19e`, this candidate | `29743023…` | `237e90562837691e` |
+
+If the copy matches none of these, the Green holds edits made there. **Stop**, diff, and carry them forward. Never overwrite them.
+
+### Rollback (unchanged, plus the add-on cards)
+
+- The dashboard-only rollback in the 18/11 section stands unchanged: paste the saved raw copy back, with no restart and no theme reload. The theme is unchanged.
+- Rolling the dashboard back leaves the cards installed. An installed card's resource still loads on every dashboard but draws nothing where no card uses it, so a dashboard rollback never needs to uninstall one. Removing a card through HACS is a separate owner choice.
+- Repository: after any merge, undo it with `git revert -m 1` through a pull request. Never force-push.
+
+### Live read, 29/11/26 (connector, states only, never playback)
+
+Front door, Smart Pet Feeder, Stockroom, East wall and South wall all report `idle`. Smart Pet Feeder reported `unavailable` on 18/11. North wall is not exposed to the connector, so it is unread. `idle` does not prove a stream plays.
+
+### Remaining blockers at `32af19e`
+
+- [ ] **Owner approval to deploy** the `32af19e` English file to `/casaray-v3`. The 27/11 merge was repository only.
+- [ ] **Design review of the combined result:** PR #24's open questions (the 248 px phone top bar, the smaller clock), now with the navbar below each page and the Weather, Power flow and Not answering now bands. The register records no separate design-review decision.
+- [ ] **Add-on card preflight** above. In particular ApexCharts, which was not on the owner's 21/11 list.
+- [ ] **Every HA Green preflight** in the brief above: external rollback copy first, a revision match, storage and backup today (the earlier figures are historical), the theme install hash (never received).
+- [ ] **`weather.forecast_home`** confirmed as the answering weather entity.
+- [ ] On-device acceptance on the wall iPad and the iPhone, now including the navbar, the Weather band, the Power flow band and the Not answering now band. Native review of the yue and km strings.
