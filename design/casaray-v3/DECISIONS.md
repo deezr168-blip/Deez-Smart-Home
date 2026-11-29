@@ -6,6 +6,95 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-031 · 29/11/26 · The bin schedule on Rubbish Collection, as a preview; the Route B build merged into PR #21
+
+**Status:** owner decisions, 29/11/26.
+- The source is the City of Greater Dandenong's Find my Bin Day.
+- "Keep the schedule as a preview feature until the dates and bin types are verified."
+- Asked where to build it, the owner chose **PR #21's Rubbish Collection page**.
+
+(V3-030 is PR #32's, so this is V3-031.) Draft PR #21: not merged, not deployed.
+
+1. **Source: checked before anything was built.**
+   - Find my Bin Day's own script queries the council's IntraMaps map service. It uses the
+     same endpoint, the same two forms and the same public web key as Waste Collection
+     Schedule's `greaterdandenong_vic_gov_au` source, so the integration reads the council's
+     own data.
+   - That source was added on 07/04/26, first released in v2.18.0, and has no open bug
+     reports.
+   - The council's page returns:
+     - a weekday for garbage;
+     - one next date each for recycling and garden (fortnightly);
+     - a street-sweep date.
+   - The glass bin and the FOGO expansion were deferred by the council in June 2026.
+   - The map service refused connections from the cloud session, so nothing was tested
+     from here.
+2. **Set up by the owner, in the Home Assistant UI.**
+   - The property address is entered only there and is in no tracked file.
+   - Four sensors, one per bin type. Each has the value template
+     `{{ value.date.strftime('%Y-%m-%d') }}`, so its state is the bin's next date.
+   - IDs (from the owner's Entities list):
+     - `sensor.waste_collection_schedule_bin_garbage`
+     - `sensor.waste_collection_schedule_bin_recycling`
+     - `sensor.waste_collection_schedule_bin_garden`
+     - `sensor.waste_collection_schedule_bin_street_sweep`
+   - States read live through the read-only connector, 29/11:
+
+     | Bin | State |
+     |---|---|
+     | Garbage | `2026-12-03` |
+     | Garden | `2026-12-03` |
+     | Recycling | `Recycling in 11 days` (template not yet applied) |
+     | Street sweep | `2026-12-08` |
+
+   - The garbage sensor's icon still showed two bins on one day, so its type filter is to be
+     re-checked.
+3. **Entity authority widened by exactly these four IDs.**
+   - They postdate the 05/09 export, so they enter through
+     `docs/live/owner_confirmed_entities_2026-11-29.txt`, listed under the manifest's new
+     `entity_supplements:`.
+   - `build_dashboard.load_authority()` and `scripts/reconcile_entities.py` (the repository
+     gate) accept a supplement only if:
+     - it says where its IDs and states came from;
+     - it only **adds** IDs. Restating an export row fails the build.
+4. **The page** (`components.bin_card`), top to bottom:
+   - a full-width Preview note: not yet checked against Find my Bin Day;
+   - the four bins, four across on the wall iPad and two by two on a phone. Each shows its
+     weekday, the DD/MM/YY date and today / tomorrow / in N days, or **No data**;
+   - a caveat: only each bin's next date is the council's; later dates are projected, so
+     public-holiday changes don't show.
+
+   What reads No data, and why:
+   - anything that is not a `YYYY-MM-DD` date: unavailable, unknown, the sensor's default
+     wording, a bare number (which Home Assistant would read as a timestamp);
+   - a date already past.
+
+   Days are counted date minus date, so a naive date never meets Home Assistant's
+   timezone-aware `now()`. The text is in en, yue and km (km a draft); zh-Hans falls back as
+   elsewhere.
+5. **Route B merged into PR #21** (`0d3cb3d`). Where both sides changed the same thing, the
+   build wins, because it is the owner-approved candidate.
+   - The build's version is kept for the top bar (V3-024, "Preview" marker), Home and the
+     More boards sizing.
+   - PR #21 keeps `new_views`, `header_title` and the Weather and Rubbish Collection pages.
+   - Home gains four links (Lighting, Weather, Rubbish Collection, Rooms): 12 cells, whole
+     rows.
+   - V3-028's Navbar is now also on the two new pages.
+   - PR #21's V3-023 Home wording (the air-con's name, the footnote inside the plugs card)
+     is dropped with its unused options and strings. PR #32 ports that work onto the build.
+   - PR #21's own V3-024 and V3-025 keep their numbers. A note above them says so.
+6. **Still open:**
+   - **Verification against the council.** The owner compares each bin's date and type with
+     Find my Bin Day for the property. Until then the page stays a preview.
+   - **The two sensor fixes:** the recycling template, and the garbage type filter.
+   - The Home reminder (`docs/casaray-v3/proposals/rubbish_reminder_automation.yaml`) stays
+     unwired on its placeholder entity.
+   - More boards on this page (two links in the build's sizing) leaves half a row empty on
+     the wall; to tidy separately.
+   - Nothing has been seen on a device.
+
+---
+
 ## V3-029 · 21/11/26 · Clock Weather Card is Home's Weather band
 
 **Status:** owner instruction (21/11/26): "switch weather band to clock weather and i install
