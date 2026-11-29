@@ -108,6 +108,28 @@ def load_export(path):
     return ex
 
 
+def load_authority(man):
+    """The entity authority: the 05/09 states export, plus the owner-confirmed
+    supplements the manifest lists (V3-031). A supplement may only ADD an ID:
+    one already in the export is refused, so no export row is ever restated or
+    overridden, and a file that does not say where its IDs and states came from
+    is refused too."""
+    ex = load_export(ROOT / man["entity_authority"])
+    for rel in man.get("entity_supplements") or []:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if "# IDs:" not in text or "# States:" not in text:
+            raise SystemExit(f"entity_supplements: {rel} does not say where its IDs and states came from")
+        sup = load_export(ROOT / rel)
+        if not sup:
+            raise SystemExit(f"entity_supplements: {rel} has no entity rows")
+        dup = sorted(set(sup) & set(ex))
+        if dup:
+            raise SystemExit(f"entity_supplements: {rel} repeats IDs already in the export: {dup}")
+        for e, row in sup.items():
+            ex[e] = dict(row, source=rel)
+    return ex
+
+
 # ------------------------------------------------------------------ dumping
 
 class Dumper(yaml.SafeDumper):
@@ -393,7 +415,7 @@ def build(write=True):
     if sha != base["sha256"]:
         raise SystemExit(f"BASELINE DRIFT: {base['file']} sha256 {sha} != pinned {base['sha256']}")
     v2 = yaml.safe_load(v2_raw)
-    export = load_export(ROOT / man["entity_authority"])
+    export = load_authority(man)
     cats = {p.stem: load_yaml(p) for p in sorted((SRC / "i18n").glob("*.yaml"))}
     specs = {}
     for p in sorted((SRC / "views").glob("*.yaml")):

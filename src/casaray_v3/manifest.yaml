@@ -15,6 +15,10 @@ baseline:
 # Entity authority (exists / what it is called). Availability in it is a
 # 05/09/26 snapshot and is reported, never trusted as today's state.
 entity_authority: docs/live/states_export_2026-09-05.txt
+# Owner-confirmed entities created after that export (V3-031). Each file says where its IDs
+# and states came from; it may only ADD an ID, never restate or override an export row.
+entity_supplements:
+  - docs/live/owner_confirmed_entities_2026-11-29.txt
 
 # Build-time localisation: one generated dashboard per locale, each with its
 # own url_path, so no new runtime helper is needed (helpers are out of scope).

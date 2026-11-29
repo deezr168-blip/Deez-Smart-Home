@@ -625,7 +625,7 @@ def validate(g: Gate):
     base = man["baseline"]
     sha = hashlib.sha256((ROOT / base["file"]).read_bytes()).hexdigest()
     g.check(sha == base["sha256"], "V2 baseline unchanged (sha256 pinned)", sha)
-    export = B.load_export(ROOT / man["entity_authority"])
+    export = B.load_authority(man)   # the 05/09 export + owner-confirmed supplements (V3-031)
     v2 = yaml.safe_load((ROOT / base["file"]).read_text(encoding="utf-8"))
     v2_paths = [v["path"] for v in v2["views"]]
     v2_by_path = {v["path"]: v for v in v2["views"]}
