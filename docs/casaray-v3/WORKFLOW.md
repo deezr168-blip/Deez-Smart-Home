@@ -33,6 +33,12 @@ tests while iterating. Run the four integration gates on the final merge
 candidate once and share the exact SHA and results in the PR. Reuse those results
 when the tree is unchanged. Review tasks should report findings on the existing PR.
 
+The CasaRay V3 validation workflow is proposed as the shared runner for those
+gates. It checks relevant PR merge candidates, reports the tested tree SHA and
+cancels superseded runs. The workflow has read-only repository access and
+does not connect to Home Assistant. Rule-only edits keep using the existing
+rule-consistency workflow.
+
 The release candidate uses the build branch and TASK-029. Only one agent
 operates on a given preview or live dashboard during a release. Claim that
 step in the release PR before writing and hand it off there after a fresh read.
