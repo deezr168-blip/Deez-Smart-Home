@@ -1,4 +1,4 @@
-# CasaRay V3 — deploy pack, Route B (28 November 2026)
+# CasaRay V3 — deploy pack, Route B plus V3-030 (28 November 2026, refreshed 29 November)
 
 **Status: NOT DEPLOYED. Preparation only.** This pack authorises nothing. Applying a dashboard
 to the Green is TASK-029 in `docs/project-tasks/TASK_REGISTER.md`: protected, blocked, and not
@@ -11,11 +11,15 @@ short, current version for the Route B candidate.
 
 ## 1. What this puts on `/casaray-v3`
 
-The candidate is `feature/casaray-v3-build` at merge **`32af19e`** (PR #31, 27/11/2026). That
-merge carries PR #24, #26 and #29 on top of PR #16. All four offline gates passed on exactly
-this tree: build `--check` up to date, `validate_dashboard.py` 1754 passed / 0 failed,
-`tests/v3` 199 OK, `ha_validate.sh` PASSED. Offline only: nothing here has been seen in Home
-Assistant or on a device.
+The candidate is `feature/casaray-v3-build` at **`3e1a25e`**. It is Route B (PR #31, `32af19e`:
+PR #24, #26 and #29 on top of PR #16) **plus V3-030** (PR #32: PR #25's extras, an owner decision
+of 27/11, merged into the build branch afterwards). Offline gates on exactly this tree:
+build `--check` up to date, `validate_dashboard.py` 1754 passed / 0 failed, `ha_validate.sh`
+PASSED, and `tests/v3` 211 tests OK. Offline only: nothing here has been seen in Home Assistant or on
+a device.
+
+An earlier version of this pack pinned `32af19e`. That commit and its links still work, but the
+English file there (sha256 `29743023…`) is **not** the candidate any more.
 
 | You get | Where |
 |---|---|
@@ -26,6 +30,13 @@ Assistant or on a device.
 | "Not answering now": four lists of lights, cameras, switches and sensors that report unavailable | House health |
 | WallPanel: a photo screensaver after 120 s idle, from Media → My media | dashboard level |
 | Cameras from PR #16: two across on the iPad, Front door first, a same-size card that says Offline in words, a tap opens Home Assistant's own camera dialog | Cameras, Home |
+| **V3-030:** Home's rooms at auto height, Shopping list five rows, the monitored footnote inside the plugs card with Solar expected today under it in Right now, Climate now names the air-con, and the One tap air-con names its device (爸媽房冷氣機) | Home |
+| **V3-030:** the camera card also covers an `unknown` state and says "State unknown"; Cantonese 氣候 for Climate | Cameras, Home |
+
+**A trade to look at (V3-030 item 4, simulated, not measured on a device):** Home is about 200 px
+shorter on the wall iPad (2,630 → 2,439 px, English) and about 410 px shorter on a phone, in
+exchange for larger gaps between paired sections, up to 43 px. The earlier equal-height layout is
+gone. Reverting it is a few lines in `home.yaml`.
 
 **Not in it:** Weather and Rubbish Collection pages (PR #21, deferred), Kiosk Mode (removed after
 the lockout; the owner's call), Bubble Card and Advanced Camera Card (they need six entity IDs
@@ -34,19 +45,20 @@ unresolved, so cameras still show Offline whatever this dashboard does.
 
 ## 2. The files
 
-Pinned to commit `32af19e50f703e4e6ca92606ed3b9bc3e21f9747`. The repository is public. All
-four raw links were fetched **without a login on 28/11/2026 and matched the commit byte for
-byte** (sha256 compared).
+Pinned to commit `3e1a25eb21b4050219ebd5c145c6e27dc27f4107`. The repository is public. All
+four raw links were fetched **without a login on 29/11/2026 and matched the commit byte for
+byte** (sha256 compared), and the hashes below match the V3-030 table in
+`docs/casaray-v3/RELEASE_PREVIEW_GATE_2026-11-19.md`, which was computed independently.
 
 Raw link prefix:
-`https://raw.githubusercontent.com/deezr168-blip/Deez-Smart-Home/32af19e50f703e4e6ca92606ed3b9bc3e21f9747/`
+`https://raw.githubusercontent.com/deezr168-blip/Deez-Smart-Home/3e1a25eb21b4050219ebd5c145c6e27dc27f4107/`
 
 | Locale | Path (after the prefix) | Bytes | Views | sha256 (file) |
 |---|---|---|---|---|
-| **en — paste this one** | `dashboards/casaray_v3.yaml` | 1,039,777 | 46 | `29743023e62180a6156d9d2eb8e721a971102ca9d85140cf921e9703a0b77f97` |
-| yue (Cantonese) | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | 1,042,148 | 46 | `c6dd13803e8c30a3535f532c07b6e42505c164ff9ed53698d1d3f008e02d946d` |
-| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | 1,042,061 | 46 | `cb02876b9fd9f97e307eac15785a73a68200b08cbfb535819391a994058bc589` |
-| km (draft) | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | 1,098,065 | 46 | `a787d2b58d568e08e48e88381ec8848eab1638e83a68a8677c9bf7b8535a9643` |
+| **en — paste this one** | `dashboards/casaray_v3.yaml` | 1,040,789 | 46 | `db89d2ab07c6612228e971790b9c463e4103584864490411696603ba61f06f32` |
+| yue (Cantonese) | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | 1,042,779 | 46 | `f3941c1e49a9778b187116ae8227cd81b17ec6ecb3570095aa84b4fe84a214f3` |
+| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | 1,043,061 | 46 | `f88a6a37f632e46221dfc6aa0b086cf7fd389980d0c43193cb7e157042ca9efc` |
+| km (draft) | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | 1,099,354 | 46 | `3d0f2f876a321f48078fac32847e51e0afde7427f927d60494b362a4487d129b` |
 
 The English file is the one for the existing `/casaray-v3` dashboard, as in the earlier
 deployment. The other three are the same dashboard in other languages and are not pasted.
@@ -57,10 +69,10 @@ the file hash cannot be compared after saving). It is the sha256 of
 
 | Locale | sha256 (parsed config) |
 |---|---|
-| en | `237e90562837691e1d70ef6783d777c119b8fdcd89c17e3720fca532252ec646` |
-| yue | `c70ac8250c9456bbf402f37add472d5c52fe5b96dd49fe75ece83143eb96f7e7` |
-| zh-Hans | `cf26532e0c3efb7c54fe7f4b2abe356fef1af836a32de17e2a7b538c378eb26b` |
-| km | `3458afba9fbbf5840d9c66833a1db31d7f4aa0ae373bdd62a0fe8f9bd4ab48aa` |
+| en | `49f3b38fc24dd2662da7479f8bc7e7a0600e83dcd54fe5e87c69aabfdd7bdf96` |
+| yue | `e715e6371dfce126d21623a2805c2ddf39cfdc237e45a513fb1955e5bf709e76` |
+| zh-Hans | `625b183d8248048870172280814e7c8b529c9eee0d49f04e40bb84c11b9a6ade` |
+| km | `d0359e5f1d06d55cc8cd248b262e3d18fa72284d1ffe9634532c9085ec47bd17` |
 
 **Optional, separate:** the bilingual mockup preview from PR #26 is its own file and its own
 dashboard (`casaray-v3-mockup`). It is not part of this deploy and is not needed for it.
