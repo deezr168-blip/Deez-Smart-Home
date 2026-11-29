@@ -39,6 +39,10 @@ It adds a control to a tile, so it is Tier 3 (`AGENTS.md` section 4): the owner 
    (section 3 of `ha_validate.sh`) takes the same additive merge: it failed this change at first,
    calling the four `_6` IDs missing, until it learned the fresh list. It only adds knowledge; an ID
    neither list has is still flagged.
+   The offline render scenarios (`scripts/v3/render_check.py`) carry the four `_6` entities in a small
+   `FRESH_ONLY` overlay, shape-only values like the fixture's own: without them the new battery check
+   read "not reporting" and four `test_v3` tests failed. The House health count in `test_v3` moved
+   from 14 of 15 to 15 of 16 reporting because the list gained an item.
 5. **Not done.** Not applied to the Green. PR #39 (the stale-ID fix, a draft) touches the same view
    files; whichever merges second takes the build tip in.
 

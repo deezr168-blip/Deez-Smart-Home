@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_dashboard as B  # noqa: E402
 import validate_dashboard as V  # noqa: E402
 import reconcile_entities as R  # noqa: E402
+import render_check as RC  # noqa: E402
 
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 COVER = "cover.aqara_roller_shade_driver_e1_6"
@@ -123,6 +124,17 @@ class ParentsBlind(unittest.TestCase):
         self.assertNotIn("cover.no_such_blind_anywhere", live)
         # the old export's own rows are untouched
         self.assertIn(RAY_COVER, live)
+
+    def test_the_render_scenarios_carry_the_blind_and_only_with_ids_from_the_fresh_list(self):
+        fresh = {l.strip() for l in (ROOT / "docs/live/entity_ids_2026-11-29.txt").read_text(encoding="utf-8").splitlines()
+                 if l.strip() and not l.startswith("#")}
+        self.assertEqual(sorted(RC.FRESH_ONLY), sorted([COVER] + READINGS))
+        self.assertTrue(set(RC.FRESH_ONLY) <= fresh)
+        normal, _ = RC.scenarios()["normal"]
+        dark, _ = RC.scenarios()["dark"]
+        for e in RC.FRESH_ONLY:
+            self.assertNotIn(normal[e], ("unavailable", "unknown"), e)
+            self.assertEqual(dark[e], "unavailable", e)
 
 
 if __name__ == "__main__":
