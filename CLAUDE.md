@@ -81,10 +81,8 @@ language toggle.
 
 ### Deployment
 
-**This section describes the V2 line only.** V3 reaches the Green by the owner's
-hand paste today (the deploy pack), and by the host pull deploy once the owner
-installs it (`AGENTS.md` section 6,
-`design/casaray-v3/HOST_PULL_DEPLOY_DESIGN.md`).
+**This section describes the V2 line only.** For V3, follow `AGENTS.md`
+section 6 and [the shared workflow](docs/casaray-v3/WORKFLOW.md).
 
 `CFG-003` is **RESOLVED**: pushes reach the host clone at `/config/deez_repo`,
 and CasaRay has been deployed and seen rendering.

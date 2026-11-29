@@ -176,9 +176,8 @@ backup manually before any substantial change.
 
 ## Deployment
 
-**V2 line only.** V3 reaches the Green by the owner's hand paste today and by the
-host pull deploy once the owner installs it (`AGENTS.md` section 6,
-`design/casaray-v3/HOST_PULL_DEPLOY_DESIGN.md`).
+**V2 line only.** For V3, follow `AGENTS.md` section 6 and
+[the shared workflow](docs/casaray-v3/WORKFLOW.md).
 
 Unchanged for V2: push to `origin/ha-deploy`; `/config/deploy_deez_dashboard.sh`
 fetches, validates, skips when unchanged, and applies. That mechanism was not
