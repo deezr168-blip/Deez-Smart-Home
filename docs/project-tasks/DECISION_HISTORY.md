@@ -148,3 +148,5 @@ only from what the owner actually answered; no answer means no decision.
 | DEC-135 | 2026-11-29 | TASK-036 | NOTE | IN_PROGRESS | IN_PROGRESS | — | PR #36 merged 29/11/2026 (4dc02ef); alignment PR in progress | — | — | claude |
 | DEC-136 | 2026-11-29 | TASK-036 | NOTE | IN_PROGRESS | IN_PROGRESS | — | Alignment PR prepared 29/11/2026 | — | — | claude |
 | DEC-137 | 2026-11-29 | TASK-007 | NOTE | IN_PROGRESS | IN_PROGRESS | — | improve-system regime check written in the alignment PR, 29/11/2026 | — | — | claude |
+| DEC-138 | 2026-11-29 | TASK-037 | ADDED | — | AWAITING_DECISION | gate=none; p=P1 | Home: docs/live/ENTITY_DIFF_2026-11-29.md | Owner pasted the fresh entity list 29/11/2026; the comparison shows IDs the dashboards use are missing | — | claude |
+| DEC-139 | 2026-11-29 | TASK-029 | NOTE | BLOCKED | BLOCKED | — | Stale entity IDs found 29/11/2026; deploy held until corrected (TASK-037) | — | — | claude |
