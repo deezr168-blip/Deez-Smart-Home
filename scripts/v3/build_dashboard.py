@@ -74,7 +74,10 @@ class T(str):
     every repository YAML gate can parse the sources)."""
 
 
-class DupKeyLoader(yaml.SafeLoader):
+SafeYamlLoader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+class DupKeyLoader(SafeYamlLoader):
     pass
 
 
@@ -86,7 +89,7 @@ def _no_dups(loader, node, deep=False):
             raise yaml.constructor.ConstructorError(
                 None, None, f"duplicate key {key!r}", k.start_mark)
         seen.add(key)
-    return yaml.SafeLoader.construct_mapping(loader, node, deep)
+    return SafeYamlLoader.construct_mapping(loader, node, deep)
 
 
 DupKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _no_dups)

@@ -134,10 +134,9 @@ run `build.py` so the embedded snapshot matches (`build.py --check`).
 
 ## End of a session
 
-Run `tasks.py handover`. It lists what is in flight, waiting, paused and blocked,
-and what was recorded today, and says whether the two files are committed. A
-cloud container is reclaimed when the session ends: **uncommitted register changes
-are lost.** Commit them with the work, to the branch `session-orient` names.
+When register decisions changed, run `tasks.py handover` and commit the register
+updates with the work. For shared V3 ownership and evidence, update the existing
+task PR using `docs/casaray-v3/WORKFLOW.md` as directed by `AGENTS.md`.
 
 ## The weekly audit Routine
 

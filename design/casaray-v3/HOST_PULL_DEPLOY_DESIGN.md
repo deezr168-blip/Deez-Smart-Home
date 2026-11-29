@@ -3,14 +3,16 @@
 **Status: DRAFT DESIGN, 29 November 2026. Nothing here is installed, written to the Green or run.**
 Owner decision of 29/11/2026 (TASK-034): Path D is the target way for agents (GPT and Claude) to
 get dashboard changes onto the live Green. Until it is installed and the owner has accepted it,
-the only way to change the live dashboard is the owner's hand paste (Path A, the deploy pack,
-TASK-029). Approving this design authorises writing it, not installing it.
+the approved live fallback is the owner's hand paste (Path A, the deploy pack, TASK-029).
+MCP dashboard access is now verified for preview and read-back. Its use for live promotion
+would require a new TASK-034 decision. The current coordination and release workflow is
+linked from `AGENTS.md`. Approving this design authorises writing it, not installing it.
 
 ## 1. Goal and non-goals
 
 **Goal.** Agents change the repository. A process **on the Green** promotes a released change to
 the live `/casaray-v3` dashboard with validation, a rollback copy, a read-back check and automatic
-rollback. No credential leaves the home. No agent ever talks to Home Assistant.
+rollback. The host-pull operator needs no direct agent connection to Home Assistant.
 
 **Non-goals.** Device control. Restarting Core. Installing or changing HACS resources or themes.
 Editing `configuration.yaml`, authentication, users or backups. Deploying V2. Deciding when a
