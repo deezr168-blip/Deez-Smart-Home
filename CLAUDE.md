@@ -243,9 +243,9 @@ skill is loaded. Full rules: its `references/lifecycle.md`.
    wall iPad stays `IN_PROGRESS`.
 7. **Keep what was said.** Denied tasks and paused context are never deleted or
    rewritten; correct a mistake with a later `NOTE` row.
-8. **End of a session.** Run `tasks.py handover` and commit the register and history
-   with the work. A cloud container is reclaimed when the session ends; uncommitted
-   register changes are lost.
+8. **End of a session.** Follow [the shared workflow](docs/casaray-v3/WORKFLOW.md)
+   for the PR handoff. When a register decision changes, run `tasks.py handover`
+   and commit the register and history with the work.
 9. **Weekly audit.** The Routine's *Items requiring approval* comes from
    `tasks.py digest`. It reports and records new needs; it never decides.
 10. **Writing the register.** Writing `docs/project-tasks/` and the Control Center
