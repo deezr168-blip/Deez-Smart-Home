@@ -26,8 +26,8 @@ MAN = B.load_yaml(B.SRC / "manifest.yaml")
 CODES = [x["code"] for x in MAN["locales"]]
 AC = "climate.bedroom_parents_room_ac"
 DEFERRED = ("weather", "rubbish-collection")
-EXPORT = {line.split("|")[0] for line in
-          (ROOT / "docs/live/states_export_2026-09-05.txt").read_text(encoding="utf-8").splitlines() if "|" in line}
+# What the Green has now: the 05/09 export merged with the fresh ID list (29/11); an ID only the old export knows is "absent".
+EXPORT = {e for e, v in B.load_export(ROOT / "docs/live/states_export_2026-09-05.txt").items() if v["availability"] != "absent"}
 CAMS = ["camera.front_door_live_view", "camera.tapo_c425_north_wall_hd_stream_direct",
         "camera.out_door_tapo_c420_east_wall_hd_stream_direct", "camera.out_door_tapo_c420_south_wall_hd_stream_direct",
         "camera.tapo_c200_stockroom_hd_stream_direct", "camera.dining_room_smart_pet_feeder"]
@@ -94,8 +94,9 @@ class HomeV3023(unittest.TestCase):
         self.assertIn("sensor.casa_monitored_power", cards[0]["content"])
 
     def test_people_at_the_vertical_tile_minimum(self):
+        # person.raymond_du is not on the Green (29/11): its place is a No data card of the same size
         people = [c for s in view(dash(), "home")["sections"] for c in s.get("cards", [])
-                  if c.get("entity", "").startswith("person.")]
+                  if c.get("entity", "").startswith("person.") or "<!-- absent: person." in c.get("content", "")]
         self.assertEqual(len(people), 3)
         self.assertEqual({L.effective(c) for c in people}, {(4, 2)})
 
@@ -157,10 +158,13 @@ class CameraSafety(unittest.TestCase):
     def test_camera_ids_are_the_verified_six(self):
         for code in CODES:
             d = dash(code)
-            used = {n["entity"] for n in walk(d) if str(n.get("entity", "")).startswith("camera.")}
+            # the native views only: the carried V2 views still name the IDs the Green dropped, as V2 does today
+            used = {n["entity"] for v in d["views"] if v["path"] in MAN["native"] for n in walk(v)
+                    if str(n.get("entity", "")).startswith("camera.")}
             self.assertTrue(used <= EXPORT, (code, sorted(used - EXPORT)))
             pics = [n["entity"] for n in walk(view(d, "cameras")) if n.get("type") == "picture-entity"]
-            self.assertEqual(pics, CAMS, code)
+            # the North wall has no camera entity on the Green: a No data card, not a picture (owner, 29/11)
+            self.assertEqual(pics, [e for e in CAMS if e != "camera.tapo_c425_north_wall_hd_stream_direct"], code)
 
     def test_camera_surfaces_change_nothing(self):
         """Cameras and Home's front-door slot: a tap opens the camera's own

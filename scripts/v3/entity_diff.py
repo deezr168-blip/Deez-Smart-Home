@@ -136,8 +136,6 @@ def analyse(root: Path = ROOT, fresh_path: Path | None = None) -> dict:
         rows.append({"id": e, "uses": refs[e], "friendly": old.get(e, ""),
                      "suggestion": s[0] if s else None, "kind": s[1] if s else "none",
                      "change": s[2] if s else "", "sensitive": e.split(".")[0] in SENSITIVE})
-    # how many stale IDs changed the same way: the evidence that a device was renamed as a whole
-    pat = collections.Counter(r["change"] for r in rows if r["kind"] in ("prefix", "suffix", "tail"))
     # A name-only match is a guess about a device (an iPhone is not the iPad with a similar name).
     # Never offer it as a replacement: keep it only as "closest name". Do this FIRST, so that a
     # guess cannot make a genuine rename look like a collision.

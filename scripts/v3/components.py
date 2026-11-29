@@ -623,9 +623,16 @@ def weather(ctx, entity, forecast=False, columns=12, forecast_type="daily", curr
 
 
 def history(ctx, entities, hours=24, rows=4):
-    """Native history-graph; HA itself draws gaps where an entity was dark."""
+    """Native history-graph; HA itself draws gaps where an entity was dark.
+
+    An entity the Green does not have (absent_entities.yaml) is left out of the graph: a history-graph
+    for an unknown entity draws a warning only admins can read. The tiles beside the graph already say
+    No data for it. If every entity is absent the graph is one No data card."""
     ctx.use(entities)
-    return {"type": "history-graph", "entities": [{"entity": e} for e in entities],
+    live = [e for e in entities if not ctx.is_absent(e)]
+    if not live:
+        return absent_card(ctx, entities[0], None, 12, rows)
+    return {"type": "history-graph", "entities": [{"entity": e} for e in live],
             "hours_to_show": hours, "grid_options": grid(12, rows)}
 
 
@@ -776,7 +783,13 @@ def v2_verbatim(ctx, view, entities):
         if len(found) != 1:
             raise SystemExit(f"v2_verbatim: {e} has {len(found)} tiles on V2 {view}, need exactly 1")
         ctx.use(e)
-        out.append(ctx.rewrite(copy.deepcopy(found[0])))
+        card = ctx.rewrite(copy.deepcopy(found[0]))
+        if ctx.is_absent(e):
+            # The entity is not on the Green (V3-025): a No data card of the V2 tile's own size, never a
+            # tile for an unknown entity. Nothing is lost: there is nothing to sound.
+            go = card.get("grid_options") or {}
+            card = absent_card(ctx, e, card.get("name"), go.get("columns", 12), go.get("rows", "auto"))
+        out.append(card)
     return out
 
 

@@ -385,6 +385,23 @@ def rewrite_links(node, old, new):
     return node
 
 
+def rename_entities(node, ren, _rx=None):
+    """Replace every renamed entity ID (manifest `entity_renames`, old -> new) wherever it appears in a
+    string, as a whole token: `light.dining` becomes `light.dining_dining` but `light.dining_room` is
+    left alone. Used on the V2 views V3 carries, so they name the ID the Green has now."""
+    if not ren:
+        return node
+    rx = _rx or re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(k) for k in sorted(ren, key=len, reverse=True))
+                           + r")(?![A-Za-z0-9_])")
+    if isinstance(node, str):
+        return rx.sub(lambda m: ren[m.group(1)], node)
+    if isinstance(node, list):
+        return [rename_entities(x, ren, rx) for x in node]
+    if isinstance(node, dict):
+        return {k: rename_entities(v, ren, rx) for k, v in node.items()}
+    return node
+
+
 def entities_in(node, out=None, key=None):
     out = set() if out is None else out
     if isinstance(node, str):
@@ -430,6 +447,7 @@ def build(write=True):
     outputs, report = {}, {"baseline": {"file": base["file"], "sha256": sha, "ref": base["ref"]},
                            "locales": {}, "views": []}
 
+    renames = man.get("entity_renames") or {}   # IDs the Green renamed: V2's old ID -> the one it has now
     for li, loc in enumerate(man["locales"]):
         ctx = Ctx(loc, cats, export, loc["url_base"])
         ctx.theme = man["theme"]
@@ -449,14 +467,14 @@ def build(write=True):
                              "v2_equivalent": p, "entities": sorted(entities_in(nv)),
                              "band_grid": specs[p].get("band_grid", 12)})
             else:
-                cv = rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"])
+                cv = rename_entities(rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"]), renames)
                 cv["theme"] = man["classic_theme"]
                 views.append(cv)
                 rows.append({"path": p, "kind": "carried", "source": f"{base['file']}#{p}",
                              "v2_equivalent": p, "entities": sorted(entities_in(cv))})
         for p in man["native"]:  # classic copies of every rebuilt V2 view
             v = v2_views[v2_paths.index(p)]
-            cv = rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"])
+            cv = rename_entities(rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"]), renames)
             cv["path"], cv["subview"], cv["theme"] = f"v2-{p}", True, man["classic_theme"]
             cv["title"] = f"{v.get('title', p)} (V2)"
             views.append(cv)
