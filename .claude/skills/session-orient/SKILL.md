@@ -1,10 +1,10 @@
 ---
 name: session-orient
-description: Orient at the start of any session in the Deez Smart Home repository, and check scope before committing. Resolves which rule set governs the current branch (CasaRay V2 on ha-deploy, CasaRay V3 design on casaray-v3-design or casaray-v3/agent branches, a recovery branch, or unrecognised), then states where a push may and may not go, which gate to run, which paths are protected, and where the instruction files contradict each other, from one read-only command. Use at the start of every session, when the user says orient, where are we, resume a session, which rules apply, or where do I push, before the first write on a branch not yet checked, and before a commit to confirm nothing changed outside the permitted paths. Not for improving dashboards (improve-system), for faults (recovery-triage) or for finding repeated work (automate). Read-only, never fetches, commits, pushes or edits.
+description: Orient at the start of any session in the Deez Smart Home repository, and check scope before committing. Resolves which rule set governs the current branch (the CasaRay V3 build line on feature/casaray-v3-* and casaray-v3/agent-* branches, V3 design on casaray-v3-design, V2 on ha-deploy (frozen), a recovery branch, or unrecognised), then states where a push may and may not go, which gate to run, which paths are protected, and where the instruction files contradict each other, from one read-only command. Use at the start of every session, when the user says orient, where are we, resume a session, which rules apply, or where do I push, before the first write on a branch not yet checked, and before a commit to confirm nothing changed outside the permitted paths. Not for improving dashboards (improve-system), for faults (recovery-triage) or for finding repeated work (automate). Read-only, never fetches, commits, pushes or edits.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   status: pilot
-  origin: WORKFLOW_AUDIT.md W03 and W06; 0.2.0 adds the TASKS line (owner-decisions); 0.3.0 adds the V3 build branches (V3-009)
+  origin: WORKFLOW_AUDIT.md W03 and W06; 0.2.0 adds the TASKS line (owner-decisions); 0.3.0 adds the V3 build branches (V3-009); 0.4.0 aligns the regimes with AGENTS.md and reports reappearing superseded rule text (C10).
 ---
 
 # Session orient
@@ -14,12 +14,14 @@ read rather than recalled.
 
 ## Why this exists
 
-Two instruction sets govern this repository and they disagree about where a
-push may go. Root `CLAUDE.md` says push to `ha-deploy` and
-`claude/ha-dashboard-upgrades-wui7ig`. `design/casaray-v3/CLAUDE.md` says V3
-work pushes only to `casaray-v3-design` and never touches `ha-deploy`. Which
-applies depends on the branch, and the second file exists largely to settle that.
-Working it out from memory each session is how a commit ends up in the wrong place.
+`AGENTS.md` is the single rule set for every agent (owner-merged 29/11/26). Older rule
+files disagreed about where a push may go: root `CLAUDE.md` said push to `ha-deploy` and
+`claude/ha-dashboard-upgrades-wui7ig`, `design/casaray-v3/CLAUDE.md` said V3 pushes only to
+`casaray-v3-design`. `AGENTS.md` settled that (one integration branch,
+`feature/casaray-v3-build`, reached by pull request; V2 frozen) and the files were aligned.
+Which rules apply still depends on the branch, and working it out from memory each session is
+how a commit ends up in the wrong place. This tool also **reports when the old statements
+reappear** (C10), so two rule sets cannot quietly drift apart again.
 
 ## Procedure
 
@@ -32,10 +34,11 @@ Working it out from memory each session is how a commit ends up in the wrong pla
      directly instead of trusting the summary, and tell the owner so the rule
      table can be updated.
    - **`SHALLOW CLONE`**: say so before quoting any number taken from history.
-   - **Contradictions**: C1 (push target) is settled for V3 branches; follow the
-     V3 file. C5 (read `PROJECT_STATE.md` in full, or selectively?) is the
-     owner's call. Follow the repository's rule literally, flag C5 once, and do
-     not resolve it yourself.
+   - **Contradictions**: on a branch **with** `AGENTS.md`, the only one you should see is
+     **C10** (a superseded statement has reappeared in a rule file): `AGENTS.md` wins,
+     say so and fix the file. On a branch **without** it you will see C1, C5, C9 and C11:
+     merge `feature/casaray-v3-build` in, then rerun. Do not resolve a contradiction by
+     picking a side silently.
 3. Read the files marked *must read*. This skill tells you which files matter;
    it does not replace reading them.
 4. Tell the user in at most six lines: branch, rules, where you may push, which
@@ -47,12 +50,11 @@ Working it out from memory each session is how a commit ends up in the wrong pla
 
 ## Running before other skills
 
-The `improve-system` skill is written for the V2 line only. It never mentions V3,
-and its first and last steps fetch `ha-deploy` and push to `ha-deploy` and
-`claude/ha-dashboard-upgrades-wui7ig`, which the V3 rules forbid. So when the user
-says "carry on", "next" or "keep going" (triggers `improve-system` owns), **run this
-first.** If the rules turn out to be V2, continue with `improve-system`. If they are
-V3 or unsettled, do not follow its push steps; say why and ask.
+The `improve-system` skill's cycle was written for the V2 line; its first and last steps
+fetch and push `ha-deploy`, which the V3 rules forbid (it now says so at the top). So when the
+user says "carry on", "next" or "keep going" (triggers `improve-system` owns), **run this
+first.** On V2 recovery work, follow `improve-system` as written. On the V3 line use its ideas
+but not its push steps: follow `AGENTS.md`. If the rules are unsettled, say why and ask.
 
 ## Outstanding tasks (owner-decisions)
 
@@ -82,29 +84,27 @@ before you plan anything.
 - **It cannot see the remote.** Freshness is not checked (offline by design). Run
   `git fetch origin <branch>` yourself when it matters; the repository's rules
   allow that.
-- **It does not settle the pull-request rule.** The repository files do not say
-  whether the integration branch may open a PR. V3 PRs run specialist branch to
-  `casaray-v3-design`, and no V3 branch may target `ha-deploy`. If the session
-  harness tells you to open one, ask the owner first.
+- **Pull requests.** `AGENTS.md` section 2: a short-lived branch opens a pull request into
+  `feature/casaray-v3-build`, and no V3 branch may target `ha-deploy`. If the session harness
+  names a different target, say so and ask the owner.
 - **Nothing it prints is a fact about the live house.** It reads git and the
   instruction files only.
 
 ## What it prints
 
 ```
-BRANCH     casaray-v3-design  [origin/casaray-v3-design: 0 ahead, 0 behind, as of the last fetch]
-RULES      CasaRay V3 design: integration branch  (v3-integrator)
+BRANCH     casaray-v3/agent-x  [origin/feature/casaray-v3-build: 0 ahead, 0 behind, as of the last fetch]
+RULES      CasaRay V3: short-lived agent branch  (v3-specialist)
 TREE       clean
-HISTORY    362 commits visible (full history)
+HISTORY    500 commits visible (full history)
 
-MAY WRITE  design/casaray-v3/**
-MAY PUSH   origin casaray-v3-design
-MUST NOT   any commit, merge, rebase, push or pull request against ha-deploy
-GATES      python3 design/casaray-v3/tools/verify_entities.py ...
-TASKS      casaray-v3, tooling: 18 awaiting your decision · 1 in progress · 2 ready · ...
-CONTRADICTIONS BETWEEN INSTRUCTION FILES
-  C1  push target: ...   Settled for this branch: follow the V3 file.
-  C5  reading PROJECT_STATE.md: ...   Unsettled: the owner's call.
+MAY WRITE  design/casaray-v3/**, src/casaray_v3/**, scripts/v3/**, tests/v3/**, docs/casaray-v3/**, ...
+MAY PUSH   origin <this branch> (your own casaray-v3/agent-* branch only)
+MUST NOT   any commit, merge, rebase, push or pull request against ha-deploy or a recovery/* branch
+GATES      python3 scripts/v3/build_dashboard.py --check ...
+TASKS      casaray-v3, tooling: 5 awaiting your decision · 5 in progress · 7 ready · ...
+CONTRADICTIONS BETWEEN INSTRUCTION FILES       (only when a superseded statement has reappeared)
+  C10  superseded rule text: ...   Superseded by AGENTS.md: ...
 NOT CHECKED  remote freshness (offline by design); live Home Assistant state ...
 ```
 

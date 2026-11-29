@@ -1,11 +1,13 @@
 # CasaRay V3 — design workspace rules
 
-Scoped instructions for everything under `design/casaray-v3/`. They
-**supplement** the repository's root `CLAUDE.md` and `PROJECT_STATE.md`;
-they do not replace them. Where the two appear to differ, the section
-*Relationship to the root rules* below says which applies and why. If a
-genuine conflict is found that this file does not settle, stop and ask the
-owner — do not pick one silently.
+Scoped instructions for everything under `design/casaray-v3/`.
+
+**`AGENTS.md` is the single rule set for every agent and wins over this file
+where they differ.** This file keeps the V3 *design* rules: look, layout,
+navigation, language and entities. Its branch, deployment and approval rules
+are superseded by `AGENTS.md` sections 2 to 6, and where it still mentions
+them it says so. If a genuine conflict is found that neither file settles, stop
+and ask the owner — do not pick one silently.
 
 ## Your role
 
@@ -24,7 +26,8 @@ entity or template could ever back is a picture, not a design.
 
 ## What V3 is — and is not
 
-V3 is a **design and prototyping track**. Its deliverables are:
+V3 began as a **design and prototyping track**. Its original deliverables stay
+the design record:
 
 1. A written design specification (layout system, components, tokens,
    states, navigation, bilingual rules).
@@ -33,44 +36,38 @@ V3 is a **design and prototyping track**. Its deliverables are:
 3. An **entity mapping** from every prototype surface to the real entity IDs
    it would read, plus a migration note for eventual implementation.
 
-V3 is **not** a deployment. Nothing in this directory is served by Home
-Assistant, and nothing here changes what the household's wall iPad shows
-today.
+Since 01/11/2026 (`DECISIONS.md` V3-009) V3 is also **the build target**: an
+offline Lovelace dashboard generated into `dashboards/casaray_v3*` and gated by
+tests. Nothing in this directory is served by Home Assistant. Whether a build
+is live is the owner's report, not the repository's (`AGENTS.md` sections 1
+and 7).
 
 ## Hard boundaries
 
 These are absolute for V3 work. None of them is relaxed by anything else in
 this file.
 
-- **No live Home Assistant deployment.** Do not copy V3 output into
-  `/config`, do not run `scripts/sync_casaray_to_config.sh`,
+- **No live deployment from an agent session today.** Do not copy V3 output
+  into `/config`, do not run `scripts/sync_casaray_to_config.sh`,
   `scripts/casaray_safe_deploy.sh`, `scripts/migrate_casaray_url_path.sh` or
   any other deploy, sync, reload or restart path, and do not call any Home
-  Assistant service that changes device or configuration state. Read-only
-  inspection of live state (to confirm an entity exists or what it reports)
-  is allowed.
+  Assistant service that changes device or configuration state. Until the host
+  pull deploy exists and the owner has accepted it (`AGENTS.md` section 6), the
+  owner applies a dashboard by hand using the deploy pack. Read-only inspection
+  of live state (to confirm an entity exists or what it reports) is allowed.
 - **No changes to `ha-deploy`.** Do not commit to, merge into, rebase onto,
   push to or open a pull request against `ha-deploy`. That branch is the live
   deployment path.
-- **Branches: the integration branch and isolated specialist branches only.**
-  V3 work lives on exactly two kinds of branch (owner decision, 2026-10-05).
-  Confirm the active branch before the first write of every session
-  (`git branch --show-current`).
-  - **Integration branch: `casaray-v3-design`.** Controlled by Agent 1 / QA
-    Integrator. Only the integrator commits to it, merges into it and pushes
-    it.
-  - **Specialist branches: `casaray-v3/agent-*`.** One branch per specialist
-    agent, each in its own worktree. (The prefix is `casaray-v3/`, not
-    `casaray-v3-design/`: git cannot hold a branch and a branch "directory"
-    of the same name.)
-  - All specialist branches originate from `casaray-v3-design`.
-  - Specialist agents never merge into `casaray-v3-design`. They push only
-    their own `casaray-v3/agent-*` branch, and the integrator merges after
-    review.
+- **Branches (superseded by `AGENTS.md` section 2).** The integration branch is
+  now `feature/casaray-v3-build`. Work on a short-lived branch
+  (`casaray-v3/agent-*` or `feature/casaray-v3-*`) and open a pull request into
+  it. `casaray-v3-design` is the legacy design branch and is no longer the
+  integration branch. Confirm the active branch before the first write of every
+  session (`git branch --show-current`).
   - **No V3 branch may merge into, deploy to or push to `ha-deploy`.**
-  - Production dashboards and configuration stay read-only for all V3 design
-    work. A change outside `design/casaray-v3/` needs explicit approval from
-    Ray first.
+  - The paths an agent may change are the build-line list in `AGENTS.md`
+    section 1. Production dashboards and configuration stay read-only for
+    design work; anything outside that list is Tier 3 (`AGENTS.md` section 3).
   - **V3-005 is owner-confirmed (05/10/26):** D is the primary design base,
     C shapes Home's information hierarchy and presentation, and A and B may
     be used as supporting patterns where they improve usability without
@@ -85,20 +82,24 @@ this file.
 - **No secrets anywhere.** No passwords, tokens, credentials, private URLs or
   real personal data in mock data, screenshots or documents.
 - **No device control.** The prototype's buttons act on mock state only.
-  Never wire a prototype control to a real service call.
+  Never wire a prototype control to a real service call. On the built
+  dashboards, any new control or service call on a tile is Tier 3
+  (`AGENTS.md` section 4).
 
 ## The existing repository is the source of truth
 
 V3 redesigns the *presentation*; it does not re-discover the house.
 
 - **Entities:** `docs/live/states_export_2026-09-05.txt` is the authority for
-  which entity IDs exist and what they are called. `docs/entity_inventory.md`
+  which entity IDs exist and what they are called, **but it is stale**: six IDs
+  the working dashboard uses were reported missing from the instance on 20/11
+  (see the deploy pack), and a fresh export is an open task. `docs/entity_inventory.md`
   and `docs/CASARAY_V2_ENTITY_MAP.md` show how they are already used. Grep
   before writing any entity ID into mock data or the mapping. **Never invent
   an entity ID.** If a surface needs data no entity provides, mark it
   `no source entity` in the mapping and draw it as unavailable — do not fake
   a value for it.
-- **Current function:** `dashboards/casaray_v2.yaml` (canonical, 28 views) and
+- **Current function:** `dashboards/casaray_v2.yaml` (V2, frozen reference, 28 views) and
   `dashboards/deez_smart_home.yaml` (legacy, 36 views) define what CasaRay
   does today. They are **read-only references** for V3.
 - **Design history:** `DESIGN_REFERENCE.md`, `docs/CASARAY_MOCKUPS_2026-09-14.md`,
@@ -388,37 +389,33 @@ design/casaray-v3/
 
 ## Workflow
 
-1. At session start: read the root `CLAUDE.md`, this file, and
-   `design/casaray-v3/DECISIONS.md` if it exists. Confirm the branch is
-   `casaray-v3-design` (integrator) or your own `casaray-v3/agent-*`
-   (specialist) and the tree is clean.
+1. At session start: read `AGENTS.md`, the root `CLAUDE.md`, this file, and
+   `design/casaray-v3/DECISIONS.md` if it exists. Confirm you are on your own
+   short-lived branch (`casaray-v3/agent-*` or `feature/casaray-v3-*`) and the
+   tree is clean.
 2. Work in small, reviewable steps; one coherent change per commit.
 3. Before each commit: grep every newly referenced entity ID against the
    states export; check both themes, both languages, and the iPad, desktop
    and mobile widths; confirm no file outside `design/casaray-v3/` changed
    unless the owner asked for it; confirm no secrets.
-4. Commit with a clear message and push to your own branch: the integrator
-   to `casaray-v3-design` (`git push -u origin casaray-v3-design`), a
-   specialist to its `casaray-v3/agent-*` branch only.
+4. Commit with a clear message, push your own branch only, and open a pull
+   request into `feature/casaray-v3-build` (`AGENTS.md` section 2).
 5. Show the owner the result — a render or screenshot of the prototype, not
    only a description — and get approval at each design milestone before
    building on it.
 
 ## Relationship to the root rules
 
-- **Push targets.** The root rule "push to `ha-deploy` and
-  `claude/ha-dashboard-upgrades-wui7ig`" governs V2 dashboard batches. It
-  does **not** apply to V3: V3 pushes only to `casaray-v3-design` (integrator)
-  or a `casaray-v3/agent-*` branch (specialist), never to `ha-deploy`.
-- **Validation gate.** `scripts/ha_validate.sh` validates the deployed
-  dashboards. V3 does not change them, so the gate should keep passing
-  unchanged; run it if anything outside `design/casaray-v3/` is touched.
-- **Canonical target.** `dashboards/casaray_v2.yaml` remains the canonical
-  CasaRay dashboard. V3 is a proposal for its successor; it becomes a build
-  target only when the owner says so, and that migration will be planned as
-  its own piece of work under the root rules.
-- **SHA stamping and tracking documents** (`PROJECT_STATE.md`,
-  `DASHBOARD_*.md`) are for V2 batches. V3 records its history in
-  `design/casaray-v3/DECISIONS.md` and does not edit those files.
+- **`AGENTS.md` first.** It wins over this file and the root `CLAUDE.md`.
+- **Push targets.** V3 never pushes to `ha-deploy` or the `claude/` mirror. An
+  agent pushes its own short-lived branch and opens a pull request into
+  `feature/casaray-v3-build` (`AGENTS.md` section 2).
+- **Validation gates.** The four gates in `AGENTS.md` section 8 apply to build-line
+  changes; `scripts/ha_validate.sh` is one of them.
+- **Canonical target.** V3 is the build target (V3-009). `dashboards/casaray_v2.yaml`
+  is frozen V2 reference, rollback and recovery material.
+- **SHA stamping and tracking documents** (`PROJECT_STATE.md`, `DASHBOARD_*.md`)
+  are for V2 batches. V3 records design history in `design/casaray-v3/DECISIONS.md`
+  and decision state in `docs/project-tasks/`.
 - **Legacy dashboard, deployment bridge, protected areas:** unchanged — still
   do not touch.

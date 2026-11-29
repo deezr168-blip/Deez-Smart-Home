@@ -133,13 +133,15 @@ check against the build branch, and the Control Center build and tests. A docs-o
   First, Questions Last* and *Owner Decisions and Task Tracking*) stay in force. Only the owner
   records an owner decision.
 - **Design decisions:** `design/casaray-v3/DECISIONS.md`. **V2 tracking** (`PROJECT_STATE.md`) is
-  for V2 only.
+  for V2 only: it is about 45k tokens, so load only the sections your task needs (its Context
+  Loading Strategy) and never read it end to end.
 - **Hand-over:** run `tasks.py handover` and commit before the session ends.
 - Writing the register and its history is Tier 0 once this file is merged (this resolves TASK-016).
 
 ## 10. What this file replaces
 
-Pending a second PR the owner reviews, these older statements are superseded and being removed:
+These older statements were superseded and removed from the rule files (V3-032). They are
+listed so that, if one reappears, it is recognised as stale:
 
 - root `CLAUDE.md`: V2 is the canonical target; push to `ha-deploy` and the `claude/` mirror (C1);
   read `PROJECT_STATE.md` in full (C5);
@@ -151,3 +153,7 @@ Pending a second PR the owner reviews, these older statements are superseded and
 Kept unchanged: the protected list, the device-control prohibition, the validation pipeline, the
 bilingual and geometry conventions (V2 conventions apply to V2 files), and the register's
 Approve / Deny / Pause rules.
+
+**Drift guard.** `session-orient` reports **C10** when a superseded statement reappears in a rule
+file, and `tests/test_rule_consistency.py` fails the build on the same check and on any rule file
+that stops pointing here. Fix the stale file; do not edit the check to match it.

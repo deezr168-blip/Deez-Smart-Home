@@ -1,0 +1,51 @@
+name: Rule consistency (AGENTS.md)
+
+# Fails when a rule file contradicts AGENTS.md, stops pointing at it, or a statement it
+# superseded reappears. Read-only: no secrets, no network beyond checkout, no deploy.
+# Tier 3 file (AGENTS.md section 3): added with the owner's alignment PR, review it separately.
+
+on:
+  push:
+    branches:
+      - feature/casaray-v3-build
+    paths:
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'MAINTENANCE.md'
+      - 'README.md'
+      - 'SKILL_REGISTRY.md'
+      - 'design/casaray-v3/CLAUDE.md'
+      - '.claude/skills/**'
+      - 'tests/test_rule_consistency.py'
+      - '.github/workflows/rule-consistency.yml'
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'MAINTENANCE.md'
+      - 'README.md'
+      - 'SKILL_REGISTRY.md'
+      - 'design/casaray-v3/CLAUDE.md'
+      - '.claude/skills/**'
+      - 'tests/test_rule_consistency.py'
+      - '.github/workflows/rule-consistency.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rule files agree with AGENTS.md
+        run: python3 -m unittest discover -s tests -p 'test_rule_consistency.py' -v
+      - name: session-orient self-test (regimes, C10 detection)
+        run: python3 .claude/skills/session-orient/scripts/orient.py --selftest

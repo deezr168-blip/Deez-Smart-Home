@@ -26,10 +26,25 @@ exists because one of those shipped.
 So the cycle is built around *evidence*: prefer live data to exported data,
 rendered output to inspected source, a structural diff to a careful read.
 
+## Which line are you on? (read first)
+
+This cycle was written for the **V2 line** (`dashboards/casaray_v2.yaml`,
+`ha-deploy`, `PROJECT_STATE.md`). V2 is **frozen** and V3 is the build target
+(`AGENTS.md` section 1). Run `session-orient` and read `AGENTS.md` before step 1.
+
+- **On the V3 line** (`casaray-v3/agent-*`, `feature/casaray-v3-*`): the *ideas*
+  here still hold (verify every entity, render what you changed, prove nothing was
+  lost, gate the class not the instance, review your own diff), but **do not use
+  steps 1 and 11 or the commit protocol**. Branch off `feature/casaray-v3-build`,
+  run the four gates in `AGENTS.md` section 8, open a pull request into the build
+  branch, and follow the authority tiers in `AGENTS.md` section 3. Never push to
+  `ha-deploy` or the `claude/` mirror from there.
+- **On V2 recovery work the owner has named:** follow the cycle below as written.
+
 ## The cycle
 
-1. **Orient.** `git fetch origin ha-deploy`, confirm the tree is clean and the
-   branch current. Read `PROJECT_STATE.md`. Check `LIVE_VERIFICATION_QUEUE.md`
+1. **Orient.** *(V2 line.)* `git fetch origin ha-deploy`, confirm the tree is clean and the
+   branch current. Read `PROJECT_STATE.md` selectively. Check `LIVE_VERIFICATION_QUEUE.md`
    and `DASHBOARD_ISSUES.md` for open regressions — those come before anything
    cosmetic.
 
@@ -88,7 +103,8 @@ rendered output to inspected source, a structural diff to a careful read.
     a design finding; a rule in `CLAUDE.md` if it changes how future work is
     done. Tracking updates go in the *same commit* as the change they describe.
 
-11. **Commit and push both branches.** See *Commit protocol* below.
+11. **Commit and push both branches.** *(V2 line only; on V3 open a pull request.)*
+    See *Commit protocol* below.
 
 12. **Go again**, unless a stop condition below is met.
 
@@ -149,11 +165,13 @@ of the session. State what was wrong, what changed, *why that fix and not
 another*, and what was verified — including the things you could not verify.
 Record judgement calls and anything you left undone.
 
-Push to **both** `ha-deploy` and `claude/ha-dashboard-upgrades-wui7ig`. Local
-`ha-deploy` must be fast-forwarded first or the push reports "Everything
-up-to-date" and the commit silently never deploys.
+**V2 recovery work only:** push to **both** `ha-deploy` and
+`claude/ha-dashboard-upgrades-wui7ig`. Local `ha-deploy` must be fast-forwarded
+first or the push reports "Everything up-to-date" and the commit silently never
+deploys. **On the V3 line never push to either:** push your own branch and open a
+pull request (`AGENTS.md` section 2).
 
-A commit cannot contain its own hash: write the change and its tracking rows
+*(V2 batches only.)* A commit cannot contain its own hash: write the change and its tracking rows
 together with the SHA left as a placeholder, then stamp the real SHA in a
 one-line `docs: stamp` commit. Do not amend — that changes the hash again.
 

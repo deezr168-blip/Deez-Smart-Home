@@ -1,21 +1,30 @@
 # Deez Smart Home — project rules
 
-Permanent rules and architecture for this repository. Read this, then
-`PROJECT_STATE.md`, at the start of every session. Resume from that recorded
-state; do not re-audit from scratch.
+Permanent rules and architecture for this repository.
+
+**Read `AGENTS.md` first.** It is the single rule set for every agent, GPT and
+Claude: the authority tiers, when to stop and ask, the standing approval for
+live promotions, and the rules worth keeping. **Where this file disagrees with
+`AGENTS.md`, `AGENTS.md` wins.** This file keeps the two standing rules below
+(*Context First*, *Owner Decisions*) and the V2 design conventions, which apply
+when the owner names V2 work. Resume from the recorded state; do not re-audit
+from scratch.
 
 ## What this repository is
 
-`ha-deploy` is the deployment branch for the household's Home Assistant
-dashboards. It carries **two**, and they have different jobs.
+**CasaRay V3 is the build target** (owner decision 01/11/2026,
+`design/casaray-v3/DECISIONS.md` V3-009; `AGENTS.md` section 1). `ha-deploy` is
+the V2 deployment branch and is **frozen**: it changes only for recovery work
+the owner names. The V2 line carries **two** dashboards, both now reference and
+rollback material, and they have different jobs.
 
-### `dashboards/casaray_v2.yaml` — the canonical CasaRay target
+### `dashboards/casaray_v2.yaml` — V2, frozen: reference, rollback and recovery
 
-**Owner decision, 2026-09-05.** This is where CasaRay is built. Every future
-batch, board, UX improvement, bilingual improvement, entity integration,
-automation-linked UI, and every Bills, Entertainment, Camera, People Mapping,
-Energy or House Health feature targets **this file**, unless the owner says
-otherwise in so many words.
+**Superseded 01/11/2026.** The 2026-09-05 decision that this file is where
+CasaRay is built no longer applies: CasaRay is built on the V3 line (V3-009), and
+V2's dashboard registration was lost with `configuration.yaml` in September.
+Change this file only for recovery work the owner names. The description and
+conventions below still apply to it and to the legacy dashboard.
 
 Identity: url_path **`casaray-v2`** — Home Assistant requires the hyphen in a
 YAML dashboard key (all 124 internal links are `/casaray-v2/<view>`; mounted
@@ -59,7 +68,8 @@ It remains valuable and stays exactly where it is, as:
 - a reference for **confirmed working entity IDs**,
 - a source of **proven templates and logic** worth reusing,
 - the **rollback / reference baseline**,
-- the running system until v2 is deployed and verified.
+- formerly the running system. What is live now is the V3 preview, and which
+  version of it is unconfirmed (TASK-027).
 
 **Do not delete, overwrite, merge into, or materially restructure it.** Do not
 rebuild v2 features in it. Touch it only for a genuine regression in it, or on
@@ -70,6 +80,11 @@ Identity: url_path `deez-smart-home`, title **Deez Smart Home**, 36 views
 language toggle.
 
 ### Deployment
+
+**This section describes the V2 line only.** V3 reaches the Green by the owner's
+hand paste today (the deploy pack), and by the host pull deploy once the owner
+installs it (`AGENTS.md` section 6,
+`design/casaray-v3/HOST_PULL_DEPLOY_DESIGN.md`).
 
 `CFG-003` is **RESOLVED**: pushes reach the host clone at `/config/deez_repo`,
 and CasaRay has been deployed and seen rendering.
@@ -142,11 +157,13 @@ goes unavailable and a section never loses its label.
 
 ## Session start
 
-1. Read `CLAUDE.md` and `PROJECT_STATE.md` in full. `PROJECT_STATE.md` is the
-   authoritative coordination state and carries your routine's startup
-   profile.
-2. `git fetch origin ha-deploy`, `git log --oneline -15 ha-deploy`, confirm
-   the tree is clean and the branch is current.
+1. Read `AGENTS.md`, then this file. Load `PROJECT_STATE.md` **selectively**:
+   it is V2 history (about 45k tokens) and carries the V2 routine startup
+   profiles, so take only the sections your task needs, per its Context Loading
+   Strategy. Do not read it end to end.
+2. On the V3 line: `git fetch origin feature/casaray-v3-build`,
+   `git log --oneline -15 origin/feature/casaray-v3-build`, confirm the tree is
+   clean. For V2 recovery work, `ha-deploy` instead.
 3. Load everything else **selectively**, per the Context Loading Strategy and
    Routine Startup Profiles in `PROJECT_STATE.md`. Do not read
    `DASHBOARD_PROGRESS.md` or `archive/` end to end as a matter of course.
@@ -215,7 +232,11 @@ skill is loaded. Full rules: its `references/lifecycle.md`.
    anyone else.
 5. **General approval never bypasses safety.** A `safety`, `external` or `protected`
    task needs a specific, single-use approval naming the exact action; "approve all"
-   skips it. The register records consent; it grants no authority. The *Do not touch*
+   skips it. A **standing approval** (`AGENTS.md` section 6) is the one exception to
+   single-use: a specific approval for a named class of repeated action, with its
+   conditions and its stop-and-ask triggers written into its scope. It never covers a
+   Tier 3 item and ends when the owner pauses, denies or reopens it. The register
+   records consent; it grants no authority. The *Do not touch*
    list, the V3 hard boundaries and `MAINTENANCE.md` still bind whoever carries the
    action out, and no deploy, restart, device action, purchase, payment, message,
    upload or share happens on the strength of a register entry.
@@ -229,11 +250,10 @@ skill is loaded. Full rules: its `references/lifecycle.md`.
    register changes are lost.
 9. **Weekly audit.** The Routine's *Items requiring approval* comes from
    `tasks.py digest`. It reports and records new needs; it never decides.
-10. **Branch rules still apply.** The register paths are outside
-    `design/casaray-v3/`, so on a V3 branch writing them needs the owner's approval in
-    so many words, unless `DECISION_HISTORY.md` records a standing approval for them.
-    V3 design decisions themselves are still recorded in
-    `design/casaray-v3/DECISIONS.md`; the register tracks their state.
+10. **Writing the register.** Writing `docs/project-tasks/` and the Control Center
+    snapshot is allowed on V3 and build-line branches without a fresh approval each
+    time (`AGENTS.md` section 9; TASK-016, DEC-132). V3 design decisions themselves are
+    recorded in `design/casaray-v3/DECISIONS.md`; the register tracks their state.
 
 ## Working rules
 
@@ -247,7 +267,10 @@ skill is loaded. Full rules: its `references/lifecycle.md`.
   look right and are dead (see `CR-190`). If no entity exists, say so on the
   card rather than faking status — the established convention is a grey icon
   and an honest secondary ("no status entity", "Wi-Fi module not integrated
-  yet").
+  yet"). **The export is stale:** six IDs the working V3 dashboard uses were
+  reported missing from the instance on 20/11 (listed in the deploy pack). A
+  fresh export is an open task; until then verify new IDs against this file and
+  say on the card or in the PR that the export is the old one.
 - Preserve: entity IDs, navigation paths, `/deez-smart-home/` links, the
   language toggle, kiosk mode, subviews, camera functionality, energy
   calculations, room controls, themes, popups.
@@ -276,14 +299,18 @@ skill is loaded. Full rules: its `references/lifecycle.md`.
   make CommonMark render the whole card as a grey code block. End preamble
   tags with `-%}`. Gated by `dashboard_check.py`.
 - Run `bash scripts/ha_validate.sh` after every batch. Exit 0 or do not push.
+  On the V3 line the four gates in `AGENTS.md` section 8 apply.
 - If validation fails, fix or revert before pushing. Never force-push, never
   rewrite published history.
-- Push to `ha-deploy` **and** `claude/ha-dashboard-upgrades-wui7ig`. Local
-  `ha-deploy` must be fast-forwarded before pushing it, or the push reports
-  "Everything up-to-date" and the commit silently never deploys.
+- **V2 recovery work only:** push to `ha-deploy` **and**
+  `claude/ha-dashboard-upgrades-wui7ig`. Local `ha-deploy` must be
+  fast-forwarded before pushing it, or the push reports "Everything
+  up-to-date" and the commit silently never deploys. **On the V3 line never push
+  to either:** open a pull request into `feature/casaray-v3-build`
+  (`AGENTS.md` section 2).
 - Commit tracking-document updates together with the dashboard change they
   describe.
-- A commit cannot contain its own hash. Write the batch's dashboard change
+- **V2 batches only.** A commit cannot contain its own hash. Write the batch's dashboard change
   and its tracking entries in one commit with the SHA left as a placeholder,
   then stamp the real SHA in a one-line `docs: stamp` commit immediately
   after. Do not amend to insert it — amending changes the hash again.
@@ -296,6 +323,11 @@ The deployment bridge and its authentication: `/config/deploy_deez_dashboard.sh`
 onboarding infrastructure. See `MAINTENANCE.md` for the wider protected list
 (secrets, auth, users, tokens, network gear, supervisor operations) and for
 the prohibition on device control.
+
+The rule files (`AGENTS.md`, this file, `design/casaray-v3/CLAUDE.md`,
+`MAINTENANCE.md`), the device-control guard (`.claude/settings.json`,
+`scripts/deny_device_control.py`), workflows and any deploy script are Tier 3
+(`AGENTS.md` section 3): change them only on the owner's say.
 
 No passwords, tokens, credentials or private Home Assistant URLs in any
 tracked file, tracking documents included. The validation gate fails the

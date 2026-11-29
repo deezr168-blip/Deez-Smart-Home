@@ -6,6 +6,49 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-032 · 29/11/26 · One rule set for every agent: AGENTS.md, authority tiers, and the host pull deploy as the target
+
+**Status:** **owner decision, 29/11/26** (selections recorded as TASK-034 and TASK-035;
+the merge instruction as TASK-036 and TASK-016). `AGENTS.md` and the Path D design merged as
+PR #36 (`4dc02ef`). This entry belongs to the follow-up that aligns the older rule files.
+Rules and documents only: nothing is deployed, installed or run. (V3-031 is on PR #21's branch.)
+
+1. **Why.** Parallel agents (GPT and Claude) collided: two records numbered V3-024, three
+   competing integration PRs, a decision-ID collision in the register, and two release
+   documents pinned to different commits. The rule files also contradicted each other (C1 push
+   target, C5 reading `PROJECT_STATE.md`, C9 the V3 branch model), and the root file still called
+   V2 the canonical target. The device-control guard covers Claude only.
+2. **Decided.**
+   - `AGENTS.md` is the single rule set. Where another file disagrees, it wins.
+   - Authority tiers: 0 act and report (docs, tests, previews, register, merging your own PR when
+     all four gates pass and CI is green); 1 preview dashboard; 2 live promotion under a standing
+     approval; 3 stop and ask (with options and pros and cons).
+   - **Deploy path D** (a host-side pull deploy), hand paste (Path A) until it is installed and the
+     owner has accepted it. Design only: `HOST_PULL_DEPLOY_DESIGN.md`. D-1, D-2 and D-3 are open.
+   - **Standing approval** for routine live promotions, with the owner's stop-and-ask triggers:
+     a new custom card or resource, a new control or service call on a tile, an HVAC, alarm, lock
+     or camera-privacy surface, an entity ID not verified against a fresh export, a failed
+     preflight, any theme or kiosk change. It takes effect only when a deploy path exists and
+     preview acceptance is defined.
+   - Writing the register is allowed on build-line branches without a fresh approval (TASK-016).
+3. **Aligned (this change).** Root `CLAUDE.md` (V2 no longer canonical; V2 push rule scoped to
+   recovery; selective `PROJECT_STATE.md`; standing approvals; register writes), `design/casaray-v3/CLAUDE.md`
+   (V3 is the build target; branches and approvals point at `AGENTS.md`), `MAINTENANCE.md`
+   (every agent; deployment section is V2 only), `README.md`, the `improve-system` skill (regime
+   check, TASK-007), the `owner-decisions` skill (standing approvals), `session-orient` 0.4.0
+   and `SKILL_REGISTRY.md`.
+4. **Kept unchanged.** The protected list, the device-control prohibition and the guard
+   (`.claude/settings.json` and `scripts/deny_device_control.py` are not touched), the validation
+   pipeline, the bilingual and geometry conventions, and the register's Approve / Deny / Pause rules.
+5. **So it cannot drift again.** `session-orient` now reports **C10** when a superseded
+   statement reappears in a rule file, and `tests/test_rule_consistency.py` fails the build on the
+   same check.
+6. **Not done, still open.** D-1, D-2 and D-3; the equivalent of the guard in the GPT product (the
+   owner sets it); folding PR #35 into the deploy pack; keep-or-close for PRs #3, #5, #10, #12 and
+   #13; a fresh entity export.
+
+---
+
 ## V3-030 · 27/11/26 · PR #25's extras ported onto PR #24's release preview; PR #25 to close
 
 **Status:** **owner decision, 27/11/26** (asked as a selection: "Keep #24, port #25
