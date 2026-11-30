@@ -779,7 +779,7 @@ class CoreBoards(unittest.TestCase):
     def test_batteries_low_list_and_dark(self):
         out = render(dash("en"), "house-health", dict(self.states, **{"sensor.front_door_battery": "12",
                      "sensor.tapo_c425_north_wall_battery": "29", "sensor.gas_meter_pulse_sensor_battery": "unknown"}))
-        self.assertIn("**Lowest: 12% (Front door)** · 14 of 15 reporting", out)
+        self.assertIn("**Lowest: 12% (Front door)** · 15 of 16 reporting", out)
         self.assertIn("**Under 30%:** Front door, North wall", out)
         dark = render(dash("en"), "house-health", self.dark)
         self.assertIn("No battery is reporting a level.", dark)

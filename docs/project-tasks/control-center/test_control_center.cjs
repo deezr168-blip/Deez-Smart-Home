@@ -392,7 +392,31 @@ async function main() {
       const real = JSON.parse(/<script type="application\/json" id="snapshot">([\s\S]*?)<\/script>/.exec(SRC)[1]);
       const stale = cp.spawnSync('python3', [path.join(HERE, 'build.py'), '--check'], {encoding: 'utf8'});
       check('11a the built-in snapshot matches the committed register and history', stale.status === 0, stale.stdout + stale.stderr);
-      const {page, ctx} = await open(browser, {snap: real, gh: {register: real.register, history: real.history, issue: ISSUE([['CR-T01', 'PAUSED'], ['CR-T02', 'RESUMED'], ['CR-T03', 'PAUSED'], ['CR-T04', 'PAUSED'], ['CR-T05', 'PAUSED']]), prs: null}});
+      // The repo the handoff is run against: the whole committed tree, so every Home the register points at
+      // exists; then the working copies of the two files.
+      const repo = path.join(TMP, 'repo');
+      fs.mkdirSync(repo, {recursive: true});
+      cp.execSync(`git -C "${ROOT}" archive HEAD | tar -x -C "${repo}"`);
+      for (const f of ['TASK_REGISTER.md', 'DECISION_HISTORY.md']) fs.copyFileSync(path.join(ROOT, 'docs', 'project-tasks', f), path.join(repo, 'docs', 'project-tasks', f));
+      cp.spawnSync('git', ['init', '-q', '-b', 'casaray-v3-design'], {cwd: repo});
+      const tool = path.join(ROOT, '.claude', 'skills', 'owner-decisions', 'scripts', 'tasks.py');
+      // Three FIXTURE tasks, added through the tool, stand in for open owner decisions. The real queue empties as
+      // the owner closes tasks (eight stale ones were closed on 29/11), and this test must not depend on which real
+      // tasks happen to be open. Everything else here is the real register and the real tool.
+      // One task per home record: each fixture points at its own committed file.
+      const addFx = (title, gate, home) => {
+        const r = cp.spawnSync('python3', [tool, '--root', repo, '--today', REAL_TODAY, 'add', '--project', 'tooling', '--priority', 'P3', '--title', title,
+          '--home', home, '--next', 'Fixture for the handoff test; nothing to do.', '--source', 'test fixture',
+          '--gate', gate, '--status', 'AWAITING_DECISION', '--evidence-status', 'REPORTED', '--by', 'claude'], {encoding: 'utf8'});
+        const id = /TASK-\d+/.exec(r.stdout);
+        check(`11-fx the tool adds the fixture task "${title}"`, r.status === 0 && !!id, r.stdout + r.stderr);
+        return id ? id[0] : 'TASK-000';
+      };
+      const CC = 'docs/project-tasks/control-center/';
+      const fxA = addFx('Fixture gated task (approve)', 'protected', CC + 'README.md'), fxB = addFx('Fixture task (deny)', 'none', CC + 'build.py'),
+            fxC = addFx('Fixture task (pause)', 'none', CC + 'test_control_center.cjs');
+      const fx = Object.assign({}, real, {register: fs.readFileSync(path.join(repo, 'docs', 'project-tasks', 'TASK_REGISTER.md'), 'utf8'), history: fs.readFileSync(path.join(repo, 'docs', 'project-tasks', 'DECISION_HISTORY.md'), 'utf8')});
+      const {page, ctx} = await open(browser, {snap: fx, gh: {register: fx.register, history: fx.history, issue: ISSUE([['CR-T01', 'PAUSED'], ['CR-T02', 'RESUMED'], ['CR-T03', 'PAUSED'], ['CR-T04', 'PAUSED'], ['CR-T05', 'PAUSED']]), prs: null}});
       const m = await page.evaluate(() => { const m = window.__TCC.model; return {dups: m.dupIds, n: m.tasks.length, bad: m.badRows,
         blocked: ['TASK-010', 'TASK-011', 'TASK-013', 'TASK-014', 'TASK-031'].map(id => window.__TCC.approveBlockers(m.byId[id]).length > 0),
         errors: window.__TCC.conflictList().filter(c => c.sev === 'error').map(c => c.msg)}; });
@@ -400,23 +424,16 @@ async function main() {
       check('11c five tasks behind Issue 7\'s four paused IDs refuse approval', m.blocked.every(Boolean), JSON.stringify(m.blocked));
       check('11d the canonical register raises no conflict error', m.errors.length === 0, m.errors.join('\n'));
       // Approve one gated task with a scope, deny one, pause one; then give the batch to tasks.py.
-      await openTask(page, 'TASK-032'); await (await btn(page, 'approve')).click(); await page.fill('#scopeField', 'Read PR 13 and PR 10 side by side and report; no merge, no close');
-      await openTask(page, 'TASK-004'); await (await btn(page, 'deny')).click(); await page.fill('#reasonField', 'Fixture denial for the handoff test');
-      await openTask(page, 'TASK-003'); await (await btn(page, 'pause')).click(); await page.fill('#reasonField', 'Fixture pause for the handoff test');
+      await openTask(page, fxA); await (await btn(page, 'approve')).click(); await page.fill('#scopeField', 'Read PR 13 and PR 10 side by side and report; no merge, no close');
+      await openTask(page, fxB); await (await btn(page, 'deny')).click(); await page.fill('#reasonField', 'Fixture denial for the handoff test');
+      await openTask(page, fxC); await (await btn(page, 'pause')).click(); await page.fill('#reasonField', 'Fixture pause for the handoff test');
       await page.check('#confirmDecisions'); await page.click('#submitDecisions');
       const text = await page.textContent('#handoffOutput');
       await ctx.close();
-      const repo = path.join(TMP, 'repo');
-      fs.mkdirSync(repo, {recursive: true});
-      // the whole committed tree, so every Home the register points at exists; then the working copies of the two files
-      cp.execSync(`git -C "${ROOT}" archive HEAD | tar -x -C "${repo}"`);
-      for (const f of ['TASK_REGISTER.md', 'DECISION_HISTORY.md']) fs.copyFileSync(path.join(ROOT, 'docs', 'project-tasks', f), path.join(repo, 'docs', 'project-tasks', f));
-      cp.spawnSync('git', ['init', '-q', '-b', 'casaray-v3-design'], {cwd: repo});
-      const tool = path.join(ROOT, '.claude', 'skills', 'owner-decisions', 'scripts', 'tasks.py');
       const basis = /--basis "([^"]+)"/.exec(text)[1];
       const batch = text.split('BATCH JSON\n')[1];
       const r = cp.spawnSync('python3', [tool, '--root', repo, '--today', REAL_TODAY, 'decide', '--batch', '-', '--by', 'owner', '--via', 'chat', '--basis', basis], {input: batch, encoding: 'utf8'});
-      check('11e tasks.py accepts the handoff batch as printed', r.status === 0 && /TASK-032 APPROVED/.test(r.stdout) && /TASK-004 DENIED/.test(r.stdout) && /TASK-003 PAUSED/.test(r.stdout), r.stdout + r.stderr);
+      check('11e tasks.py accepts the handoff batch as printed', r.status === 0 && new RegExp(`${fxA} APPROVED`).test(r.stdout) && new RegExp(`${fxB} DENIED`).test(r.stdout) && new RegExp(`${fxC} PAUSED`).test(r.stdout), r.stdout + r.stderr);
       const c = cp.spawnSync('python3', [tool, '--root', repo, '--today', REAL_TODAY, 'check'], {encoding: 'utf8'});
       check('11f and the register it leaves passes tasks.py check', c.status === 0, c.stdout.split('\n').filter(l => /^(ERROR|FAIL)/.test(l)).join('\n') + c.stderr);
       const hist = fs.readFileSync(path.join(repo, 'docs', 'project-tasks', 'DECISION_HISTORY.md'), 'utf8');

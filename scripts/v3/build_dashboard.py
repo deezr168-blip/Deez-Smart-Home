@@ -100,32 +100,51 @@ def load_yaml(path, loader=DupKeyLoader):
         return yaml.load(fh, Loader=loader)
 
 
-def load_export(path):
+def read_rows(path):
+    """The rows of one export-shaped file, as written (entity_id|name|area|availability). No merging."""
     ex = {}
     with open(path, encoding="utf-8") as fh:
-        lines = fh.readlines()
-    for line in lines:
-        parts = line.rstrip("\n").split("|")
-        if len(parts) >= 4 and "." in parts[0]:
-            ex[parts[0]] = {"name": parts[1], "area": parts[2], "availability": parts[3]}
+        for line in fh.readlines():
+            parts = line.rstrip("\n").split("|")
+            if len(parts) >= 4 and "." in parts[0]:
+                ex[parts[0]] = {"name": parts[1], "area": parts[2], "availability": parts[3]}
+    return ex
+
+
+def load_export(path):
+    """The entity authority: the 05/09 export (names, areas) merged with the newest fresh ID list
+    (docs/live/entity_ids_*.txt, what exists on the Green now). An ID only in the fresh list has no
+    name or availability on record ("n/a"); an ID only in the old export is gone from the Green and
+    is marked "absent". The fresh list only ever ADDS knowledge about existence."""
+    ex = read_rows(path)
+    fresh = sorted(Path(path).resolve().parent.glob("entity_ids_*.txt"))
+    if fresh:
+        now = {l.strip() for l in fresh[-1].read_text(encoding="utf-8").splitlines()
+               if l.strip() and not l.startswith("#")}
+        for e in now - set(ex):
+            ex[e] = {"name": e, "area": "", "availability": "n/a"}
+        for e in set(ex) - now:
+            ex[e] = dict(ex[e], availability="absent")
     return ex
 
 
 def load_authority(man):
-    """The entity authority: the 05/09 states export, plus the owner-confirmed
-    supplements the manifest lists (V3-031). A supplement may only ADD an ID:
-    one already in the export is refused, so no export row is ever restated or
-    overridden, and a file that does not say where its IDs and states came from
-    is refused too."""
-    ex = load_export(ROOT / man["entity_authority"])
+    """The entity authority: the 05/09 states export merged with the fresh ID list, plus the
+    owner-confirmed supplements the manifest lists (V3-031). A supplement may only ADD an ID the 05/09
+    export lacks: one already in that export is refused, so no export row is ever restated or
+    overridden, and a file that does not say where its IDs and states came from is refused too. An ID the
+    fresh list also has takes the supplement's name and availability, which are richer than "n/a"."""
+    base = ROOT / man["entity_authority"]
+    ex = load_export(base)
+    raw = read_rows(base)        # the 05/09 export as written: what a supplement may not restate
     for rel in man.get("entity_supplements") or []:
         text = (ROOT / rel).read_text(encoding="utf-8")
         if "# IDs:" not in text or "# States:" not in text:
             raise SystemExit(f"entity_supplements: {rel} does not say where its IDs and states came from")
-        sup = load_export(ROOT / rel)
+        sup = read_rows(ROOT / rel)
         if not sup:
             raise SystemExit(f"entity_supplements: {rel} has no entity rows")
-        dup = sorted(set(sup) & set(ex))
+        dup = sorted(set(sup) & set(raw))
         if dup:
             raise SystemExit(f"entity_supplements: {rel} repeats IDs already in the export: {dup}")
         for e, row in sup.items():

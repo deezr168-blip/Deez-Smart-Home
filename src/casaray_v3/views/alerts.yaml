@@ -35,6 +35,7 @@ sections:
               - {entity: sensor.living_room_ringring_battery, when: "battery<30", key: att.battery_low, name_key: al.ringring}
               - {entity: sensor.tapo_c425_north_wall_battery, when: "battery<30", key: att.battery_low, name_key: room.north_wall}
               - {entity: sensor.aqara_roller_shade_driver_e1_battery, when: "battery<30", key: att.battery_low, name_key: ray.shade}
+              - {entity: sensor.aqara_roller_shade_driver_e1_battery_6, when: "battery<30", key: att.battery_low, name_key: room.parents}
           - label_key: al.information
             checks: &information
               - {entity: binary_sensor.bedroom_parents_room_ac_filter_clean_required, when: ["on"], key: att.filter}

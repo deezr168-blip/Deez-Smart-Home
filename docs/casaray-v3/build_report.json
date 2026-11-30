@@ -431,6 +431,7 @@
         "person.raymond_du",
         "person.vinh_du",
         "sensor.aqara_roller_shade_driver_e1_battery",
+        "sensor.aqara_roller_shade_driver_e1_battery_6",
         "sensor.bedroom_motion_sensor_temperature",
         "sensor.bills_unpaid_count",
         "sensor.casa_monitored_power",
@@ -458,8 +459,16 @@
         "binary_sensor.b_contact_sensor_door",
         "binary_sensor.f_contact_sensor_door",
         "binary_sensor.m_contact_sensor_door",
+        "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
-        "camera.tapo_c420_south_wall_hd_stream_direct"
+        "camera.tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "light.dining",
+        "light.living_room",
+        "person.raymond_du",
+        "sensor.aqara_roller_shade_driver_e1_battery_6",
+        "sensor.tapo_c425_north_wall_battery",
+        "weather.forecast_home"
       ],
       "v2_entities_not_on_native": [
         "binary_sensor.g_printer_p100_cloud_connection",
@@ -552,7 +561,10 @@
       "band_grid": 12,
       "unverified": [],
       "dark_at_export": [
-        "binary_sensor.b_contact_sensor_door"
+        "binary_sensor.b_contact_sensor_door",
+        "light.dining",
+        "light.living_room",
+        "person.raymond_du"
       ],
       "v2_entities_not_on_native": [
         "zone.home"
@@ -626,6 +638,10 @@
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.f_contact_sensor_door",
+        "binary_sensor.living_room_living_room_motion_2",
+        "binary_sensor.living_room_ringring_motion",
+        "binary_sensor.master_bedroom_living_hue_hue_sensor_motion",
+        "light.living_room",
         "light.living_room_hue_ambiance_spot_1",
         "light.living_room_hue_ambiance_spot_2",
         "light.living_room_hue_ambiance_spot_3",
@@ -634,7 +650,17 @@
         "scene.living_room_living_room_energize",
         "scene.living_room_living_room_nightlight",
         "scene.living_room_living_room_read",
-        "scene.living_room_living_room_relax"
+        "scene.living_room_living_room_relax",
+        "sensor.living_room_living_room_illuminance_2",
+        "sensor.living_room_ringring_battery",
+        "sensor.master_bedroom_living_hue_hue_sensor_battery",
+        "sensor.master_bedroom_living_hue_hue_sensor_illuminance",
+        "sensor.master_bedroom_living_hue_hue_sensor_temperature",
+        "switch.genio_power_board_with_usb_livingroom_socket_1",
+        "switch.genio_power_board_with_usb_livingroom_socket_2",
+        "switch.genio_power_board_with_usb_livingroom_socket_3",
+        "switch.genio_power_board_with_usb_livingroom_socket_4",
+        "switch.genio_power_board_with_usb_livingroom_socket_5"
       ],
       "v2_entities_not_on_native": [],
       "migration": []
@@ -711,12 +737,26 @@
       "band_grid": 12,
       "unverified": [],
       "dark_at_export": [
+        "binary_sensor.master_bedroom_bedroom_hue_sensor_motion",
+        "camera.smart_pet_feeder",
+        "light.dining",
+        "light.smart_pet_feeder_indicator_light",
+        "number.smart_pet_feeder_volume",
         "scene.dining_dining_concentrate",
         "scene.dining_dining_energize",
         "scene.dining_dining_midwinter",
         "scene.dining_dining_nightlight",
         "scene.dining_dining_read",
-        "scene.dining_dining_relax"
+        "scene.dining_dining_relax",
+        "select.smart_pet_feeder_motion_detection_sensitivity",
+        "select.smart_pet_feeder_night_vision",
+        "sensor.master_bedroom_bedroom_hue_sensor_battery",
+        "sensor.master_bedroom_bedroom_hue_sensor_illuminance",
+        "sensor.master_bedroom_bedroom_hue_sensor_temperature",
+        "switch.dinning_light_switch_1",
+        "switch.smart_pet_feeder_motion_alarm",
+        "switch.smart_pet_feeder_privacy_mode",
+        "switch.smart_pet_feeder_time_watermark"
       ],
       "v2_entities_not_on_native": [],
       "migration": []
@@ -727,6 +767,7 @@
       "source": "views/parents-room.yaml",
       "v2_equivalent": "parents-room",
       "entities": [
+        "binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6",
         "binary_sensor.bedroom_motion_sensor_connectivity",
         "binary_sensor.bedroom_motion_sensor_main_sensor",
         "binary_sensor.bedroom_motion_sensor_motion",
@@ -737,7 +778,10 @@
         "binary_sensor.m_contact_sensor_door",
         "button.bedroom_parents_room_ac_reset_filter",
         "climate.bedroom_parents_room_ac",
+        "cover.aqara_roller_shade_driver_e1_6",
         "media_player.55_qled_4k_ai_qa55q7faawxxy",
+        "sensor.aqara_roller_shade_driver_e1_battery_6",
+        "sensor.aqara_roller_shade_driver_e1_battery_charge_state_6",
         "sensor.bedroom_motion_sensor_humidity",
         "sensor.bedroom_motion_sensor_temperature",
         "sensor.bedroom_parents_room_ac_filter_last_reset",
@@ -764,8 +808,18 @@
       "band_grid": 12,
       "unverified": [],
       "dark_at_export": [
+        "binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6",
         "binary_sensor.m_contact_sensor_door",
-        "button.bedroom_parents_room_ac_reset_filter"
+        "button.bedroom_parents_room_ac_reset_filter",
+        "cover.aqara_roller_shade_driver_e1_6",
+        "media_player.55_qled_4k_ai_qa55q7faawxxy",
+        "sensor.aqara_roller_shade_driver_e1_battery_6",
+        "sensor.aqara_roller_shade_driver_e1_battery_charge_state_6",
+        "switch.master_bedroom_power_point_socket_1",
+        "switch.master_bedroom_power_point_socket_2",
+        "switch.master_bedroom_power_point_socket_3",
+        "switch.master_bedroom_power_point_socket_4",
+        "switch.master_bedroom_power_point_socket_5"
       ],
       "v2_entities_not_on_native": [],
       "migration": []
@@ -815,6 +869,7 @@
         "scene.bedroom_bedroom_silverstone",
         "select.lph_se_dcd9_light_brightness",
         "select.lph_se_dcd9_light_mode",
+        "switch.bedroomlight_switch_1",
         "switch.lph_se_dcd9_power",
         "switch.lph_se_dcd9_pump_cycling"
       ],
@@ -928,13 +983,17 @@
       "band_grid": 12,
       "unverified": [],
       "dark_at_export": [
+        "light.dining",
         "light.kogan_tv",
+        "light.living_room",
         "light.living_room_hue_ambiance_spot_1",
         "light.living_room_hue_ambiance_spot_2",
         "light.living_room_hue_ambiance_spot_3",
         "light.living_room_hue_ambiance_spot_4",
+        "light.smart_pet_feeder_indicator_light",
         "light.tapo_c420_east_wall_floodlight_timed",
         "light.tapo_c420_south_wall_floodlight_timed",
+        "light.tapo_c425_north_wall_floodlight_timed",
         "scene.bedroom_bedroom_silverstone",
         "scene.bedroom_bedroom_starlight",
         "scene.bedroom_bedroom_suzuka",
@@ -950,7 +1009,9 @@
         "scene.living_room_living_room_midwinter",
         "scene.living_room_living_room_nightlight",
         "scene.living_room_living_room_read",
-        "scene.living_room_living_room_relax"
+        "scene.living_room_living_room_relax",
+        "switch.bedroomlight_switch_1",
+        "switch.dinning_light_switch_1"
       ],
       "v2_entities_not_on_native": [],
       "migration": []
@@ -975,7 +1036,9 @@
       ],
       "band_grid": 12,
       "unverified": [],
-      "dark_at_export": [],
+      "dark_at_export": [
+        "weather.forecast_home"
+      ],
       "v2_entities_not_on_native": [],
       "migration": []
     },
@@ -1015,7 +1078,10 @@
       ],
       "band_grid": 12,
       "unverified": [],
-      "dark_at_export": [],
+      "dark_at_export": [
+        "sensor.electricity_maps_co2_intensity",
+        "sensor.electricity_maps_grid_fossil_fuel_percentage"
+      ],
       "v2_entities_not_on_native": [],
       "migration": []
     },
@@ -1199,7 +1265,8 @@
         "input_text.rego_vehicle",
         "input_text.water_account_number",
         "input_text.water_property",
-        "input_text.water_provider"
+        "input_text.water_provider",
+        "sensor.electricity_billing_cycle"
       ]
     },
     {
@@ -1244,8 +1311,15 @@
         "binary_sensor.b_contact_sensor_door",
         "binary_sensor.f_contact_sensor_door",
         "binary_sensor.m_contact_sensor_door",
+        "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
-        "camera.tapo_c420_south_wall_hd_stream_direct"
+        "camera.tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "siren.tapo_c425_north_wall_siren",
+        "switch.smart_pet_feeder_motion_alarm",
+        "switch.smart_pet_feeder_privacy_mode",
+        "switch.tapo_c425_north_wall_notifications",
+        "switch.tapo_c425_north_wall_privacy"
       ],
       "v2_entities_not_on_native": [],
       "migration": []
@@ -1278,10 +1352,16 @@
       "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
+        "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
         "camera.tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "sensor.living_room_ringring_battery",
+        "sensor.tapo_c425_north_wall_battery",
+        "switch.smart_pet_feeder_privacy_mode",
         "switch.tapo_c420_east_wall_privacy",
-        "switch.tapo_c420_south_wall_privacy"
+        "switch.tapo_c420_south_wall_privacy",
+        "switch.tapo_c425_north_wall_privacy"
       ],
       "v2_entities_not_on_native": [
         "light.tapo_c200_stockroom_floodlight_timed",
@@ -1333,7 +1413,10 @@
         "sensor.tapo_c425_north_wall_battery"
       ],
       "unverified": [],
-      "dark_at_export": []
+      "dark_at_export": [
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "sensor.tapo_c425_north_wall_battery"
+      ]
     },
     {
       "path": "camera-east-wall",
@@ -1386,7 +1469,12 @@
         "switch.smart_pet_feeder_privacy_mode"
       ],
       "unverified": [],
-      "dark_at_export": []
+      "dark_at_export": [
+        "camera.smart_pet_feeder",
+        "light.smart_pet_feeder_indicator_light",
+        "switch.smart_pet_feeder_motion_alarm",
+        "switch.smart_pet_feeder_privacy_mode"
+      ]
     },
     {
       "path": "people",
@@ -1412,7 +1500,17 @@
       ],
       "band_grid": 12,
       "unverified": [],
-      "dark_at_export": [],
+      "dark_at_export": [
+        "person.raymond_du",
+        "sensor.ais_iphone_battery_level",
+        "sensor.ais_iphone_battery_state",
+        "sensor.raymonds_iphone_activity",
+        "sensor.raymonds_iphone_battery_level",
+        "sensor.raymonds_iphone_battery_state",
+        "sensor.raymonds_iphone_distance",
+        "sensor.vine_s_phone_battery_level",
+        "sensor.vine_s_phone_battery_state"
+      ],
       "v2_entities_not_on_native": [],
       "migration": []
     },
@@ -1454,7 +1552,10 @@
       "unverified": [],
       "dark_at_export": [
         "light.kogan_tv",
-        "media_player.pogo"
+        "light.living_room",
+        "media_player.55_qled_4k_ai_qa55q7faawxxy",
+        "media_player.pogo",
+        "remote.55_qled_4k_ai_qa55q7faawxxy"
       ]
     },
     {
@@ -1482,6 +1583,7 @@
         "light.living_room_hue_ambiance_spot_4",
         "media_player.pogo",
         "sensor.aqara_roller_shade_driver_e1_battery",
+        "sensor.aqara_roller_shade_driver_e1_battery_6",
         "sensor.backup_last_successful_automatic_backup",
         "sensor.backup_next_scheduled_automatic_backup",
         "sensor.bedroom_bedlightswitch_battery",
@@ -1508,14 +1610,22 @@
       "band_grid": 12,
       "unverified": [],
       "dark_at_export": [
+        "binary_sensor.matter_zigbee_hub_problem",
         "camera.tapo_c420_east_wall_hd_stream_direct",
         "camera.tapo_c420_south_wall_hd_stream_direct",
+        "light.dining",
         "light.kogan_tv",
+        "light.living_room",
         "light.living_room_hue_ambiance_spot_1",
         "light.living_room_hue_ambiance_spot_2",
         "light.living_room_hue_ambiance_spot_3",
         "light.living_room_hue_ambiance_spot_4",
-        "media_player.pogo"
+        "media_player.pogo",
+        "sensor.aqara_roller_shade_driver_e1_battery_6",
+        "sensor.living_room_ringring_battery",
+        "sensor.master_bedroom_bedroom_hue_sensor_battery",
+        "sensor.master_bedroom_living_hue_hue_sensor_battery",
+        "sensor.tapo_c425_north_wall_battery"
       ],
       "v2_entities_not_on_native": [
         "sensor.active_rooms_count",
@@ -1621,14 +1731,23 @@
         "binary_sensor.b_contact_sensor_cloud_connection",
         "binary_sensor.f_contact_sensor_cloud_connection",
         "binary_sensor.m_contact_sensor_cloud_connection",
+        "binary_sensor.matter_zigbee_hub_problem",
         "binary_sensor.network_tp_linkhub_h100_cloud_connection",
+        "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
         "camera.tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "media_player.55_qled_4k_ai_qa55q7faawxxy",
         "media_player.pogo",
+        "sensor.ais_iphone_battery_level",
         "sensor.b_contact_sensor_signal_level",
         "sensor.f_contact_sensor_signal_level",
         "sensor.m_contact_sensor_signal_level",
-        "sensor.network_tp_linkhub_h100_signal_level"
+        "sensor.network_tp_linkhub_h100_signal_level",
+        "sensor.raymonds_iphone_battery_level",
+        "sensor.raymonds_iphone_ssid",
+        "sensor.tapo_c425_north_wall_rssi",
+        "sensor.vine_s_phone_battery_level"
       ],
       "v2_entities_not_on_native": [],
       "migration": []
@@ -1649,6 +1768,7 @@
         "binary_sensor.lg_fridge_door",
         "binary_sensor.lph_se_dcd9_pump",
         "sensor.aqara_roller_shade_driver_e1_battery",
+        "sensor.aqara_roller_shade_driver_e1_battery_6",
         "sensor.front_door_battery",
         "sensor.living_room_ringring_battery",
         "sensor.primo_5_0_1_1_ac_power",
@@ -1659,7 +1779,10 @@
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_door",
         "binary_sensor.f_contact_sensor_door",
-        "binary_sensor.lph_se_dcd9_pump"
+        "binary_sensor.lph_se_dcd9_pump",
+        "sensor.aqara_roller_shade_driver_e1_battery_6",
+        "sensor.living_room_ringring_battery",
+        "sensor.tapo_c425_north_wall_battery"
       ],
       "v2_entities_not_on_native": [],
       "migration": []
@@ -1727,8 +1850,16 @@
         "binary_sensor.b_contact_sensor_door",
         "binary_sensor.f_contact_sensor_door",
         "binary_sensor.m_contact_sensor_door",
+        "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
-        "camera.tapo_c420_south_wall_hd_stream_direct"
+        "camera.tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "light.dining",
+        "light.living_room",
+        "person.raymond_du",
+        "sensor.living_room_ringring_battery",
+        "sensor.tapo_c425_north_wall_battery",
+        "weather.forecast_home"
       ]
     },
     {
@@ -1787,13 +1918,17 @@
       ],
       "unverified": [],
       "dark_at_export": [
+        "light.dining",
         "light.kogan_tv",
+        "light.living_room",
         "light.living_room_hue_ambiance_spot_1",
         "light.living_room_hue_ambiance_spot_2",
         "light.living_room_hue_ambiance_spot_3",
         "light.living_room_hue_ambiance_spot_4",
+        "light.smart_pet_feeder_indicator_light",
         "light.tapo_c420_east_wall_floodlight_timed",
         "light.tapo_c420_south_wall_floodlight_timed",
+        "light.tapo_c425_north_wall_floodlight_timed",
         "scene.bedroom_bedroom_silverstone",
         "scene.bedroom_bedroom_starlight",
         "scene.bedroom_bedroom_suzuka",
@@ -1809,7 +1944,9 @@
         "scene.living_room_living_room_midwinter",
         "scene.living_room_living_room_nightlight",
         "scene.living_room_living_room_read",
-        "scene.living_room_living_room_relax"
+        "scene.living_room_living_room_relax",
+        "switch.bedroomlight_switch_1",
+        "switch.dinning_light_switch_1"
       ]
     },
     {
@@ -1832,7 +1969,9 @@
         "weather.forecast_home"
       ],
       "unverified": [],
-      "dark_at_export": []
+      "dark_at_export": [
+        "weather.forecast_home"
+      ]
     },
     {
       "path": "v2-cameras",
@@ -1864,10 +2003,17 @@
       ],
       "unverified": [],
       "dark_at_export": [
+        "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
         "camera.tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "light.tapo_c425_north_wall_floodlight_timed",
+        "sensor.living_room_ringring_battery",
+        "sensor.tapo_c425_north_wall_battery",
+        "switch.smart_pet_feeder_privacy_mode",
         "switch.tapo_c420_east_wall_privacy",
-        "switch.tapo_c420_south_wall_privacy"
+        "switch.tapo_c420_south_wall_privacy",
+        "switch.tapo_c425_north_wall_privacy"
       ]
     },
     {
@@ -1905,7 +2051,10 @@
         "sensor.r_energy_monitor_p110m_today_s_consumption"
       ],
       "unverified": [],
-      "dark_at_export": []
+      "dark_at_export": [
+        "sensor.electricity_maps_co2_intensity",
+        "sensor.electricity_maps_grid_fossil_fuel_percentage"
+      ]
     },
     {
       "path": "v2-security",
@@ -1949,8 +2098,15 @@
         "binary_sensor.b_contact_sensor_door",
         "binary_sensor.f_contact_sensor_door",
         "binary_sensor.m_contact_sensor_door",
+        "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
-        "camera.tapo_c420_south_wall_hd_stream_direct"
+        "camera.tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "siren.tapo_c425_north_wall_siren",
+        "switch.smart_pet_feeder_motion_alarm",
+        "switch.smart_pet_feeder_privacy_mode",
+        "switch.tapo_c425_north_wall_notifications",
+        "switch.tapo_c425_north_wall_privacy"
       ]
     },
     {
@@ -2022,14 +2178,23 @@
         "binary_sensor.b_contact_sensor_cloud_connection",
         "binary_sensor.f_contact_sensor_cloud_connection",
         "binary_sensor.m_contact_sensor_cloud_connection",
+        "binary_sensor.matter_zigbee_hub_problem",
         "binary_sensor.network_tp_linkhub_h100_cloud_connection",
+        "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
         "camera.tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c425_north_wall_hd_stream_direct",
+        "media_player.55_qled_4k_ai_qa55q7faawxxy",
         "media_player.pogo",
+        "sensor.ais_iphone_battery_level",
         "sensor.b_contact_sensor_signal_level",
         "sensor.f_contact_sensor_signal_level",
         "sensor.m_contact_sensor_signal_level",
-        "sensor.network_tp_linkhub_h100_signal_level"
+        "sensor.network_tp_linkhub_h100_signal_level",
+        "sensor.raymonds_iphone_battery_level",
+        "sensor.raymonds_iphone_ssid",
+        "sensor.tapo_c425_north_wall_rssi",
+        "sensor.vine_s_phone_battery_level"
       ]
     },
     {
@@ -2077,6 +2242,7 @@
         "scene.bedroom_bedroom_silverstone",
         "select.lph_se_dcd9_light_brightness",
         "select.lph_se_dcd9_light_mode",
+        "switch.bedroomlight_switch_1",
         "switch.lph_se_dcd9_power",
         "switch.lph_se_dcd9_pump_cycling"
       ]
@@ -2131,7 +2297,9 @@
       ],
       "unverified": [],
       "dark_at_export": [
-        "binary_sensor.b_contact_sensor_door"
+        "binary_sensor.b_contact_sensor_door",
+        "light.dining",
+        "light.living_room"
       ]
     },
     {
@@ -2191,6 +2359,10 @@
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.f_contact_sensor_door",
+        "binary_sensor.living_room_living_room_motion_2",
+        "binary_sensor.living_room_ringring_motion",
+        "binary_sensor.master_bedroom_living_hue_hue_sensor_motion",
+        "light.living_room",
         "light.living_room_hue_ambiance_spot_1",
         "light.living_room_hue_ambiance_spot_2",
         "light.living_room_hue_ambiance_spot_3",
@@ -2199,7 +2371,17 @@
         "scene.living_room_living_room_energize",
         "scene.living_room_living_room_nightlight",
         "scene.living_room_living_room_read",
-        "scene.living_room_living_room_relax"
+        "scene.living_room_living_room_relax",
+        "sensor.living_room_living_room_illuminance_2",
+        "sensor.living_room_ringring_battery",
+        "sensor.master_bedroom_living_hue_hue_sensor_battery",
+        "sensor.master_bedroom_living_hue_hue_sensor_illuminance",
+        "sensor.master_bedroom_living_hue_hue_sensor_temperature",
+        "switch.genio_power_board_with_usb_livingroom_socket_1",
+        "switch.genio_power_board_with_usb_livingroom_socket_2",
+        "switch.genio_power_board_with_usb_livingroom_socket_3",
+        "switch.genio_power_board_with_usb_livingroom_socket_4",
+        "switch.genio_power_board_with_usb_livingroom_socket_5"
       ]
     },
     {
@@ -2272,12 +2454,26 @@
       ],
       "unverified": [],
       "dark_at_export": [
+        "binary_sensor.master_bedroom_bedroom_hue_sensor_motion",
+        "camera.smart_pet_feeder",
+        "light.dining",
+        "light.smart_pet_feeder_indicator_light",
+        "number.smart_pet_feeder_volume",
         "scene.dining_dining_concentrate",
         "scene.dining_dining_energize",
         "scene.dining_dining_midwinter",
         "scene.dining_dining_nightlight",
         "scene.dining_dining_read",
-        "scene.dining_dining_relax"
+        "scene.dining_dining_relax",
+        "select.smart_pet_feeder_motion_detection_sensitivity",
+        "select.smart_pet_feeder_night_vision",
+        "sensor.master_bedroom_bedroom_hue_sensor_battery",
+        "sensor.master_bedroom_bedroom_hue_sensor_illuminance",
+        "sensor.master_bedroom_bedroom_hue_sensor_temperature",
+        "switch.dinning_light_switch_1",
+        "switch.smart_pet_feeder_motion_alarm",
+        "switch.smart_pet_feeder_privacy_mode",
+        "switch.smart_pet_feeder_time_watermark"
       ]
     },
     {
@@ -2324,7 +2520,13 @@
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.m_contact_sensor_door",
-        "button.bedroom_parents_room_ac_reset_filter"
+        "button.bedroom_parents_room_ac_reset_filter",
+        "media_player.55_qled_4k_ai_qa55q7faawxxy",
+        "switch.master_bedroom_power_point_socket_1",
+        "switch.master_bedroom_power_point_socket_2",
+        "switch.master_bedroom_power_point_socket_3",
+        "switch.master_bedroom_power_point_socket_4",
+        "switch.master_bedroom_power_point_socket_5"
       ]
     },
     {
@@ -2397,6 +2599,7 @@
       ],
       "unverified": [],
       "dark_at_export": [
+        "binary_sensor.matter_zigbee_hub_problem",
         "camera.tapo_c420_east_wall_hd_stream_direct",
         "camera.tapo_c420_south_wall_hd_stream_direct",
         "light.kogan_tv",
@@ -2404,7 +2607,11 @@
         "light.living_room_hue_ambiance_spot_2",
         "light.living_room_hue_ambiance_spot_3",
         "light.living_room_hue_ambiance_spot_4",
-        "media_player.pogo"
+        "media_player.pogo",
+        "sensor.living_room_ringring_battery",
+        "sensor.master_bedroom_bedroom_hue_sensor_battery",
+        "sensor.master_bedroom_living_hue_hue_sensor_battery",
+        "sensor.tapo_c425_north_wall_battery"
       ]
     },
     {
@@ -2433,7 +2640,9 @@
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_door",
         "binary_sensor.f_contact_sensor_door",
-        "binary_sensor.lph_se_dcd9_pump"
+        "binary_sensor.lph_se_dcd9_pump",
+        "sensor.living_room_ringring_battery",
+        "sensor.tapo_c425_north_wall_battery"
       ]
     },
     {
@@ -2460,7 +2669,17 @@
         "zone.home"
       ],
       "unverified": [],
-      "dark_at_export": []
+      "dark_at_export": [
+        "person.raymond_du",
+        "sensor.ais_iphone_battery_level",
+        "sensor.ais_iphone_battery_state",
+        "sensor.raymonds_iphone_activity",
+        "sensor.raymonds_iphone_battery_level",
+        "sensor.raymonds_iphone_battery_state",
+        "sensor.raymonds_iphone_distance",
+        "sensor.vine_s_phone_battery_level",
+        "sensor.vine_s_phone_battery_state"
+      ]
     },
     {
       "path": "weather",
@@ -2471,7 +2690,9 @@
         "weather.forecast_home"
       ],
       "unverified": [],
-      "dark_at_export": []
+      "dark_at_export": [
+        "weather.forecast_home"
+      ]
     },
     {
       "path": "rubbish-collection",
@@ -2506,7 +2727,10 @@
           "weather.forecast_home"
         ],
         "dark_at_export": [
-          "binary_sensor.f_contact_sensor_door"
+          "binary_sensor.f_contact_sensor_door",
+          "light.dining",
+          "light.living_room",
+          "weather.forecast_home"
         ],
         "unverified": []
       },
@@ -2529,7 +2753,10 @@
           "weather.forecast_home"
         ],
         "dark_at_export": [
-          "binary_sensor.f_contact_sensor_door"
+          "binary_sensor.f_contact_sensor_door",
+          "light.dining",
+          "light.living_room",
+          "weather.forecast_home"
         ],
         "unverified": []
       },
@@ -2543,7 +2770,11 @@
           "light.living_room",
           "weather.forecast_home"
         ],
-        "dark_at_export": [],
+        "dark_at_export": [
+          "light.dining",
+          "light.living_room",
+          "weather.forecast_home"
+        ],
         "unverified": []
       },
       {
@@ -2559,7 +2790,9 @@
           "switch.bedroom_parents_room_ac_timer",
           "weather.forecast_home"
         ],
-        "dark_at_export": [],
+        "dark_at_export": [
+          "weather.forecast_home"
+        ],
         "unverified": []
       },
       {
@@ -2575,8 +2808,11 @@
           "weather.forecast_home"
         ],
         "dark_at_export": [
+          "camera.smart_pet_feeder",
           "camera.tapo_c420_east_wall_hd_stream_direct",
-          "camera.tapo_c420_south_wall_hd_stream_direct"
+          "camera.tapo_c420_south_wall_hd_stream_direct",
+          "camera.tapo_c425_north_wall_hd_stream_direct",
+          "weather.forecast_home"
         ],
         "unverified": []
       },
@@ -2588,7 +2824,9 @@
           "sensor.primo_5_0_1_1_ac_power",
           "weather.forecast_home"
         ],
-        "dark_at_export": [],
+        "dark_at_export": [
+          "weather.forecast_home"
+        ],
         "unverified": []
       },
       {
@@ -2597,7 +2835,9 @@
         "entities": [
           "weather.forecast_home"
         ],
-        "dark_at_export": [],
+        "dark_at_export": [
+          "weather.forecast_home"
+        ],
         "unverified": []
       },
       {
@@ -2606,7 +2846,9 @@
         "entities": [
           "weather.forecast_home"
         ],
-        "dark_at_export": [],
+        "dark_at_export": [
+          "weather.forecast_home"
+        ],
         "unverified": []
       }
     ],

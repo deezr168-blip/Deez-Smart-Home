@@ -7,6 +7,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | Entity | Friendly name (export) | Area (export) | At export | Used on |
 |---|---|---|---|---|
 | `binary_sensor.aqara_roller_shade_driver_e1_configuration_status` | Aqara Roller Shade Driver E1 Configuration status | Ray Bedroom | ok | ray-bedroom |
+| `binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6` | binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6 |  | n/a | parents-room |
 | `binary_sensor.b_contact_sensor_cloud_connection` | B/Contact Sensor Cloud connection | Backyard | unavailable | network |
 | `binary_sensor.b_contact_sensor_door` | B/Contact Sensor Door | Backyard | unavailable | home, rooms, security, alerts |
 | `binary_sensor.bedroom_motion_sensor_connectivity` | Parents Room Motion Sensor Connectivity | Parents Room | ok | parents-room |
@@ -18,8 +19,8 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `binary_sensor.eero_wan_status` | eero Gateway WAN status | Network | ok | home, rooms, guest-room, security, house-health, network, alerts |
 | `binary_sensor.emergency_button_dad_cloud_connection` | Emergency Button Dad Cloud connection | Parents Room | ok | parents-room, network, alerts |
 | `binary_sensor.emergency_button_mum_cloud_connection` | Emergency Button Mum Cloud connection | Parents Room | ok | parents-room, network, alerts |
-| `binary_sensor.f_contact_sensor_cloud_connection` | F/Contact Sensor Cloud connection | Living Room | unavailable | network |
-| `binary_sensor.f_contact_sensor_door` | F/Contact Sensor Door | Living Room | unavailable | home, living-room, security, alerts |
+| `binary_sensor.f_contact_sensor_cloud_connection` | F/Contact Sensor Cloud connection | Living Room | absent | network |
+| `binary_sensor.f_contact_sensor_door` | F/Contact Sensor Door | Living Room | absent | home, living-room, security, alerts |
 | `binary_sensor.g_monitor_freezer_p110m_cloud_connection` | G/Monitor Freezer P110M Cloud connection | Garage | ok | garage, network |
 | `binary_sensor.g_monitor_freezer_p110m_overloaded` | G/Monitor Freezer P110M Overloaded | Garage | ok | home, garage, alerts |
 | `binary_sensor.g_printer_p100_cloud_connection` | G/Printer P100 Cloud connection | Guest Room | ok | network |
@@ -33,28 +34,29 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `binary_sensor.lg_fridge_door` | LG-Fridge Door | Kitchen | ok | home, kitchen, alerts |
 | `binary_sensor.living_room_living_hue_hue_sensor_motion` | Living Room Motion Sensor Motion | Living Room | ok | home, rooms, living-room, security, house-health |
 | `binary_sensor.living_room_living_room_motion` | Dining Room Motion Sensor Motion | Dining | ok | dining |
-| `binary_sensor.living_room_living_room_motion_2` | Living room Motion | Living Room | ok | living-room |
-| `binary_sensor.living_room_ringring_motion` | RingRing Motion | Living Room | ok | living-room |
+| `binary_sensor.living_room_living_room_motion_2` | Living room Motion | Living Room | absent | living-room |
+| `binary_sensor.living_room_ringring_motion` | RingRing Motion | Living Room | absent | living-room |
 | `binary_sensor.lph_se_dcd9_pump` | LPH-SE DCD9 Pump | Ray Bedroom | unavailable | ray-bedroom, alerts |
-| `binary_sensor.m_contact_sensor_cloud_connection` | M/Contact Sensor Cloud connection | Parents Room | unavailable | network |
-| `binary_sensor.m_contact_sensor_door` | M/Contact Sensor Door | Parents Room | unavailable | home, parents-room, security |
-| `binary_sensor.master_bedroom_bedroom_hue_sensor_motion` | Bedroom Hue Sensor Motion | Dining | ok | dining |
-| `binary_sensor.master_bedroom_living_hue_hue_sensor_motion` | Living Hue Hue Sensor Motion | Living Room | ok | living-room |
-| `binary_sensor.matter_zigbee_hub_problem` | Matter ZigBee Hub Problem | - | ok | house-health, network |
-| `binary_sensor.network_tp_linkhub_h100_cloud_connection` | TP-LinkHub H100 Cloud connection | Network | unavailable | network |
+| `binary_sensor.m_contact_sensor_cloud_connection` | M/Contact Sensor Cloud connection | Parents Room | absent | network |
+| `binary_sensor.m_contact_sensor_door` | M/Contact Sensor Door | Parents Room | absent | home, parents-room, security |
+| `binary_sensor.master_bedroom_bedroom_hue_sensor_motion` | Bedroom Hue Sensor Motion | Dining | absent | dining |
+| `binary_sensor.master_bedroom_living_hue_hue_sensor_motion` | Living Hue Hue Sensor Motion | Living Room | absent | living-room |
+| `binary_sensor.matter_zigbee_hub_problem` | Matter ZigBee Hub Problem | - | absent | house-health, network |
+| `binary_sensor.network_tp_linkhub_h100_cloud_connection` | TP-LinkHub H100 Cloud connection | Network | absent | network |
 | `binary_sensor.r_energy_monitor_p110m_cloud_connection` | R/Energy Monitor P110M Cloud connection | Ray Bedroom | ok | network |
 | `binary_sensor.r_energy_monitor_p110m_overloaded` | R/Energy Monitor P110M Overloaded | Ray Bedroom | ok | ray-bedroom |
 | `binary_sensor.remote_ui` | Remote UI | - | ok | house-health, network |
 | `binary_sensor.sensor_group_motion` | Sensor group Motion | Dining | ok | home, rooms, dining, security, house-health |
 | `button.bedroom_parents_room_ac_reset_filter` | Parents Room AC Reset filter | Parents Room | unknown | parents-room |
 | `camera.front_door_live_view` | Front Door Live view | Living Room | ok | home, living-room, security, cameras, network |
-| `camera.smart_pet_feeder` | Smart Pet Feeder | Dining | ok | home, dining, security, cameras, network |
+| `camera.smart_pet_feeder` | Smart Pet Feeder | Dining | absent | home, dining, security, cameras, network |
 | `camera.tapo_c200_stockroom_hd_stream_direct` | Tapo C200 - Stockroom HD Stream (Direct) | Network | ok | home, security, cameras, network |
-| `camera.tapo_c420_east_wall_hd_stream_direct` | Tapo C420 East Wall HD Stream (Direct) | Network | unavailable | home, security, cameras, house-health, network |
-| `camera.tapo_c420_south_wall_hd_stream_direct` | Tapo C420 - South Wall HD Stream (Direct) | Network | unavailable | home, security, cameras, house-health, network |
-| `camera.tapo_c425_north_wall_hd_stream_direct` | Tapo C425 - North Wall HD Stream (Direct) | Network | ok | home, security, cameras, network |
+| `camera.tapo_c420_east_wall_hd_stream_direct` | Tapo C420 East Wall HD Stream (Direct) | Network | absent | home, security, cameras, house-health, network |
+| `camera.tapo_c420_south_wall_hd_stream_direct` | Tapo C420 - South Wall HD Stream (Direct) | Network | absent | home, security, cameras, house-health, network |
+| `camera.tapo_c425_north_wall_hd_stream_direct` | Tapo C425 - North Wall HD Stream (Direct) | Network | absent | home, security, cameras, network |
 | `climate.bedroom_parents_room_ac` | Parents Room AC | Parents Room | ok | home, rooms, parents-room, climate |
 | `cover.aqara_roller_shade_driver_e1` | Aqara Roller Shade Driver E1 | Ray Bedroom | ok | home, ray-bedroom |
+| `cover.aqara_roller_shade_driver_e1_6` | cover.aqara_roller_shade_driver_e1_6 |  | n/a | parents-room |
 | `fan.living_room_air_purifier` | Air purifier | Living Room | ok | living-room |
 | `input_boolean.car_insurance_paid` |     car_insurance_paid | - | ok | home |
 | `input_boolean.council_rate_paid` |     council_rate_paid | - | ok | home |
@@ -65,19 +67,19 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `input_boolean.water_bill_paid` |     water_bill_paid | - | ok | home |
 | `light.bedroom_bedroom` | Bedroom | Ray Bedroom | ok | home, rooms, ray-bedroom, lighting, house-health |
 | `light.bedroom_nightlight` | NightLight | Ray Bedroom | ok | ray-bedroom, lighting |
-| `light.dining` | Dining | Dining | ok | home, rooms, dining, lighting, house-health |
-| `light.kogan_tv` | Kogan Tv | Guest Room | unavailable | guest-room, lighting, house-health |
-| `light.living_room` | Living room | Living Room | ok | home, rooms, living-room, lighting, house-health |
+| `light.dining` | Dining | Dining | absent | home, rooms, dining, lighting, house-health |
+| `light.kogan_tv` | Kogan Tv | Guest Room | absent | guest-room, lighting, house-health |
+| `light.living_room` | Living room | Living Room | absent | home, rooms, living-room, lighting, house-health |
 | `light.living_room_hue_ambiance_spot_1` | Living Room Inner Left | Living Room | unavailable | living-room, lighting, house-health |
 | `light.living_room_hue_ambiance_spot_2` | Living Room Inner Right | Living Room | unavailable | living-room, lighting, house-health |
 | `light.living_room_hue_ambiance_spot_3` | Living Room Outter Left | Living Room | unavailable | living-room, lighting, house-health |
 | `light.living_room_hue_ambiance_spot_4` | Living Room Outter Right | Living Room | unavailable | living-room, lighting, house-health |
-| `light.smart_pet_feeder_indicator_light` | Smart Pet Feeder Indicator light | Dining | ok | dining, lighting |
+| `light.smart_pet_feeder_indicator_light` | Smart Pet Feeder Indicator light | Dining | absent | dining, lighting |
 | `light.tapo_c200_stockroom_floodlight_timed` | Tapo C200 - Stockroom Floodlight (Timed) | Network | ok | lighting |
-| `light.tapo_c420_east_wall_floodlight_timed` | Tapo C420 East Wall Floodlight (Timed) | Network | unavailable | lighting |
-| `light.tapo_c420_south_wall_floodlight_timed` | Tapo C420 - South Wall Floodlight (Timed) | Network | unavailable | lighting |
-| `light.tapo_c425_north_wall_floodlight_timed` | Tapo C425 - North Wall Floodlight (Timed) | Network | ok | lighting |
-| `media_player.55_qled_4k_ai_qa55q7faawxxy` | 55&quot; QLED 4k AI (QA55Q7FAAWXXY) | Parents Room | ok | parents-room, network |
+| `light.tapo_c420_east_wall_floodlight_timed` | Tapo C420 East Wall Floodlight (Timed) | Network | absent | lighting |
+| `light.tapo_c420_south_wall_floodlight_timed` | Tapo C420 - South Wall Floodlight (Timed) | Network | absent | lighting |
+| `light.tapo_c425_north_wall_floodlight_timed` | Tapo C425 - North Wall Floodlight (Timed) | Network | absent | lighting |
+| `media_player.55_qled_4k_ai_qa55q7faawxxy` | 55&quot; QLED 4k AI (QA55Q7FAAWXXY) | Parents Room | absent | parents-room, network |
 | `media_player.living_room_tv_samsung_q9_series_65` | [TV] Samsung Q9 Series (65) | Living Room | ok | living-room, network |
 | `media_player.pogo` | Pogo | Guest Room | unavailable | guest-room, house-health, network |
 | `media_player.q70f8036` | 55" QLED 4k AI | Ray Bedroom | ok | network |
@@ -93,9 +95,9 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `number.lph_se_dcd9_plants_age` | LPH-SE DCD9 Plants age | Ray Bedroom | unavailable | ray-bedroom |
 | `number.r_energy_monitor_p110m_power_protection` | R/Energy Monitor P110M Power protection | Ray Bedroom | ok | ray-bedroom |
 | `number.r_energy_monitor_p110m_turn_off_in` | R/Energy Monitor P110M Turn off in | Ray Bedroom | ok | ray-bedroom |
-| `number.smart_pet_feeder_volume` | Smart Pet Feeder Volume | Dining | ok | dining |
+| `number.smart_pet_feeder_volume` | Smart Pet Feeder Volume | Dining | absent | dining |
 | `person.ai_q_huang` | Ai Q Huang | - | ok | home, rooms, people |
-| `person.raymond_du` | Raymond Du. | - | ok | home, rooms, people |
+| `person.raymond_du` | Raymond Du. | - | absent | home, rooms, people |
 | `person.vinh_du` | Vinh Du | - | ok | home, rooms, people |
 | `scene.bedroom_bedroom_amber_bloom` | Bedroom Amber bloom | Ray Bedroom | ok | lighting |
 | `scene.bedroom_bedroom_baby_s_breath` | Bedroom Baby's breath | Ray Bedroom | ok | lighting |
@@ -130,12 +132,14 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `select.living_room_air_purifier_lamp` | Air purifier Lamp | Living Room | ok | living-room |
 | `select.lph_se_dcd9_light_brightness` | LPH-SE DCD9 Light brightness | Ray Bedroom | unavailable | ray-bedroom |
 | `select.lph_se_dcd9_light_mode` | LPH-SE DCD9 Light mode | Ray Bedroom | unavailable | ray-bedroom |
-| `select.smart_pet_feeder_motion_detection_sensitivity` | Smart Pet Feeder Motion detection sensitivity | Dining | ok | dining |
-| `select.smart_pet_feeder_night_vision` | Smart Pet Feeder Night vision | Dining | ok | dining |
-| `sensor.ais_iphone_battery_level` | Ai’s iPhone Battery Level | - | ok | people, network |
-| `sensor.ais_iphone_battery_state` | Ai’s iPhone Battery State | - | ok | people |
+| `select.smart_pet_feeder_motion_detection_sensitivity` | Smart Pet Feeder Motion detection sensitivity | Dining | absent | dining |
+| `select.smart_pet_feeder_night_vision` | Smart Pet Feeder Night vision | Dining | absent | dining |
+| `sensor.ais_iphone_battery_level` | Ai’s iPhone Battery Level | - | absent | people, network |
+| `sensor.ais_iphone_battery_state` | Ai’s iPhone Battery State | - | absent | people |
 | `sensor.aqara_roller_shade_driver_e1_battery` | Aqara Roller Shade Driver E1 Battery | Ray Bedroom | ok | home, ray-bedroom, house-health, alerts |
+| `sensor.aqara_roller_shade_driver_e1_battery_6` | sensor.aqara_roller_shade_driver_e1_battery_6 |  | n/a | home, parents-room, house-health, alerts |
 | `sensor.aqara_roller_shade_driver_e1_battery_charge_state` | Aqara Roller Shade Driver E1 Battery charge state | Ray Bedroom | ok | ray-bedroom |
+| `sensor.aqara_roller_shade_driver_e1_battery_charge_state_6` | sensor.aqara_roller_shade_driver_e1_battery_charge_state_6 |  | n/a | parents-room |
 | `sensor.b_contact_sensor_signal_level` | B/Contact Sensor Signal level | Backyard | unavailable | network |
 | `sensor.backup_last_successful_automatic_backup` | Backup Last successful automatic backup | - | ok | house-health |
 | `sensor.backup_next_scheduled_automatic_backup` | Backup Next scheduled automatic backup | - | ok | house-health |
@@ -150,8 +154,8 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.casa_solar_expected_today` | Casa Solar Expected Today | - | ok | home, energy |
 | `sensor.deez_ssid` | Deez SSID | - | ok | network |
 | `sensor.eero_external_ip` | eero Gateway External IP | Network | ok | network |
-| `sensor.electricity_maps_co2_intensity` | Electricity Maps CO2 intensity | Energy | ok | energy |
-| `sensor.electricity_maps_grid_fossil_fuel_percentage` | Electricity Maps Grid fossil fuel percentage | Energy | ok | energy |
+| `sensor.electricity_maps_co2_intensity` | Electricity Maps CO2 intensity | Energy | absent | energy |
+| `sensor.electricity_maps_grid_fossil_fuel_percentage` | Electricity Maps Grid fossil fuel percentage | Energy | absent | energy |
 | `sensor.emergency_button_dad_signal_level` | Emergency Button Dad Signal level | Parents Room | ok | parents-room, network |
 | `sensor.emergency_button_mum_signal_level` | Emergency Button Mum Signal level | Parents Room | ok | parents-room, network |
 | `sensor.energy_current_hour` | Solar production forecast Estimated energy production - this hour | Energy | ok | energy |
@@ -159,7 +163,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.energy_production_today` | Solar production forecast Estimated energy production - today | Energy | ok | energy |
 | `sensor.energy_production_today_remaining` | Solar production forecast Estimated energy production - remaining today | Energy | ok | energy |
 | `sensor.energy_production_tomorrow` | Solar production forecast Estimated energy production - tomorrow | Energy | ok | energy |
-| `sensor.f_contact_sensor_signal_level` | F/Contact Sensor Signal level | Living Room | unavailable | network |
+| `sensor.f_contact_sensor_signal_level` | F/Contact Sensor Signal level | Living Room | absent | network |
 | `sensor.front_door_battery` | Front Door Battery | Living Room | ok | home, living-room, cameras, house-health, alerts |
 | `sensor.front_door_last_activity` | Front Door Last activity | Living Room | ok | cameras |
 | `sensor.g_monitor_freezer_p110m_current` | G/Monitor Freezer P110M Current | Garage | ok | garage |
@@ -192,24 +196,24 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.living_room_living_hue_hue_sensor_temperature` | Living Room Motion Sensor Temperature | Living Room | ok | home, rooms, living-room, climate |
 | `sensor.living_room_living_room_battery` | Dining Room Motion Sensor Battery | Dining | ok | house-health |
 | `sensor.living_room_living_room_illuminance` | Dining Room Motion Sensor Illuminance | Dining | ok | dining |
-| `sensor.living_room_living_room_illuminance_2` | Living room Illuminance | Living Room | ok | living-room |
+| `sensor.living_room_living_room_illuminance_2` | Living room Illuminance | Living Room | absent | living-room |
 | `sensor.living_room_living_room_temperature` | Dining Room Motion Sensor Temperature | Dining | ok | home, rooms, dining, climate |
 | `sensor.living_room_livingroomswitch_battery` | Living Room Switch Battery | Living Room | ok | house-health |
-| `sensor.living_room_ringring_battery` | RingRing Battery | Living Room | ok | living-room, cameras, house-health, alerts |
-| `sensor.m_contact_sensor_signal_level` | M/Contact Sensor Signal level | Parents Room | unavailable | network |
+| `sensor.living_room_ringring_battery` | RingRing Battery | Living Room | absent | living-room, cameras, house-health, alerts |
+| `sensor.m_contact_sensor_signal_level` | M/Contact Sensor Signal level | Parents Room | absent | network |
 | `sensor.master_bedroom_55_qled_4k_ai_energy` | 55" QLED 4k AI Energy | Parents Room | ok | parents-room |
 | `sensor.master_bedroom_55_qled_4k_ai_energy_saved` | 55" QLED 4k AI Energy saved | Parents Room | ok | parents-room |
 | `sensor.master_bedroom_55_qled_4k_ai_power` | 55" QLED 4k AI Power | Parents Room | ok | parents-room |
 | `sensor.master_bedroom_55_qled_4k_ai_tv_channel_name` | 55" QLED 4k AI TV channel name | Parents Room | ok | parents-room |
-| `sensor.master_bedroom_bedroom_hue_sensor_battery` | Bedroom Hue Sensor Battery | Dining | ok | dining, house-health |
-| `sensor.master_bedroom_bedroom_hue_sensor_illuminance` | Bedroom Hue Sensor Illuminance | Dining | ok | dining |
-| `sensor.master_bedroom_bedroom_hue_sensor_temperature` | Bedroom Hue Sensor Temperature | Dining | ok | dining |
+| `sensor.master_bedroom_bedroom_hue_sensor_battery` | Bedroom Hue Sensor Battery | Dining | absent | dining, house-health |
+| `sensor.master_bedroom_bedroom_hue_sensor_illuminance` | Bedroom Hue Sensor Illuminance | Dining | absent | dining |
+| `sensor.master_bedroom_bedroom_hue_sensor_temperature` | Bedroom Hue Sensor Temperature | Dining | absent | dining |
 | `sensor.master_bedroom_light_sensor_55_qled_4k_ai_brightness_intensity` | Light Sensor - 55" QLED 4k AI Brightness intensity | Parents Room | ok | parents-room |
 | `sensor.master_bedroom_light_sensor_55_qled_4k_ai_illuminance` | Light Sensor - 55" QLED 4k AI Illuminance | Parents Room | ok | parents-room |
-| `sensor.master_bedroom_living_hue_hue_sensor_battery` | Living Hue Hue Sensor Battery | Living Room | ok | living-room, house-health |
-| `sensor.master_bedroom_living_hue_hue_sensor_illuminance` | Living Hue Hue Sensor Illuminance | Living Room | ok | living-room |
-| `sensor.master_bedroom_living_hue_hue_sensor_temperature` | Living Hue Hue Sensor Temperature | Living Room | ok | living-room |
-| `sensor.network_tp_linkhub_h100_signal_level` | TP-LinkHub H100 Signal level | Network | unavailable | network |
+| `sensor.master_bedroom_living_hue_hue_sensor_battery` | Living Hue Hue Sensor Battery | Living Room | absent | living-room, house-health |
+| `sensor.master_bedroom_living_hue_hue_sensor_illuminance` | Living Hue Hue Sensor Illuminance | Living Room | absent | living-room |
+| `sensor.master_bedroom_living_hue_hue_sensor_temperature` | Living Hue Hue Sensor Temperature | Living Room | absent | living-room |
+| `sensor.network_tp_linkhub_h100_signal_level` | TP-LinkHub H100 Signal level | Network | absent | network |
 | `sensor.power_highest_peak_time_today` | Solar production forecast Highest power peak time - today | Energy | ok | energy |
 | `sensor.power_highest_peak_time_tomorrow` | Solar production forecast Highest power peak time - tomorrow | Energy | ok | energy |
 | `sensor.power_production_now` | Solar production forecast Estimated power production - now | Energy | ok | energy |
@@ -231,28 +235,28 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.r_energy_monitor_p110m_voltage` | R/Energy Monitor P110M Voltage | Ray Bedroom | ok | ray-bedroom |
 | `sensor.raymonds_ipad_battery_level` | Raymond’s iPad Battery Level | - | ok | people, network |
 | `sensor.raymonds_ipad_battery_state` | Raymond’s iPad Battery State | - | ok | people |
-| `sensor.raymonds_iphone_activity` | Deez Raymond’s iPhone Activity | - | ok | people |
-| `sensor.raymonds_iphone_battery_level` | Deez Raymond’s iPhone Battery Level | - | ok | people, network |
-| `sensor.raymonds_iphone_battery_state` | Deez Raymond’s iPhone Battery State | - | ok | people |
-| `sensor.raymonds_iphone_distance` | Deez Raymond’s iPhone Distance | - | ok | people |
-| `sensor.raymonds_iphone_ssid` | Deez Raymond’s iPhone SSID | - | ok | network |
+| `sensor.raymonds_iphone_activity` | Deez Raymond’s iPhone Activity | - | absent | people |
+| `sensor.raymonds_iphone_battery_level` | Deez Raymond’s iPhone Battery Level | - | absent | people, network |
+| `sensor.raymonds_iphone_battery_state` | Deez Raymond’s iPhone Battery State | - | absent | people |
+| `sensor.raymonds_iphone_distance` | Deez Raymond’s iPhone Distance | - | absent | people |
+| `sensor.raymonds_iphone_ssid` | Deez Raymond’s iPhone SSID | - | absent | network |
 | `sensor.sensor_group_illuminance` | Sensor group Illuminance | Dining | ok | dining |
 | `sensor.sun_next_rising` | Sun Next rising | - | ok | home |
 | `sensor.sun_next_setting` | Sun Next setting | - | ok | home |
 | `sensor.tapo_c200_stockroom_rssi` | Tapo C200 - Stockroom RSSI | Network | ok | network |
 | `sensor.tapo_c420_south_wall_battery` | Tapo C420 - South Wall Battery | Network | ok | home, cameras, house-health |
-| `sensor.tapo_c425_north_wall_battery` | Tapo C425 - North Wall Battery | Network | ok | home, cameras, house-health, alerts |
-| `sensor.tapo_c425_north_wall_rssi` | Tapo C425 - North Wall RSSI | Network | ok | network |
+| `sensor.tapo_c425_north_wall_battery` | Tapo C425 - North Wall Battery | Network | absent | home, cameras, house-health, alerts |
+| `sensor.tapo_c425_north_wall_rssi` | Tapo C425 - North Wall RSSI | Network | absent | network |
 | `sensor.tapo_camera_bcca_battery` | Tapo C420 - East Wall Battery | Network | ok | cameras, house-health |
-| `sensor.vine_s_phone_battery_level` | Vinh’s phone Battery level | - | ok | people, network |
-| `sensor.vine_s_phone_battery_state` | Vinh’s phone Battery state | - | ok | people |
+| `sensor.vine_s_phone_battery_level` | Vinh’s phone Battery level | - | absent | people, network |
+| `sensor.vine_s_phone_battery_state` | Vinh’s phone Battery state | - | absent | people |
 | `siren.tapo_c200_stockroom_siren` | Tapo C200 - Stockroom Siren | Network | ok | security |
-| `siren.tapo_c425_north_wall_siren` | Tapo C425 - North Wall Siren | Network | ok | security |
+| `siren.tapo_c425_north_wall_siren` | Tapo C425 - North Wall Siren | Network | absent | security |
 | `siren.tapo_h200` | Tapo H200 | Network | ok | security |
 | `switch.bedroom_parents_room_ac_climate_react` | Parents Room AC Climate React | Parents Room | ok | parents-room, climate |
 | `switch.bedroom_parents_room_ac_timer` | Parents Room AC Timer | Parents Room | ok | parents-room, climate |
-| `switch.bedroomlight_switch_1` | BedRoomLight Switch 1 | Ray Bedroom | ok | ray-bedroom, lighting |
-| `switch.dinning_light_switch_1` | Dinning light Switch 1 | Dining | ok | dining, lighting |
+| `switch.bedroomlight_switch_1` | BedRoomLight Switch 1 | Ray Bedroom | absent | ray-bedroom, lighting |
+| `switch.dinning_light_switch_1` | Dinning light Switch 1 | Dining | absent | dining, lighting |
 | `switch.front_door_in_home_chime` | Front Door In-home chime | Living Room | ok | security |
 | `switch.front_door_motion_detection` | Front Door Motion detection | Living Room | ok | security, cameras |
 | `switch.g_monitor_freezer_p110m` | G/Monitor Freezer P110M | Garage | ok | rooms, garage, network |
@@ -263,11 +267,11 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `switch.g_printer_p100_auto_update_enabled` | G/Printer P100 Auto-update enabled | Guest Room | ok | guest-room |
 | `switch.g_printer_p100_led` | G/Printer P100 LED | Guest Room | ok | guest-room |
 | `switch.genio_power_board_with_usb_livingroom_child_lock` | Genio Power Board with USB-LivingRoom Child lock | Living Room | ok | living-room |
-| `switch.genio_power_board_with_usb_livingroom_socket_1` | Genio Power Board with USB-LivingRoom Socket 1 | Living Room | ok | living-room |
-| `switch.genio_power_board_with_usb_livingroom_socket_2` | Genio Power Board with USB-LivingRoom Socket 2 | Living Room | ok | living-room |
-| `switch.genio_power_board_with_usb_livingroom_socket_3` | Genio Power Board with USB-LivingRoom Socket 3 | Living Room | ok | living-room |
-| `switch.genio_power_board_with_usb_livingroom_socket_4` | Genio Power Board with USB-LivingRoom Socket 4 | Living Room | ok | living-room |
-| `switch.genio_power_board_with_usb_livingroom_socket_5` | Genio Power Board with USB-LivingRoom Socket 5 | Living Room | ok | living-room |
+| `switch.genio_power_board_with_usb_livingroom_socket_1` | Genio Power Board with USB-LivingRoom Socket 1 | Living Room | absent | living-room |
+| `switch.genio_power_board_with_usb_livingroom_socket_2` | Genio Power Board with USB-LivingRoom Socket 2 | Living Room | absent | living-room |
+| `switch.genio_power_board_with_usb_livingroom_socket_3` | Genio Power Board with USB-LivingRoom Socket 3 | Living Room | absent | living-room |
+| `switch.genio_power_board_with_usb_livingroom_socket_4` | Genio Power Board with USB-LivingRoom Socket 4 | Living Room | absent | living-room |
+| `switch.genio_power_board_with_usb_livingroom_socket_5` | Genio Power Board with USB-LivingRoom Socket 5 | Living Room | absent | living-room |
 | `switch.k_bot_p100` | K/Bot P100 | Kitchen | ok | kitchen, network |
 | `switch.k_bot_p100_auto_off_enabled` | K/Bot P100 Auto-off enabled | Kitchen | ok | kitchen |
 | `switch.k_bot_p100_led` | K/Bot P100 LED | Kitchen | ok | kitchen |
@@ -286,25 +290,25 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `switch.lph_se_dcd9_pump_cycling` | LPH-SE DCD9 Pump cycling | Ray Bedroom | unavailable | ray-bedroom |
 | `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Parents Room | ok | parents-room, lighting |
 | `switch.master_bedroom_light_sensor_55_qled_4k_ai` | Light Sensor - 55" QLED 4k AI | Parents Room | ok | parents-room |
-| `switch.master_bedroom_power_point_socket_1` | Master bedroom power point Socket 1 | Parents Room | ok | parents-room |
-| `switch.master_bedroom_power_point_socket_2` | Master bedroom power point Socket 2 | Parents Room | ok | parents-room |
-| `switch.master_bedroom_power_point_socket_3` | Master bedroom power point Socket 3 | Parents Room | ok | parents-room |
-| `switch.master_bedroom_power_point_socket_4` | Master bedroom power point Socket 4 | Parents Room | ok | parents-room |
-| `switch.master_bedroom_power_point_socket_5` | Master bedroom power point Socket 5 | Parents Room | ok | parents-room |
+| `switch.master_bedroom_power_point_socket_1` | Master bedroom power point Socket 1 | Parents Room | absent | parents-room |
+| `switch.master_bedroom_power_point_socket_2` | Master bedroom power point Socket 2 | Parents Room | absent | parents-room |
+| `switch.master_bedroom_power_point_socket_3` | Master bedroom power point Socket 3 | Parents Room | absent | parents-room |
+| `switch.master_bedroom_power_point_socket_4` | Master bedroom power point Socket 4 | Parents Room | absent | parents-room |
+| `switch.master_bedroom_power_point_socket_5` | Master bedroom power point Socket 5 | Parents Room | absent | parents-room |
 | `switch.r_energy_monitor_p110m` | R/Energy Monitor P110M | Ray Bedroom | ok | ray-bedroom, network |
 | `switch.r_energy_monitor_p110m_auto_off_enabled` | R/Energy Monitor P110M Auto-off enabled | Ray Bedroom | ok | ray-bedroom |
 | `switch.r_energy_monitor_p110m_led` | R/Energy Monitor P110M LED | Ray Bedroom | ok | ray-bedroom |
-| `switch.smart_pet_feeder_motion_alarm` | Smart Pet Feeder Motion alarm | Dining | ok | dining, security |
-| `switch.smart_pet_feeder_privacy_mode` | Smart Pet Feeder Privacy mode | Dining | ok | dining, security, cameras |
-| `switch.smart_pet_feeder_time_watermark` | Smart Pet Feeder Time watermark | Dining | ok | dining |
+| `switch.smart_pet_feeder_motion_alarm` | Smart Pet Feeder Motion alarm | Dining | absent | dining, security |
+| `switch.smart_pet_feeder_privacy_mode` | Smart Pet Feeder Privacy mode | Dining | absent | dining, security, cameras |
+| `switch.smart_pet_feeder_time_watermark` | Smart Pet Feeder Time watermark | Dining | absent | dining |
 | `switch.tapo_c200_stockroom_notifications` | Tapo C200 - Stockroom Notifications | Network | ok | security |
 | `switch.tapo_c200_stockroom_privacy` | Tapo C200 - Stockroom Privacy | Network | ok | security, cameras |
-| `switch.tapo_c420_east_wall_privacy` | Tapo C420 East Wall Privacy | Network | unavailable | cameras |
+| `switch.tapo_c420_east_wall_privacy` | Tapo C420 East Wall Privacy | Network | absent | cameras |
 | `switch.tapo_c420_south_wall_motion_detection` | Tapo C420 - South Wall Motion detection | Network | ok | security |
 | `switch.tapo_c420_south_wall_person_detection` | Tapo C420 - South Wall Person detection | Network | ok | security |
-| `switch.tapo_c420_south_wall_privacy` | Tapo C420 - South Wall Privacy | Network | unavailable | cameras |
-| `switch.tapo_c425_north_wall_notifications` | Tapo C425 - North Wall Notifications | Network | ok | security |
-| `switch.tapo_c425_north_wall_privacy` | Tapo C425 - North Wall Privacy | Network | ok | security, cameras |
+| `switch.tapo_c420_south_wall_privacy` | Tapo C420 - South Wall Privacy | Network | absent | cameras |
+| `switch.tapo_c425_north_wall_notifications` | Tapo C425 - North Wall Notifications | Network | absent | security |
+| `switch.tapo_c425_north_wall_privacy` | Tapo C425 - North Wall Privacy | Network | absent | security, cameras |
 | `switch.tapo_camera_bcca_motion_detection` | Tapo C420 - East Wall Motion detection | Network | ok | security |
 | `switch.tapo_camera_bcca_person_detection` | Tapo C420 - East Wall Person detection | Network | ok | security |
 | `todo.shopping_list` | Shopping List | - | ok | home, kitchen |
@@ -312,5 +316,5 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `update.home_assistant_core_update` | Home Assistant Core Update | - | ok | house-health |
 | `update.home_assistant_operating_system_update` | Home Assistant Operating System Update | - | ok | house-health |
 | `update.home_assistant_supervisor_update` | Home Assistant Supervisor Update | - | ok | house-health |
-| `weather.forecast_home` | Forecast Home | Energy | ok | home, climate |
+| `weather.forecast_home` | Forecast Home | Energy | absent | home, climate |
 | `zone.home` | Home | - | ok | people |

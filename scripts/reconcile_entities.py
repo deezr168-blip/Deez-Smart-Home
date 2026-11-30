@@ -48,8 +48,8 @@ DOMAINS = {
 }
 
 
-def load_export(path):
-    """{entity_id: (name, area, availability)} from the B1 export."""
+def read_rows(path):
+    """{entity_id: (name, area, availability)} from one export-shaped file, as written. No merging."""
     live = {}
     with open(path, encoding="utf-8") as fh:
         for line in fh:
@@ -59,9 +59,31 @@ def load_export(path):
     return live
 
 
-def load_supplements(live):
+def load_export(path):
+    """{entity_id: (name, area, availability)} from the B1 export, plus any ID that only the
+    newest fresh list (docs/live/entity_ids_*.txt, next to the export) has.
+
+    The fresh list only ADDS: an entity created after 05/09 (a second blind driver, say) exists
+    on the instance and must not be reported as invented. It carries no name or availability, so
+    such an ID reads ("", "", "n/a") and counts in none of the ok / unknown / unavailable totals.
+    An ID only in the old export is left exactly as it was."""
+    live = read_rows(path)
+    fresh = sorted(os.path.join(os.path.dirname(path), f)
+                   for f in os.listdir(os.path.dirname(path) or ".")
+                   if re.fullmatch(r"entity_ids_\d{4}-\d{2}-\d{2}\.txt", f))
+    if fresh:
+        with open(fresh[-1], encoding="utf-8") as fh:
+            for line in fh:
+                e = line.strip()
+                if e and not e.startswith("#") and re.fullmatch(r"[a-z_]+\.[a-z0-9_]+", e):
+                    live.setdefault(e, ("", "", "n/a"))
+    return live
+
+
+def load_supplements(raw):
     """{entity_id: (name, area, availability)} from every owner-confirmed
-    supplement, refusing one that restates an export ID or has no source."""
+    supplement, refusing one that restates a row of the 05/09 export (`raw`, as written,
+    not merged with the fresh list) or has no source."""
     import glob
     extra, problems = {}, []
     for path in sorted(glob.glob(SUPPLEMENTS)):
@@ -70,8 +92,8 @@ def load_supplements(live):
         if "# IDs:" not in text or "# States:" not in text:
             problems.append(f"{path}: does not say where its IDs and states came from")
             continue
-        rows = load_export(path)
-        dup = sorted(set(rows) & set(live))
+        rows = read_rows(path)
+        dup = sorted(set(rows) & set(raw))
         if dup:
             problems.append(f"{path}: restates export IDs {dup}")
             continue
@@ -135,7 +157,7 @@ def main():
                  f"there is nothing to reconcile against without it")
     live = load_export(EXPORT)
     print(f"  export: {len(live)} entities  ({EXPORT})")
-    extra, problems = load_supplements(live)
+    extra, problems = load_supplements(read_rows(EXPORT))
     if problems:
         for p in problems:
             print(f"    REFUSED  {p}")

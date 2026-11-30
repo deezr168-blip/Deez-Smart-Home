@@ -34,15 +34,34 @@ BINS = ["sensor.waste_collection_schedule_bin_garbage", "sensor.waste_collection
 
 class Authority(unittest.TestCase):
     def test_the_four_bins_are_owner_confirmed_and_not_in_the_export(self):
-        base = B.load_export(ROOT / MAN["entity_authority"])
+        raw = B.read_rows(ROOT / MAN["entity_authority"])        # the 05/09 export as written
+        base = B.load_export(ROOT / MAN["entity_authority"])     # merged with the fresh list (30/11)
         full = B.load_authority(MAN)
         for e in BINS:
-            self.assertNotIn(e, base, e)
-            self.assertIn(e, full, e)
+            self.assertNotIn(e, raw, e)
             self.assertEqual(full[e]["source"], MAN["entity_supplements"][0])
-        self.assertEqual(set(full) - set(base), set(BINS), "the supplement adds exactly the four bins")
+            # the fresh list only knows the ID exists ("n/a"); the supplement adds its name and state
+            self.assertEqual(full[e]["availability"], "ok", e)
+            if e in base:
+                self.assertEqual(base[e]["availability"], "n/a", e)
+        self.assertTrue(set(BINS) <= set(full))
         for e in base:   # no export row is restated or changed
-            self.assertEqual(full[e], base[e], e)
+            if e not in BINS:
+                self.assertEqual(full[e], base[e], e)
+
+    def test_reading_a_supplement_does_not_pull_in_the_fresh_list(self):
+        """The fresh list sits in the same folder as the supplement. Reading the supplement as an export
+        once merged all of it in, so the supplement looked like it repeated hundreds of IDs."""
+        rows = B.read_rows(ROOT / MAN["entity_supplements"][0])
+        self.assertEqual(sorted(rows), sorted(BINS))
+
+    def test_a_supplement_may_restate_an_id_only_the_fresh_list_has(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        f = Path(d.name) / "sup.txt"
+        f.write_text("# IDs: x\n# States: y\n" + BINS[0] + "|Garbage bin|-|ok\n", encoding="utf-8")
+        full = B.load_authority(dict(MAN, entity_supplements=[str(f)]))
+        self.assertEqual((full[BINS[0]]["name"], full[BINS[0]]["availability"]), ("Garbage bin", "ok"))
 
     def supplement(self, text):
         d = tempfile.TemporaryDirectory()
