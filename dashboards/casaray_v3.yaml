@@ -757,6 +757,50 @@ views:
               columns: 6
               rows: 2
           - type: button
+            name: Lighting
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/lighting
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Weather
+            icon: mdi:weather-partly-cloudy
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/weather
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Rubbish collection
+            icon: mdi:trash-can-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/rubbish-collection
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Rooms
+            icon: mdi:floor-plan
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/rooms
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
             name: Classic V2 view
             icon: mdi:history
             show_name: true
@@ -25928,3 +25972,448 @@ views:
                 ha-card span { font-size: 0.9em; }
     subview: true
     theme: CasaRay
+  - title: Weather
+    path: weather
+    icon: mdi:weather-partly-cloudy
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## Weather
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Home
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Lighting
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Climate
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Cameras
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Energy
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Security
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Right now
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              ## {{ ("Offline" if states('weather.forecast_home_2') == 'unavailable' else ("State unknown" if states('weather.forecast_home_2') in ['unknown','none',''] else ({"clear-night":"Clear","cloudy":"Cloudy","exceptional":"Exceptional conditions","fog":"Foggy","hail":"Hail","lightning":"Lightning","lightning-rainy":"Thunderstorms","partlycloudy":"Partly cloudy","pouring":"Pouring rain","rainy":"Rainy","snowy":"Snowy","snowy-rainy":"Snow and rain","sunny":"Sunny","windy":"Windy","windy-variant":"Windy"}).get(states('weather.forecast_home_2'), states('weather.forecast_home_2')))) }}
+              ### {{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(1)) ~ '°') if (states('weather.forecast_home_2') not in ['unavailable', 'unknown', 'none', '']) and (state_attr('weather.forecast_home_2','temperature') | is_number) else "No data" }}
+              Humidity: {{ ((state_attr('weather.forecast_home_2','humidity') | round(0) | int) ~ '%') if (states('weather.forecast_home_2') not in ['unavailable', 'unknown', 'none', '']) and (state_attr('weather.forecast_home_2','humidity') | is_number) else "No data" }}
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Forecast
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: weather-forecast
+            entity: weather.forecast_home_2
+            show_current: true
+            show_forecast: true
+            grid_options:
+              columns: 12
+              rows: auto
+            forecast_type: daily
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: <small>Weather readings haven't been checked against the live system yet.</small>
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: More boards
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: button
+            name: Home
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/home
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: button
+            name: Energy
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/energy
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: button
+            name: Climate
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/climate
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
+  - title: Rubbish collection
+    path: rubbish-collection
+    icon: mdi:trash-can-outline
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## Rubbish
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Home
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Lighting
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Climate
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Cameras
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Energy
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Security
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Collection schedule
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '<small>Preview: these dates are not yet checked against the council''s Find my Bin Day.</small>'
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_garbage') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **Garbage**<br>{%- if n is none or n < 0 %}No data{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_recycling') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **Recycling**<br>{%- if n is none or n < 0 %}No data{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_garden') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **Garden**<br>{%- if n is none or n < 0 %}No data{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_street_sweep') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **Street sweep**<br>{%- if n is none or n < 0 %}No data{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: <small>Read from the council once a day. Only each bin's next date comes from the council; later dates are calculated, so public-holiday changes don't show.</small>
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: More boards
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: button
+            name: Home
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/home
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: button
+            name: Weather
+            icon: mdi:weather-partly-cloudy
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/weather
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto

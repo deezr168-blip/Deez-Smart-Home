@@ -4,6 +4,7 @@
 # fall back to English and are listed in the build report.
 app.name: CasaRay
 app.dev_banner: 开发版本 — 未部署
+app.preview_banner: "预览版"   # the shared top bar's marker (V3-024, release preview)
 
 nav.home: 首页
 nav.rooms: 房间
@@ -177,8 +178,7 @@ rs.printer_off: "打印机已关"
 rs.freezer: "冰柜 {v}"
 rs.ac: "空调{mode}"
 
-# Cameras and the compact top bar (V3-014) — V2 vocabulary
-app.preview_banner: "预览版"
+# Cameras (V3-014) — V2 vocabulary
 cam.no_stream: "Home Assistant 没有收到视频流"
 cam.battery: "电量 {v}%"
 cam.no_battery: "没有电量读数"

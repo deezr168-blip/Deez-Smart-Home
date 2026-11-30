@@ -276,3 +276,11 @@ sections:
       - [alerts, nav.alerts, mdi:bell-outline]
       - [entertainment, nav.entertainment, mdi:television-classic]
       - [automations, nav.automations, mdi:robot-outline]
+      # CR-V3-20 (PR #21): the two pages with no V2 equivalent, plus Lighting
+      # (no other in-page Home link opens the Lighting board) and Rooms, so the
+      # band stays whole rows: 11 boards + the classic link = 12 cells, three
+      # rows of four on the wall and six of two on a phone.
+      - [lighting, nav.lighting, mdi:lightbulb-group-outline]
+      - [weather, nav.weather, mdi:weather-partly-cloudy]
+      - [rubbish-collection, nav.rubbish, mdi:trash-can-outline]
+      - [rooms, nav.rooms, mdi:floor-plan]

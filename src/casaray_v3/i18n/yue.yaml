@@ -5,6 +5,7 @@
 # Proper nouns and device names stay Latin (CasaRay, Hue, Fronius, eero, Ray).
 app.name: CasaRay
 app.dev_banner: 開發版本 — 未部署
+app.preview_banner: "預覽版"   # the shared top bar's marker (V3-024, release preview)
 
 nav.home: 主頁
 nav.rooms: 房間
@@ -141,6 +142,32 @@ energy.two_circuits: "只計 Powerpal 同 Fronius — 輸出電網同全屋用�
 
 weather.sunrise: 日出
 weather.sunset: 日落
+
+# Weather page (CR-V3-20) — draft translation, pending owner/native-speaker review.
+nav.weather: 天氣
+h.weather_now: 而家
+weather.humidity: 濕度
+weather.cond.clear-night: 天晴
+weather.cond.cloudy: 多雲
+weather.cond.exceptional: 異常天氣
+weather.cond.fog: 有霧
+weather.cond.hail: 落冰粒
+weather.cond.lightning: 打雷
+weather.cond.lightning-rainy: 雷暴
+weather.cond.partlycloudy: 多雲時晴
+weather.cond.pouring: 落大雨
+weather.cond.rainy: 落雨
+weather.cond.snowy: 落雪
+weather.cond.snowy-rainy: 雨夾雪
+weather.cond.sunny: 天晴
+weather.cond.windy: 大風
+weather.cond.windy-variant: 大風
+weather.unverified_note: "天氣資料仲未同實際系統核實過。"
+
+# Rubbish Collection page (CR-V3-20) — draft translation, pending owner/native-speaker review.
+nav.rubbish: 垃圾收集
+nav.rubbish_short: 垃圾收集
+h.rubbish_collection: 收垃圾時間表
 
 lang.label: 語言
 
@@ -494,8 +521,7 @@ rs.printer_off: "打印機閂咗"
 rs.freezer: "冰櫃 {v}"
 rs.ac: "冷氣機：{mode}"
 
-# Cameras and the compact top bar (V3-014)
-app.preview_banner: "預覽版"
+# Cameras (V3-014)
 cam.no_stream: "Home Assistant 收唔到影像"
 cam.battery: "電量 {v}%"
 cam.no_battery: "冇電量讀數"
@@ -525,3 +551,21 @@ h.weather: "天氣"
 
 # Clock Weather Card on Home (V3-029)
 weather.needs: "呢度用 HACS 卡 Clock Weather Card。如果見到「Custom element doesn't exist」，即係仲未安裝；頂部嘅室外讀數照樣用得。"
+
+# Rubbish collection bins (V3-031)
+rubbish.preview: "預覽版：呢啲日期仲未同市議會嘅 Find my Bin Day 核對。"
+rubbish.caveat: "每日向市議會讀取一次。只有每個垃圾桶嘅下一個日期係市議會提供；之後嘅日期係推算出嚟，所以公眾假期嘅改動唔會顯示。"
+rubbish.garbage: "一般垃圾"
+rubbish.recycling: "回收"
+rubbish.garden: "園林垃圾"
+rubbish.street_sweep: "掃街"
+rubbish.today: "今日"
+rubbish.tomorrow: "聽日"
+rubbish.in_days: "{n} 日後"
+day.mon: "星期一"
+day.tue: "星期二"
+day.wed: "星期三"
+day.thu: "星期四"
+day.fri: "星期五"
+day.sat: "星期六"
+day.sun: "星期日"

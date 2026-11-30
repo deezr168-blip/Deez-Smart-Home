@@ -176,7 +176,8 @@ class Gates(unittest.TestCase):
         d = dash("en")
         export = B.load_export(ROOT / MAN["entity_authority"])
         gone = lambda e: export.get(e, {}).get("availability") == "absent"
-        native = [v for v in d["views"] if v["path"] in MAN["native"]]
+        # native views and the pages with no V2 equivalent (`new_views`, PR 21): both are covered by the gate
+        native = [v for v in d["views"] if v["path"] in set(MAN["native"]) | set(MAN.get("new_views") or [])]
         self.assertEqual(sorted({e for v in native for e in V.card_entities(v) if gone(e)}), [])   # the real build is clean
         bad = copy.deepcopy(native[0])
         bad["sections"][-1]["cards"].append({"type": "tile", "entity": "person.raymond_du"})
@@ -186,6 +187,16 @@ class Gates(unittest.TestCase):
             {"condition": "state", "entity": "camera.tapo_c425_north_wall_hd_stream_direct", "state": "idle"}]})
         self.assertEqual(sorted(e for e in V.card_entities(cond) if gone(e)),
                          ["camera.tapo_c425_north_wall_hd_stream_direct"])
+
+    def test_the_weather_page_names_the_renamed_weather_entity(self):
+        """PR 21's Weather page was written against weather.forecast_home, which the Green renamed. The gate
+        only helps if it looks at pages with no V2 equivalent too: this one is in new_views, not native."""
+        self.assertIn("weather", MAN.get("new_views") or [])
+        for code in LOCALES:
+            weather = next(v for v in dash(code)["views"] if v["path"] == "weather")
+            ents = V.card_entities(weather)
+            self.assertIn("weather.forecast_home_2", ents, code)
+            self.assertNotIn("weather.forecast_home", ents, code)
 
     def test_a_template_that_reads_a_dropped_entity_is_not_a_card(self):
         # states() of an entity the Green does not have reads 'unknown', which a template draws honestly

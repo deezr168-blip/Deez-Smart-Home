@@ -346,9 +346,11 @@ grid-auto-rows:auto;row-gap:8px;column-gap:8px}
 .ha-card{background:var(--v3-card);border:1px solid var(--v3-border);border-radius:18px;box-sizing:border-box;height:100%;overflow:hidden}
 .md{padding:16px;overflow-y:auto;word-wrap:break-word}
 .md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}
+/* ha-markdown at 20260826.7: h2 = --ha-font-size-xl bold, headings line-height initial, the UA's own
+   block margins (only the first and last child are reset) */
 .md p{margin:1em 0}.md h2{font-size:20px;font-weight:700;line-height:normal;margin:.83em 0}
-.md h3{font-size:1.17em;font-weight:700;line-height:normal;margin:1em 0}.md ul{margin:1em 0;padding-left:40px}
-.md small{color:var(--v3-text-2)}.md strong{font-weight:700}
+.md h3{font-size:1.17em;font-weight:700;line-height:normal;margin:1em 0}.md ul{margin:.3em 0;padding-left:1.3em}
+.md small{color:var(--v3-text-2)}.md strong{font-weight:600}
 .md.text-only{background:none;border:none;padding:2px 4px}
 .heading{display:flex;align-items:flex-end;min-height:24px;height:100%;padding:0 4px;font-size:16px}
 .heading.sub{font-size:14px;color:var(--v3-text-2)}

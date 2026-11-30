@@ -46,7 +46,7 @@ class Navbar(unittest.TestCase):
             d = dash(code)
             paths = [v["path"] for v in d["views"]]
             for v in d["views"]:
-                if v["path"] in MAN["native"]:
+                if v["path"] in MAN["native"] or v["path"] in (MAN.get("new_views") or []):   # V3 pages
                     self.assertEqual(V.navbar_problems(v, loc["url_base"], paths), [], (code, v["path"]))
                 else:
                     self.assertEqual(navbars(v), [], (code, v["path"], "carried and classic V2 views stay V2"))

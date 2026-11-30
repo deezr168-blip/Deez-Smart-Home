@@ -100,18 +100,23 @@ def load_yaml(path, loader=DupKeyLoader):
         return yaml.load(fh, Loader=loader)
 
 
+def read_rows(path):
+    """The rows of one export-shaped file, as written (entity_id|name|area|availability). No merging."""
+    ex = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh.readlines():
+            parts = line.rstrip("\n").split("|")
+            if len(parts) >= 4 and "." in parts[0]:
+                ex[parts[0]] = {"name": parts[1], "area": parts[2], "availability": parts[3]}
+    return ex
+
+
 def load_export(path):
     """The entity authority: the 05/09 export (names, areas) merged with the newest fresh ID list
     (docs/live/entity_ids_*.txt, what exists on the Green now). An ID only in the fresh list has no
     name or availability on record ("n/a"); an ID only in the old export is gone from the Green and
     is marked "absent". The fresh list only ever ADDS knowledge about existence."""
-    ex = {}
-    with open(path, encoding="utf-8") as fh:
-        lines = fh.readlines()
-    for line in lines:
-        parts = line.rstrip("\n").split("|")
-        if len(parts) >= 4 and "." in parts[0]:
-            ex[parts[0]] = {"name": parts[1], "area": parts[2], "availability": parts[3]}
+    ex = read_rows(path)
     fresh = sorted(Path(path).resolve().parent.glob("entity_ids_*.txt"))
     if fresh:
         now = {l.strip() for l in fresh[-1].read_text(encoding="utf-8").splitlines()
@@ -120,6 +125,30 @@ def load_export(path):
             ex[e] = {"name": e, "area": "", "availability": "n/a"}
         for e in set(ex) - now:
             ex[e] = dict(ex[e], availability="absent")
+    return ex
+
+
+def load_authority(man):
+    """The entity authority: the 05/09 states export merged with the fresh ID list, plus the
+    owner-confirmed supplements the manifest lists (V3-031). A supplement may only ADD an ID the 05/09
+    export lacks: one already in that export is refused, so no export row is ever restated or
+    overridden, and a file that does not say where its IDs and states came from is refused too. An ID the
+    fresh list also has takes the supplement's name and availability, which are richer than "n/a"."""
+    base = ROOT / man["entity_authority"]
+    ex = load_export(base)
+    raw = read_rows(base)        # the 05/09 export as written: what a supplement may not restate
+    for rel in man.get("entity_supplements") or []:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if "# IDs:" not in text or "# States:" not in text:
+            raise SystemExit(f"entity_supplements: {rel} does not say where its IDs and states came from")
+        sup = read_rows(ROOT / rel)
+        if not sup:
+            raise SystemExit(f"entity_supplements: {rel} has no entity rows")
+        dup = sorted(set(sup) & set(raw))
+        if dup:
+            raise SystemExit(f"entity_supplements: {rel} repeats IDs already in the export: {dup}")
+        for e, row in sup.items():
+            ex[e] = dict(row, source=rel)
     return ex
 
 
@@ -363,7 +392,10 @@ def build_native(spec, ctx):
     sections = []
     for sec in spec["sections"]:
         if sec.get("topbar"):
-            sections.append(C.topbar(ctx, spec["path"], spec["title"]))
+            # `header_title` (optional): a shorter key for the top bar's header
+            # cell, for a title too long for it on a phone (V3-023). Absent,
+            # the view title is used and the output is unchanged.
+            sections.append(C.topbar(ctx, spec["path"], spec.get("header_title", spec["title"])))
             continue
         if "c" in sec:
             sections.append(resolve(sec, ctx))
@@ -435,7 +467,7 @@ def build(write=True):
     if sha != base["sha256"]:
         raise SystemExit(f"BASELINE DRIFT: {base['file']} sha256 {sha} != pinned {base['sha256']}")
     v2 = yaml.safe_load(v2_raw)
-    export = load_export(ROOT / man["entity_authority"])
+    export = load_authority(man)
     cats = {p.stem: load_yaml(p) for p in sorted((SRC / "i18n").glob("*.yaml"))}
     specs = {}
     for p in sorted((SRC / "views").glob("*.yaml")):
@@ -447,6 +479,27 @@ def build(write=True):
 
     v2_views = v2["views"]
     v2_paths = [v["path"] for v in v2_views]
+
+    # Pages with no V2 equivalent (CR-V3-20): the loop below cannot discover
+    # them from v2_views, so they are listed separately and validated up
+    # front, once, rather than per locale.
+    new_paths = man.get("new_views", []) or []
+    if len(new_paths) != len(set(new_paths)):
+        dupes = sorted({p for p in new_paths if new_paths.count(p) > 1})
+        raise SystemExit(f"new_views: duplicate path(s) {dupes}")
+    for p in new_paths:
+        if p not in specs:
+            raise SystemExit(f"new_views: {p!r} has no source in src/casaray_v3/views/")
+        if p in v2_paths:
+            raise SystemExit(f"new_views: {p!r} collides with an existing V2 view path "
+                             "(use `native:` to rebuild an existing V2 view instead)")
+        if p in man["native"]:
+            raise SystemExit(f"new_views: {p!r} is also listed in `native:` — a path is "
+                             "either a V2 rebuild or a new page, never both")
+        if p.startswith("v2-"):
+            raise SystemExit(f"new_views: {p!r} starts with the reserved `v2-` prefix "
+                             "(classic-copy paths use it)")
+
     outputs, report = {}, {"baseline": {"file": base["file"], "sha256": sha, "ref": base["ref"]},
                            "locales": {}, "views": []}
 
@@ -483,6 +536,16 @@ def build(write=True):
             views.append(cv)
             rows.append({"path": f"v2-{p}", "kind": "classic", "source": f"{base['file']}#{p}",
                          "v2_equivalent": p, "entities": sorted(entities_in(cv))})
+        for p in new_paths:  # pages with no V2 equivalent (CR-V3-20), appended last so
+                             # existing output is byte-identical when new_views is empty
+            ctx.used = set()
+            nv = build_native(specs[p], ctx)
+            if man.get("navbar"):   # V3-028's navbar on the new pages too: they are V3 pages
+                nb = man["navbar"]
+                nv["sections"][-1]["cards"].append(C.navbar(ctx, nb["routes"], nb["more"]))
+            views.append(nv)
+            rows.append({"path": p, "kind": "new", "source": f"views/{p}.yaml",
+                         "v2_equivalent": None, "entities": sorted(entities_in(nv))})
         dash = {"title": f"CasaRay V3 ({loc['code']})"}
         # dashboard-level settings of owner-approved custom cards on the working
         # dashboards (V3-027): only WallPanel today. Absent, the output is unchanged.

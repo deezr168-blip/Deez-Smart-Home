@@ -665,7 +665,7 @@ def validate(g: Gate):
     base = man["baseline"]
     sha = hashlib.sha256((ROOT / base["file"]).read_bytes()).hexdigest()
     g.check(sha == base["sha256"], "V2 baseline unchanged (sha256 pinned)", sha)
-    export = B.load_export(ROOT / man["entity_authority"])
+    export = B.load_authority(man)   # the 05/09 export + owner-confirmed supplements (V3-031)
     v2 = yaml.safe_load((ROOT / base["file"]).read_text(encoding="utf-8"))
     v2_paths = [v["path"] for v in v2["views"]]
     v2_by_path = {v["path"]: v for v in v2["views"]}
@@ -740,22 +740,28 @@ def validate(g: Gate):
         unknown = sorted(e for e in ents if e not in export)
         g.check(not unknown, f"{tag} every referenced entity exists in the states export", str(unknown[:10]))
 
+        # CR-V3-20: pages with no V2 equivalent (`new_views`) get every safety,
+        # geometry and honesty check a V2 rebuild gets — a new page is not a
+        # lower-trust path through this gate. The same goes for the stale-ID checks just below.
+        new_view_paths = set(man.get("new_views", []) or [])
+        native_paths = set(man["native"]) | new_view_paths
+
         # Entities the Green has dropped (in the 05/09 export, not in the fresh list: load_export marks them
         # "absent"). A card for one errors or hides, so a native view draws it as No data instead; a renamed one
         # is named by its new ID everywhere, carried V2 views included.
         gone = lambda e: export.get(e, {}).get("availability") == "absent"
-        stale_native = sorted({e for v in views if v["path"] in man["native"] for e in card_entities(v) if gone(e)})
+        stale_native = sorted({e for v in views if v["path"] in native_paths for e in card_entities(v) if gone(e)})
         g.check(not stale_native, f"{tag} no native card or visibility condition names an entity the Green does not "
                 "have (absent_entities.yaml draws it as No data)", str(stale_native[:10]))
         old_ids = set(man.get("entity_renames") or {})
         still = sorted(e for e in B.entities_in(ABSENT_NOTE.sub("", text)) if e in old_ids)
         g.check(not still, f"{tag} no renamed entity is still named by its old ID", str(still[:10]))
-        carried_gone = sorted({e for v in views if v["path"] not in man["native"] for e in card_entities(v) if gone(e)})
+        carried_gone = sorted({e for v in views if v["path"] not in native_paths for e in card_entities(v) if gone(e)})
         if carried_gone:
             g.note(f"{tag} {len(carried_gone)} entities the Green no longer has are still named by carried or classic "
                    "V2 views (carried verbatim: V2 draws them the same way today); the native views draw them as No data")
 
-        native = [v for v in views if v["path"] in man["native"]]
+        native = [v for v in views if v["path"] in native_paths]
         for v in native:
             vt = f"{tag}[{v['path']}]"
             cards = list(walk_cards(v))
@@ -786,8 +792,8 @@ def validate(g: Gate):
             g.check(not tb, f"{vt} shared top bar: time over DD/MM/YY, six named rail buttons (>= 3 units), "
                     "one height, whole rows on wall and phone, current page inert and tinted", str(tb))
             band = next((r.get("band_grid", 12) for r in rep["views"] if r["path"] == v["path"]), 12)
+            spec = B.load_yaml(B.SRC / "views" / f"{v['path']}.yaml")
             if band == 24:
-                spec = B.load_yaml(B.SRC / "views" / f"{v['path']}.yaml")
                 heads, holes, clamps = band_problems(v, spec)
                 g.check(not heads, f"{vt} band_grid 24: every two-column band heading is full width", str(heads))
                 g.check(not holes, f"{vt} band_grid 24: every band packs into whole rows on the wall iPad "
