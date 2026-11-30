@@ -25,7 +25,7 @@ import validate_dashboard as V  # noqa: E402
 
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 LOCS = {l["code"]: l for l in MAN["locales"]}
-W = "weather.forecast_home"
+W = "weather.forecast_home_2"
 
 
 def dash(code="en"):
@@ -124,7 +124,9 @@ class HomeWeather(unittest.TestCase):
     def test_who_is_home_re_measured(self):
         sec = next(s for s in view("home")["sections"]
                    if any(c.get("entity", "").startswith("person.") for c in s["cards"]))
-        rows = [c["grid_options"]["rows"] for c in sec["cards"] if c.get("type") == "tile"]
+        # a person the Green does not have (person.raymond_du, 29/11) keeps its place as a No data card of the same size
+        rows = [c["grid_options"]["rows"] for c in sec["cards"]
+                if c.get("type") == "tile" or "<!-- absent: " in c.get("content", "")]
         self.assertEqual(rows, [2, 2, 2, 2])
 
     def test_only_the_frontends_forecast_types(self):

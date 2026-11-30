@@ -23,6 +23,17 @@ import validate_dashboard as V  # noqa: E402
 
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 EN = B.load_yaml(B.SRC / "i18n" / "en.yaml")
+REN = MAN.get("entity_renames") or {}                                   # V2's old ID -> the ID the Green has now
+ABSENT = set(B.load_yaml(B.SRC / "absent_entities.yaml")["entities"])  # the Green does not have these (29/11)
+
+
+def v3_id(e):
+    return REN.get(e, e)
+
+
+def no_data_card(v, entity):
+    """The static No data card that stands in for an entity the Green does not have (components.absent_card)."""
+    return [c for c in V.walk_cards(v) if c.get("type") == "markdown" and "<!-- absent: " + entity + " -->" in c.get("content", "")]
 
 
 def dash(code="en"):
@@ -99,13 +110,13 @@ class Parity(unittest.TestCase):
             for n in MAN["native"]:
                 self.assertIn(f"v2-{n}", paths, f"[{code}] classic copy of {n} missing")
 
-    def test_carried_views_are_verbatim_apart_from_links_and_theme(self):
+    def test_carried_views_are_verbatim_apart_from_links_theme_and_renamed_ids(self):
         v2 = yaml.safe_load((ROOT / MAN["baseline"]["file"]).read_text(encoding="utf-8"))
         d = dash("en")
         for v in v2["views"]:
             if v["path"] in MAN["native"]:
                 continue
-            want = B.rewrite_links(copy.deepcopy(v), "casaray-v2", "casaray-v3")
+            want = B.rename_entities(B.rewrite_links(copy.deepcopy(v), "casaray-v2", "casaray-v3"), MAN["entity_renames"])
             want["theme"] = MAN["classic_theme"]
             self.assertEqual(view(d, v["path"]), want, v["path"])
 
@@ -163,7 +174,7 @@ class Honesty(unittest.TestCase):
 
     def test_cameras_say_state_in_words(self):
         s = dict(self.states, **{"camera.front_door_live_view": "unknown",
-                                 "camera.smart_pet_feeder": "unavailable",
+                                 "camera.dining_room_smart_pet_feeder": "unavailable",
                                  "camera.tapo_c425_north_wall_hd_stream_direct": "idle"})
         out = render(dash("en"), "cameras", s)
         self.assertIn("Front door — **State unknown**", out)
@@ -314,8 +325,8 @@ class NativeRebuilds(unittest.TestCase):
                 d = dash(code)
                 self.assertEqual(view(d, p)["theme"], MAN["theme"], (code, p))
                 classic = view(d, "v2-" + p)
-                want = B.rewrite_links(copy.deepcopy(V2_BY[p]), "casaray-v2", next(
-                    l["url_base"] for l in MAN["locales"] if l["code"] == code))
+                want = B.rename_entities(B.rewrite_links(copy.deepcopy(V2_BY[p]), "casaray-v2", next(
+                    l["url_base"] for l in MAN["locales"] if l["code"] == code)), MAN["entity_renames"])
                 want.update(path="v2-" + p, subview=True, theme=MAN["classic_theme"],
                             title=f"{V2_BY[p].get('title', p)} (V2)")
                 self.assertEqual(classic, want, f"{code}: classic v2-{p} must be the V2 view verbatim")
@@ -323,18 +334,24 @@ class NativeRebuilds(unittest.TestCase):
     def test_every_v2_entity_of_a_rebuilt_view_is_on_it(self):
         d = dash("en")
         for p in REBUILT:
-            v2e = B.entities_in(V2_BY[p]) - {"input_boolean.chinese_dashboard"}
-            moved = set(MAN.get("migration", {}).get(p, {}))   # e.g. zone.home -> People (carried)
+            v2e = {v3_id(e) for e in B.entities_in(V2_BY[p])} - {"input_boolean.chinese_dashboard"}
+            moved = {v3_id(e) for e in MAN.get("migration", {}).get(p, {})}   # e.g. zone.home -> People (carried)
             missing = v2e - B.entities_in(view(d, p)) - moved
             self.assertEqual(missing, set(), p)
 
     # ---- Security: safety behaviour unchanged
     def test_sirens_are_the_v2_tiles_byte_for_byte(self):
-        want = [c for c in tiles(V2_BY["security"]) if c["entity"].startswith("siren.")]
-        self.assertEqual(len(want), 3)
+        every = [c for c in tiles(V2_BY["security"]) if c["entity"].startswith("siren.")]
+        self.assertEqual(len(every), 3)
+        # The North wall siren is not on the Green (29/11): its slot is a No data card, never a tile. The other
+        # two are still the V2 tiles, byte for byte.
+        want = [c for c in every if c["entity"] not in ABSENT]
+        self.assertEqual([c["entity"] for c in every if c["entity"] in ABSENT], ["siren.tapo_c425_north_wall_siren"])
+        self.assertEqual(len(want), 2)
         for code in [l["code"] for l in MAN["locales"]]:
             got = [c for c in tiles(view(dash(code), "security")) if c["entity"].startswith("siren.")]
             self.assertEqual(got, want, code)
+            self.assertEqual(len(no_data_card(view(dash(code), "security"), "siren.tapo_c425_north_wall_siren")), 1, code)
         for c in want:   # what that behaviour is: details on tap, nothing on the icon
             self.assertEqual(C.effective_tile_actions(c), ("more-info", "none"), c["entity"])
 
@@ -347,11 +364,16 @@ class NativeRebuilds(unittest.TestCase):
 
     def test_camera_switches_are_read_only_and_lead_to_the_classic_controls(self):
         sw = [c for c in tiles(view(dash("en"), "security")) if c["entity"].startswith("switch.")]
-        self.assertEqual(len(sw), 12)
+        # 12 on V2; the North wall's privacy and notification switches are not on the Green (29/11), so 10 tiles
+        # and two No data cards
+        self.assertEqual(len(sw), 10)
+        for e in ("switch.tapo_c425_north_wall_privacy", "switch.tapo_c425_north_wall_notifications"):
+            self.assertEqual(len(no_data_card(view(dash("en"), "security"), e)), 1, e)
         for c in sw:
             self.assertEqual(c["icon_tap_action"], {"action": "none"}, c["entity"])
             self.assertEqual(c["tap_action"], {"action": "navigate", "navigation_path": "/casaray-v3/v2-security"})
-        self.assertIn("switch.tapo_c425_north_wall_privacy", [c["entity"] for c in sw])
+        self.assertNotIn("switch.tapo_c425_north_wall_privacy", [c["entity"] for c in sw])
+        self.assertIn("switch.dining_room_smart_pet_feeder_privacy_mode", [c["entity"] for c in sw])   # renamed, still read-only
 
     def test_security_dark_claims_nothing(self):
         out = render(dash("en"), "security", self.dark)
@@ -397,7 +419,7 @@ class NativeRebuilds(unittest.TestCase):
     def test_room_entities_match_v2_exactly(self):
         d = dash("en")
         for p in ("ray-bedroom", "guest-room"):
-            v2e = B.entities_in(V2_BY[p]) - {"input_boolean.chinese_dashboard"}
+            v2e = {v3_id(e) for e in B.entities_in(V2_BY[p])} - {"input_boolean.chinese_dashboard"}
             self.assertEqual(B.entities_in(view(d, p)), v2e, p)
 
     def test_tiles_behave_as_their_v2_tiles(self):
@@ -406,7 +428,7 @@ class NativeRebuilds(unittest.TestCase):
         detection / alerts, bulb power) lead to the classic controls instead."""
         d = dash("en")
         for p in REBUILT:
-            v2t = {c["entity"]: c for c in tiles(V2_BY[p])}
+            v2t = {v3_id(c["entity"]): c for c in tiles(V2_BY[p])}   # keyed by the ID the Green has now
             for c in tiles(view(d, p)):
                 e = c["entity"]
                 if V.protected_switch(e) or V.protected_setting(e):
@@ -433,9 +455,13 @@ class NativeRebuilds(unittest.TestCase):
         self.assertEqual(len(scene_calls(V2_BY["ray-bedroom"])), 6)
 
     def test_bulb_power_wall_switch_stays_read_only(self):
-        c = next(c for c in tiles(view(dash("en"), "ray-bedroom")) if c["entity"] == "switch.bedroomlight_switch_1")
-        self.assertEqual(c["icon_tap_action"], {"action": "none"})
-        self.assertEqual(c["tap_action"]["action"], "navigate")
+        # The wall switch's old ID is not on the Green (29/11), so Ray's room draws it as a No data card, and
+        # neither that ID nor the one the Green has now (rays_room_bedroomlight_switch) is ever a tile.
+        v = view(dash("en"), "ray-bedroom")
+        self.assertEqual([c["entity"] for c in tiles(v) if c["entity"] in V.BULB_POWER], [])
+        self.assertEqual(len(no_data_card(v, "switch.bedroomlight_switch_1")), 1)
+        for e in ("switch.bedroomlight_switch_1", "switch.rays_room_bedroomlight_switch"):
+            self.assertTrue(V.protected_switch(e), e)
 
     def test_only_listed_switches_act_and_none_is_protected(self):
         # switches and helper toggles (gated alike since CR-V3-19)
@@ -476,17 +502,28 @@ class NativeRebuilds(unittest.TestCase):
 
         def mutated(p, entity, **change):
             v = copy.deepcopy(view(d, p))
+            n = 0
             for c in V.walk_cards(v):
                 if c.get("entity") == entity and c.get("type") == "tile":
                     c.update(change)
+                    n += 1
+            self.assertTrue(n, f"{p}: no tile for {entity} to mutate (a mutation test must change something)")
+            return v
+
+        def with_tile(p, entity):
+            """A control tile for an entity that is never on a tile, added to a copy of the view."""
+            v = copy.deepcopy(view(d, p))
+            v["sections"][-1]["cards"].append({"type": "tile", "entity": entity, "tap_action": {"action": "more-info"},
+                                               "icon_tap_action": {"action": "toggle"}})
             return v
         cases = {
             "siren icon made to toggle": mutated("security", "siren.tapo_h200", icon_tap_action={"action": "toggle"}),
             "siren colour changed": mutated("security", "siren.tapo_h200", color="amber"),
-            "privacy switch made a control": mutated("security", "switch.tapo_c425_north_wall_privacy",
+            "privacy switch made a control": mutated("security", "switch.tapo_c200_stockroom_privacy",
                                                      tap_action={"action": "more-info"}, icon_tap_action={"action": "toggle"}),
-            "bulb power made a control": mutated("ray-bedroom", "switch.bedroomlight_switch_1",
-                                                 tap_action={"action": "more-info"}, icon_tap_action={"action": "toggle"}),
+            # the bulb relays are No data cards now; the gate still refuses a control for either of their IDs
+            "bulb power made a control": with_tile("ray-bedroom", "switch.rays_room_bedroomlight_switch"),
+            "dining bulb power made a control": with_tile("dining", "switch.dining_room_dinning_light_switch"),
             "listed switch acting unlike V2": mutated("guest-room", "switch.g_printer_p100",
                                                       tap_action={"action": "toggle"}),
         }
@@ -512,7 +549,7 @@ class RoomsBatch(unittest.TestCase):
         for p, e in [("kitchen", "switch.k_coffee_p100_led"), ("kitchen", "switch.lg_fridge_express_mode"),
                      ("garage", "switch.g_monitor_freezer_p110m_led"),
                      ("parents-room", "switch.master_bedroom_light_sensor_55_qled_4k_ai"),
-                     ("dining", "switch.smart_pet_feeder_time_watermark")]:
+                     ("dining", "switch.dining_room_smart_pet_feeder_time_watermark")]:
             self.assertEqual(self.acts(p, e), ("more-info", "toggle"), e)
             self.assertIn(e, MAN["controls"])
 
@@ -523,15 +560,20 @@ class RoomsBatch(unittest.TestCase):
                  ("living-room", "switch.genio_power_board_with_usb_livingroom_child_lock"),
                  ("living-room", "switch.living_room_living_hue_hue_sensor_motion_sensor_enabled"),
                  ("living-room", "number.front_door_volume"),
-                 ("parents-room", "switch.master_bedroom_power_point_socket_5"),
+                 ("parents-room", "switch.parents_room_channel_5_socket"),
                  ("parents-room", "switch.bedroom_parents_room_ac_climate_react"),
                  ("parents-room", "switch.bedroom_parents_room_ac_timer"),
                  ("parents-room", "switch.mainroomlight_switch_1"),
-                 ("dining", "switch.dinning_light_switch_1"), ("dining", "switch.smart_pet_feeder_privacy_mode"),
-                 ("dining", "select.smart_pet_feeder_night_vision"),
-                 ("dining", "select.smart_pet_feeder_motion_detection_sensitivity")]
+                 ("dining", "switch.dinning_light_switch_1"), ("dining", "switch.dining_room_smart_pet_feeder_privacy_mode"),
+                 ("dining", "select.dining_room_smart_pet_feeder_night_vision"),
+                 ("dining", "select.dining_room_smart_pet_feeder_motion_detection_sensitivity")]
         for p, e in inert:
-            self.assertEqual(self.acts(p, e), ("navigate", "none"), e)
+            if e in ABSENT:
+                # not on the Green (29/11): a No data card, never a control
+                self.assertEqual([c for c in tiles(view(dash("en"), p)) if c["entity"] == e], [], e)
+                self.assertEqual(len(no_data_card(view(dash("en"), p), e)), 1, e)
+            else:
+                self.assertEqual(self.acts(p, e), ("navigate", "none"), e)
             self.assertTrue(V.protected_switch(e) or V.protected_setting(e), f"{e} must be a gated class")
             self.assertNotIn(e, MAN["controls"])
 
@@ -549,14 +591,18 @@ class RoomsBatch(unittest.TestCase):
         media = {p: [c["entity"] for c in V.walk_cards(view(dash("en"), p)) if c.get("type") == "media-control"]
                  for p in ("living-room", "parents-room")}
         self.assertEqual(media, {"living-room": ["media_player.living_room_tv_samsung_q9_series_65"],
-                                 "parents-room": ["media_player.55_qled_4k_ai_qa55q7faawxxy"]})
+                                 "parents-room": ["media_player.55_qled_4k_ai_qa55q7faawxxy_2"]})
         self.assertEqual([c["entity"] for c in V.walk_cards(view(dash("en"), "kitchen")) if c.get("type") == "todo-list"],
                          ["todo.shopping_list"])
 
     def test_rooms_index_tiles_open_the_same_pages_as_v2(self):
-        want = {(c["entity"], c["tap_action"]["navigation_path"].split("/")[2]) for c in tiles(V2_BY["rooms"])}
+        v2 = [(v3_id(c["entity"]), c["tap_action"]["navigation_path"].split("/")[2]) for c in tiles(V2_BY["rooms"])]
+        want = {x for x in v2 if x[0] not in ABSENT}
         got = {(c["entity"], c["tap_action"]["navigation_path"].split("/")[2]) for c in tiles(view(dash("en"), "rooms"))}
         self.assertEqual(got, want)
+        for e, _ in v2:   # an entity the Green does not have keeps its place as a No data card
+            if e in ABSENT:
+                self.assertEqual(len(no_data_card(view(dash("en"), "rooms"), e)), 1, e)
         for c in tiles(view(dash("en"), "rooms")):
             self.assertEqual(c["icon_tap_action"], {"action": "none"})
 
@@ -646,14 +692,22 @@ class RoomsBatch(unittest.TestCase):
 
         def mutated(p, entity):
             v = copy.deepcopy(view(d, p))
+            n = 0
             for c in V.walk_cards(v):
                 if c.get("entity") == entity and c.get("type") == "tile":
                     c.update(tap_action={"action": "more-info"}, icon_tap_action={"action": "toggle"})
+                    n += 1
+            if not n:    # an entity the Green does not have has no tile: add the unsafe one the gate must refuse
+                v["sections"][-1]["cards"].append({"type": "tile", "entity": entity, "tap_action": {"action": "more-info"},
+                                                   "icon_tap_action": {"action": "toggle"}})
             return v
         for p, e in [("garage", "switch.g_monitor_freezer_p110m"), ("kitchen", "switch.k_coffee_p100"),
+                     # the power-board sockets: the old ID is absent, the Green's is channel_N_socket
                      ("living-room", "switch.genio_power_board_with_usb_livingroom_socket_1"),
+                     ("living-room", "switch.living_room_channel_1_socket"),
+                     ("parents-room", "switch.parents_room_channel_1_socket"),
                      ("parents-room", "switch.bedroom_parents_room_ac_timer"),
-                     ("dining", "select.smart_pet_feeder_night_vision"),
+                     ("dining", "select.dining_room_smart_pet_feeder_night_vision"),
                      ("living-room", "switch.living_room_living_hue_hue_sensor_light_sensor_enabled")]:
             bad, prot = V.tile_safety(mutated(p, e), V2_BY, MAN["controls"], "casaray-v2", "casaray-v3")
             self.assertTrue(prot, e)
@@ -778,7 +832,7 @@ class CoreBoards(unittest.TestCase):
 
     def test_batteries_low_list_and_dark(self):
         out = render(dash("en"), "house-health", dict(self.states, **{"sensor.front_door_battery": "12",
-                     "sensor.tapo_c425_north_wall_battery": "29", "sensor.gas_meter_pulse_sensor_battery": "unknown"}))
+                     "sensor.tapo_c425_north_wall_battery_2": "29", "sensor.gas_meter_pulse_sensor_battery": "unknown"}))
         self.assertIn("**Lowest: 12% (Front door)** · 15 of 16 reporting", out)
         self.assertIn("**Under 30%:** Front door, North wall", out)
         dark = render(dash("en"), "house-health", self.dark)

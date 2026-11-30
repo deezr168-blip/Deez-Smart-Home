@@ -101,7 +101,7 @@ sections:
   - span: 1
     heading: h.entertainment
     cards:
-      - {c: media, entity: media_player.55_qled_4k_ai_qa55q7faawxxy}
+      - {c: media, entity: media_player.55_qled_4k_ai_qa55q7faawxxy_2}
   - span: 1
     heading: h.television
     cards:
@@ -117,11 +117,11 @@ sections:
   - span: 1
     heading: h.power_point
     cards:
-      - {c: readonly_tile, entity: switch.master_bedroom_power_point_socket_1, name: {c: fmt, key: room.socket, n: 1}, nav: v2-parents-room}
-      - {c: readonly_tile, entity: switch.master_bedroom_power_point_socket_2, name: {c: fmt, key: room.socket, n: 2}, nav: v2-parents-room}
-      - {c: readonly_tile, entity: switch.master_bedroom_power_point_socket_3, name: {c: fmt, key: room.socket, n: 3}, nav: v2-parents-room}
-      - {c: readonly_tile, entity: switch.master_bedroom_power_point_socket_4, name: {c: fmt, key: room.socket, n: 4}, nav: v2-parents-room}
-      - {c: readonly_tile, entity: switch.master_bedroom_power_point_socket_5, name: {c: fmt, key: room.socket, n: 5}, columns: 12, nav: v2-parents-room}
+      - {c: readonly_tile, entity: switch.parents_room_channel_1_socket, name: {c: fmt, key: room.socket, n: 1}, nav: v2-parents-room}
+      - {c: readonly_tile, entity: switch.parents_room_channel_2_socket, name: {c: fmt, key: room.socket, n: 2}, nav: v2-parents-room}
+      - {c: readonly_tile, entity: switch.parents_room_channel_3_socket, name: {c: fmt, key: room.socket, n: 3}, nav: v2-parents-room}
+      - {c: readonly_tile, entity: switch.parents_room_channel_4_socket, name: {c: fmt, key: room.socket, n: 4}, nav: v2-parents-room}
+      - {c: readonly_tile, entity: switch.parents_room_channel_5_socket, name: {c: fmt, key: room.socket, n: 5}, columns: 12, nav: v2-parents-room}
       - {c: note, key: room.sockets_note}
   - span: 1
     heading: h.ac_maintenance

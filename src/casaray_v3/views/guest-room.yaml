@@ -22,7 +22,7 @@ sections:
             words: {"on": s.on, "off": s.off}
           - c: chip_state
             label_key: chip.tv_backlight
-            entity: light.kogan_tv
+            entity: light.guests_room_kogan_tv
             words: {"on": s.on, "off": s.off}
           - c: chip_state
             label_key: chip.internet
@@ -34,7 +34,7 @@ sections:
   - span: 1
     heading: h.lighting
     cards:
-      - {c: light_tile, entity: light.kogan_tv, name: {t: guest.tv_backlight}, columns: 12, brightness: false}
+      - {c: light_tile, entity: light.guests_room_kogan_tv, name: {t: guest.tv_backlight}, columns: 12, brightness: false}
   - span: 1
     heading: h.printer
     cards:

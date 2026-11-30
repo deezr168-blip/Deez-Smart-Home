@@ -1,0 +1,7 @@
+# Entity IDs confirmed gone from the Green AFTER the newest docs/live/entity_ids_*.txt was exported.
+# One ID per line. scripts/v3/build_dashboard.py load_export() marks each "absent" when this file is dated
+# on or after the newest entity_ids_*.txt; once a fresher full export exists this file is superseded and ignored.
+# Source: Codex's exact Home Assistant registry lookup (30/11/2026) returned ENTITY_NOT_FOUND, recorded in the
+# owner's local CasaRay handoff (kept off the repository). Live Home Command (01/12/2026) already shows these tiles
+# as No data. Status: REPORTED (not re-queried by Claude; the assist API only lists exposed entities).
+switch.mainroomlight_switch_1

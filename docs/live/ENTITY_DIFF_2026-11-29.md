@@ -15,11 +15,11 @@ A suggestion is a prefix, suffix or shared-tail change on the same domain. It is
 |---:|---|---|---|---:|:-:|
 | 144 | `light.living_room` | `light.living_room_living_room` | added living_room_ | 2 | **confirm** |
 | 132 | `camera.tapo_c420_east_wall_hd_stream_direct` | `camera.out_door_tapo_c420_east_wall_hd_stream_direct` | added out_door_ | 6 | **confirm** |
-| 132 | `camera.tapo_c420_south_wall_hd_stream_direct` | `camera.out_door_tapo_c420_south_wall_hd_stream_direct` | added out_door_ | 6 | **collision** **confirm** |
+| 132 | `camera.tapo_c420_south_wall_hd_stream_direct` | `camera.out_door_tapo_c420_south_wall_hd_stream_direct` | added out_door_ | 6 | **confirm** |
 | 132 | `light.dining` | `light.dining_dining` | added dining_ | 1 | **confirm** |
 | 120 | `camera.smart_pet_feeder` | `camera.dining_room_smart_pet_feeder` | added dining_room_ | 8 | **confirm** |
 | 116 | `binary_sensor.f_contact_sensor_door` | `binary_sensor.contact_sensor_door` | removed f_ | 1 | **collision**  |
-| 96 | `sensor.tapo_c425_north_wall_battery` | `sensor.tapo_c425_north_wall_battery_2` | added _2 | 6 | **collision**  |
+| 96 | `sensor.tapo_c425_north_wall_battery` | `sensor.tapo_c425_north_wall_battery_2` | added _2 | 6 |  |
 | 72 | `binary_sensor.m_contact_sensor_door` | `binary_sensor.contact_sensor_door` | removed m_ | 1 | **collision**  |
 | 64 | `light.kogan_tv` | `light.guests_room_kogan_tv` | added guests_room_ | 1 | **confirm** |
 | 36 | `binary_sensor.matter_zigbee_hub_problem` | `binary_sensor.living_room_matter_zigbee_hub_problem` | added living_room_ | 2 |  |
@@ -35,7 +35,7 @@ A suggestion is a prefix, suffix or shared-tail change on the same domain. It is
 | 16 | `sensor.f_contact_sensor_signal_level` | `sensor.b_contact_sensor_signal_level` | f_ -> b_ | 2 | **collision**  |
 | 16 | `sensor.m_contact_sensor_signal_level` | `sensor.b_contact_sensor_signal_level` | m_ -> b_ | 2 | **collision**  |
 | 12 | `light.tapo_c420_east_wall_floodlight_timed` | `light.out_door_tapo_c420_east_wall_floodlight_timed` | added out_door_ | 6 | **confirm** |
-| 12 | `light.tapo_c420_south_wall_floodlight_timed` | `light.out_door_tapo_c420_south_wall_floodlight_timed` | added out_door_ | 6 | **collision** **confirm** |
+| 12 | `light.tapo_c420_south_wall_floodlight_timed` | `light.out_door_tapo_c420_south_wall_floodlight_timed` | added out_door_ | 6 | **confirm** |
 | 8 | `binary_sensor.master_bedroom_living_hue_hue_sensor_motion` | `binary_sensor.living_room_living_hue_hue_sensor_motion` | master_bedroom_ -> living_room_ | 4 |  |
 | 8 | `number.smart_pet_feeder_volume` | `number.dining_room_smart_pet_feeder_volume` | added dining_room_ | 8 |  |
 | 8 | `select.smart_pet_feeder_motion_detection_sensitivity` | `select.dining_room_smart_pet_feeder_motion_detection_sensitivity` | added dining_room_ | 8 |  |

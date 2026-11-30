@@ -24,7 +24,7 @@ sections:
           - {c: chip_value, label_key: chip.temperature, entity: sensor.living_room_living_hue_hue_sensor_temperature, digits: 1}
           - c: chip_state
             label_key: chip.light
-            entity: light.living_room
+            entity: light.living_room_living_room
             words: {"on": s.on, "off": s.off}
           - {c: chip_value, label_key: chip.air_quality, entity: sensor.living_room_air_purifier_air_quality}
 
@@ -32,7 +32,7 @@ sections:
   - span: 2
     heading: h.lighting
     cards:
-      - {c: light_tile, entity: light.living_room, name: {t: room.living}, columns: 12}
+      - {c: light_tile, entity: light.living_room_living_room, name: {t: room.living}, columns: 12}
       - {c: light_tile, entity: light.living_room_hue_ambiance_spot_1, name: {c: fmt, key: lr.spot, n: 1}, brightness: false, columns: 3}
       - {c: light_tile, entity: light.living_room_hue_ambiance_spot_2, name: {c: fmt, key: lr.spot, n: 2}, brightness: false, columns: 3}
       - {c: light_tile, entity: light.living_room_hue_ambiance_spot_3, name: {c: fmt, key: lr.spot, n: 3}, brightness: false, columns: 3}
@@ -77,10 +77,10 @@ sections:
         hours: 24
         rows: 3
       - {c: heading, key: h.other_motion, style: subtitle}
-      - {c: sensor_tile, entity: binary_sensor.master_bedroom_living_hue_hue_sensor_motion, name: {t: lr.hue_motion}}
-      - {c: sensor_tile, entity: sensor.master_bedroom_living_hue_hue_sensor_temperature, name: {t: lr.hue_temp}}
-      - {c: sensor_tile, entity: sensor.master_bedroom_living_hue_hue_sensor_illuminance, name: {t: lr.hue_lux}}
-      - {c: sensor_tile, entity: sensor.master_bedroom_living_hue_hue_sensor_battery, name: {t: lr.hue_battery}}
+      - {c: sensor_tile, entity: binary_sensor.living_room_living_hue_hue_sensor_motion, name: {t: lr.hue_motion}}
+      - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_temperature, name: {t: lr.hue_temp}}
+      - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_illuminance, name: {t: lr.hue_lux}}
+      - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_battery, name: {t: lr.hue_battery}}
       - {c: sensor_tile, entity: binary_sensor.living_room_living_room_motion_2, name: {t: lr.room_motion}}
       - {c: sensor_tile, entity: sensor.living_room_living_room_illuminance_2, name: {t: lr.room_lux}}
 

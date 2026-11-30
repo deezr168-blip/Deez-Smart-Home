@@ -27,8 +27,8 @@ PV = MAN["preview"]
 EXPORT = B.load_export(ROOT / MAN["entity_authority"])
 SOLAR, GRID = "sensor.primo_5_0_1_1_ac_power", "sensor.powerpal_gateway_powerpal_power"
 CAMS = ["camera.front_door_live_view", "camera.tapo_c425_north_wall_hd_stream_direct",
-        "camera.tapo_c420_east_wall_hd_stream_direct", "camera.tapo_c420_south_wall_hd_stream_direct",
-        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.smart_pet_feeder"]
+        "camera.out_door_tapo_c420_east_wall_hd_stream_direct", "camera.out_door_tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.dining_room_smart_pet_feeder"]
 
 
 def dash():

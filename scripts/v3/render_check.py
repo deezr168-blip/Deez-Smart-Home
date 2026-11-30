@@ -85,6 +85,12 @@ def _as_timestamp(value, default=_NO_DEFAULT):
     return d.timestamp()
 
 
+def _renames():
+    import yaml
+    man = yaml.safe_load((ROOT / "src/casaray_v3/manifest.yaml").read_text(encoding="utf-8"))
+    return man.get("entity_renames") or {}
+
+
 # Entities the Green has that the 05/09 export, and so the fixture, does not: the Parents' room
 # blind driver (V3-033). Every key is in the newest docs/live/entity_ids_*.txt (a test checks it).
 # The values are SHAPE ONLY, like the fixture's own: they are not readings from the house.
@@ -97,8 +103,15 @@ FRESH_ONLY = {
 
 
 def load_fixture():
+    """The fixture is built from the 05/09 export, so it is keyed by the OLD IDs. An entity the Green has
+    since renamed (manifest `entity_renames`) answers as it did under its old ID: the dashboards name the
+    new one, and without this every renamed entity reads as missing and a camera's two visibility twins
+    both hide. Shape-only values, like the rest of the fixture."""
     d = json.loads((ROOT / "docs/live/fixture_states.json").read_text(encoding="utf-8"))
     d = {k: v for k, v in d.items() if k != "_meta"}
+    for old, new in _renames().items():
+        if old in d:
+            d.setdefault(new, d[old])
     for k, v in FRESH_ONLY.items():
         d.setdefault(k, v)
     return d
