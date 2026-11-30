@@ -10,21 +10,21 @@
       "url_base": "casaray-v3",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 46
+      "views": 48
     },
     "yue": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_yue.yaml",
       "url_base": "casaray-v3-yue",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 46
+      "views": 48
     },
     "km": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_km.yaml",
       "url_base": "casaray-v3-km",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 46
+      "views": 48
     },
     "zh-Hans": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml",
@@ -90,6 +90,13 @@
         "chip.tv_backlight",
         "chip.updates",
         "chip.zigbee",
+        "day.fri",
+        "day.mon",
+        "day.sat",
+        "day.sun",
+        "day.thu",
+        "day.tue",
+        "day.wed",
         "det.alarm",
         "det.alerts",
         "det.chime",
@@ -183,12 +190,14 @@
         "h.outdoor_lights",
         "h.power_flow",
         "h.room_lights",
+        "h.rubbish_collection",
         "h.scenes_bedroom",
         "h.scenes_dining",
         "h.scenes_living",
         "h.temperatures",
         "h.wall_switches",
         "h.weather",
+        "h.weather_now",
         "h.whole_house",
         "hh.core",
         "hh.device_offline",
@@ -254,6 +263,9 @@
         "nav.all_rooms",
         "nav.classic",
         "nav.more",
+        "nav.rubbish",
+        "nav.rubbish_short",
+        "nav.weather",
         "net.none_reporting",
         "net.north_signal",
         "net.not_measured",
@@ -334,6 +346,15 @@
         "room.south_wall",
         "room.stockroom",
         "room.switch_note",
+        "rubbish.caveat",
+        "rubbish.garbage",
+        "rubbish.garden",
+        "rubbish.in_days",
+        "rubbish.preview",
+        "rubbish.recycling",
+        "rubbish.street_sweep",
+        "rubbish.today",
+        "rubbish.tomorrow",
         "s.closed",
         "s.closing",
         "s.connected",
@@ -345,13 +366,30 @@
         "s.problem",
         "sec.detection_note",
         "sec.hub",
+        "weather.cond.clear-night",
+        "weather.cond.cloudy",
+        "weather.cond.exceptional",
+        "weather.cond.fog",
+        "weather.cond.hail",
+        "weather.cond.lightning",
+        "weather.cond.lightning-rainy",
+        "weather.cond.partlycloudy",
+        "weather.cond.pouring",
+        "weather.cond.rainy",
+        "weather.cond.snowy",
+        "weather.cond.snowy-rainy",
+        "weather.cond.sunny",
+        "weather.cond.windy",
+        "weather.cond.windy-variant",
+        "weather.humidity",
         "weather.needs",
         "weather.sunrise",
         "weather.sunset",
+        "weather.unverified_note",
         "wp.parents_temp"
       ],
       "missing_keys": [],
-      "views": 46
+      "views": 48
     }
   },
   "views": [
@@ -2642,6 +2680,33 @@
         "sensor.vine_s_phone_battery_level",
         "sensor.vine_s_phone_battery_state"
       ]
+    },
+    {
+      "path": "weather",
+      "kind": "new",
+      "source": "views/weather.yaml",
+      "v2_equivalent": null,
+      "entities": [
+        "weather.forecast_home"
+      ],
+      "unverified": [],
+      "dark_at_export": [
+        "weather.forecast_home"
+      ]
+    },
+    {
+      "path": "rubbish-collection",
+      "kind": "new",
+      "source": "views/rubbish-collection.yaml",
+      "v2_equivalent": null,
+      "entities": [
+        "sensor.waste_collection_schedule_bin_garbage",
+        "sensor.waste_collection_schedule_bin_garden",
+        "sensor.waste_collection_schedule_bin_recycling",
+        "sensor.waste_collection_schedule_bin_street_sweep"
+      ],
+      "unverified": [],
+      "dark_at_export": []
     }
   ],
   "preview": {

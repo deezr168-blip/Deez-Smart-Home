@@ -1,0 +1,48 @@
+# V3 Rubbish Collection — new page (CR-V3-20, 18/11/26; no V2 equivalent).
+#
+# V3-031 (29/11/26): the owner chose the City of Greater Dandenong's Find my
+# Bin Day as the source and set up Waste Collection Schedule's Greater Dandenong
+# City Council source in the Home Assistant UI. It reads the same council map
+# service that Find my Bin Day reads. The property is entered only in Home
+# Assistant; it is never in this repository. Four sensors, one per bin type,
+# each with the value template {{ value.date.strftime('%Y-%m-%d') }}, so the
+# state is the next collection date. IDs from the owner's Entities list; states
+# read live through the read-only connector; recorded in
+# docs/live/owner_confirmed_entities_2026-11-29.txt.
+#
+# A PREVIEW until the owner checks the dates and bin types against Find my Bin
+# Day: the page's first note says so. Each card shows No data for anything that
+# is not a date (components.bin_card). Only each bin's next date is the
+# council's; the integration projects the rest weekly or fortnightly, so
+# public-holiday changes do not show (the caveat note).
+#
+# The Home reminder (docs/casaray-v3/proposals/rubbish_reminder_automation.yaml)
+# still points at its placeholder entity and stays unwired until the dates are
+# verified.
+path: rubbish-collection
+title: nav.rubbish
+header_title: nav.rubbish_short   # the full title is wider than the header cell on a phone (V3-023)
+icon: mdi:trash-can-outline
+sections:
+  - topbar: true
+
+  # V3-031: the four bins from the Waste Collection Schedule sensors the owner set up
+  # on 29/11/26. A PREVIEW until the owner checks these dates against the council's
+  # Find my Bin Day: the first note says so on the page itself.
+  - span: 2
+    heading: h.rubbish_collection
+    cards:
+      - {c: note, key: rubbish.preview, columns: full}
+      - {c: bin_card, entity: sensor.waste_collection_schedule_bin_garbage, name_key: rubbish.garbage}
+      - {c: bin_card, entity: sensor.waste_collection_schedule_bin_recycling, name_key: rubbish.recycling}
+      - {c: bin_card, entity: sensor.waste_collection_schedule_bin_garden, name_key: rubbish.garden}
+      - {c: bin_card, entity: sensor.waste_collection_schedule_bin_street_sweep, name_key: rubbish.street_sweep}
+
+  - span: 2
+    cards:
+      - {c: note, key: rubbish.caveat, columns: full}
+
+  - c: more_boards
+    items:
+      - [home, nav.home, mdi:home-variant-outline]
+      - [weather, nav.weather, mdi:weather-partly-cloudy]

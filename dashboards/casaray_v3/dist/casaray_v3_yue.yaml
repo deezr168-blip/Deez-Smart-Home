@@ -777,6 +777,50 @@ views:
               columns: 6
               rows: 2
           - type: button
+            name: 燈光
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/lighting
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 天氣
+            icon: mdi:weather-partly-cloudy
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/weather
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 垃圾收集
+            icon: mdi:trash-can-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/rubbish-collection
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 房間
+            icon: mdi:floor-plan
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/rooms
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
             name: 舊版 V2 畫面
             icon: mdi:history
             show_name: true
@@ -26208,3 +26252,448 @@ views:
                 ha-card span { font-size: 0.9em; }
     subview: true
     theme: CasaRay
+  - title: 天氣
+    path: weather
+    icon: mdi:weather-partly-cloudy
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## 天氣
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · 預覽版</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 主頁
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 燈光
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 氣候
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 鏡頭
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 用電
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 保安
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 而家
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              ## {{ ("離線" if states('weather.forecast_home') == 'unavailable' else ("狀態未知" if states('weather.forecast_home') in ['unknown','none',''] else ({"clear-night":"天晴","cloudy":"多雲","exceptional":"異常天氣","fog":"有霧","hail":"落冰粒","lightning":"打雷","lightning-rainy":"雷暴","partlycloudy":"多雲時晴","pouring":"落大雨","rainy":"落雨","snowy":"落雪","snowy-rainy":"雨夾雪","sunny":"天晴","windy":"大風","windy-variant":"大風"}).get(states('weather.forecast_home'), states('weather.forecast_home')))) }}
+              ### {{ (((state_attr('weather.forecast_home','temperature') | float) | round(1)) ~ '°') if (states('weather.forecast_home') not in ['unavailable', 'unknown', 'none', '']) and (state_attr('weather.forecast_home','temperature') | is_number) else "冇數據" }}
+              濕度: {{ ((state_attr('weather.forecast_home','humidity') | round(0) | int) ~ '%') if (states('weather.forecast_home') not in ['unavailable', 'unknown', 'none', '']) and (state_attr('weather.forecast_home','humidity') | is_number) else "冇數據" }}
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 天氣預報
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: weather-forecast
+            entity: weather.forecast_home
+            show_current: true
+            show_forecast: true
+            grid_options:
+              columns: 12
+              rows: auto
+            forecast_type: daily
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: <small>天氣資料仲未同實際系統核實過。</small>
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 更多畫面
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: button
+            name: 主頁
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/home
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: button
+            name: 用電
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/energy
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: button
+            name: 氣候
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/climate
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3-yue/home
+                icon: mdi:home-variant-outline
+                label: 主頁
+              - url: /casaray-v3-yue/rooms
+                icon: mdi:floor-plan
+                label: 房間
+              - url: /casaray-v3-yue/energy
+                icon: mdi:lightning-bolt-outline
+                label: 用電
+              - url: /casaray-v3-yue/cameras
+                icon: mdi:cctv
+                label: 鏡頭
+              - icon: mdi:dots-horizontal
+                label: 更多
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3-yue/security
+                    icon: mdi:shield-home-outline
+                    label: 保安
+                  - url: /casaray-v3-yue/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: 燈光
+                  - url: /casaray-v3-yue/climate
+                    icon: mdi:thermometer
+                    label: 氣候
+                  - url: /casaray-v3-yue/network
+                    icon: mdi:router-wireless
+                    label: 網絡
+                  - url: /casaray-v3-yue/house-health
+                    icon: mdi:home-heart
+                    label: 屋企狀況
+                  - url: /casaray-v3-yue/alerts
+                    icon: mdi:bell-outline
+                    label: 通知
+                  - url: /casaray-v3-yue/bills
+                    icon: mdi:receipt-text-outline
+                    label: 帳單
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
+  - title: 垃圾收集
+    path: rubbish-collection
+    icon: mdi:trash-can-outline
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## 垃圾收集
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · 預覽版</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 主頁
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 燈光
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 氣候
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 鏡頭
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 用電
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 保安
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 收垃圾時間表
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>預覽版：呢啲日期仲未同市議會嘅 Find my Bin Day 核對。</small>
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_garbage') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **一般垃圾**<br>{%- if n is none or n < 0 %}冇數據{%- else %}{{ ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "今日" if n == 0 else ("聽日" if n == 1 else "" ~ n ~ " 日後") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_recycling') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **回收**<br>{%- if n is none or n < 0 %}冇數據{%- else %}{{ ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "今日" if n == 0 else ("聽日" if n == 1 else "" ~ n ~ " 日後") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_garden') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **園林垃圾**<br>{%- if n is none or n < 0 %}冇數據{%- else %}{{ ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "今日" if n == 0 else ("聽日" if n == 1 else "" ~ n ~ " 日後") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set s = states('sensor.waste_collection_schedule_bin_street_sweep') | string -%}
+              {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
+              {%- set d = as_datetime(s, none) if ok else none -%}
+              {%- set n = (d.date() - now().date()).days if d is not none else none -%}
+              **掃街**<br>{%- if n is none or n < 0 %}冇數據{%- else %}{{ ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "今日" if n == 0 else ("聽日" if n == 1 else "" ~ n ~ " 日後") }}{%- endif %}
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: <small>每日向市議會讀取一次。只有每個垃圾桶嘅下一個日期係市議會提供；之後嘅日期係推算出嚟，所以公眾假期嘅改動唔會顯示。</small>
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 更多畫面
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: button
+            name: 主頁
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/home
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: button
+            name: 天氣
+            icon: mdi:weather-partly-cloudy
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/weather
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3-yue/home
+                icon: mdi:home-variant-outline
+                label: 主頁
+              - url: /casaray-v3-yue/rooms
+                icon: mdi:floor-plan
+                label: 房間
+              - url: /casaray-v3-yue/energy
+                icon: mdi:lightning-bolt-outline
+                label: 用電
+              - url: /casaray-v3-yue/cameras
+                icon: mdi:cctv
+                label: 鏡頭
+              - icon: mdi:dots-horizontal
+                label: 更多
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3-yue/security
+                    icon: mdi:shield-home-outline
+                    label: 保安
+                  - url: /casaray-v3-yue/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: 燈光
+                  - url: /casaray-v3-yue/climate
+                    icon: mdi:thermometer
+                    label: 氣候
+                  - url: /casaray-v3-yue/network
+                    icon: mdi:router-wireless
+                    label: 網絡
+                  - url: /casaray-v3-yue/house-health
+                    icon: mdi:home-heart
+                    label: 屋企狀況
+                  - url: /casaray-v3-yue/alerts
+                    icon: mdi:bell-outline
+                    label: 通知
+                  - url: /casaray-v3-yue/bills
+                    icon: mdi:receipt-text-outline
+                    label: 帳單
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto

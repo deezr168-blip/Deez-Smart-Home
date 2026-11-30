@@ -626,7 +626,7 @@ def validate(g: Gate):
     base = man["baseline"]
     sha = hashlib.sha256((ROOT / base["file"]).read_bytes()).hexdigest()
     g.check(sha == base["sha256"], "V2 baseline unchanged (sha256 pinned)", sha)
-    export = B.load_export(ROOT / man["entity_authority"])
+    export = B.load_authority(man)   # the 05/09 export + owner-confirmed supplements (V3-031)
     v2 = yaml.safe_load((ROOT / base["file"]).read_text(encoding="utf-8"))
     v2_paths = [v["path"] for v in v2["views"]]
     v2_by_path = {v["path"]: v for v in v2["views"]}
@@ -696,7 +696,11 @@ def validate(g: Gate):
         unknown = sorted(e for e in ents if e not in export)
         g.check(not unknown, f"{tag} every referenced entity exists in the states export", str(unknown[:10]))
 
-        native = [v for v in views if v["path"] in man["native"]]
+        # CR-V3-20: pages with no V2 equivalent (`new_views`) get every safety,
+        # geometry and honesty check a V2 rebuild gets — a new page is not a
+        # lower-trust path through this gate.
+        new_view_paths = set(man.get("new_views", []) or [])
+        native = [v for v in views if v["path"] in man["native"] or v["path"] in new_view_paths]
         for v in native:
             vt = f"{tag}[{v['path']}]"
             cards = list(walk_cards(v))
@@ -727,8 +731,8 @@ def validate(g: Gate):
             g.check(not tb, f"{vt} shared top bar: time over DD/MM/YY, six named rail buttons (>= 3 units), "
                     "one height, whole rows on wall and phone, current page inert and tinted", str(tb))
             band = next((r.get("band_grid", 12) for r in rep["views"] if r["path"] == v["path"]), 12)
+            spec = B.load_yaml(B.SRC / "views" / f"{v['path']}.yaml")
             if band == 24:
-                spec = B.load_yaml(B.SRC / "views" / f"{v['path']}.yaml")
                 heads, holes, clamps = band_problems(v, spec)
                 g.check(not heads, f"{vt} band_grid 24: every two-column band heading is full width", str(heads))
                 g.check(not holes, f"{vt} band_grid 24: every band packs into whole rows on the wall iPad "
