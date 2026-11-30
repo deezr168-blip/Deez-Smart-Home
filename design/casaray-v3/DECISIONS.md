@@ -23,6 +23,9 @@ should be updated."). Rules only: nothing is deployed, installed or run. It adds
    edit the rule file on its own: section 3 makes that the owner's call.
 3. **Not decided here.** What to do about any particular stale statement. The ones found so far are
    listed in the PR that carries this rule, with a recommended wording for each.
+
+---
+
 ## V3-033 · 29/11/26 · The Parents' room gets its blind (cover.aqara_roller_shade_driver_e1_6)
 
 **Status:** **owner decision, 29/11/26** (TASK-038, DEC-143). The owner reported the Parents'
