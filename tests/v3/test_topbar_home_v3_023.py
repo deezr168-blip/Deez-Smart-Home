@@ -100,8 +100,9 @@ class HomeV3023(unittest.TestCase):
     dark = R.scenarios()["dark"][0]
 
     def test_people_at_the_vertical_tile_minimum(self):
+        # person.raymond_du is not on the Green (29/11): its place is a No data card of the same size
         people = [c for s in view(dash(), "home")["sections"] for c in s.get("cards", [])
-                  if c.get("entity", "").startswith("person.")]
+                  if c.get("entity", "").startswith("person.") or "<!-- absent: person." in c.get("content", "")]
         self.assertEqual(len(people), 3)
         self.assertEqual({L.effective(c) for c in people}, {(4, 2)})
 
