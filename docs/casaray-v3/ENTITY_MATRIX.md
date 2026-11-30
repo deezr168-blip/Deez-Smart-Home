@@ -7,6 +7,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | Entity | Friendly name (export) | Area (export) | At export | Used on |
 |---|---|---|---|---|
 | `binary_sensor.aqara_roller_shade_driver_e1_configuration_status` | Aqara Roller Shade Driver E1 Configuration status | Ray Bedroom | ok | ray-bedroom |
+| `binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6` | binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6 |  | n/a | parents-room |
 | `binary_sensor.b_contact_sensor_cloud_connection` | B/Contact Sensor Cloud connection | Backyard | unavailable | network |
 | `binary_sensor.b_contact_sensor_door` | B/Contact Sensor Door | Backyard | unavailable | home, rooms, security, alerts |
 | `binary_sensor.bedroom_motion_sensor_connectivity` | Parents Room Motion Sensor Connectivity | Parents Room | ok | parents-room |
@@ -54,6 +55,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `camera.tapo_c425_north_wall_hd_stream_direct` | Tapo C425 - North Wall HD Stream (Direct) | Network | absent | home, security, cameras, network |
 | `climate.bedroom_parents_room_ac` | Parents Room AC | Parents Room | ok | home, rooms, parents-room, climate |
 | `cover.aqara_roller_shade_driver_e1` | Aqara Roller Shade Driver E1 | Ray Bedroom | ok | home, ray-bedroom |
+| `cover.aqara_roller_shade_driver_e1_6` | cover.aqara_roller_shade_driver_e1_6 |  | n/a | parents-room |
 | `fan.living_room_air_purifier` | Air purifier | Living Room | ok | living-room |
 | `input_boolean.car_insurance_paid` |     car_insurance_paid | - | ok | home |
 | `input_boolean.council_rate_paid` |     council_rate_paid | - | ok | home |
@@ -134,7 +136,9 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.ais_iphone_battery_level` | Ai’s iPhone Battery Level | - | absent | people, network |
 | `sensor.ais_iphone_battery_state` | Ai’s iPhone Battery State | - | absent | people |
 | `sensor.aqara_roller_shade_driver_e1_battery` | Aqara Roller Shade Driver E1 Battery | Ray Bedroom | ok | home, ray-bedroom, house-health, alerts |
+| `sensor.aqara_roller_shade_driver_e1_battery_6` | sensor.aqara_roller_shade_driver_e1_battery_6 |  | n/a | home, parents-room, house-health, alerts |
 | `sensor.aqara_roller_shade_driver_e1_battery_charge_state` | Aqara Roller Shade Driver E1 Battery charge state | Ray Bedroom | ok | ray-bedroom |
+| `sensor.aqara_roller_shade_driver_e1_battery_charge_state_6` | sensor.aqara_roller_shade_driver_e1_battery_charge_state_6 |  | n/a | parents-room |
 | `sensor.b_contact_sensor_signal_level` | B/Contact Sensor Signal level | Backyard | unavailable | network |
 | `sensor.backup_last_successful_automatic_backup` | Backup Last successful automatic backup | - | ok | house-health |
 | `sensor.backup_next_scheduled_automatic_backup` | Backup Next scheduled automatic backup | - | ok | house-health |

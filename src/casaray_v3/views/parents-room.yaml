@@ -1,6 +1,10 @@
 # V3 Parents' room — rebuilt natively (CR-V3-18), to the V3 rule for parents:
 # plain words, large targets, state in words as well as colour.
 # Every V2 Parents Room entity is here.
+#  * The blind (owner-approved 29/11/26, TASK-038): the Parents' room has a second Aqara roller
+#    shade driver (cover.aqara_roller_shade_driver_e1_6; the first is in Ray's room). It has the
+#    same open, close and position controls as Ray's blind, plus battery, charge and config
+#    status. The motor-reverse switch is never shown (validator: PROTECTED_SWITCH).
 #  * Air-con: read-only (V3-008), stated in words; one large button opens the
 #    classic Parents' room, where V2's thermostat controls are unchanged. The
 #    Climate React and AC timer switches are read-only too (air-con
@@ -33,6 +37,10 @@ sections:
             entity: climate.bedroom_parents_room_ac
             words: {"off": ac.mode_off, cool: ac.mode_cool, heat: ac.mode_heat, fan_only: ac.mode_fan_only,
                     dry: ac.mode_dry, auto: ac.mode_auto, heat_cool: ac.mode_heat_cool}
+          - c: chip_state
+            label_key: chip.blind
+            entity: cover.aqara_roller_shade_driver_e1_6
+            words: {open: s.open, closed: s.closed, opening: s.opening, closing: s.closing}
 
   # Lighting | air-con
   - span: 1
@@ -52,6 +60,16 @@ sections:
         state: "on"
         card: {c: sensor_tile, entity: sensor.bedroom_parents_room_ac_timer_end_time, name: {t: parents.timer_ends}, columns: 12}
       - {c: note, key: ac.readonly_note}
+
+  # Blind: the cover tile on the left (three rows), its three readings stacked on the right
+  - span: 2
+    heading: h.blind
+    cards:
+      - {c: control_tile, entity: cover.aqara_roller_shade_driver_e1_6, name: {t: ray.shade}, columns: 6,
+         rows: 3, features: [cover-open-close, cover-position]}
+      - {c: sensor_tile, entity: sensor.aqara_roller_shade_driver_e1_battery_6, name: {t: ray.shade_battery}, columns: 6}
+      - {c: sensor_tile, entity: sensor.aqara_roller_shade_driver_e1_battery_charge_state_6, name: {t: ray.shade_charge}, columns: 6}
+      - {c: sensor_tile, entity: binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6, name: {t: ray.shade_config}, columns: 6}
 
   # Sensors | emergency buttons
   - span: 1

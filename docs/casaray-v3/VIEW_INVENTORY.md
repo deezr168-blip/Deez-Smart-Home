@@ -8,12 +8,12 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 
 | # | Path | Kind | Source | Entities | Not in export | Dark at 05/09 export |
 |---|---|---|---|---|---|---|
-| 1 | `home` | native | `views/home.yaml` | 52 | — | 10 |
+| 1 | `home` | native | `views/home.yaml` | 53 | — | 11 |
 | 2 | `rooms` | native | `views/rooms.yaml` | 18 | — | 2 |
 | 3 | `living-room` | native | `views/living-room.yaml` | 43 | — | 19 |
 | 4 | `kitchen` | native | `views/kitchen.yaml` | 22 | — | — |
 | 5 | `dining` | native | `views/dining.yaml` | 27 | — | 19 |
-| 6 | `parents-room` | native | `views/parents-room.yaml` | 33 | — | 8 |
+| 6 | `parents-room` | native | `views/parents-room.yaml` | 37 | — | 12 |
 | 7 | `ray-bedroom` | native | `views/ray-bedroom.yaml` | 30 | — | 8 |
 | 8 | `garage` | native | `views/garage.yaml` | 12 | — | — |
 | 9 | `guest-room` | native | `views/guest-room.yaml` | 9 | — | 3 |
@@ -33,9 +33,9 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 23 | `people` | native | `views/people.yaml` | 15 | — | 9 |
 | 24 | `automations` | carried | `dashboards/casaray_v2.yaml#automations` | 8 | — | — |
 | 25 | `entertainment` | carried | `dashboards/casaray_v2.yaml#entertainment` | 10 | — | 4 |
-| 26 | `house-health` | native | `views/house-health.yaml` | 40 | — | 12 |
+| 26 | `house-health` | native | `views/house-health.yaml` | 41 | — | 13 |
 | 27 | `network` | native | `views/network.yaml` | 56 | — | 20 |
-| 28 | `alerts` | native | `views/alerts.yaml` | 14 | — | 5 |
+| 28 | `alerts` | native | `views/alerts.yaml` | 15 | — | 6 |
 | 29 | `v2-home` | classic | `dashboards/casaray_v2.yaml#home` | 51 | — | 11 |
 | 30 | `v2-lighting` | classic | `dashboards/casaray_v2.yaml#lighting` | 47 | — | 27 |
 | 31 | `v2-climate` | classic | `dashboards/casaray_v2.yaml#climate` | 12 | — | 1 |
