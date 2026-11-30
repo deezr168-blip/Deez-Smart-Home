@@ -6,6 +6,26 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-034 · 30/11/26 · A rule for every agent: say when a change makes an AGENTS.md instruction stale
+
+**Status:** **owner instruction, 30/11/26** ("Add another rule: If changes you make render a set of
+instructions in AGENTS.md irrelevant or obsolete, notify the user about it and recommend how it
+should be updated."). Rules only: nothing is deployed, installed or run. It adds one bullet to
+`AGENTS.md` section 7, so it is a rule-file change (Tier 3): the owner merges it.
+
+1. **Why.** The rule set is shared by Claude and Codex, and the repository changes faster than the
+   rules are edited. One statement was already stale a day after the consolidation: section 8 says the
+   V3 tests take "about 18 minutes", but with the LibYAML loader (PR #42) they take about 4 minutes
+   locally, and the shared CI workflow runs all four gates in about 5. Nothing asked an agent to say
+   so when that happened.
+2. **Decided.** An agent whose change makes a set of `AGENTS.md` instructions irrelevant or obsolete
+   tells the user and recommends the update, in its report and in the PR description. It does not
+   edit the rule file on its own: section 3 makes that the owner's call.
+3. **Not decided here.** What to do about any particular stale statement. The ones found so far are
+   listed in the PR that carries this rule, with a recommended wording for each.
+
+---
+
 ## V3-032 · 29/11/26 · One rule set for every agent: AGENTS.md, authority tiers, and the host pull deploy as the target
 
 **Status:** **owner decision, 29/11/26** (selections recorded as TASK-034 and TASK-035;

@@ -126,6 +126,10 @@ against a fresh entity export; a failed preflight; or any theme or kiosk change.
   honest "No data / Offline" treatment.
 - **Truth about state:** keep repository evidence apart from what the owner reported about the live
   system, and label which is which.
+- **Say when a rule has gone stale.** If changes you make render a set of instructions in
+  `AGENTS.md` irrelevant or obsolete, notify the user about it and recommend how it should be
+  updated. Put it in your report and in the PR description. `AGENTS.md` is a rule file (section 3),
+  so the edit itself stays the owner's call.
 
 ## 8. Gates
 
