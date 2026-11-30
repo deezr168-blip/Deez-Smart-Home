@@ -136,6 +136,17 @@ Rules and documents only: nothing is deployed, installed or run. (V3-031 is on P
      the wall; to tidy separately.
    - Nothing has been seen on a device.
 
+**30/11/26 addendum.** The owner said the V3 preview is missing the bin schedule and some features
+compared with V3. This PR is the route for the bin schedule, so the build is merged into it and the
+Route B scope guards in `test_release_extras_v3_030.py` are restated rather than loosened: the Weather
+and Rubbish pages are now *required* (in every locale, linked from Home), More boards is twelve cards
+instead of eight (still whole rows at 6 units on the wall and the phone), and the reminder automation
+must still not appear under `packages/`. The pages stay a **preview** until the owner has compared each
+bin's date and type with Find my Bin Day. The Weather page names `weather.forecast_home`, which the Green
+renamed to `weather.forecast_home_2` (TASK-037): it must take that ID before this reaches the Green.
+
+---
+
 ---
 
 ## V3-030 · 27/11/26 · PR #25's extras ported onto PR #24's release preview; PR #25 to close
