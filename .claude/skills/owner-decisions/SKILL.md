@@ -134,10 +134,9 @@ run `build.py` so the embedded snapshot matches (`build.py --check`).
 
 ## End of a session
 
-Run `tasks.py handover`. It lists what is in flight, waiting, paused and blocked,
-and what was recorded today, and says whether the two files are committed. A
-cloud container is reclaimed when the session ends: **uncommitted register changes
-are lost.** Commit them with the work, to the branch `session-orient` names.
+When register decisions changed, run `tasks.py handover` and commit the register
+updates with the work. For shared V3 ownership and evidence, update the existing
+task PR using `docs/casaray-v3/WORKFLOW.md` as directed by `AGENTS.md`.
 
 ## The weekly audit Routine
 
@@ -151,7 +150,12 @@ schedule, so it is a pending decision in the register and has not been applied.
 
 - Only the owner records an owner decision; `--by` must be `owner` and `--via` a
   channel they used. The tool refuses anything else.
-- A general approval never approves a `safety`, `external` or `protected` task.
+- A general approval never approves a `safety`, `external` or `protected` task. The one
+  exception to *single-use* is a **standing approval** for a named class of repeated action,
+  with its conditions and stop-and-ask triggers in its scope (`lifecycle.md`, *Gates*;
+  `AGENTS.md` section 6). It never covers a Tier 3 item.
+- Writing the register and its history is allowed on V3 and build-line branches without a fresh
+  approval each time (`AGENTS.md` section 9; TASK-016).
 - An approval never lifts a pause, in this register or in any linked record. Only
   the owner resumes, by naming the one task.
 - No purchase, payment, message, upload or share, ever, on the strength of a

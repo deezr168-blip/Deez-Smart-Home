@@ -1,7 +1,12 @@
 # Autonomous maintenance framework — `ha-deploy`
 
-How Claude maintains this Home Assistant configuration, what it may change
-without asking, what it may never change, and what it genuinely cannot verify.
+How agents maintain this Home Assistant configuration, what they may change
+without asking, what they may never change, and what they genuinely cannot verify.
+
+> **`AGENTS.md` is the single rule set for every agent (GPT and Claude) and wins
+> where it differs from this file.** This file's protected list, device-control
+> prohibition and validation pipeline stay in force. Its *Deployment* section
+> describes the V2 line only; V3 is applied as `AGENTS.md` section 6 says.
 
 Status: **PARTIAL.** The inspect → checkpoint → change → validate → commit →
 deploy path is built and tested. The **verify** and **automatic rollback**
@@ -21,7 +26,9 @@ working unless it was executed and its output checked.
 
 ## Verified environment
 
-Audited 2026-08-25. Every line below was tested, not assumed.
+Audited 2026-08-25, on the V2 line. Every line below was tested, not assumed at
+the time; **re-check before relying on it** (the connector, egress policy and
+environment have changed since).
 
 | Capability | Status |
 |---|---|
@@ -53,7 +60,10 @@ database, `backups/`, `id_rsa`, `*.token` and `.env`: **all correctly ignored.**
 
 ## Autonomous scope
 
-Changed without asking, provided validation passes:
+Changed without asking, provided validation passes (`AGENTS.md` section 3,
+Tier 0). **Changing a file is not applying it:** applying a dashboard to the live
+Green is Tier 2 or 3, and the rule files, the guard, workflows and deploy scripts
+are Tier 3 whoever edits them.
 
 `dashboards/**` · theme files · dashboard styling, layout, navigation, text,
 icons, translations · Mushroom cards · `card_mod` · Lovelace YAML · template
@@ -86,12 +96,15 @@ diff. It is a check, not just a rule.
 
 ## Device control is prohibited, and enforced
 
-Claude holds configuration-maintenance authority, not household-control
-authority. It does not turn on lights, unlock doors, operate garage doors or
+Agents (GPT and Claude) hold configuration-maintenance authority, not
+household-control authority. They do not turn on lights, unlock doors, operate garage doors or
 covers, activate alarms, switch appliances, run heating or cooling, operate
 media, or trigger automations that could move a device.
 
-This is enforced technically, not only by instruction:
+For Claude this is enforced technically, not only by instruction. **A GPT or
+other agent is not covered by `.claude/settings.json`: the rule binds it by
+instruction, and the owner should set the equivalent restriction in that
+product.**
 
 - `.claude/settings.json` denies the device-control MCP tools by name, and
 - a `PreToolUse` hook (`scripts/deny_device_control.py`) denies any tool whose
@@ -163,7 +176,10 @@ backup manually before any substantial change.
 
 ## Deployment
 
-Unchanged: push to `origin/ha-deploy`; `/config/deploy_deez_dashboard.sh`
+**V2 line only.** For V3, follow `AGENTS.md` section 6 and
+[the shared workflow](docs/casaray-v3/WORKFLOW.md).
+
+Unchanged for V2: push to `origin/ha-deploy`; `/config/deploy_deez_dashboard.sh`
 fetches, validates, skips when unchanged, and applies. That mechanism was not
 modified. Git Pull remains unused and must not be pointed at this branch.
 

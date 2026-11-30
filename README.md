@@ -1,5 +1,11 @@
 # `ha-deploy` — Home Assistant dashboard deployment branch
 
+> **Working on the V3 line? Start at `AGENTS.md`.** It is the single rule set for
+> every agent (GPT and Claude). This README describes the V2 `ha-deploy`
+> deployment path, which is **frozen**: it changes only for recovery work the
+> owner names. V2 is no longer the build target (V3-009), and which dashboard is
+> live now is the owner's report, not this file's.
+
 This branch mirrors the layout of Home Assistant's `/config` directory. Its
 root corresponds to `/config`, with no `ha-config/` wrapper.
 
