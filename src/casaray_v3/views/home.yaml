@@ -68,6 +68,7 @@ sections:
           - {entity: sensor.tapo_c420_south_wall_battery, when: "battery<20", key: att.battery_low, name_key: room.south_wall}
           # The shade is in Ray's room (export area "Ray Bedroom"), not the living room.
           - {entity: sensor.aqara_roller_shade_driver_e1_battery, when: "battery<20", key: att.battery_low, name_key: room.ray}
+          - {entity: sensor.aqara_roller_shade_driver_e1_battery_6, when: "battery<20", key: att.battery_low, name_key: room.parents}
           # Unpaid bills, as V2 Home raised them (CR-243). The summary sensor's
           # definition lives on the instance, not in git, so a zero only counts
           # as an answer while the six paid flags it summarises answer too.

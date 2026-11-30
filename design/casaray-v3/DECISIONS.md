@@ -26,6 +26,48 @@ should be updated."). Rules only: nothing is deployed, installed or run. It adds
 
 ---
 
+## V3-033 · 29/11/26 · The Parents' room gets its blind (cover.aqara_roller_shade_driver_e1_6)
+
+**Status:** **owner decision, 29/11/26** (TASK-038, DEC-143). The owner reported the Parents'
+room board had no blind; picked the entity and the control set from a selection. Repository only:
+**this does not authorise applying it to the Green** (TASK-029), and no other new control.
+It adds a control to a tile, so it is Tier 3 (`AGENTS.md` section 4): the owner merges it.
+
+1. **Why.** The repository and the 05/09 export knew one blind driver, in Ray's room. The fresh
+   entity list (`docs/live/entity_ids_2026-11-29.txt`) has a second, `cover.aqara_roller_shade_driver_e1_6`,
+   with `_6` battery, charge-state and configuration-status entities. The owner confirmed it is the
+   Parents' room blind.
+2. **Decided.**
+   - A full-width **Blind** band on the Parents' room board: one cover tile with the same
+     `cover-open-close` and `cover-position` features as Ray's blind, then battery, charge state and
+     configuration status as read-only tiles.
+   - A **blind chip** on the Parents' room chip strip (open, closed, opening, closing; an
+     unavailable driver reads Offline and an unknown one State unknown, never a guessed position).
+   - **Low-battery entries** for `sensor.aqara_roller_shade_driver_e1_battery_6` on Home (below 20),
+     Alerts (below 30) and House health, named for the Parents' room.
+3. **Never shown, never controlled.** `switch.aqara_roller_shade_driver_e1_reverse_motor_direction_2`
+   and the first driver's reverse-motor switch flip a motor's direction; one wrong tap sends the blind
+   the wrong way. The validator's protected-switch pattern now includes `reverse_motor`, so a tile for
+   either fails the gate, and a test asserts the word appears in no dashboard in any locale.
+4. **Generator.** `load_export()` now merges the newest `docs/live/entity_ids_*.txt` with the 05/09
+   export: an ID only the fresh list has gets availability `n/a` and passes the existence check; an
+   ID in the old export but absent from the fresh list is marked `absent`. Without this the
+   `_6` entities, which the old export does not have, could not be used. `scripts/reconcile_entities.py`
+   (section 3 of `ha_validate.sh`) takes the same additive merge: it failed this change at first,
+   calling the four `_6` IDs missing, until it learned the fresh list. It only adds knowledge; an ID
+   neither list has is still flagged. `scripts/reconcile_entities.py`
+   (section 3 of `ha_validate.sh`) takes the same additive merge: it failed this change at first,
+   calling the four `_6` IDs missing, until it learned the fresh list. It only adds knowledge; an ID
+   neither list has is still flagged.
+   The offline render scenarios (`scripts/v3/render_check.py`) carry the four `_6` entities in a small
+   `FRESH_ONLY` overlay, shape-only values like the fixture's own: without them the new battery check
+   read "not reporting" and four `test_v3` tests failed. The House health count in `test_v3` moved
+   from 14 of 15 to 15 of 16 reporting because the list gained an item.
+5. **Not done.** Not applied to the Green. PR #39 (the stale-ID fix, a draft) touches the same view
+   files; whichever merges second takes the build tip in.
+
+---
+
 ## V3-032 · 29/11/26 · One rule set for every agent: AGENTS.md, authority tiers, and the host pull deploy as the target
 
 **Status:** **owner decision, 29/11/26** (selections recorded as TASK-034 and TASK-035;

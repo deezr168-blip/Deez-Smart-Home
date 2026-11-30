@@ -35,6 +35,7 @@ PROTECTED_SWITCH = re.compile(
     r"privacy|detection|notification|chime|alarm|siren"   # cameras and alerting
     r"|sensor_enabled"                                     # turning a motion / light sensor off
     r"|child_lock"                                         # a safety lock
+    r"|reverse_motor"                                      # a blind's motor direction: a wrong flip drives it the wrong way
     r"|socket_\d"                                          # power-strip sockets: what each powers is not recorded
     r"|climate_react|_ac_timer")                           # air-con behaviour (V3-008)
 BULB_POWER = {"switch.mainroomlight_switch_1", "switch.bedroomlight_switch_1",
