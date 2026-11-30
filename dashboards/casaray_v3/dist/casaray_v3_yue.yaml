@@ -640,7 +640,7 @@ views:
               rows: auto
             name: 太陽能今日
           - type: markdown
-            content: <small>只計 Powerpal 同 Fronius — 輸出電網同全屋用電未有已核實數據來源（V3-003）。</small>
+            content: <small>只計 Powerpal 同 Fronius — 輸出電網同全屋用電未有已核實數據來源。</small>
             grid_options:
               columns: 12
               rows: auto
@@ -3556,7 +3556,7 @@ views:
                 entity: switch.bedroom_parents_room_ac_timer
                 state: 'on'
           - type: markdown
-            content: <small>V3-008 控制規則未批准之前，V3 只顯示冷氣狀態。控制仍然喺舊版爸媽房畫面。</small>
+            content: <small>控制規則未批准之前，V3 只顯示冷氣狀態。控制仍然喺舊版爸媽房畫面。</small>
             grid_options:
               columns: 12
               rows: auto
@@ -6743,7 +6743,7 @@ views:
               columns: 12
               rows: auto
           - type: markdown
-            content: <small>V3-008 控制規則未批准之前，V3 只顯示冷氣狀態。控制仍然喺舊版爸媽房畫面。</small>
+            content: <small>控制規則未批准之前，V3 只顯示冷氣狀態。控制仍然喺舊版爸媽房畫面。</small>
             grid_options:
               columns: 12
               rows: auto
@@ -7193,7 +7193,7 @@ views:
               rows: auto
             name: Powerpal 電量
           - type: markdown
-            content: <small>只計 Powerpal 同 Fronius — 輸出電網同全屋用電未有已核實數據來源（V3-003）。</small>
+            content: <small>只計 Powerpal 同 Fronius — 輸出電網同全屋用電未有已核實數據來源。</small>
             grid_options:
               columns: 12
               rows: auto
@@ -12594,7 +12594,7 @@ views:
               columns: 12
               rows: auto
           - type: markdown
-            content: <small>屋企狀態、使用中房間同開咗嘅燈呢三個總結感應器留喺舊版畫面：佢哋計緊乜仲未核實（CR-213），而總結數喺輸入冇回應時會讀 0。上面兩個數係直接由實體計出嚟。</small>
+            content: <small>屋企狀態、使用中房間同開咗嘅燈呢三個總結感應器留喺舊版畫面：佢哋計緊乜仲未核實，而總結數喺輸入冇回應時會讀 0。上面兩個數係直接由實體計出嚟。</small>
             grid_options:
               columns: 12
               rows: auto

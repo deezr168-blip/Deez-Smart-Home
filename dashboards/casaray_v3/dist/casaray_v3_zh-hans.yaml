@@ -640,7 +640,7 @@ views:
               rows: auto
             name: Solar today
           - type: markdown
-            content: <small>Powerpal and Fronius only — export and whole-house consumption have no verified source (V3-003).</small>
+            content: <small>Powerpal and Fronius only — export and whole-house consumption have no verified source.</small>
             grid_options:
               columns: 12
               rows: auto
@@ -3556,7 +3556,7 @@ views:
                 entity: switch.bedroom_parents_room_ac_timer
                 state: 'on'
           - type: markdown
-            content: <small>V3 shows the air-con read-only until the V3-008 control contract is approved. Controls stay on the classic Parents' room view.</small>
+            content: <small>V3 shows the air-con read-only until the control contract is approved. Controls stay on the classic Parents' room view.</small>
             grid_options:
               columns: 12
               rows: auto
@@ -6743,7 +6743,7 @@ views:
               columns: 12
               rows: auto
           - type: markdown
-            content: <small>V3 shows the air-con read-only until the V3-008 control contract is approved. Controls stay on the classic Parents' room view.</small>
+            content: <small>V3 shows the air-con read-only until the control contract is approved. Controls stay on the classic Parents' room view.</small>
             grid_options:
               columns: 12
               rows: auto
@@ -7193,7 +7193,7 @@ views:
               rows: auto
             name: Powerpal battery
           - type: markdown
-            content: <small>Powerpal and Fronius only — export and whole-house consumption have no verified source (V3-003).</small>
+            content: <small>Powerpal and Fronius only — export and whole-house consumption have no verified source.</small>
             grid_options:
               columns: 12
               rows: auto
@@ -12594,7 +12594,7 @@ views:
               columns: 12
               rows: auto
           - type: markdown
-            content: '<small>The house-status, rooms-in-use and lights-on summary sensors stay on the classic view: what they count is unverified (CR-213), and a summary count reads 0 while its inputs are dark. The two counts above come from the entities themselves.</small>'
+            content: '<small>The house-status, rooms-in-use and lights-on summary sensors stay on the classic view: what they count is unverified, and a summary count reads 0 while its inputs are dark. The two counts above come from the entities themselves.</small>'
             grid_options:
               columns: 12
               rows: auto

@@ -122,7 +122,7 @@ ac.room: 室溫
 ac.target: 設定溫度
 ac.current: "而家：{mode}"
 ac.parents_name: 爸媽房冷氣機
-ac.readonly_note: "V3-008 控制規則未批准之前，V3 只顯示冷氣狀態。控制仍然喺舊版爸媽房畫面。"
+ac.readonly_note: "控制規則未批准之前，V3 只顯示冷氣狀態。控制仍然喺舊版爸媽房畫面。"
 ac.open_controls: 冷氣控制（舊版）
 
 cam.legend: "在線 · 離線 · 狀態未知 — 每個鏡頭都會用文字講明。"
@@ -138,7 +138,7 @@ energy.house_now: 全屋而家
 energy.used_today: 今日用咗
 energy.solar_now: 太陽能而家
 energy.solar_today: 太陽能今日
-energy.two_circuits: "只計 Powerpal 同 Fronius — 輸出電網同全屋用電未有已核實數據來源（V3-003）。"
+energy.two_circuits: "只計 Powerpal 同 Fronius — 輸出電網同全屋用電未有已核實數據來源。"
 
 weather.sunrise: 日出
 weather.sunset: 日落
@@ -470,7 +470,7 @@ hh.spot2: "客廳 Hue 射燈 2"
 hh.spot3: "客廳 Hue 射燈 3"
 hh.spot4: "客廳 Hue 射燈 4"
 hh.entities_note: "唔可用嘅實體唔等於離線裝置：一部裝置死機，佢所有實體都會一齊唔可用；電池或者更新實體冇回應都會計入呢個數，但部裝置未必熄咗。下面列出嘅裝置係分開計。"
-hh.summary_note: "屋企狀態、使用中房間同開咗嘅燈呢三個總結感應器留喺舊版畫面：佢哋計緊乜仲未核實（CR-213），而總結數喺輸入冇回應時會讀 0。上面兩個數係直接由實體計出嚟。"
+hh.summary_note: "屋企狀態、使用中房間同開咗嘅燈呢三個總結感應器留喺舊版畫面：佢哋計緊乜仲未核實，而總結數喺輸入冇回應時會讀 0。上面兩個數係直接由實體計出嚟。"
 hh.gas_meter: "煤氣錶"
 hh.last_backup: "上次備份"
 hh.next_backup: "下次備份"
