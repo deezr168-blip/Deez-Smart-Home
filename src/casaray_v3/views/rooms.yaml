@@ -33,7 +33,7 @@ sections:
       - {c: readonly_tile, entity: light.bedroom_bedroom, name: {t: room.ray}, nav: ray-bedroom}
       - {c: readonly_tile, entity: switch.g_monitor_freezer_p110m, name: {t: room.garage}, nav: garage}
       - {c: readonly_tile, entity: switch.g_printer_p100, name: {t: room.guest}, nav: guest-room}
-      - {c: readonly_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: room.backyard}, nav: security}
+      - {c: readonly_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: dev.fridge}, nav: security}
 
   - span: 2
     heading: h.room_conditions

@@ -232,6 +232,14 @@ entity_renames:
   sensor.master_bedroom_living_hue_hue_sensor_illuminance: sensor.living_room_living_hue_hue_sensor_illuminance
   sensor.master_bedroom_living_hue_hue_sensor_temperature: sensor.living_room_living_hue_hue_sensor_temperature
   sensor.tapo_c425_north_wall_battery: sensor.tapo_c425_north_wall_battery_2
+  # Added 01/12/2026 on the owner's instruction to match live Home Command: the five Parents' room power-strip sockets
+  # (live 'Channel N Socket' outlets in the Parent area; IDs in the 29/11 list). Protected class: read-only tiles, no control.
+  # Not renamed: the Ray's room and Dining wall switches. They cut bulb power and are never tiles (BULB_POWER), so they stay No data.
+  switch.master_bedroom_power_point_socket_1: switch.parents_room_channel_1_socket
+  switch.master_bedroom_power_point_socket_2: switch.parents_room_channel_2_socket
+  switch.master_bedroom_power_point_socket_3: switch.parents_room_channel_3_socket
+  switch.master_bedroom_power_point_socket_4: switch.parents_room_channel_4_socket
+  switch.master_bedroom_power_point_socket_5: switch.parents_room_channel_5_socket
   switch.smart_pet_feeder_motion_alarm: switch.dining_room_smart_pet_feeder_motion_alarm
   switch.smart_pet_feeder_privacy_mode: switch.dining_room_smart_pet_feeder_privacy_mode
   switch.smart_pet_feeder_time_watermark: switch.dining_room_smart_pet_feeder_time_watermark

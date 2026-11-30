@@ -560,7 +560,7 @@ class RoomsBatch(unittest.TestCase):
                  ("living-room", "switch.genio_power_board_with_usb_livingroom_child_lock"),
                  ("living-room", "switch.living_room_living_hue_hue_sensor_motion_sensor_enabled"),
                  ("living-room", "number.front_door_volume"),
-                 ("parents-room", "switch.master_bedroom_power_point_socket_5"),
+                 ("parents-room", "switch.parents_room_channel_5_socket"),
                  ("parents-room", "switch.bedroom_parents_room_ac_climate_react"),
                  ("parents-room", "switch.bedroom_parents_room_ac_timer"),
                  ("parents-room", "switch.mainroomlight_switch_1"),

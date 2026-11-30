@@ -27,6 +27,9 @@ REN = MAN["entity_renames"]
 ABSENT = B.load_yaml(B.SRC / "absent_entities.yaml")["entities"]
 FRESH = {l.strip() for l in sorted((ROOT / "docs/live").glob("entity_ids_*.txt"))[-1].read_text(encoding="utf-8").splitlines()
          if l.strip() and not l.startswith("#")}
+# IDs confirmed gone after that export (src/casaray_v3/entity_removals_<date>.txt, read by build_dashboard.load_export)
+FRESH -= {e for e, row in B.load_export(ROOT / "docs/live/states_export_2026-09-05.txt").items()
+          if row["availability"] == "absent"}
 OLD = {l.split("|")[0] for l in (ROOT / "docs/live/states_export_2026-09-05.txt").read_text(encoding="utf-8").splitlines()
        if "|" in l}
 EN = {"en": B.load_yaml(B.SRC / "i18n" / "en.yaml")}
@@ -45,8 +48,8 @@ def dash(code="en"):
 
 
 class Sources(unittest.TestCase):
-    def test_there_are_28_renames_and_45_dropped_ids(self):
-        self.assertEqual((len(REN), len(ABSENT)), (28, 45))
+    def test_there_are_33_renames_and_41_dropped_ids(self):
+        self.assertEqual((len(REN), len(ABSENT)), (33, 41))
 
     def test_every_rename_goes_from_an_id_the_green_dropped_to_one_it_has(self):
         for old, new in REN.items():

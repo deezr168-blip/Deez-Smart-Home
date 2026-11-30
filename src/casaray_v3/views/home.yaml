@@ -57,7 +57,7 @@ sections:
           - {entity: binary_sensor.bedroom_parents_room_ac_filter_clean_required, when: ["on"], key: att.filter}
           - {entity: binary_sensor.f_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.front_door}
           - {entity: binary_sensor.m_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.parents}
-          - {entity: binary_sensor.b_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.backyard}
+          - {entity: binary_sensor.b_contact_sensor_door, when: ["on"], key: att.door_open, name_key: dev.fridge}
           - {entity: camera.front_door_live_view, when: offline, key: att.camera_offline, name_key: room.front_door}
           - {entity: camera.tapo_c425_north_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.north_wall}
           - {entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.east_wall}
@@ -240,7 +240,7 @@ sections:
          full_screen: more-info, offline: true, battery: sensor.front_door_battery}
       - {c: sensor_tile, entity: binary_sensor.f_contact_sensor_door, name: {t: room.front_door}, columns: 6, nav: security, vertical: true}
       - {c: sensor_tile, entity: binary_sensor.m_contact_sensor_door, name: {t: room.parents}, columns: 6, nav: security, vertical: true}
-      - {c: sensor_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: room.backyard}, columns: 6, nav: security, vertical: true}
+      - {c: sensor_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: dev.fridge}, columns: 6, nav: security, vertical: true}
       - {c: nav_button, label_key: act.all_cameras, icon: mdi:cctv, target: cameras, columns: 6, rows: 2}
 
   # BAND 8 — energy now | climate now

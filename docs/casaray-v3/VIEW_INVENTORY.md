@@ -13,11 +13,11 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 3 | `living-room` | native | `views/living-room.yaml` | 43 | — | 19 |
 | 4 | `kitchen` | native | `views/kitchen.yaml` | 22 | — | — |
 | 5 | `dining` | native | `views/dining.yaml` | 27 | — | 19 |
-| 6 | `parents-room` | native | `views/parents-room.yaml` | 37 | — | 12 |
+| 6 | `parents-room` | native | `views/parents-room.yaml` | 37 | — | 13 |
 | 7 | `ray-bedroom` | native | `views/ray-bedroom.yaml` | 30 | — | 8 |
 | 8 | `garage` | native | `views/garage.yaml` | 12 | — | — |
 | 9 | `guest-room` | native | `views/guest-room.yaml` | 9 | — | 3 |
-| 10 | `lighting` | native | `views/lighting.yaml` | 46 | — | 27 |
+| 10 | `lighting` | native | `views/lighting.yaml` | 46 | — | 28 |
 | 11 | `climate` | native | `views/climate.yaml` | 11 | — | 1 |
 | 12 | `energy` | native | `views/energy.yaml` | 27 | — | 2 |
 | 13 | `bills` | carried | `dashboards/casaray_v2.yaml#bills` | 34 | — | — |
@@ -36,8 +36,8 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 26 | `house-health` | native | `views/house-health.yaml` | 41 | — | 13 |
 | 27 | `network` | native | `views/network.yaml` | 56 | — | 20 |
 | 28 | `alerts` | native | `views/alerts.yaml` | 15 | — | 6 |
-| 29 | `v2-home` | classic | `dashboards/casaray_v2.yaml#home` | 51 | — | 11 |
-| 30 | `v2-lighting` | classic | `dashboards/casaray_v2.yaml#lighting` | 47 | — | 27 |
+| 29 | `v2-home` | classic | `dashboards/casaray_v2.yaml#home` | 51 | — | 12 |
+| 30 | `v2-lighting` | classic | `dashboards/casaray_v2.yaml#lighting` | 47 | — | 28 |
 | 31 | `v2-climate` | classic | `dashboards/casaray_v2.yaml#climate` | 12 | — | 1 |
 | 32 | `v2-cameras` | classic | `dashboards/casaray_v2.yaml#cameras` | 21 | — | 11 |
 | 33 | `v2-energy` | classic | `dashboards/casaray_v2.yaml#energy` | 27 | — | 2 |
@@ -49,7 +49,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 39 | `v2-living-room` | classic | `dashboards/casaray_v2.yaml#living-room` | 44 | — | 19 |
 | 40 | `v2-kitchen` | classic | `dashboards/casaray_v2.yaml#kitchen` | 23 | — | — |
 | 41 | `v2-dining` | classic | `dashboards/casaray_v2.yaml#dining` | 28 | — | 19 |
-| 42 | `v2-parents-room` | classic | `dashboards/casaray_v2.yaml#parents-room` | 34 | — | 8 |
+| 42 | `v2-parents-room` | classic | `dashboards/casaray_v2.yaml#parents-room` | 34 | — | 9 |
 | 43 | `v2-garage` | classic | `dashboards/casaray_v2.yaml#garage` | 13 | — | — |
 | 44 | `v2-house-health` | classic | `dashboards/casaray_v2.yaml#house-health` | 37 | — | 12 |
 | 45 | `v2-alerts` | classic | `dashboards/casaray_v2.yaml#alerts` | 15 | — | 5 |

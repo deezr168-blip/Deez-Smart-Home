@@ -810,11 +810,11 @@
         "switch.bedroom_parents_room_ac_timer",
         "switch.mainroomlight_switch_1",
         "switch.master_bedroom_light_sensor_55_qled_4k_ai",
-        "switch.master_bedroom_power_point_socket_1",
-        "switch.master_bedroom_power_point_socket_2",
-        "switch.master_bedroom_power_point_socket_3",
-        "switch.master_bedroom_power_point_socket_4",
-        "switch.master_bedroom_power_point_socket_5",
+        "switch.parents_room_channel_1_socket",
+        "switch.parents_room_channel_2_socket",
+        "switch.parents_room_channel_3_socket",
+        "switch.parents_room_channel_4_socket",
+        "switch.parents_room_channel_5_socket",
         "update.bedroom_parents_room_ac_firmware"
       ],
       "band_grid": 12,
@@ -827,14 +827,20 @@
         "media_player.55_qled_4k_ai_qa55q7faawxxy_2",
         "sensor.aqara_roller_shade_driver_e1_battery_6",
         "sensor.aqara_roller_shade_driver_e1_battery_charge_state_6",
+        "switch.mainroomlight_switch_1",
+        "switch.parents_room_channel_1_socket",
+        "switch.parents_room_channel_2_socket",
+        "switch.parents_room_channel_3_socket",
+        "switch.parents_room_channel_4_socket",
+        "switch.parents_room_channel_5_socket"
+      ],
+      "v2_entities_not_on_native": [
+        "media_player.55_qled_4k_ai_qa55q7faawxxy",
         "switch.master_bedroom_power_point_socket_1",
         "switch.master_bedroom_power_point_socket_2",
         "switch.master_bedroom_power_point_socket_3",
         "switch.master_bedroom_power_point_socket_4",
         "switch.master_bedroom_power_point_socket_5"
-      ],
-      "v2_entities_not_on_native": [
-        "media_player.55_qled_4k_ai_qa55q7faawxxy"
       ],
       "migration": []
     },
@@ -1025,7 +1031,8 @@
         "scene.living_room_living_room_read",
         "scene.living_room_living_room_relax",
         "switch.bedroomlight_switch_1",
-        "switch.dinning_light_switch_1"
+        "switch.dinning_light_switch_1",
+        "switch.mainroomlight_switch_1"
       ],
       "v2_entities_not_on_native": [
         "light.dining",
@@ -1905,6 +1912,7 @@
         "person.raymond_du",
         "sensor.living_room_ringring_battery",
         "sensor.tapo_c425_north_wall_battery_2",
+        "switch.mainroomlight_switch_1",
         "weather.forecast_home_2"
       ]
     },
@@ -1990,7 +1998,8 @@
         "scene.living_room_living_room_read",
         "scene.living_room_living_room_relax",
         "switch.bedroomlight_switch_1",
-        "switch.dinning_light_switch_1"
+        "switch.dinning_light_switch_1",
+        "switch.mainroomlight_switch_1"
       ]
     },
     {
@@ -2543,11 +2552,11 @@
         "switch.bedroom_parents_room_ac_timer",
         "switch.mainroomlight_switch_1",
         "switch.master_bedroom_light_sensor_55_qled_4k_ai",
-        "switch.master_bedroom_power_point_socket_1",
-        "switch.master_bedroom_power_point_socket_2",
-        "switch.master_bedroom_power_point_socket_3",
-        "switch.master_bedroom_power_point_socket_4",
-        "switch.master_bedroom_power_point_socket_5",
+        "switch.parents_room_channel_1_socket",
+        "switch.parents_room_channel_2_socket",
+        "switch.parents_room_channel_3_socket",
+        "switch.parents_room_channel_4_socket",
+        "switch.parents_room_channel_5_socket",
         "update.bedroom_parents_room_ac_firmware"
       ],
       "unverified": [],
@@ -2555,11 +2564,12 @@
         "binary_sensor.m_contact_sensor_door",
         "button.bedroom_parents_room_ac_reset_filter",
         "media_player.55_qled_4k_ai_qa55q7faawxxy_2",
-        "switch.master_bedroom_power_point_socket_1",
-        "switch.master_bedroom_power_point_socket_2",
-        "switch.master_bedroom_power_point_socket_3",
-        "switch.master_bedroom_power_point_socket_4",
-        "switch.master_bedroom_power_point_socket_5"
+        "switch.mainroomlight_switch_1",
+        "switch.parents_room_channel_1_socket",
+        "switch.parents_room_channel_2_socket",
+        "switch.parents_room_channel_3_socket",
+        "switch.parents_room_channel_4_socket",
+        "switch.parents_room_channel_5_socket"
       ]
     },
     {

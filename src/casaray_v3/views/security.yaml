@@ -24,8 +24,8 @@ sections:
         parts:
           - c: chip_count
             label_key: chip.doors_open
-            entities: [binary_sensor.f_contact_sensor_door, binary_sensor.m_contact_sensor_door,
-                       binary_sensor.b_contact_sensor_door]
+            # binary_sensor.b_contact_sensor_door is the fridge contact, not a household door (live Home Command, 01/12/26)
+            entities: [binary_sensor.f_contact_sensor_door, binary_sensor.m_contact_sensor_door]
             on_states: ["on"]
           - c: chip_count
             label_key: chip.motion
@@ -56,7 +56,7 @@ sections:
         checks:
           - {entity: binary_sensor.f_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.front_door}
           - {entity: binary_sensor.m_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.parents}
-          - {entity: binary_sensor.b_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.backyard}
+          - {entity: binary_sensor.b_contact_sensor_door, when: ["on"], key: att.door_open, name_key: dev.fridge}
           - {entity: camera.front_door_live_view, when: offline, key: att.camera_offline, name_key: room.front_door}
           - {entity: camera.tapo_c425_north_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.north_wall}
           - {entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, when: offline, key: att.camera_offline, name_key: room.east_wall}
@@ -73,7 +73,7 @@ sections:
     cards:
       - {c: sensor_tile, entity: binary_sensor.f_contact_sensor_door, name: {t: room.front_door}, columns: 4}
       - {c: sensor_tile, entity: binary_sensor.m_contact_sensor_door, name: {t: room.parents}, columns: 4}
-      - {c: sensor_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: room.backyard}, columns: 4}
+      - {c: sensor_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: dev.fridge}, columns: 4}
       - c: history
         entities: [binary_sensor.f_contact_sensor_door, binary_sensor.m_contact_sensor_door, binary_sensor.b_contact_sensor_door]
         hours: 24

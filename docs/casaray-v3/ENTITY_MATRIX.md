@@ -287,15 +287,15 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `switch.living_room_living_room_motion_sensor_enabled` | Dining Room Motion Sensor Motion sensor enabled | Dining | ok | dining |
 | `switch.lph_se_dcd9_power` | LPH-SE DCD9 Power | Ray Bedroom | unavailable | ray-bedroom |
 | `switch.lph_se_dcd9_pump_cycling` | LPH-SE DCD9 Pump cycling | Ray Bedroom | unavailable | ray-bedroom |
-| `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Parents Room | ok | parents-room, lighting |
+| `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Parents Room | absent | parents-room, lighting |
 | `switch.master_bedroom_light_sensor_55_qled_4k_ai` | Light Sensor - 55" QLED 4k AI | Parents Room | ok | parents-room |
-| `switch.master_bedroom_power_point_socket_1` | Master bedroom power point Socket 1 | Parents Room | absent | parents-room |
-| `switch.master_bedroom_power_point_socket_2` | Master bedroom power point Socket 2 | Parents Room | absent | parents-room |
-| `switch.master_bedroom_power_point_socket_3` | Master bedroom power point Socket 3 | Parents Room | absent | parents-room |
-| `switch.master_bedroom_power_point_socket_4` | Master bedroom power point Socket 4 | Parents Room | absent | parents-room |
-| `switch.master_bedroom_power_point_socket_5` | Master bedroom power point Socket 5 | Parents Room | absent | parents-room |
 | `switch.out_door_tapo_c420_east_wall_privacy` | switch.out_door_tapo_c420_east_wall_privacy |  | n/a | cameras |
 | `switch.out_door_tapo_c420_south_wall_privacy` | switch.out_door_tapo_c420_south_wall_privacy |  | n/a | cameras |
+| `switch.parents_room_channel_1_socket` | switch.parents_room_channel_1_socket |  | n/a | parents-room |
+| `switch.parents_room_channel_2_socket` | switch.parents_room_channel_2_socket |  | n/a | parents-room |
+| `switch.parents_room_channel_3_socket` | switch.parents_room_channel_3_socket |  | n/a | parents-room |
+| `switch.parents_room_channel_4_socket` | switch.parents_room_channel_4_socket |  | n/a | parents-room |
+| `switch.parents_room_channel_5_socket` | switch.parents_room_channel_5_socket |  | n/a | parents-room |
 | `switch.r_energy_monitor_p110m` | R/Energy Monitor P110M | Ray Bedroom | ok | ray-bedroom, network |
 | `switch.r_energy_monitor_p110m_auto_off_enabled` | R/Energy Monitor P110M Auto-off enabled | Ray Bedroom | ok | ray-bedroom |
 | `switch.r_energy_monitor_p110m_led` | R/Energy Monitor P110M LED | Ray Bedroom | ok | ray-bedroom |

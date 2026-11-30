@@ -125,6 +125,15 @@ def load_export(path):
             ex[e] = {"name": e, "area": "", "availability": "n/a"}
         for e in set(ex) - now:
             ex[e] = dict(ex[e], availability="absent")
+        # IDs confirmed gone after that list was exported (src/casaray_v3/entity_removals_<date>.txt). Only a removal
+        # file dated on or after the newest fresh list counts: a later full export supersedes it.
+        for rm in sorted(SRC.glob("entity_removals_*.txt")):
+            if rm.name.split("_")[-1] < fresh[-1].name.split("_")[-1]:
+                continue
+            for l in rm.read_text(encoding="utf-8").splitlines():
+                e = l.strip()
+                if e and not e.startswith("#"):
+                    ex[e] = dict(ex.get(e, {"name": e, "area": ""}), availability="absent")
     return ex
 
 

@@ -46,10 +46,6 @@ entities:
   switch.genio_power_board_with_usb_livingroom_socket_3: {label: "Genio Power Board with USB-LivingRoom Socket 3"}
   switch.genio_power_board_with_usb_livingroom_socket_4: {label: "Genio Power Board with USB-LivingRoom Socket 4"}
   switch.genio_power_board_with_usb_livingroom_socket_5: {label: "Genio Power Board with USB-LivingRoom Socket 5"}
-  switch.master_bedroom_power_point_socket_1: {label: "Master bedroom power point Socket 1"}
-  switch.master_bedroom_power_point_socket_2: {label: "Master bedroom power point Socket 2"}
-  switch.master_bedroom_power_point_socket_3: {label: "Master bedroom power point Socket 3"}
-  switch.master_bedroom_power_point_socket_4: {label: "Master bedroom power point Socket 4"}
-  switch.master_bedroom_power_point_socket_5: {label: "Master bedroom power point Socket 5"}
+  switch.mainroomlight_switch_1: {label: "MainRoomLight Switch 1"}   # in the 29/11 list, gone since: src/casaray_v3/entity_removals_2026-12-01.txt
   switch.tapo_c425_north_wall_notifications: {label: "Tapo C425 - North Wall Notifications"}
   switch.tapo_c425_north_wall_privacy: {label: "Tapo C425 - North Wall Privacy"}
