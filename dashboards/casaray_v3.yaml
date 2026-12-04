@@ -9815,7 +9815,7 @@ views:
             grid_options:
               columns: 6
               rows: auto
-            name: Front door motion detection
+            name: Front door motion
           - type: tile
             entity: switch.front_door_in_home_chime
             tap_action:
@@ -9855,7 +9855,7 @@ views:
             grid_options:
               columns: 6
               rows: auto
-            name: East wall motion detection
+            name: East wall motion
           - type: tile
             entity: switch.tapo_camera_bcca_person_detection
             tap_action:
@@ -9868,7 +9868,7 @@ views:
             grid_options:
               columns: 6
               rows: auto
-            name: East wall person detection
+            name: East wall person
           - type: tile
             entity: switch.tapo_c420_south_wall_motion_detection
             tap_action:
@@ -9881,7 +9881,7 @@ views:
             grid_options:
               columns: 6
               rows: auto
-            name: South wall motion detection
+            name: South wall motion
           - type: tile
             entity: switch.tapo_c420_south_wall_person_detection
             tap_action:
@@ -9894,7 +9894,7 @@ views:
             grid_options:
               columns: 6
               rows: auto
-            name: South wall person detection
+            name: South wall person
           - type: tile
             entity: switch.tapo_c200_stockroom_privacy
             tap_action:

@@ -133,7 +133,7 @@ who does the work; the owner decides anything Tier 3.
 | UIA-003 | 16 views | P3 | "Classic V2 view" wraps on the phone. More boards is three across at 12 units. | `more_boards` `band24`, two across on a phone, as part of each opt-in. | Claude | Rooms, Security done |
 | UIA-004 | Lighting | P2 | "Concentrate" clipped; three scene names wrap. | Wider scene buttons in Lighting's opt-in. | Claude | queued |
 | UIA-005 | Home | P2 | The Weather band always shows an install note ("This band uses the HACS card Clock Weather Card…"): developer text on the household's page. | Drop the note once Codex confirms the card's resource is loaded live; until then it is the only explanation of an error card. | Codex check, then Claude | blocked on the resource check |
-| UIA-006 | Security | P3 | Three detection names are cut off at a quarter band ("Front door motion detecti…"). This is not new: they drew at this width before V3-035. | A shorter `det.*` wording, for example "{name} motion", in the four catalogues. The heading already says Detection settings. | Claude | queued |
+| UIA-006 | Security | P3 | Three detection names are cut off at a quarter band ("Front door motion detecti…"). This is not new: they drew at this width before V3-035. | A shorter English `det.*` wording: "{name} motion" and "{name} person". The heading already says Detection settings. zh-Hans falls back to it; yue and km were already short. | Claude | done (V3-035, PR #49) |
 | UIA-007 | Home | P2 | Needs attention and the camera list are plain bullets: no red, amber or grey, against the design system's semantic colour. | Alert tiles carrying the meaning colour, as the 14/09 mockups do. | Claude | queued; needs a design review |
 | UIA-008 | every native view, phone | P3 | The top rail takes about 248 px, half the first screen, and repeats the navbar. | Owner's call (see *Owner decisions*); the rail is gated on every native view. | Owner | open |
 | UIA-009 | zh-Hans dashboard | P3 | Partial by design: 164 of 529 keys, so most of the page reads English. yue is complete. | Owner's call: complete zh-Hans, or point Chinese readers to yue. | Owner | open |
@@ -145,16 +145,15 @@ Tracked as TASK-044.
 
 | Batch | Decision | What | Status |
 |---|---|---|---|
-| 1 | V3-035 | Rooms and Security on the 24-unit band; Security's pairs levelled | Gates pass; stacked on PR #39; not deployed |
+| 1 | V3-035 | Rooms and Security on the 24-unit band; Security's pairs levelled; the detection names (UIA-006) | PR #49, gates pass; stacked on PR #39; not deployed |
 
 ### Queue, in the brief's order
 
 1. Remaining room boards, one review each: Living room, Kitchen, Dining, Parents' room, Ray's
    room, Garage and Guest room (UIA-001 to UIA-003).
-2. UIA-006, the detection names.
-3. Climate, then Energy, then Weather, then People, House health, Network and Alerts.
-4. Lighting (UIA-004) with its scene buttons.
-5. Home's alert colour (UIA-007), after a design review against the 14/09 renders.
+2. Climate, then Energy, then Weather, then People, House health, Network and Alerts.
+3. Lighting (UIA-004) with its scene buttons.
+4. Home's alert colour (UIA-007), after a design review against the 14/09 renders.
 
 ## Work for Codex
 

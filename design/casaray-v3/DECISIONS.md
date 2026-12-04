@@ -62,10 +62,15 @@ repository does not hold (`docs/casaray-v3/UI_AUDIT.md`).
    `tests/v3/test_home_layout.py::test_other_views_are_untouched_by_the_option`. The validator's
    band-24 checks now cover them: headings full width; whole rows on 24 and 12 in every band
    scenario; no card drawn at a size its YAML does not state.
-7. **Seen, not fixed here.** Three detection names are cut off at a quarter of the band, for
-   example "Front door motion detecti…". They drew at this width before as well, since 4 was
-   clamped to 6. The fix is a shorter `det.*` wording in four catalogues, and it is listed as
-   UIA-006.
+7. **Detection names (UIA-006), fixed in the same PR.** At a quarter of the band, three
+   detection names were cut off, for example "Front door motion detecti…". They drew at that width
+   before this change as well, since 4 was clamped to 6. The English `det.motion` and `det.person`
+   are now "{name} motion" and "{name} person"; the section heading already says Detection
+   settings.
+   - zh-Hans has no `det.*` keys, so it takes the English and is fixed with it.
+   - yue's wording was already short, and so was km's. No new translation was needed, and none was
+     written.
+   - Dining uses only `det.privacy` and `det.alarm`, which are unchanged.
 
 ---
 
