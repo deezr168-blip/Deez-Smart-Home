@@ -951,7 +951,7 @@ views:
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''person.raymond_du'',''person.vinh_du'',''person.ai_q_huang''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''home''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}នៅផ្ទះ **គ្មានទិន្នន័យ**{%- else -%}នៅផ្ទះ **{{ ns.on }}**{%- if ns.ok < 3 %} <small>{{ (ns.ok) ~ " ក្នុងចំណោម " ~ (3) ~ " កំពុងឆ្លើយតប" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}អ៊ីនធឺណិត **{{ ("គ្មានទិន្នន័យ" if states(''binary_sensor.eero_wan_status'') == ''unavailable'' else ("មិនដឹងស្ថានភាព" if states(''binary_sensor.eero_wan_status'') in [''unknown'',''none'',''''] else ({"on":"កំពុងដំណើរការ","off":"ដាច់បណ្ដាញ"}).get(states(''binary_sensor.eero_wan_status''), states(''binary_sensor.eero_wan_status'')))) }}**'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -960,7 +960,7 @@ views:
             heading: បន្ទប់
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: light.living_room_living_room
@@ -1073,7 +1073,7 @@ views:
             heading: ស្ថានភាពបន្ទប់
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -1084,7 +1084,7 @@ views:
 
               <small>មានបន្ទប់ 3 ទៀតគ្មានឧបករណ៍ចាប់សីតុណ្ហភាព ឬចលនានៅលើផ្ទាំងទាំងនេះ — មើលសុខភាពផ្ទះ។</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -1093,7 +1093,7 @@ views:
             heading: ទំព័រផ្សេងទៀត
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: ទំព័រដើម
@@ -1104,7 +1104,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: ភ្លើង
@@ -1115,7 +1115,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/lighting
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: អាកាសធាតុ
@@ -1126,7 +1126,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/climate
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: សន្តិសុខ
@@ -1137,7 +1137,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: ថាមពល
@@ -1148,7 +1148,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: សុខភាពផ្ទះ
@@ -1159,7 +1159,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: មនុស្ស
@@ -1170,7 +1170,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: ទិដ្ឋភាព V2 ចាស់
@@ -1181,7 +1181,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/v2-rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -9527,7 +9527,7 @@ views:
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''binary_sensor.f_contact_sensor_door'',''binary_sensor.m_contact_sensor_door''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}ទ្វារបើក **គ្មានទិន្នន័យ**{%- else -%}ទ្វារបើក **{{ ns.on }}**{%- if ns.ok < 2 %} <small>{{ (ns.ok) ~ " ក្នុងចំណោម " ~ (2) ~ " កំពុងឆ្លើយតប" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''binary_sensor.living_room_living_hue_hue_sensor_motion'',''binary_sensor.k_motion_sensor_motion'',''binary_sensor.sensor_group_motion'',''binary_sensor.bedroom_motion_sensor_motion''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}ចលនាឥឡូវ **គ្មានទិន្នន័យ**{%- else -%}ចលនាឥឡូវ **{{ ns.on }}**{%- if ns.ok < 4 %} <small>{{ (ns.ok) ~ " ក្នុងចំណោម " ~ (4) ~ " កំពុងឆ្លើយតប" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''camera.front_door_live_view'',''camera.tapo_c425_north_wall_hd_stream_direct'',''camera.out_door_tapo_c420_east_wall_hd_stream_direct'',''camera.out_door_tapo_c420_south_wall_hd_stream_direct'',''camera.tapo_c200_stockroom_hd_stream_direct'',''camera.dining_room_smart_pet_feeder''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''idle'',''streaming'',''recording''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}កាមេរ៉ាដំណើរការ **គ្មានទិន្នន័យ**{%- else -%}កាមេរ៉ាដំណើរការ **{{ ns.on }}**{%- if ns.ok < 6 %} <small>{{ (ns.ok) ~ " ក្នុងចំណោម " ~ (6) ~ " កំពុងឆ្លើយតប" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''switch.front_door_motion_detection'',''switch.tapo_c425_north_wall_notifications'',''switch.tapo_camera_bcca_motion_detection'',''switch.tapo_c420_south_wall_motion_detection'',''switch.tapo_c200_stockroom_notifications'',''switch.dining_room_smart_pet_feeder_motion_alarm''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}ការជូនដំណឹងបើក **គ្មានទិន្នន័យ**{%- else -%}ការជូនដំណឹងបើក **{{ ns.on }}**{%- if ns.ok < 6 %} <small>{{ (ns.ok) ~ " ក្នុងចំណោម " ~ (6) ~ " កំពុងឆ្លើយតប" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}អ៊ីនធឺណិត **{{ ("គ្មានទិន្នន័យ" if states(''binary_sensor.eero_wan_status'') == ''unavailable'' else ("មិនដឹងស្ថានភាព" if states(''binary_sensor.eero_wan_status'') in [''unknown'',''none'',''''] else ({"on":"កំពុងដំណើរការ","off":"ដាច់បណ្ដាញ"}).get(states(''binary_sensor.eero_wan_status''), states(''binary_sensor.eero_wan_status'')))) }}**'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -9536,7 +9536,7 @@ views:
             heading: ត្រូវយកចិត្តទុកដាក់
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -9545,10 +9545,10 @@ views:
 
               <small>{{ (ns.dark) ~ " មិនឆ្លើយតប" }}</small>{% endif -%}{%- elif ns.ok == 0 -%}គ្មានការត្រួតពិនិត្យណាមួយឆ្លើយតបទេ ដូច្នេះមិនអាចនិយាយអំពីផ្ទះបានទេ។{%- elif ns.dark > 0 -%}{{ "គ្មានបញ្ហាក្នុងការត្រួតពិនិត្យ " ~ (ns.ok) ~ " ដែលឆ្លើយតប · " ~ (ns.dark) ~ " មិនឆ្លើយតប។" }}{%- else -%}{{ "ការត្រួតពិនិត្យទាំង " ~ (12) ~ " បានឆ្លើយតប — គ្មានអ្វីត្រូវយកចិត្តទុកដាក់ទេ។" }}{%- endif -%}
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
-        column_span: 2
+        column_span: 1
         cards:
           - type: heading
             heading: ទ្វារ
@@ -9561,14 +9561,14 @@ views:
               **ទ្វារមុខ** · **គ្មានទិន្នន័យ**
               <!-- absent: binary_sensor.f_contact_sensor_door -->
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
           - type: markdown
             content: |-
               **បន្ទប់ឪពុកម្ដាយ** · **គ្មានទិន្នន័យ**
               <!-- absent: binary_sensor.m_contact_sensor_door -->
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
           - type: tile
             entity: binary_sensor.b_contact_sensor_door
@@ -9579,7 +9579,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
             name: ទូទឹកកក
           - type: history-graph
@@ -9588,7 +9588,101 @@ views:
             hours_to_show: 24
             grid_options:
               columns: 12
-              rows: 3
+              rows: 4
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: ស្ថានភាពកាមេរ៉ា
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set ns = namespace(a=0, b=0, c=0) -%}{%- for e in ['camera.front_door_live_view','camera.tapo_c425_north_wall_hd_stream_direct','camera.out_door_tapo_c420_east_wall_hd_stream_direct','camera.out_door_tapo_c420_south_wall_hd_stream_direct','camera.tapo_c200_stockroom_hd_stream_direct','camera.dining_room_smart_pet_feeder'] -%}{%- set s = states(e) -%}{%- if s == 'unavailable' -%}{%- set ns.b = ns.b + 1 -%}{%- elif s in ['unknown','none',''] -%}{%- set ns.c = ns.c + 1 -%}{%- else -%}{%- set ns.a = ns.a + 1 -%}{%- endif -%}{%- endfor -%}**{{ (ns.a) ~ " ដំណើរការ · " ~ (ns.b) ~ " ដាច់ · " ~ (ns.c) ~ " មិនដឹង" }}**
+
+              - ទ្វារមុខ — **{{ ("ដាច់បណ្ដាញ" if states('camera.front_door_live_view') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.front_door_live_view') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
+              - ជញ្ជាំងខាងជើង — **{{ ("ដាច់បណ្ដាញ" if states('camera.tapo_c425_north_wall_hd_stream_direct') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.tapo_c425_north_wall_hd_stream_direct') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
+              - ជញ្ជាំងខាងកើត — **{{ ("ដាច់បណ្ដាញ" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
+              - ជញ្ជាំងខាងត្បូង — **{{ ("ដាច់បណ្ដាញ" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
+              - បន្ទប់ស្តុក — **{{ ("ដាច់បណ្ដាញ" if states('camera.tapo_c200_stockroom_hd_stream_direct') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.tapo_c200_stockroom_hd_stream_direct') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
+              - ឧបករណ៍ដាក់ចំណីសត្វ — **{{ ("ដាច់បណ្ដាញ" if states('camera.dining_room_smart_pet_feeder') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.dining_room_smart_pet_feeder') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
+            grid_options:
+              columns: 12
+              rows: 4
+          - type: tile
+            entity: camera.front_door_live_view
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/camera-front-door
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: ទ្វារមុខ
+          - type: markdown
+            content: |-
+              **ជញ្ជាំងខាងជើង** · **គ្មានទិន្នន័យ**
+              <!-- absent: camera.tapo_c425_north_wall_hd_stream_direct -->
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: tile
+            entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/camera-east-wall
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: ជញ្ជាំងខាងកើត
+          - type: tile
+            entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/camera-south-wall
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: ជញ្ជាំងខាងត្បូង
+          - type: tile
+            entity: camera.tapo_c200_stockroom_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/camera-stockroom
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: បន្ទប់ស្តុក
+          - type: tile
+            entity: camera.dining_room_smart_pet_feeder
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/camera-pet-feeder
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: ឧបករណ៍ដាក់ចំណីសត្វ
       - type: grid
         column_span: 1
         cards:
@@ -9694,101 +9788,7 @@ views:
             content: <small>ទាំងនេះជាប្រអប់ស៊ីរ៉ែន V2 ដដែល។ ការចុចបើកព័ត៌មានលម្អិត មិនបន្លឺអ្វីទេ ស៊ីរ៉ែនបន្លឺតែពីការគ្រប់គ្រងក្នុងប្រអប់នោះប៉ុណ្ណោះ។</small>
             grid_options:
               columns: 12
-              rows: auto
-      - type: grid
-        column_span: 2
-        cards:
-          - type: heading
-            heading: ស្ថានភាពកាមេរ៉ា
-            heading_style: title
-            grid_options:
-              columns: 12
-              rows: auto
-          - type: markdown
-            content: |-
-              {%- set ns = namespace(a=0, b=0, c=0) -%}{%- for e in ['camera.front_door_live_view','camera.tapo_c425_north_wall_hd_stream_direct','camera.out_door_tapo_c420_east_wall_hd_stream_direct','camera.out_door_tapo_c420_south_wall_hd_stream_direct','camera.tapo_c200_stockroom_hd_stream_direct','camera.dining_room_smart_pet_feeder'] -%}{%- set s = states(e) -%}{%- if s == 'unavailable' -%}{%- set ns.b = ns.b + 1 -%}{%- elif s in ['unknown','none',''] -%}{%- set ns.c = ns.c + 1 -%}{%- else -%}{%- set ns.a = ns.a + 1 -%}{%- endif -%}{%- endfor -%}**{{ (ns.a) ~ " ដំណើរការ · " ~ (ns.b) ~ " ដាច់ · " ~ (ns.c) ~ " មិនដឹង" }}**
-
-              - ទ្វារមុខ — **{{ ("ដាច់បណ្ដាញ" if states('camera.front_door_live_view') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.front_door_live_view') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
-              - ជញ្ជាំងខាងជើង — **{{ ("ដាច់បណ្ដាញ" if states('camera.tapo_c425_north_wall_hd_stream_direct') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.tapo_c425_north_wall_hd_stream_direct') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
-              - ជញ្ជាំងខាងកើត — **{{ ("ដាច់បណ្ដាញ" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
-              - ជញ្ជាំងខាងត្បូង — **{{ ("ដាច់បណ្ដាញ" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
-              - បន្ទប់ស្តុក — **{{ ("ដាច់បណ្ដាញ" if states('camera.tapo_c200_stockroom_hd_stream_direct') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.tapo_c200_stockroom_hd_stream_direct') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
-              - ឧបករណ៍ដាក់ចំណីសត្វ — **{{ ("ដាច់បណ្ដាញ" if states('camera.dining_room_smart_pet_feeder') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('camera.dining_room_smart_pet_feeder') in ['unknown','none',''] else "កំពុងដំណើរការ")) }}**
-            grid_options:
-              columns: 12
-              rows: auto
-          - type: tile
-            entity: camera.front_door_live_view
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-km/camera-front-door
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: ទ្វារមុខ
-          - type: markdown
-            content: |-
-              **ជញ្ជាំងខាងជើង** · **គ្មានទិន្នន័យ**
-              <!-- absent: camera.tapo_c425_north_wall_hd_stream_direct -->
-            grid_options:
-              columns: 4
-              rows: auto
-          - type: tile
-            entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-km/camera-east-wall
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: ជញ្ជាំងខាងកើត
-          - type: tile
-            entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-km/camera-south-wall
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: ជញ្ជាំងខាងត្បូង
-          - type: tile
-            entity: camera.tapo_c200_stockroom_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-km/camera-stockroom
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: បន្ទប់ស្តុក
-          - type: tile
-            entity: camera.dining_room_smart_pet_feeder
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-km/camera-pet-feeder
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: ឧបករណ៍ដាក់ចំណីសត្វ
+              rows: 2
       - type: grid
         column_span: 2
         cards:
@@ -9796,12 +9796,12 @@ views:
             heading: ការកំណត់ការចាប់សញ្ញា
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: <small>នៅទីនេះសម្រាប់មើលតែប៉ុណ្ណោះ។ ប្ដូរកុងតាក់ឯកជនភាព ការចាប់សញ្ញា ការជូនដំណឹង កណ្ដឹង និងសំឡេងរោទ៍ នៅទិដ្ឋភាពសន្តិសុខចាស់ — ចុចណាមួយដើម្បីទៅទីនោះ។</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: switch.front_door_motion_detection
@@ -9813,7 +9813,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: ការចាប់ចលនា ទ្វារមុខ
           - type: tile
@@ -9826,7 +9826,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: កណ្ដឹង ទ្វារមុខ
           - type: markdown
@@ -9834,14 +9834,14 @@ views:
               **ឯកជនភាព ជញ្ជាំងខាងជើង** · **គ្មានទិន្នន័យ**
               <!-- absent: switch.tapo_c425_north_wall_privacy -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **ការជូនដំណឹង ជញ្ជាំងខាងជើង** · **គ្មានទិន្នន័យ**
               <!-- absent: switch.tapo_c425_north_wall_notifications -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: tile
             entity: switch.tapo_camera_bcca_motion_detection
@@ -9853,7 +9853,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: ការចាប់ចលនា ជញ្ជាំងខាងកើត
           - type: tile
@@ -9866,7 +9866,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: ការចាប់មនុស្ស ជញ្ជាំងខាងកើត
           - type: tile
@@ -9879,7 +9879,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: ការចាប់ចលនា ជញ្ជាំងខាងត្បូង
           - type: tile
@@ -9892,7 +9892,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: ការចាប់មនុស្ស ជញ្ជាំងខាងត្បូង
           - type: tile
@@ -9905,7 +9905,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: ឯកជនភាព បន្ទប់ស្តុក
           - type: tile
@@ -9918,7 +9918,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: ការជូនដំណឹង បន្ទប់ស្តុក
           - type: tile
@@ -9931,7 +9931,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: ឯកជនភាព ឧបករណ៍ដាក់ចំណីសត្វ
           - type: tile
@@ -9944,7 +9944,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: សំឡេងរោទ៍ ឧបករណ៍ដាក់ចំណីសត្វ
       - type: grid
@@ -9954,7 +9954,7 @@ views:
             heading: ទំព័រផ្សេងទៀត
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: កាមេរ៉ា
@@ -9965,7 +9965,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/cameras
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: បណ្ដាញ
@@ -9976,7 +9976,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: សុខភាពផ្ទះ
@@ -9987,7 +9987,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: ការជូនដំណឹង
@@ -9998,7 +9998,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: បន្ទប់
@@ -10009,7 +10009,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: ទំព័រដើម
@@ -10020,7 +10020,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: មនុស្ស
@@ -10031,7 +10031,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: ទិដ្ឋភាព V2 ចាស់
@@ -10042,7 +10042,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-km/v2-security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:

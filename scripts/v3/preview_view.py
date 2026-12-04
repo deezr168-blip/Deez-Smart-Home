@@ -18,7 +18,8 @@ native card (tile, button, markdown, heading, weather, camera, to-do). Fonts,
 icon sizes and the camera image differ from the device. Values are the
 fixture's synthetic states, never live readings.
 
---shots captures the wall iPad (1180 x 820) and a phone (390 x 844), full
+--shots captures the wall iPad (1180 x 820), the iPad and a 1440 x 900 desktop
+browser with Home Assistant's header and sidebar, and a phone (390 x 844), full
 page, with Chromium through Playwright (node). --icons points at a folder of
 Material Design Icons SVGs named <icon>.svg; without one, icons are dots.
 """
@@ -44,8 +45,10 @@ import render_check as R  # noqa: E402
 ROOT = HERE.parents[1]
 # ipad: the wall iPad in kiosk (no Home Assistant chrome). ipad_chrome: the same iPad with Home
 # Assistant's 56 px header and docked 256 px sidebar showing, as on a dashboard with no kiosk_mode
-# (the 20/11/26 live trial of casaray-v3-mockup). phone: an iPhone in portrait.
-VIEWPORTS = {"ipad": (1180, 820), "ipad_chrome": (924, 764), "phone": (390, 844)}
+# (the 20/11/26 live trial of casaray-v3-mockup). phone: an iPhone in portrait. desktop: a
+# 1440 x 900 browser with the same header and sidebar, the content area left (1184 x 844).
+VIEWPORTS = {"ipad": (1180, 820), "ipad_chrome": (924, 764), "phone": (390, 844),
+             "desktop": (1184, 844)}
 
 # Demo attributes for the preview only, shown where the fixture has no
 # attribute; never read from a device. Values are illustrative.

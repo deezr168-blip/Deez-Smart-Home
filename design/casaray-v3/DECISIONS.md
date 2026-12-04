@@ -6,6 +6,74 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-035 · 04/12/26 · Rooms and Security on the 24-unit band; the first batch of the UI polish pass
+
+**Status:** agent change (Tier 0: generator source and a preview), prepared on
+`casaray-v3/agent-ui-audit-20261204`. It is **stacked on PR #39** (TASK-037, head `01d6c8e`):
+#39 rewrites the same Security and Rooms lines (camera renames, the fridge contact, No data for
+IDs the Green dropped), and stale IDs come before layout. Merge it after #39.
+DEVELOPMENT ONLY — NOT DEPLOYED. Nothing here reaches the live `casaray-v3` dashboard until the
+live/repo reconciliation is settled: the live board carries 49 views and MCP edits that this
+repository does not hold (`docs/casaray-v3/UI_AUDIT.md`).
+
+1. **Why these two.** The offline audit of 04/12 (`docs/casaray-v3/UI_AUDIT.md`, 426 simulated
+   measurements) found that every native view except Home and Cameras still lays its two-column
+   bands out as if they had 12 units. Home Assistant gives them 24 (V3-023), so a heading sits
+   beside its cards, `columns: 12` draws half the band, and tiles asked for 4 are clamped to 6.
+   The brief's order is Home, then rooms, then cameras and security. Home and Cameras were done
+   in V3-013 and V3-014. Rooms is the room index, and Security had the most clamped cards (21) of
+   any view in that group.
+2. **Rooms.** `band_grid: 24`. The chip strip and Room conditions go full width. The eight room
+   tiles stay at 6, so they run four across on the wall iPad and two on a phone. More boards takes
+   Home's four-across shape. `room_conditions` gains an optional `columns`; its default is
+   unchanged, so no other view's output moves.
+3. **Security.** `band_grid: 24`. Chips, Needs attention and the detection note go full width,
+   and the twelve detection tiles take 6, so they run four across in three full rows. Two pairs
+   of half-width sections replace the full-width Doors band and the full-width Camera health
+   band. Neither band could pack into whole rows on both 24 and 12: three door tiles, or six
+   camera tiles a quarter wide, leave a gap on one of them.
+   - **Doors | Camera health:** the doors one per row over their 24-hour history, beside the
+     camera summary over the six camera tiles, two across. The history and the summary are fixed
+     at 4 rows, so each section is a heading and seven rows. The pair ends level whatever font the
+     device draws, which an `auto` markdown height cannot promise.
+   - **Motion | Sirens:** unchanged except that the siren note takes `rows: 2`, so the pair ends
+     level. `note` gains an optional `rows`; its default is unchanged.
+4. **Measured (simulated, fixture data; not the device).** Against PR #39's own build:
+
+   | | Wall iPad, before | Wall iPad, after | Phone, before | Phone, after |
+   |---|---|---|---|---|
+   | Security | 2147 px, one 50 px hole | 2022 px, gaps of 8 and 7 px | 3320 px, "Classic V2 view" wraps | 3562 px, nothing wraps |
+   | Rooms | 1041 px | 1050 px | 1443 px, "Classic V2 view" wraps | 1571 px, nothing wraps |
+
+   The iPad gaps are the same in en, yue and zh-Hans, normal and dark, and on the iPad with
+   Home Assistant's chrome. No label is clipped and no fixed-height card overflows.
+
+   **The phone pages are taller.** The doors run one per row; two heights are fixed rather than
+   `auto`; More boards goes two across, as on Home, which is what stops its label wrapping. The
+   wall iPad in landscape is the primary target, so I took that trade. It is the owner's to
+   reverse.
+5. **What did not change.** On both views, every entity, tap action, navigation path and
+   visibility condition is the same as on #39's head. The Security source keeps the same multiset
+   of entity IDs: lines moved and sizes changed, no ID was edited. The sirens are still the V2
+   tiles byte for byte, in a half-width section (`test_sirens_are_the_v2_tiles_byte_for_byte` and
+   CLAUDE.md's exception). The camera-switch tiles are still read-only and still lead to the
+   classic Security view. Nothing is added that arms, disarms or sounds anything.
+6. **Gate.** Both views join the `reviewed` list in
+   `tests/v3/test_home_layout.py::test_other_views_are_untouched_by_the_option`. The validator's
+   band-24 checks now cover them: headings full width; whole rows on 24 and 12 in every band
+   scenario; no card drawn at a size its YAML does not state.
+7. **Detection names (UIA-006), fixed in the same PR.** At a quarter of the band, three
+   detection names were cut off, for example "Front door motion detecti…". They drew at that width
+   before this change as well, since 4 was clamped to 6. The English `det.motion` and `det.person`
+   are now "{name} motion" and "{name} person"; the section heading already says Detection
+   settings.
+   - zh-Hans has no `det.*` keys, so it takes the English and is fixed with it.
+   - yue's wording was already short, and so was km's. No new translation was needed, and none was
+     written.
+   - Dining uses only `det.privacy` and `det.alarm`, which are unchanged.
+
+---
+
 ## V3-034 · 30/11/26 · A rule for every agent: say when a change makes an AGENTS.md instruction stale
 
 **Status:** **owner instruction, 30/11/26** ("Add another rule: If changes you make render a set of
