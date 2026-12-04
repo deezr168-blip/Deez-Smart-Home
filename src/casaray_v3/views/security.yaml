@@ -11,9 +11,17 @@
 #    owner approval). A tap goes to the classic Security view, where the V2
 #    controls are, exactly as before.
 #  * No arming, disarming or emergency action exists on this page.
+#
+# band_grid: 24 (V3-035, 04/12/26): Home Assistant lays a two-column band out on
+# 24 units (scripts/v3/ha_layout.py). Chips, Needs attention and the detection
+# note go full width; the twelve detection tiles take a quarter (four across on
+# the wall iPad, two on a phone); doors and camera health pair as half-width
+# sections. Every entity, action and link is unchanged; the sirens are not
+# touched (they stay the V2 tiles, in a half-width section).
 path: security
 title: nav.security
 icon: mdi:shield-home-outline
+band_grid: 24
 sections:
   - topbar: true
 
@@ -21,6 +29,7 @@ sections:
   - span: 2
     cards:
       - c: chips
+        columns: full
         parts:
           - c: chip_count
             label_key: chip.doors_open
@@ -53,6 +62,7 @@ sections:
     heading: h.attention
     cards:
       - c: attention
+        columns: full
         checks:
           - {entity: binary_sensor.f_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.front_door}
           - {entity: binary_sensor.m_contact_sensor_door, when: ["on"], key: att.door_open, name_key: room.parents}
@@ -67,19 +77,42 @@ sections:
           - {entity: siren.tapo_c425_north_wall_siren, when: ["on"], key: att.siren_on, name_key: room.north_wall}
           - {entity: siren.tapo_c200_stockroom_siren, when: ["on"], key: att.siren_on, name_key: room.stockroom}
 
-  # BAND 4 — doors, full width, with their 24-hour history
-  - span: 2
+  # BAND 4 — doors | camera health. Two half-width sections of equal height
+  # (V3-035): the doors one per row over their 24-hour history, beside the
+  # camera summary over the six cameras two across. Both are a heading and seven
+  # rows (history and summary fixed at 4), so the pair ends level whatever the
+  # font. Each camera tile opens that camera's stream page.
+  - span: 1
     heading: h.doors
     cards:
-      - {c: sensor_tile, entity: binary_sensor.f_contact_sensor_door, name: {t: room.front_door}, columns: 4}
-      - {c: sensor_tile, entity: binary_sensor.m_contact_sensor_door, name: {t: room.parents}, columns: 4}
-      - {c: sensor_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: dev.fridge}, columns: 4}
+      - {c: sensor_tile, entity: binary_sensor.f_contact_sensor_door, name: {t: room.front_door}, columns: 12}
+      - {c: sensor_tile, entity: binary_sensor.m_contact_sensor_door, name: {t: room.parents}, columns: 12}
+      - {c: sensor_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: dev.fridge}, columns: 12}
       - c: history
         entities: [binary_sensor.f_contact_sensor_door, binary_sensor.m_contact_sensor_door, binary_sensor.b_contact_sensor_door]
         hours: 24
-        rows: 3
+        rows: 4
+  - span: 1
+    heading: h.camera_health
+    cards:
+      - c: camera_summary
+        rows: 4
+        cams:
+          - {entity: camera.front_door_live_view, name_key: room.front_door}
+          - {entity: camera.tapo_c425_north_wall_hd_stream_direct, name_key: room.north_wall}
+          - {entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, name_key: room.east_wall}
+          - {entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, name_key: room.south_wall}
+          - {entity: camera.tapo_c200_stockroom_hd_stream_direct, name_key: room.stockroom}
+          - {entity: camera.dining_room_smart_pet_feeder, name_key: room.pet_feeder}
+      - {c: readonly_tile, entity: camera.front_door_live_view, name: {t: room.front_door}, columns: 6, nav: camera-front-door}
+      - {c: readonly_tile, entity: camera.tapo_c425_north_wall_hd_stream_direct, name: {t: room.north_wall}, columns: 6, nav: camera-north-wall}
+      - {c: readonly_tile, entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, name: {t: room.east_wall}, columns: 6, nav: camera-east-wall}
+      - {c: readonly_tile, entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, name: {t: room.south_wall}, columns: 6, nav: camera-south-wall}
+      - {c: readonly_tile, entity: camera.tapo_c200_stockroom_hd_stream_direct, name: {t: room.stockroom}, columns: 6, nav: camera-stockroom}
+      - {c: readonly_tile, entity: camera.dining_room_smart_pet_feeder, name: {t: room.pet_feeder}, columns: 6, nav: camera-pet-feeder}
 
-  # BAND 5 — motion | sirens
+  # BAND 5 — motion | sirens. The sirens keep V2's full-width-of-a-half-section
+  # shape; their note takes two rows so the pair ends level (V3-035).
   - span: 1
     heading: h.motion
     cards:
@@ -98,59 +131,41 @@ sections:
       - c: v2_verbatim
         view: security
         entities: [siren.tapo_h200, siren.tapo_c425_north_wall_siren, siren.tapo_c200_stockroom_siren]
-      - {c: note, key: sec.siren_note}
-
-  # BAND 6 — camera health, full width; each tile opens that camera's stream page
-  - span: 2
-    heading: h.camera_health
-    cards:
-      - c: camera_summary
-        cams:
-          - {entity: camera.front_door_live_view, name_key: room.front_door}
-          - {entity: camera.tapo_c425_north_wall_hd_stream_direct, name_key: room.north_wall}
-          - {entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, name_key: room.east_wall}
-          - {entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, name_key: room.south_wall}
-          - {entity: camera.tapo_c200_stockroom_hd_stream_direct, name_key: room.stockroom}
-          - {entity: camera.dining_room_smart_pet_feeder, name_key: room.pet_feeder}
-      - {c: readonly_tile, entity: camera.front_door_live_view, name: {t: room.front_door}, columns: 4, nav: camera-front-door}
-      - {c: readonly_tile, entity: camera.tapo_c425_north_wall_hd_stream_direct, name: {t: room.north_wall}, columns: 4, nav: camera-north-wall}
-      - {c: readonly_tile, entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct, name: {t: room.east_wall}, columns: 4, nav: camera-east-wall}
-      - {c: readonly_tile, entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct, name: {t: room.south_wall}, columns: 4, nav: camera-south-wall}
-      - {c: readonly_tile, entity: camera.tapo_c200_stockroom_hd_stream_direct, name: {t: room.stockroom}, columns: 4, nav: camera-stockroom}
-      - {c: readonly_tile, entity: camera.dining_room_smart_pet_feeder, name: {t: room.pet_feeder}, columns: 4, nav: camera-pet-feeder}
+      - {c: note, key: sec.siren_note, rows: 2}
 
   # BAND 7 — detection settings, read-only; a tap opens the classic controls
   - span: 2
     heading: h.detection
     cards:
-      - {c: note, key: sec.detection_note}
-      - {c: readonly_tile, entity: switch.front_door_motion_detection, columns: 4, nav: v2-security,
+      - {c: note, key: sec.detection_note, columns: full}
+      - {c: readonly_tile, entity: switch.front_door_motion_detection, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.motion, name: {t: room.front_door}}}
-      - {c: readonly_tile, entity: switch.front_door_in_home_chime, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.front_door_in_home_chime, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.chime, name: {t: room.front_door}}}
-      - {c: readonly_tile, entity: switch.tapo_c425_north_wall_privacy, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.tapo_c425_north_wall_privacy, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.privacy, name: {t: room.north_wall}}}
-      - {c: readonly_tile, entity: switch.tapo_c425_north_wall_notifications, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.tapo_c425_north_wall_notifications, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.alerts, name: {t: room.north_wall}}}
-      - {c: readonly_tile, entity: switch.tapo_camera_bcca_motion_detection, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.tapo_camera_bcca_motion_detection, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.motion, name: {t: room.east_wall}}}
-      - {c: readonly_tile, entity: switch.tapo_camera_bcca_person_detection, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.tapo_camera_bcca_person_detection, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.person, name: {t: room.east_wall}}}
-      - {c: readonly_tile, entity: switch.tapo_c420_south_wall_motion_detection, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.tapo_c420_south_wall_motion_detection, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.motion, name: {t: room.south_wall}}}
-      - {c: readonly_tile, entity: switch.tapo_c420_south_wall_person_detection, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.tapo_c420_south_wall_person_detection, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.person, name: {t: room.south_wall}}}
-      - {c: readonly_tile, entity: switch.tapo_c200_stockroom_privacy, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.tapo_c200_stockroom_privacy, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.privacy, name: {t: room.stockroom}}}
-      - {c: readonly_tile, entity: switch.tapo_c200_stockroom_notifications, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.tapo_c200_stockroom_notifications, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.alerts, name: {t: room.stockroom}}}
-      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_privacy_mode, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_privacy_mode, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.privacy, name: {t: room.pet_feeder}}}
-      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_motion_alarm, columns: 4, nav: v2-security,
+      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_motion_alarm, columns: 6, nav: v2-security,
          name: {c: fmt, key: det.alarm, name: {t: room.pet_feeder}}}
 
   - c: more_boards
     classic_of: security
+    band24: true
     items:
       - [cameras, nav.cameras, mdi:cctv]
       - [network, nav.network, mdi:router-wireless]

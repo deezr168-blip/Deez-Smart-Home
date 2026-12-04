@@ -91,7 +91,8 @@ class HomeBands(unittest.TestCase):
         self.assertTrue(V.band_problems(v, SPEC)[2], "a silently clamped button went unseen")
 
     def test_other_views_are_untouched_by_the_option(self):
-        reviewed = {"home": "V3-013", "cameras": "V3-014"}   # each opted in with its own review
+        reviewed = {"home": "V3-013", "cameras": "V3-014",   # each opted in with its own review
+                    "rooms": "V3-035", "security": "V3-035"}
         for p in MAN["native"]:
             if p in reviewed:
                 continue

@@ -951,7 +951,7 @@ views:
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''person.raymond_du'',''person.vinh_du'',''person.ai_q_huang''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''home''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Home **No data**{%- else -%}Home **{{ ns.on }}**{%- if ns.ok < 3 %} <small>{{ (ns.ok) ~ " of " ~ (3) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}Internet **{{ ("No data" if states(''binary_sensor.eero_wan_status'') == ''unavailable'' else ("State unknown" if states(''binary_sensor.eero_wan_status'') in [''unknown'',''none'',''''] else ({"on":"Online","off":"Offline"}).get(states(''binary_sensor.eero_wan_status''), states(''binary_sensor.eero_wan_status'')))) }}**'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -960,7 +960,7 @@ views:
             heading: Rooms
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: light.living_room_living_room
@@ -1073,7 +1073,7 @@ views:
             heading: Room conditions
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -1084,7 +1084,7 @@ views:
 
               <small>3 more rooms have no temperature or movement sensor on these boards — see House health.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -1093,7 +1093,7 @@ views:
             heading: More boards
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Home
@@ -1104,7 +1104,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Lighting
@@ -1115,7 +1115,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/lighting
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Climate
@@ -1126,7 +1126,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/climate
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Security
@@ -1137,7 +1137,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Energy
@@ -1148,7 +1148,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: House health
@@ -1159,7 +1159,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: People
@@ -1170,7 +1170,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -1181,7 +1181,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -9527,7 +9527,7 @@ views:
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''binary_sensor.f_contact_sensor_door'',''binary_sensor.m_contact_sensor_door''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Doors open **No data**{%- else -%}Doors open **{{ ns.on }}**{%- if ns.ok < 2 %} <small>{{ (ns.ok) ~ " of " ~ (2) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''binary_sensor.living_room_living_hue_hue_sensor_motion'',''binary_sensor.k_motion_sensor_motion'',''binary_sensor.sensor_group_motion'',''binary_sensor.bedroom_motion_sensor_motion''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Motion now **No data**{%- else -%}Motion now **{{ ns.on }}**{%- if ns.ok < 4 %} <small>{{ (ns.ok) ~ " of " ~ (4) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''camera.front_door_live_view'',''camera.tapo_c425_north_wall_hd_stream_direct'',''camera.out_door_tapo_c420_east_wall_hd_stream_direct'',''camera.out_door_tapo_c420_south_wall_hd_stream_direct'',''camera.tapo_c200_stockroom_hd_stream_direct'',''camera.dining_room_smart_pet_feeder''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''idle'',''streaming'',''recording''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Cameras online **No data**{%- else -%}Cameras online **{{ ns.on }}**{%- if ns.ok < 6 %} <small>{{ (ns.ok) ~ " of " ~ (6) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''switch.front_door_motion_detection'',''switch.tapo_c425_north_wall_notifications'',''switch.tapo_camera_bcca_motion_detection'',''switch.tapo_c420_south_wall_motion_detection'',''switch.tapo_c200_stockroom_notifications'',''switch.dining_room_smart_pet_feeder_motion_alarm''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Alerting on **No data**{%- else -%}Alerting on **{{ ns.on }}**{%- if ns.ok < 6 %} <small>{{ (ns.ok) ~ " of " ~ (6) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}Internet **{{ ("No data" if states(''binary_sensor.eero_wan_status'') == ''unavailable'' else ("State unknown" if states(''binary_sensor.eero_wan_status'') in [''unknown'',''none'',''''] else ({"on":"Online","off":"Offline"}).get(states(''binary_sensor.eero_wan_status''), states(''binary_sensor.eero_wan_status'')))) }}**'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -9536,7 +9536,7 @@ views:
             heading: Needs attention
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -9545,10 +9545,10 @@ views:
 
               <small>{{ (ns.dark) ~ " not reporting" }}</small>{% endif -%}{%- elif ns.ok == 0 -%}No check is answering, so nothing can be said about the house.{%- elif ns.dark > 0 -%}{{ "Nothing flagged among " ~ (ns.ok) ~ " checks that answered · " ~ (ns.dark) ~ " not reporting." }}{%- else -%}{{ "All " ~ (12) ~ " checks answered — nothing needs attention." }}{%- endif -%}
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
-        column_span: 2
+        column_span: 1
         cards:
           - type: heading
             heading: Doors
@@ -9561,14 +9561,14 @@ views:
               **Front door** · **No data**
               <!-- absent: binary_sensor.f_contact_sensor_door -->
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
           - type: markdown
             content: |-
               **Parents' room** · **No data**
               <!-- absent: binary_sensor.m_contact_sensor_door -->
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
           - type: tile
             entity: binary_sensor.b_contact_sensor_door
@@ -9579,7 +9579,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
             name: Fridge
           - type: history-graph
@@ -9588,7 +9588,101 @@ views:
             hours_to_show: 24
             grid_options:
               columns: 12
-              rows: 3
+              rows: 4
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Camera health
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set ns = namespace(a=0, b=0, c=0) -%}{%- for e in ['camera.front_door_live_view','camera.tapo_c425_north_wall_hd_stream_direct','camera.out_door_tapo_c420_east_wall_hd_stream_direct','camera.out_door_tapo_c420_south_wall_hd_stream_direct','camera.tapo_c200_stockroom_hd_stream_direct','camera.dining_room_smart_pet_feeder'] -%}{%- set s = states(e) -%}{%- if s == 'unavailable' -%}{%- set ns.b = ns.b + 1 -%}{%- elif s in ['unknown','none',''] -%}{%- set ns.c = ns.c + 1 -%}{%- else -%}{%- set ns.a = ns.a + 1 -%}{%- endif -%}{%- endfor -%}**{{ (ns.a) ~ " online · " ~ (ns.b) ~ " offline · " ~ (ns.c) ~ " unknown" }}**
+
+              - Front door — **{{ ("Offline" if states('camera.front_door_live_view') == 'unavailable' else ("State unknown" if states('camera.front_door_live_view') in ['unknown','none',''] else "Online")) }}**
+              - North wall — **{{ ("Offline" if states('camera.tapo_c425_north_wall_hd_stream_direct') == 'unavailable' else ("State unknown" if states('camera.tapo_c425_north_wall_hd_stream_direct') in ['unknown','none',''] else "Online")) }}**
+              - East wall — **{{ ("Offline" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') == 'unavailable' else ("State unknown" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') in ['unknown','none',''] else "Online")) }}**
+              - South wall — **{{ ("Offline" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') == 'unavailable' else ("State unknown" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') in ['unknown','none',''] else "Online")) }}**
+              - Stockroom — **{{ ("Offline" if states('camera.tapo_c200_stockroom_hd_stream_direct') == 'unavailable' else ("State unknown" if states('camera.tapo_c200_stockroom_hd_stream_direct') in ['unknown','none',''] else "Online")) }}**
+              - Pet feeder — **{{ ("Offline" if states('camera.dining_room_smart_pet_feeder') == 'unavailable' else ("State unknown" if states('camera.dining_room_smart_pet_feeder') in ['unknown','none',''] else "Online")) }}**
+            grid_options:
+              columns: 12
+              rows: 4
+          - type: tile
+            entity: camera.front_door_live_view
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/camera-front-door
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Front door
+          - type: markdown
+            content: |-
+              **North wall** · **No data**
+              <!-- absent: camera.tapo_c425_north_wall_hd_stream_direct -->
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: tile
+            entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/camera-east-wall
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: East wall
+          - type: tile
+            entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/camera-south-wall
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: South wall
+          - type: tile
+            entity: camera.tapo_c200_stockroom_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/camera-stockroom
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Stockroom
+          - type: tile
+            entity: camera.dining_room_smart_pet_feeder
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/camera-pet-feeder
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Pet feeder
       - type: grid
         column_span: 1
         cards:
@@ -9694,101 +9788,7 @@ views:
             content: <small>These are the V2 siren tiles, unchanged. A tap opens details rather than sounding anything; a siren sounds only from the control inside that dialog.</small>
             grid_options:
               columns: 12
-              rows: auto
-      - type: grid
-        column_span: 2
-        cards:
-          - type: heading
-            heading: Camera health
-            heading_style: title
-            grid_options:
-              columns: 12
-              rows: auto
-          - type: markdown
-            content: |-
-              {%- set ns = namespace(a=0, b=0, c=0) -%}{%- for e in ['camera.front_door_live_view','camera.tapo_c425_north_wall_hd_stream_direct','camera.out_door_tapo_c420_east_wall_hd_stream_direct','camera.out_door_tapo_c420_south_wall_hd_stream_direct','camera.tapo_c200_stockroom_hd_stream_direct','camera.dining_room_smart_pet_feeder'] -%}{%- set s = states(e) -%}{%- if s == 'unavailable' -%}{%- set ns.b = ns.b + 1 -%}{%- elif s in ['unknown','none',''] -%}{%- set ns.c = ns.c + 1 -%}{%- else -%}{%- set ns.a = ns.a + 1 -%}{%- endif -%}{%- endfor -%}**{{ (ns.a) ~ " online · " ~ (ns.b) ~ " offline · " ~ (ns.c) ~ " unknown" }}**
-
-              - Front door — **{{ ("Offline" if states('camera.front_door_live_view') == 'unavailable' else ("State unknown" if states('camera.front_door_live_view') in ['unknown','none',''] else "Online")) }}**
-              - North wall — **{{ ("Offline" if states('camera.tapo_c425_north_wall_hd_stream_direct') == 'unavailable' else ("State unknown" if states('camera.tapo_c425_north_wall_hd_stream_direct') in ['unknown','none',''] else "Online")) }}**
-              - East wall — **{{ ("Offline" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') == 'unavailable' else ("State unknown" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') in ['unknown','none',''] else "Online")) }}**
-              - South wall — **{{ ("Offline" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') == 'unavailable' else ("State unknown" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') in ['unknown','none',''] else "Online")) }}**
-              - Stockroom — **{{ ("Offline" if states('camera.tapo_c200_stockroom_hd_stream_direct') == 'unavailable' else ("State unknown" if states('camera.tapo_c200_stockroom_hd_stream_direct') in ['unknown','none',''] else "Online")) }}**
-              - Pet feeder — **{{ ("Offline" if states('camera.dining_room_smart_pet_feeder') == 'unavailable' else ("State unknown" if states('camera.dining_room_smart_pet_feeder') in ['unknown','none',''] else "Online")) }}**
-            grid_options:
-              columns: 12
-              rows: auto
-          - type: tile
-            entity: camera.front_door_live_view
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3/camera-front-door
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: Front door
-          - type: markdown
-            content: |-
-              **North wall** · **No data**
-              <!-- absent: camera.tapo_c425_north_wall_hd_stream_direct -->
-            grid_options:
-              columns: 4
-              rows: auto
-          - type: tile
-            entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3/camera-east-wall
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: East wall
-          - type: tile
-            entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3/camera-south-wall
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: South wall
-          - type: tile
-            entity: camera.tapo_c200_stockroom_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3/camera-stockroom
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: Stockroom
-          - type: tile
-            entity: camera.dining_room_smart_pet_feeder
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3/camera-pet-feeder
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: Pet feeder
+              rows: 2
       - type: grid
         column_span: 2
         cards:
@@ -9796,12 +9796,12 @@ views:
             heading: Detection settings
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: <small>Read-only here. Privacy, detection, alert, chime and alarm switches change on the classic Security view — tap any of them to go there.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: switch.front_door_motion_detection
@@ -9813,7 +9813,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Front door motion detection
           - type: tile
@@ -9826,7 +9826,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Front door chime
           - type: markdown
@@ -9834,14 +9834,14 @@ views:
               **North wall privacy** · **No data**
               <!-- absent: switch.tapo_c425_north_wall_privacy -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **North wall alerts** · **No data**
               <!-- absent: switch.tapo_c425_north_wall_notifications -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: tile
             entity: switch.tapo_camera_bcca_motion_detection
@@ -9853,7 +9853,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: East wall motion detection
           - type: tile
@@ -9866,7 +9866,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: East wall person detection
           - type: tile
@@ -9879,7 +9879,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: South wall motion detection
           - type: tile
@@ -9892,7 +9892,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: South wall person detection
           - type: tile
@@ -9905,7 +9905,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Stockroom privacy
           - type: tile
@@ -9918,7 +9918,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Stockroom alerts
           - type: tile
@@ -9931,7 +9931,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Pet feeder privacy
           - type: tile
@@ -9944,7 +9944,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Pet feeder alarm
       - type: grid
@@ -9954,7 +9954,7 @@ views:
             heading: More boards
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Cameras
@@ -9965,7 +9965,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/cameras
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Network
@@ -9976,7 +9976,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: House health
@@ -9987,7 +9987,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Alerts
@@ -9998,7 +9998,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Rooms
@@ -10009,7 +10009,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Home
@@ -10020,7 +10020,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: People
@@ -10031,7 +10031,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -10042,7 +10042,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/v2-security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
