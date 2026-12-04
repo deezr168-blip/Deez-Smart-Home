@@ -138,6 +138,7 @@ who does the work; the owner decides anything Tier 3.
 | UIA-008 | every native view, phone | P3 | The top rail takes about 248 px, half the first screen, and repeats the navbar. | Owner's call (see *Owner decisions*); the rail is gated on every native view. | Owner | open |
 | UIA-009 | zh-Hans dashboard | P3 | Partial by design: 164 of 529 keys, so most of the page reads English. yue is complete. | Owner's call: complete zh-Hans, or point Chinese readers to yue. | Owner | open |
 | UIA-010 | all | P1 | Live and repo differ (49 views and 48; live-only MCP edits). | Owner's reconciliation decision, then Codex ports the live-only views into `src/`. | Owner, then Codex | open |
+| UIA-011 | Living room | P3 | Sensors repeats three tiles: the Hue motion, temperature and light level appear twice, under two names (`src/casaray_v3/views/living-room.yaml`). | Keep the first set and drop the Other motion copies; every entity stays on the page. Do it in Living room's band_grid batch. | Claude | queued |
 
 ## Batches
 
@@ -151,6 +152,18 @@ Tracked as TASK-044.
 
 1. Remaining room boards, one review each: Living room, Kitchen, Dining, Parents' room, Ray's
    room, Garage and Guest room (UIA-001 to UIA-003).
+
+   **Living room, as the gate found it with `band_grid: 24` set (trial, 04/12, reverted).**
+   - **Headings not full width:** sections 2, 7 and 9. These are the Scenes and Settings
+     subtitles and More boards.
+   - **Rows not whole:** the chip strip (12 empty cells) and the power board.
+   - **Clamped cards:** the four spots (3 draws 6) and the scene buttons (rows 1 draws 2).
+   - **Two findings beyond sizing:**
+     - **Duplicate tiles.** Sensors shows the Hue motion, temperature and light-level sensors
+       twice, once at the top and again under Other motion (same entity IDs, different names).
+       That is UIA-011, a clutter decision. Removing the second set keeps every entity on the page.
+     - **Pairing.** Entertainment (one media card) beside Front door (camera plus four tiles) is
+       the 328 px hole, so the pairs need redesigning, not just resizing.
 2. Climate, then Energy, then Weather, then People, House health, Network and Alerts.
 3. Lighting (UIA-004) with its scene buttons.
 4. Home's alert colour (UIA-007), after a design review against the 14/09 renders.
