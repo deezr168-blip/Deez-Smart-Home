@@ -25,8 +25,8 @@ PV = MAN["preview"]
 EXPORT = B.load_export(ROOT / MAN["entity_authority"])
 DOOR = "binary_sensor.f_contact_sensor_door"
 CAMS = ["camera.front_door_live_view", "camera.tapo_c425_north_wall_hd_stream_direct",
-        "camera.tapo_c420_east_wall_hd_stream_direct", "camera.tapo_c420_south_wall_hd_stream_direct",
-        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.smart_pet_feeder"]
+        "camera.out_door_tapo_c420_east_wall_hd_stream_direct", "camera.out_door_tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.dining_room_smart_pet_feeder"]
 
 
 def preview():
@@ -272,8 +272,8 @@ class Trial(unittest.TestCase):
     """The 20/11/26 live trial (V3-025 item 12): missing light tiles, uneven
     camera slots, footer clearance. Offline arithmetic and renders only."""
     normal, attrs = R.scenarios()["normal"]
-    LIGHTS = {"home": ["light.living_room", "light.dining", "light.bedroom_bedroom"],
-              "lighting": ["light.living_room", "light.dining", "light.bedroom_bedroom", "light.bedroom_nightlight"]}
+    LIGHTS = {"home": ["light.living_room_living_room", "light.dining_dining", "light.bedroom_bedroom"],
+              "lighting": ["light.living_room_living_room", "light.dining_dining", "light.bedroom_bedroom", "light.bedroom_nightlight"]}
     READINGS = {"home": "sensor.bedroom_motion_sensor_temperature",
                 "climate": "sensor.living_room_living_hue_hue_sensor_temperature"}
 
@@ -334,7 +334,7 @@ class Trial(unittest.TestCase):
         self.assertFalse([c for c in cards(page("cameras")) if c["type"] == "picture-entity"])
 
     def test_light_and_reading_tiles_give_way_to_a_named_no_data_card(self):
-        names = {"light.living_room": ("客廳", "Living room"), "light.dining": ("飯廳", "Dining"),
+        names = {"light.living_room_living_room": ("客廳", "Living room"), "light.dining_dining": ("飯廳", "Dining"),
                  "light.bedroom_bedroom": ("Ray 房", "Ray room"), "light.bedroom_nightlight": ("夜燈", "Nightlight")}
         cases = [(p, e) for p, es in self.LIGHTS.items() for e in es] + list(self.READINGS.items())
         for path, e in cases:
@@ -366,7 +366,7 @@ class Trial(unittest.TestCase):
             self.assertEqual((t["icon_tap_action"], t["hold_action"]), ({"action": "none"}, {"action": "none"}))
 
     def test_weather_card_names_itself_when_it_has_no_data(self):
-        w = "weather.forecast_home"
+        w = "weather.forecast_home_2"
         card = next(c for c in cards(page("home")) if c["type"] == "markdown" and "pv.cond" not in c["content"]
                     and w in c["content"] and "## " in c["content"])
         for st in (missing(self.normal, w), dict(self.normal, **{w: "unavailable"})):
@@ -381,7 +381,7 @@ class Trial(unittest.TestCase):
     def test_night_targets_are_unchanged_until_verified_live(self):
         night = next(c for c in cards(page("lighting")) if "晚間模式" in c.get("content", ""))
         self.assertEqual(night["tap_action"]["target"]["entity_id"],
-                         ["light.living_room", "light.bedroom_bedroom", "light.dining"])
+                         ["light.living_room_living_room", "light.bedroom_bedroom", "light.dining_dining"])
         self.assertEqual(night["tap_action"]["data"], {"brightness_pct": 10})
 
     def test_trial_sample_is_labelled_and_names_only_verified_ids(self):

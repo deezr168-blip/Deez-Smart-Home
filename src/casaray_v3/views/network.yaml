@@ -47,7 +47,7 @@ sections:
             unavailable: s.no_data
           - c: chip_state
             label_key: chip.zigbee
-            entity: binary_sensor.matter_zigbee_hub_problem
+            entity: binary_sensor.living_room_matter_zigbee_hub_problem
             words: {"on": s.problem, "off": s.normal}
             unavailable: s.no_data
 
@@ -57,7 +57,7 @@ sections:
     cards:
       - {c: sensor_tile, entity: binary_sensor.eero_wan_status, name: {t: chip.internet}}
       - {c: sensor_tile, entity: binary_sensor.remote_ui, name: {t: chip.remote}}
-      - {c: sensor_tile, entity: binary_sensor.matter_zigbee_hub_problem, name: {t: chip.zigbee}}
+      - {c: sensor_tile, entity: binary_sensor.living_room_matter_zigbee_hub_problem, name: {t: chip.zigbee}}
       - {c: sensor_tile, entity: sensor.eero_external_ip, name: {t: net.wan_ip}}
   - span: 1
     heading: h.wifi
@@ -98,13 +98,13 @@ sections:
         groups:
           - key: net.group_cameras
             entities: [camera.front_door_live_view, camera.tapo_c425_north_wall_hd_stream_direct,
-                       camera.tapo_c420_east_wall_hd_stream_direct, camera.tapo_c420_south_wall_hd_stream_direct,
-                       camera.tapo_c200_stockroom_hd_stream_direct, camera.smart_pet_feeder]
+                       camera.out_door_tapo_c420_east_wall_hd_stream_direct, camera.out_door_tapo_c420_south_wall_hd_stream_direct,
+                       camera.tapo_c200_stockroom_hd_stream_direct, camera.dining_room_smart_pet_feeder]
           - key: net.group_plugs
             entities: [switch.k_coffee_p100, switch.k_top_p100, switch.k_bot_p100, switch.g_printer_p100,
                        switch.g_monitor_freezer_p110m, switch.r_energy_monitor_p110m]
           - key: net.group_screens
-            entities: [media_player.living_room_tv_samsung_q9_series_65, media_player.55_qled_4k_ai_qa55q7faawxxy,
+            entities: [media_player.living_room_tv_samsung_q9_series_65, media_player.55_qled_4k_ai_qa55q7faawxxy_2,
                        media_player.q70f8036, media_player.pogo]
           - key: net.group_phones
             entities: [sensor.raymonds_iphone_battery_level, sensor.raymonds_ipad_battery_level,

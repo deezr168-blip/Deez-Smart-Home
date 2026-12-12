@@ -24,8 +24,12 @@ import validate_dashboard as V  # noqa: E402
 
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 CAMS = ["camera.front_door_live_view", "camera.tapo_c425_north_wall_hd_stream_direct",
-        "camera.tapo_c420_east_wall_hd_stream_direct", "camera.tapo_c420_south_wall_hd_stream_direct",
-        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.smart_pet_feeder"]
+        "camera.out_door_tapo_c420_east_wall_hd_stream_direct", "camera.out_door_tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.dining_room_smart_pet_feeder"]
+# The North wall has no camera entity on the Green (docs/live/entity_ids_2026-11-29.txt, owner decision 29/11):
+# its slot is one static No data card that names no entity, so it is not a picture and has no visibility pair.
+NORTH = "camera.tapo_c425_north_wall_hd_stream_direct"
+LIVE = [e for e in CAMS if e != NORTH]
 
 
 def view(path, code="en"):
@@ -46,7 +50,18 @@ class CameraSlots(unittest.TestCase):
 
     def test_front_door_first_and_no_camera_remapped(self):
         pics = [c["entity"] for c in cards(view("cameras"), "picture-entity")]
-        self.assertEqual(pics, CAMS)
+        self.assertEqual(pics, LIVE)
+        for code in [x["code"] for x in MAN["locales"]]:
+            sec = grid_section(view("cameras", code))
+            slot = [c for c in sec["cards"] if c["type"] == "markdown" and "<!-- absent: " + NORTH + " -->" in c["content"]]
+            self.assertEqual(len(slot), 1, code)
+            self.assertNotIn("visibility", slot[0], code)   # always shown: there is nothing to switch between
+            self.assertEqual(L.effective(slot[0]), (12, 4), code)
+            self.assertIn("<!-- absent: " + NORTH + " -->", slot[0]["content"], code)
+            self.assertEqual(slot[0]["content"].count("\n"), 2, code)   # the name and No data, the no-stream line, the note
+            # second in the grid, as on V2: right after the front door's pair
+            first = next(i for i, c in enumerate(sec["cards"]) if c["type"] == "picture-entity")
+            self.assertEqual(sec["cards"].index(slot[0]), first + 2, code)
 
     def test_every_slot_is_a_picture_and_an_offline_card_of_one_size(self):
         for path in ("cameras", "home"):
@@ -68,7 +83,7 @@ class CameraSlots(unittest.TestCase):
         for st in ("idle", "streaming", "unknown", "unavailable"):
             shown = [c for c in sec["cards"] if c["type"] in ("picture-entity", "markdown")
                      and c.get("visibility") and L.visible(c, {e: st for e in CAMS})]
-            self.assertEqual(len(shown), 6, st)
+            self.assertEqual(len(shown), len(LIVE), st)   # one of each live pair; the North wall's card has no pair
         idle = {e: "idle" for e in CAMS}
         self.assertTrue(all(c["type"] == "picture-entity" for c in sec["cards"]
                             if c.get("visibility") and L.visible(c, idle)), "an idle camera is available")
@@ -82,7 +97,7 @@ class CameraSlots(unittest.TestCase):
         # sends the condition to Core, which errors, so BOTH cards hide and the
         # slot vanishes. Then Camera health below still names the camera.
         shown = [c for c in sec["cards"] if c.get("visibility") and L.visible(c, {}, missing="unknown")]
-        self.assertEqual(len(shown), 6)
+        self.assertEqual(len(shown), len(LIVE))
         self.assertTrue(all(c["type"] == "markdown" for c in shown))
         self.assertEqual([c for c in sec["cards"] if c.get("visibility") and L.visible(c, {}, missing="hide")], [])
         E = "camera.tapo_c200_stockroom_hd_stream_direct"
@@ -117,7 +132,7 @@ class CameraSlots(unittest.TestCase):
             self.assertIn(p, targets)
 
     def test_offline_card_says_offline_and_what_the_battery_says(self):
-        s = dict(self.states, **{"camera.tapo_c420_east_wall_hd_stream_direct": "unavailable",
+        s = dict(self.states, **{"camera.out_door_tapo_c420_east_wall_hd_stream_direct": "unavailable",
                                  "sensor.tapo_camera_bcca_battery": "100"})
         out = "\n".join(R.render_view(view("cameras"), s, {}))
         self.assertIn("**East wall** · **Offline**\nNo stream from Home Assistant · Battery 100%", out)
@@ -128,7 +143,9 @@ class CameraSlots(unittest.TestCase):
 
     def test_privacy_tiles_are_named_and_read_only(self):
         tiles = [c for c in cards(view("cameras"), "tile") if c["entity"].startswith("switch.")]
-        self.assertEqual(len(tiles), 6)
+        self.assertEqual(len(tiles), 5)   # the North wall's privacy switch is not on the Green: a No data card
+        self.assertTrue([c for c in cards(view("cameras"), "markdown")
+                         if "<!-- absent: switch.tapo_c425_north_wall_privacy -->" in c["content"]])
         for t in tiles:
             self.assertTrue(t.get("name"), t["entity"])
             self.assertLess(len(t["name"]), 30, t["name"])

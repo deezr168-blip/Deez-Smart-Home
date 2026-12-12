@@ -52,7 +52,7 @@ sections:
   - span: 1
     heading: h.forecast
     cards:
-      - {c: weather, entity: weather.forecast_home, forecast: true}
+      - {c: weather, entity: weather.forecast_home_2, forecast: true}
 
   - c: more_boards
     classic_of: climate

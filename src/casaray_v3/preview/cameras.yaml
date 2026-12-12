@@ -14,7 +14,7 @@ sections:
     cards:
       - {c: preview_acc, cameras: [[camera.front_door_live_view, room.front_door],
                                    [camera.tapo_c425_north_wall_hd_stream_direct, room.north_wall],
-                                   [camera.tapo_c420_east_wall_hd_stream_direct, room.east_wall],
-                                   [camera.tapo_c420_south_wall_hd_stream_direct, room.south_wall],
+                                   [camera.out_door_tapo_c420_east_wall_hd_stream_direct, room.east_wall],
+                                   [camera.out_door_tapo_c420_south_wall_hd_stream_direct, room.south_wall],
                                    [camera.tapo_c200_stockroom_hd_stream_direct, room.stockroom],
-                                   [camera.smart_pet_feeder, pv.pet_cam]]}
+                                   [camera.dining_room_smart_pet_feeder, pv.pet_cam]]}

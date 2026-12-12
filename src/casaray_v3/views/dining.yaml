@@ -23,14 +23,14 @@ sections:
           - {c: chip_value, label_key: chip.temperature, entity: sensor.living_room_living_room_temperature, digits: 1}
           - c: chip_state
             label_key: chip.light
-            entity: light.dining
+            entity: light.dining_dining
             words: {"on": s.on, "off": s.off}
           - {c: chip_value, label_key: rc.light_level, entity: sensor.sensor_group_illuminance}
 
   - span: 2
     heading: h.lighting
     cards:
-      - {c: light_tile, entity: light.dining, name: {t: dining.light}}
+      - {c: light_tile, entity: light.dining_dining, name: {t: dining.light}}
       - {c: readonly_tile, entity: switch.dinning_light_switch_1, name: {t: ray.wall_switch}, nav: v2-dining}
       - {c: note, key: room.switch_note}
       - {c: heading, key: h.scenes, style: subtitle}
@@ -61,17 +61,17 @@ sections:
   - span: 1
     heading: h.pet_feeder
     cards:
-      - {c: camera_card, entity: camera.smart_pet_feeder, name_key: room.pet_feeder, subview: camera-pet-feeder, columns: 12, rows: 4}
+      - {c: camera_card, entity: camera.dining_room_smart_pet_feeder, name_key: room.pet_feeder, subview: camera-pet-feeder, columns: 12, rows: 4}
   - span: 1
     heading: h.feeder_settings
     cards:
-      - {c: light_tile, entity: light.smart_pet_feeder_indicator_light, name: {t: dining.indicator}, brightness: false}
-      - {c: control_tile, entity: number.smart_pet_feeder_volume, name: {t: dining.volume}}
-      - {c: control_tile, entity: switch.smart_pet_feeder_time_watermark, name: {t: dining.timestamp}}
-      - {c: readonly_tile, entity: switch.smart_pet_feeder_privacy_mode, name: {c: fmt, key: det.privacy, name: {t: room.pet_feeder}}, nav: v2-dining}
-      - {c: readonly_tile, entity: switch.smart_pet_feeder_motion_alarm, name: {c: fmt, key: det.alarm, name: {t: room.pet_feeder}}, nav: v2-dining}
-      - {c: readonly_tile, entity: select.smart_pet_feeder_night_vision, name: {t: dining.night_vision}, nav: v2-dining}
-      - {c: readonly_tile, entity: select.smart_pet_feeder_motion_detection_sensitivity, name: {t: dining.sensitivity}, columns: 12, nav: v2-dining}
+      - {c: light_tile, entity: light.dining_room_smart_pet_feeder_indicator_light, name: {t: dining.indicator}, brightness: false}
+      - {c: control_tile, entity: number.dining_room_smart_pet_feeder_volume, name: {t: dining.volume}}
+      - {c: control_tile, entity: switch.dining_room_smart_pet_feeder_time_watermark, name: {t: dining.timestamp}}
+      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_privacy_mode, name: {c: fmt, key: det.privacy, name: {t: room.pet_feeder}}, nav: v2-dining}
+      - {c: readonly_tile, entity: switch.dining_room_smart_pet_feeder_motion_alarm, name: {c: fmt, key: det.alarm, name: {t: room.pet_feeder}}, nav: v2-dining}
+      - {c: readonly_tile, entity: select.dining_room_smart_pet_feeder_night_vision, name: {t: dining.night_vision}, nav: v2-dining}
+      - {c: readonly_tile, entity: select.dining_room_smart_pet_feeder_motion_detection_sensitivity, name: {t: dining.sensitivity}, columns: 12, nav: v2-dining}
       - {c: note, key: dining.feeder_note}
 
   - span: 2

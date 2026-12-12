@@ -42,7 +42,7 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>主頁</b> Home</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
+            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>主頁</b> Home</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
             grid_options:
               columns: full
               rows: auto
@@ -58,9 +58,9 @@ views:
               rows: 2
           - type: markdown
             content: |-
-              {%- if states('weather.forecast_home') in ['unavailable','unknown','none',''] -%}## <ha-icon icon="mdi:weather-cloudy-alert"></ha-icon> 天氣 Weather
-              **無資料** <small>No data</small>{%- else -%}## <ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> {{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}
-              **{{ ("無資料" if states('weather.forecast_home') in ['unavailable','unknown','none',''] else ({"clear-night":"天晴","cloudy":"多雲","exceptional":"異常天氣","fog":"有霧","hail":"落冰粒","lightning":"打雷","lightning-rainy":"雷暴","partlycloudy":"多雲間晴","pouring":"落大雨","rainy":"落雨","snowy":"落雪","snowy-rainy":"雨夾雪","sunny":"天晴","windy":"大風","windy-variant":"大風"}).get(states('weather.forecast_home'), states('weather.forecast_home'))) }}**<br><small>{{ ("No data" if states('weather.forecast_home') in ['unavailable','unknown','none',''] else ({"clear-night":"Clear","cloudy":"Cloudy","exceptional":"Exceptional conditions","fog":"Foggy","hail":"Hail","lightning":"Lightning","lightning-rainy":"Thunderstorms","partlycloudy":"Partly cloudy","pouring":"Pouring rain","rainy":"Rainy","snowy":"Snowy","snowy-rainy":"Snow and rain","sunny":"Sunny","windy":"Windy","windy-variant":"Windy"}).get(states('weather.forecast_home'), states('weather.forecast_home'))) }}</small>{%- endif -%}
+              {%- if states('weather.forecast_home_2') in ['unavailable','unknown','none',''] -%}## <ha-icon icon="mdi:weather-cloudy-alert"></ha-icon> 天氣 Weather
+              **無資料** <small>No data</small>{%- else -%}## <ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> {{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}
+              **{{ ("無資料" if states('weather.forecast_home_2') in ['unavailable','unknown','none',''] else ({"clear-night":"天晴","cloudy":"多雲","exceptional":"異常天氣","fog":"有霧","hail":"落冰粒","lightning":"打雷","lightning-rainy":"雷暴","partlycloudy":"多雲間晴","pouring":"落大雨","rainy":"落雨","snowy":"落雪","snowy-rainy":"雨夾雪","sunny":"天晴","windy":"大風","windy-variant":"大風"}).get(states('weather.forecast_home_2'), states('weather.forecast_home_2'))) }}**<br><small>{{ ("No data" if states('weather.forecast_home_2') in ['unavailable','unknown','none',''] else ({"clear-night":"Clear","cloudy":"Cloudy","exceptional":"Exceptional conditions","fog":"Foggy","hail":"Hail","lightning":"Lightning","lightning-rainy":"Thunderstorms","partlycloudy":"Partly cloudy","pouring":"Pouring rain","rainy":"Rainy","snowy":"Snowy","snowy-rainy":"Snow and rain","sunny":"Sunny","windy":"Windy","windy-variant":"Windy"}).get(states('weather.forecast_home_2'), states('weather.forecast_home_2'))) }}</small>{%- endif -%}
             grid_options:
               columns: 12
               rows: 2
@@ -94,7 +94,7 @@ views:
               columns: 12
               rows: auto
           - type: tile
-            entity: light.living_room
+            entity: light.living_room_living_room
             tap_action:
               action: navigate
               navigation_path: /casaray-v3-mockup/lighting
@@ -108,12 +108,12 @@ views:
             name: 客廳 Living room
             visibility:
               - condition: state
-                entity: light.living_room
+                entity: light.living_room_living_room
                 state_not:
                   - unavailable
                   - unknown
           - type: markdown
-            content: '{%- if states(''light.living_room'') in [''unavailable'', ''unknown''] -%}**客廳** <small>Living room</small> · **無資料** <small>No data</small>{%- endif -%}'
+            content: '{%- if states(''light.living_room_living_room'') in [''unavailable'', ''unknown''] -%}**客廳** <small>Living room</small> · **無資料** <small>No data</small>{%- endif -%}'
             grid_options:
               columns: 12
               rows: 1
@@ -122,7 +122,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-mockup/lighting
           - type: tile
-            entity: light.dining
+            entity: light.dining_dining
             tap_action:
               action: navigate
               navigation_path: /casaray-v3-mockup/lighting
@@ -136,12 +136,12 @@ views:
             name: 飯廳 Dining
             visibility:
               - condition: state
-                entity: light.dining
+                entity: light.dining_dining
                 state_not:
                   - unavailable
                   - unknown
           - type: markdown
-            content: '{%- if states(''light.dining'') in [''unavailable'', ''unknown''] -%}**飯廳** <small>Dining</small> · **無資料** <small>No data</small>{%- endif -%}'
+            content: '{%- if states(''light.dining_dining'') in [''unavailable'', ''unknown''] -%}**飯廳** <small>Dining</small> · **無資料** <small>No data</small>{%- endif -%}'
             grid_options:
               columns: 12
               rows: 1
@@ -338,7 +338,7 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>房間</b> Rooms</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
+            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>房間</b> Rooms</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
             grid_options:
               columns: full
               rows: auto
@@ -352,7 +352,7 @@ views:
               columns: full
               rows: auto
           - type: markdown
-            content: '<table role="presentation" width="100%"><tr><td width="40" valign="middle"><ha-icon icon="mdi:sofa-outline"></ha-icon></td><td valign="middle"><b>客廳</b><br><small>Living room</small></td><td align="right" valign="middle">燈光：<b>{{ ("無資料" if states(''light.living_room'') in [''unavailable'',''unknown'',''none'',''''] else ({"on":"已開","off":"已關"}).get(states(''light.living_room''), states(''light.living_room''))) }}</b><br><small>Lights: {{ ("No data" if states(''light.living_room'') in [''unavailable'',''unknown'',''none'',''''] else ({"on":"On","off":"Off"}).get(states(''light.living_room''), states(''light.living_room''))) }}</small></td><td width="16" align="right" valign="middle">›</td></tr></table>'
+            content: '<table role="presentation" width="100%"><tr><td width="40" valign="middle"><ha-icon icon="mdi:sofa-outline"></ha-icon></td><td valign="middle"><b>客廳</b><br><small>Living room</small></td><td align="right" valign="middle">燈光：<b>{{ ("無資料" if states(''light.living_room_living_room'') in [''unavailable'',''unknown'',''none'',''''] else ({"on":"已開","off":"已關"}).get(states(''light.living_room_living_room''), states(''light.living_room_living_room''))) }}</b><br><small>Lights: {{ ("No data" if states(''light.living_room_living_room'') in [''unavailable'',''unknown'',''none'',''''] else ({"on":"On","off":"Off"}).get(states(''light.living_room_living_room''), states(''light.living_room_living_room''))) }}</small></td><td width="16" align="right" valign="middle">›</td></tr></table>'
             grid_options:
               columns: 12
               rows: auto
@@ -368,7 +368,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3/kitchen
           - type: markdown
-            content: '<table role="presentation" width="100%"><tr><td width="40" valign="middle"><ha-icon icon="mdi:table-chair"></ha-icon></td><td valign="middle"><b>飯廳</b><br><small>Dining</small></td><td align="right" valign="middle">燈光：<b>{{ ("無資料" if states(''light.dining'') in [''unavailable'',''unknown'',''none'',''''] else ({"on":"已開","off":"已關"}).get(states(''light.dining''), states(''light.dining''))) }}</b><br><small>Lights: {{ ("No data" if states(''light.dining'') in [''unavailable'',''unknown'',''none'',''''] else ({"on":"On","off":"Off"}).get(states(''light.dining''), states(''light.dining''))) }}</small></td><td width="16" align="right" valign="middle">›</td></tr></table>'
+            content: '<table role="presentation" width="100%"><tr><td width="40" valign="middle"><ha-icon icon="mdi:table-chair"></ha-icon></td><td valign="middle"><b>飯廳</b><br><small>Dining</small></td><td align="right" valign="middle">燈光：<b>{{ ("無資料" if states(''light.dining_dining'') in [''unavailable'',''unknown'',''none'',''''] else ({"on":"已開","off":"已關"}).get(states(''light.dining_dining''), states(''light.dining_dining''))) }}</b><br><small>Lights: {{ ("No data" if states(''light.dining_dining'') in [''unavailable'',''unknown'',''none'',''''] else ({"on":"On","off":"Off"}).get(states(''light.dining_dining''), states(''light.dining_dining''))) }}</small></td><td width="16" align="right" valign="middle">›</td></tr></table>'
             grid_options:
               columns: 12
               rows: auto
@@ -419,7 +419,7 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: slider
-                entity: light.living_room
+                entity: light.living_room_living_room
                 name: 客廳燈 Living room light
               - type: custom:bubble-card
                 card_type: button
@@ -466,7 +466,7 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: slider
-                entity: light.dining
+                entity: light.dining_dining
                 name: 飯廳燈 Dining light
               - type: custom:bubble-card
                 card_type: button
@@ -589,7 +589,7 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>燈光</b> Lighting</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
+            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>燈光</b> Lighting</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
             grid_options:
               columns: full
               rows: auto
@@ -603,7 +603,7 @@ views:
               columns: 12
               rows: auto
           - type: tile
-            entity: light.living_room
+            entity: light.living_room_living_room
             vertical: false
             grid_options:
               columns: 12
@@ -614,18 +614,18 @@ views:
             features_position: bottom
             visibility:
               - condition: state
-                entity: light.living_room
+                entity: light.living_room_living_room
                 state_not:
                   - unavailable
                   - unknown
           - type: markdown
-            content: '{%- if states(''light.living_room'') in [''unavailable'', ''unknown''] -%}<ha-icon icon="mdi:lightbulb-outline"></ha-icon> **客廳燈** Living room light · **無資料** No data<br><small>{{ ("離線 Offline" if states(''light.living_room'') == ''unavailable'' else "未能確認 Can''t be confirmed") }}</small>{%- endif -%}'
+            content: '{%- if states(''light.living_room_living_room'') in [''unavailable'', ''unknown''] -%}<ha-icon icon="mdi:lightbulb-outline"></ha-icon> **客廳燈** Living room light · **無資料** No data<br><small>{{ ("離線 Offline" if states(''light.living_room_living_room'') == ''unavailable'' else "未能確認 Can''t be confirmed") }}</small>{%- endif -%}'
             grid_options:
               columns: 12
               rows: 2
             show_empty: false
           - type: tile
-            entity: light.dining
+            entity: light.dining_dining
             vertical: false
             grid_options:
               columns: 12
@@ -636,12 +636,12 @@ views:
             features_position: bottom
             visibility:
               - condition: state
-                entity: light.dining
+                entity: light.dining_dining
                 state_not:
                   - unavailable
                   - unknown
           - type: markdown
-            content: '{%- if states(''light.dining'') in [''unavailable'', ''unknown''] -%}<ha-icon icon="mdi:lightbulb-outline"></ha-icon> **飯廳燈** Dining light · **無資料** No data<br><small>{{ ("離線 Offline" if states(''light.dining'') == ''unavailable'' else "未能確認 Can''t be confirmed") }}</small>{%- endif -%}'
+            content: '{%- if states(''light.dining_dining'') in [''unavailable'', ''unknown''] -%}<ha-icon icon="mdi:lightbulb-outline"></ha-icon> **飯廳燈** Dining light · **無資料** No data<br><small>{{ ("離線 Offline" if states(''light.dining_dining'') == ''unavailable'' else "未能確認 Can''t be confirmed") }}</small>{%- endif -%}'
             grid_options:
               columns: 12
               rows: 2
@@ -719,9 +719,9 @@ views:
               perform_action: light.turn_on
               target:
                 entity_id:
-                  - light.living_room
+                  - light.living_room_living_room
                   - light.bedroom_bedroom
-                  - light.dining
+                  - light.dining_dining
               data:
                 brightness_pct: 10
             hold_action:
@@ -824,7 +824,7 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>冷氣</b> Climate</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
+            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>冷氣</b> Climate</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
             grid_options:
               columns: full
               rows: auto
@@ -1014,7 +1014,7 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>鏡頭</b> Cameras</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
+            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>鏡頭</b> Cameras</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
             grid_options:
               columns: full
               rows: auto
@@ -1029,16 +1029,16 @@ views:
               - camera_entity: camera.tapo_c425_north_wall_hd_stream_direct
                 title: 北牆 North wall
                 always_error_if_entity_unavailable: true
-              - camera_entity: camera.tapo_c420_east_wall_hd_stream_direct
+              - camera_entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct
                 title: 東牆 East wall
                 always_error_if_entity_unavailable: true
-              - camera_entity: camera.tapo_c420_south_wall_hd_stream_direct
+              - camera_entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct
                 title: 南牆 South wall
                 always_error_if_entity_unavailable: true
               - camera_entity: camera.tapo_c200_stockroom_hd_stream_direct
                 title: 雜物房 Stockroom
                 always_error_if_entity_unavailable: true
-              - camera_entity: camera.smart_pet_feeder
+              - camera_entity: camera.dining_room_smart_pet_feeder
                 title: 寵物鏡頭 Pet feeder
                 always_error_if_entity_unavailable: true
             live:
@@ -1136,7 +1136,7 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>用電</b> Energy</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
+            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>用電</b> Energy</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
             grid_options:
               columns: full
               rows: auto
@@ -1292,7 +1292,7 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>屋企狀況</b> House health</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
+            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>屋企狀況</b> House health</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
             grid_options:
               columns: full
               rows: auto
@@ -1494,7 +1494,7 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>更多</b> More</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
+            content: <table role="presentation" width="100%"><tr><td valign="middle"><big><b>CasaRay</b>｜<b>更多</b> More</big><br><small>設計預覽 · 未部署 · Design preview · not deployed</small></td><td align="right" valign="middle" width="96"><ha-icon icon="{{ ({'clear-night':'mdi:weather-night','cloudy':'mdi:weather-cloudy','exceptional':'mdi:alert-circle-outline','fog':'mdi:weather-fog','hail':'mdi:weather-hail','lightning':'mdi:weather-lightning','lightning-rainy':'mdi:weather-lightning-rainy','partlycloudy':'mdi:weather-partly-cloudy','pouring':'mdi:weather-pouring','rainy':'mdi:weather-rainy','snowy':'mdi:weather-snowy','snowy-rainy':'mdi:weather-snowy-rainy','sunny':'mdi:weather-sunny','windy':'mdi:weather-windy','windy-variant':'mdi:weather-windy-variant'}).get(states('weather.forecast_home_2'), 'mdi:weather-cloudy-alert') }}"></ha-icon> <b>{{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(0) | int) ~ '°C') if (states('weather.forecast_home_2') not in ['unavailable','unknown','none',''] and state_attr('weather.forecast_home_2','temperature') | is_number) else "無資料" }}</b></td><td align="right" valign="middle" width="150"><big><b>{{ now().strftime('%H:%M') }}</b></big><br><small>{{ ["星期一 Mon","星期二 Tue","星期三 Wed","星期四 Thu","星期五 Fri","星期六 Sat","星期日 Sun"][now().weekday()] }} · {{ now().strftime('%d/%m/%y') }}</small></td></tr></table>
             grid_options:
               columns: full
               rows: auto

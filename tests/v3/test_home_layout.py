@@ -22,7 +22,7 @@ import validate_dashboard as V  # noqa: E402
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 SPEC = B.load_yaml(B.SRC / "views" / "home.yaml")
 PLUGS = ["sensor.g_monitor_freezer_p110m_current_consumption", "sensor.r_energy_monitor_p110m_current_consumption"]
-ATTRS = {"weather.forecast_home": {"temperature": 10.4},
+ATTRS = {"weather.forecast_home_2": {"temperature": 10.4},
          "sensor.casa_monitored_power": {"unit_of_measurement": "W"}}
 
 
@@ -119,7 +119,7 @@ class HomeSaysWhatAnswered(unittest.TestCase):
         self.assertIn("Outside **No data**", render(self.dark))
 
     def test_room_lines_count_what_did_not_answer(self):
-        s = dict(self.states, **{"light.living_room": "on",
+        s = dict(self.states, **{"light.living_room_living_room": "on",
                                  "sensor.living_room_living_hue_hue_sensor_temperature": "19.7",
                                  "binary_sensor.living_room_living_hue_hue_sensor_motion": "off"})
         self.assertIn("**Living room**\nLights on · 19.7° · Quiet", render(s))   # positive control
@@ -143,7 +143,7 @@ class HomeSaysWhatAnswered(unittest.TestCase):
         self.assertNotIn("North wall camera offline", out)
 
     def test_chinese_room_line_uses_v2_vocabulary(self):
-        s = dict(self.states, **{"light.dining": "off", "binary_sensor.sensor_group_motion": "off"})
+        s = dict(self.states, **{"light.dining_dining": "off", "binary_sensor.sensor_group_motion": "off"})
         out = render(s, code="zh-Hans")
         self.assertIn("**餐厅**\n灯光已关 · ", out)
         self.assertIn("安静", out)
@@ -156,10 +156,10 @@ class HomeBehaviourKept(unittest.TestCase):
 
     def test_only_the_three_lighting_actions_act(self):
         self.assertEqual(self.actions(), sorted([
-            ("light.turn_on", "{'entity_id': 'light.living_room'}", "{'brightness_pct': 55}"),
-            ("light.turn_on", "{'entity_id': ['light.living_room', 'light.bedroom_bedroom', 'light.dining']}",
+            ("light.turn_on", "{'entity_id': 'light.living_room_living_room'}", "{'brightness_pct': 55}"),
+            ("light.turn_on", "{'entity_id': ['light.living_room_living_room', 'light.bedroom_bedroom', 'light.dining_dining']}",
              "{'brightness_pct': 10}"),
-            ("light.turn_off", "{'entity_id': ['light.living_room', 'light.dining', 'light.bedroom_bedroom']}", "None"),
+            ("light.turn_off", "{'entity_id': ['light.living_room_living_room', 'light.dining_dining', 'light.bedroom_bedroom']}", "None"),
         ]))
 
     def test_every_room_tile_opens_its_room(self):

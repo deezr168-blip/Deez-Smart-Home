@@ -125,6 +125,15 @@ def load_export(path):
             ex[e] = {"name": e, "area": "", "availability": "n/a"}
         for e in set(ex) - now:
             ex[e] = dict(ex[e], availability="absent")
+        # IDs confirmed gone after that list was exported (src/casaray_v3/entity_removals_<date>.txt). Only a removal
+        # file dated on or after the newest fresh list counts: a later full export supersedes it.
+        for rm in sorted(SRC.glob("entity_removals_*.txt")):
+            if rm.name.split("_")[-1] < fresh[-1].name.split("_")[-1]:
+                continue
+            for l in rm.read_text(encoding="utf-8").splitlines():
+                e = l.strip()
+                if e and not e.startswith("#"):
+                    ex[e] = dict(ex.get(e, {"name": e, "area": ""}), availability="absent")
     return ex
 
 
@@ -176,6 +185,17 @@ def dump(obj):
 # ------------------------------------------------------------------ context
 
 class Ctx:
+    # Entity IDs the dashboards name but the Green does not have (src/casaray_v3/absent_entities.yaml):
+    # {entity_id: {"label": friendly name}}. A tile or camera slot for one is a static No data card
+    # (components.absent_card). Set once by build() before any Ctx is used.
+    absent: dict = {}
+
+    def is_absent(self, entity):
+        return entity in self.absent
+
+    def absent_label(self, entity):
+        return (self.absent.get(entity) or {}).get("label") or entity
+
     def __init__(self, locale, catalogues, export, url_base):
         self.locale = locale
         self.cats = catalogues
@@ -409,6 +429,23 @@ def rewrite_links(node, old, new):
     return node
 
 
+def rename_entities(node, ren, _rx=None):
+    """Replace every renamed entity ID (manifest `entity_renames`, old -> new) wherever it appears in a
+    string, as a whole token: `light.dining` becomes `light.dining_dining` but `light.dining_room` is
+    left alone. Used on the V2 views V3 carries, so they name the ID the Green has now."""
+    if not ren:
+        return node
+    rx = _rx or re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(k) for k in sorted(ren, key=len, reverse=True))
+                           + r")(?![A-Za-z0-9_])")
+    if isinstance(node, str):
+        return rx.sub(lambda m: ren[m.group(1)], node)
+    if isinstance(node, list):
+        return [rename_entities(x, ren, rx) for x in node]
+    if isinstance(node, dict):
+        return {k: rename_entities(v, ren, rx) for k, v in node.items()}
+    return node
+
+
 def entities_in(node, out=None, key=None):
     out = set() if out is None else out
     if isinstance(node, str):
@@ -430,6 +467,8 @@ WORKING_ROOT_KEYS = ("wallpanel",)   # V3-027: Kiosk Mode stays off the working 
 
 def build(write=True):
     man = load_yaml(SRC / "manifest.yaml")
+    absent_file = SRC / "absent_entities.yaml"
+    Ctx.absent = dict((load_yaml(absent_file).get("entities") or {})) if absent_file.is_file() else {}
     base = man["baseline"]
     v2_path = ROOT / base["file"]
     v2_raw = v2_path.read_bytes()
@@ -473,6 +512,7 @@ def build(write=True):
     outputs, report = {}, {"baseline": {"file": base["file"], "sha256": sha, "ref": base["ref"]},
                            "locales": {}, "views": []}
 
+    renames = man.get("entity_renames") or {}   # IDs the Green renamed: V2's old ID -> the one it has now
     for li, loc in enumerate(man["locales"]):
         ctx = Ctx(loc, cats, export, loc["url_base"])
         ctx.theme = man["theme"]
@@ -492,14 +532,14 @@ def build(write=True):
                              "v2_equivalent": p, "entities": sorted(entities_in(nv)),
                              "band_grid": specs[p].get("band_grid", 12)})
             else:
-                cv = rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"])
+                cv = rename_entities(rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"]), renames)
                 cv["theme"] = man["classic_theme"]
                 views.append(cv)
                 rows.append({"path": p, "kind": "carried", "source": f"{base['file']}#{p}",
                              "v2_equivalent": p, "entities": sorted(entities_in(cv))})
         for p in man["native"]:  # classic copies of every rebuilt V2 view
             v = v2_views[v2_paths.index(p)]
-            cv = rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"])
+            cv = rename_entities(rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"]), renames)
             cv["path"], cv["subview"], cv["theme"] = f"v2-{p}", True, man["classic_theme"]
             cv["title"] = f"{v.get('title', p)} (V2)"
             views.append(cv)
@@ -545,9 +585,12 @@ def build(write=True):
                 report["views"].append(r)
             for r in report["views"]:
                 if r["kind"] == "native":
-                    v2e = entities_in(v2_views[v2_paths.index(r["path"])]) - {"input_boolean.chinese_dashboard"}
-                    r["migration"] = check_migration(r["path"], v2e, man.get("migration", {}).get(r["path"], {}),
-                                                     report["views"], export)
+                    # V2 names the old ID of a renamed device: compare by the ID the Green has now
+                    ren = man.get("entity_renames", {}) or {}
+                    v2e = {ren.get(e, e) for e in entities_in(v2_views[v2_paths.index(r["path"])])} \
+                        - {"input_boolean.chinese_dashboard"}
+                    declared = {ren.get(k, k): v for k, v in (man.get("migration", {}).get(r["path"], {}) or {}).items()}
+                    r["migration"] = check_migration(r["path"], v2e, declared, report["views"], export)
 
     pv = build_preview(man, cats, export, man["theme"])
     if pv:

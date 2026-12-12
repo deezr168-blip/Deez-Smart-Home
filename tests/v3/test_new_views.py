@@ -207,7 +207,7 @@ def _weather_markdown(dash_dict):
     weather = next(v for v in dash_dict["views"] if v["path"] == "weather")
     for sec in weather["sections"]:
         for c in sec.get("cards", []):
-            if c.get("type") == "markdown" and "weather.forecast_home" in c["content"]:
+            if c.get("type") == "markdown" and "weather.forecast_home_2" in c["content"]:
                 return c["content"]
     return None
 
@@ -225,8 +225,8 @@ class WeatherHonesty(unittest.TestCase):
         dash, _, _ = B.build(write=False)
         content = _weather_markdown(yaml.safe_load(dash[MAN["locales"][0]["output"]]))
         self.assertIsNotNone(content, "weather_detail's markdown card not found")
-        env = R.env_for({"weather.forecast_home": "unavailable"},
-                        {"weather.forecast_home": {"temperature": 21.3, "humidity": 55}})
+        env = R.env_for({"weather.forecast_home_2": "unavailable"},
+                        {"weather.forecast_home_2": {"temperature": 21.3, "humidity": 55}})
         rendered = env.from_string(content).render()
         no_data = EN["s.no_data"]
         self.assertEqual(rendered.count(no_data), 2,
@@ -241,8 +241,8 @@ class WeatherHonesty(unittest.TestCase):
         shows numbers at all."""
         dash, _, _ = B.build(write=False)
         content = _weather_markdown(yaml.safe_load(dash[MAN["locales"][0]["output"]]))
-        env = R.env_for({"weather.forecast_home": "sunny"},
-                        {"weather.forecast_home": {"temperature": 21.3, "humidity": 55}})
+        env = R.env_for({"weather.forecast_home_2": "sunny"},
+                        {"weather.forecast_home_2": {"temperature": 21.3, "humidity": 55}})
         rendered = env.from_string(content).render()
         self.assertIn("21.3", rendered)
         self.assertIn("55%", rendered)
