@@ -71,8 +71,9 @@ def markdown(content, columns=12, rows="auto"):
             "grid_options": grid(columns, rows)}
 
 
-def note(ctx, key, columns=12):
-    return markdown("<small>" + ctx.t(key) + "</small>", columns)
+def note(ctx, key, columns=12, rows="auto"):
+    """`rows` sizes a note that sits beside a taller section (V3-035)."""
+    return markdown("<small>" + ctx.t(key) + "</small>", columns, rows)
 
 
 def prose(ctx, key, columns=12):
@@ -861,10 +862,10 @@ def shown_when(ctx, card, entity, state):
     return c
 
 
-def room_conditions(ctx, rooms, bare_key):
+def room_conditions(ctx, rooms, bare_key, columns=12):
     """One line per instrumented room: temperature and movement, each with its
     own No data branch; uninstrumented rooms are counted into one closing line
-    (V2 Rooms' room conditions)."""
+    (V2 Rooms' room conditions). `columns: full` for a band_grid 24 band."""
     nd = jstr(ctx.t("s.no_data"))
     rows, bare = [], 0
     for r in rooms:
@@ -887,7 +888,7 @@ def room_conditions(ctx, rooms, bare_key):
     body = "\n".join(rows)
     if bare:
         body += "\n\n<small>" + ctx.t(bare_key).replace("{n}", str(bare)) + "</small>"
-    return markdown(body)
+    return markdown(body, columns)
 
 
 def freezer_status(ctx, plug, overload):

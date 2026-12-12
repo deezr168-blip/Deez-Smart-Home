@@ -3,15 +3,23 @@
 # icon does nothing — reproduced exactly). The household count uses the three
 # people (what answered), not zone.home: a zone count reads 0 while the people
 # it counts are dark, so it stays on the People board (manifest migration).
+#
+# band_grid: 24 (V3-035, 04/12/26): Home Assistant lays a two-column band out on
+# 24 units (scripts/v3/ha_layout.py), so `full` spans a band and 6 is a quarter.
+# The chip strip and the room-conditions card go full width, the eight room
+# tiles stay at 6 (four across on the wall iPad, two on a phone) and More boards
+# takes Home's four-across shape. No entity, link or action changes.
 path: rooms
 title: nav.rooms
 icon: mdi:floor-plan
+band_grid: 24
 sections:
   - topbar: true
 
   - span: 2
     cards:
       - c: chips
+        columns: full
         parts:
           - c: chip_count
             label_key: chip.people
@@ -39,6 +47,7 @@ sections:
     heading: h.room_conditions
     cards:
       - c: room_conditions
+        columns: full
         bare_key: rc.bare
         rooms:
           - {name_key: room.living, temp: sensor.living_room_living_hue_hue_sensor_temperature,
@@ -52,6 +61,7 @@ sections:
 
   - c: more_boards
     classic_of: rooms
+    band24: true
     items:
       - [home, nav.home, mdi:home-variant-outline]
       - [lighting, nav.lighting, mdi:lightbulb-group-outline]

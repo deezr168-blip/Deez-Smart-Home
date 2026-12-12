@@ -166,7 +166,10 @@ class MoreBoards(unittest.TestCase):
                 btns = [c for c in self.more(v, code)["cards"] if c["type"] == "button"]
                 self.assertTrue(all(b["tap_action"]["action"] == "navigate" for b in btns), v["path"])
                 self.assertTrue(all(b.get("show_name", True) and b["name"] for b in btns), v["path"])
-                want = (6, 2) if v["path"] in ("home", "cameras") else (4, 2)
+                # band_grid 24 views (Home V3-013, Cameras V3-014, Rooms and Security V3-035) draw
+                # More boards four across on 24 units; the rest three across on 12
+                band24 = B.load_yaml(B.SRC / "views" / f"{v['path']}.yaml").get("band_grid") == 24
+                want = (6, 2) if band24 else (4, 2)
                 self.assertEqual({L.effective(b) for b in btns}, {want}, (code, v["path"]))
                 self.assertEqual({L.configured(b) for b in btns}, {want}, "drawn at the size written")
 

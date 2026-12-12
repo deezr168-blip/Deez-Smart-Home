@@ -563,7 +563,7 @@
         "switch.g_monitor_freezer_p110m",
         "switch.g_printer_p100"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_door",
@@ -1338,7 +1338,7 @@
         "switch.tapo_camera_bcca_motion_detection",
         "switch.tapo_camera_bcca_person_detection"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_door",

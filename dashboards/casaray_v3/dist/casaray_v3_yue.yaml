@@ -951,7 +951,7 @@ views:
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''person.raymond_du'',''person.vinh_du'',''person.ai_q_huang''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''home''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}喺屋企 **冇數據**{%- else -%}喺屋企 **{{ ns.on }}**{%- if ns.ok < 3 %} <small>{{ (3) ~ " 個之中 " ~ (ns.ok) ~ " 個有回應" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}上網 **{{ ("冇數據" if states(''binary_sensor.eero_wan_status'') == ''unavailable'' else ("狀態未知" if states(''binary_sensor.eero_wan_status'') in [''unknown'',''none'',''''] else ({"on":"在線","off":"離線"}).get(states(''binary_sensor.eero_wan_status''), states(''binary_sensor.eero_wan_status'')))) }}**'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -960,7 +960,7 @@ views:
             heading: 房間
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: light.living_room_living_room
@@ -1073,7 +1073,7 @@ views:
             heading: 各房間狀況
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -1084,7 +1084,7 @@ views:
 
               <small>仲有 3 間房喺呢度冇溫度或者郁動感應器 — 睇房屋健康。</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -1093,7 +1093,7 @@ views:
             heading: 更多畫面
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 主頁
@@ -1104,7 +1104,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 燈光
@@ -1115,7 +1115,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/lighting
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 氣候
@@ -1126,7 +1126,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/climate
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 保安
@@ -1137,7 +1137,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 用電
@@ -1148,7 +1148,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 屋企狀況
@@ -1159,7 +1159,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 家人
@@ -1170,7 +1170,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 舊版 V2 畫面
@@ -1181,7 +1181,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/v2-rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -9527,7 +9527,7 @@ views:
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''binary_sensor.f_contact_sensor_door'',''binary_sensor.m_contact_sensor_door''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}門開咗 **冇數據**{%- else -%}門開咗 **{{ ns.on }}**{%- if ns.ok < 2 %} <small>{{ (2) ~ " 個之中 " ~ (ns.ok) ~ " 個有回應" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''binary_sensor.living_room_living_hue_hue_sensor_motion'',''binary_sensor.k_motion_sensor_motion'',''binary_sensor.sensor_group_motion'',''binary_sensor.bedroom_motion_sensor_motion''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}而家有郁動 **冇數據**{%- else -%}而家有郁動 **{{ ns.on }}**{%- if ns.ok < 4 %} <small>{{ (4) ~ " 個之中 " ~ (ns.ok) ~ " 個有回應" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''camera.front_door_live_view'',''camera.tapo_c425_north_wall_hd_stream_direct'',''camera.out_door_tapo_c420_east_wall_hd_stream_direct'',''camera.out_door_tapo_c420_south_wall_hd_stream_direct'',''camera.tapo_c200_stockroom_hd_stream_direct'',''camera.dining_room_smart_pet_feeder''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''idle'',''streaming'',''recording''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}鏡頭在線 **冇數據**{%- else -%}鏡頭在線 **{{ ns.on }}**{%- if ns.ok < 6 %} <small>{{ (6) ~ " 個之中 " ~ (ns.ok) ~ " 個有回應" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''switch.front_door_motion_detection'',''switch.tapo_c425_north_wall_notifications'',''switch.tapo_camera_bcca_motion_detection'',''switch.tapo_c420_south_wall_motion_detection'',''switch.tapo_c200_stockroom_notifications'',''switch.dining_room_smart_pet_feeder_motion_alarm''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}開咗通知 **冇數據**{%- else -%}開咗通知 **{{ ns.on }}**{%- if ns.ok < 6 %} <small>{{ (6) ~ " 個之中 " ~ (ns.ok) ~ " 個有回應" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}上網 **{{ ("冇數據" if states(''binary_sensor.eero_wan_status'') == ''unavailable'' else ("狀態未知" if states(''binary_sensor.eero_wan_status'') in [''unknown'',''none'',''''] else ({"on":"在線","off":"離線"}).get(states(''binary_sensor.eero_wan_status''), states(''binary_sensor.eero_wan_status'')))) }}**'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -9536,7 +9536,7 @@ views:
             heading: 要留意
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -9545,10 +9545,10 @@ views:
 
               <small>{{ (ns.dark) ~ " 個冇回應" }}</small>{% endif -%}{%- elif ns.ok == 0 -%}冇一項檢查有回應，所以講唔到屋企情況。{%- elif ns.dark > 0 -%}{{ (ns.ok) ~ " 項有回應嘅檢查冇問題 · " ~ (ns.dark) ~ " 項冇回應。" }}{%- else -%}{{ (12) ~ " 項檢查全部有回應 — 冇嘢要留意。" }}{%- endif -%}
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
-        column_span: 2
+        column_span: 1
         cards:
           - type: heading
             heading: 門
@@ -9561,14 +9561,14 @@ views:
               **前門** · **冇數據**
               <!-- absent: binary_sensor.f_contact_sensor_door -->
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
           - type: markdown
             content: |-
               **爸媽房** · **冇數據**
               <!-- absent: binary_sensor.m_contact_sensor_door -->
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
           - type: tile
             entity: binary_sensor.b_contact_sensor_door
@@ -9579,7 +9579,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
             name: 雪櫃
           - type: history-graph
@@ -9588,7 +9588,101 @@ views:
             hours_to_show: 24
             grid_options:
               columns: 12
-              rows: 3
+              rows: 4
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: 鏡頭狀態
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              {%- set ns = namespace(a=0, b=0, c=0) -%}{%- for e in ['camera.front_door_live_view','camera.tapo_c425_north_wall_hd_stream_direct','camera.out_door_tapo_c420_east_wall_hd_stream_direct','camera.out_door_tapo_c420_south_wall_hd_stream_direct','camera.tapo_c200_stockroom_hd_stream_direct','camera.dining_room_smart_pet_feeder'] -%}{%- set s = states(e) -%}{%- if s == 'unavailable' -%}{%- set ns.b = ns.b + 1 -%}{%- elif s in ['unknown','none',''] -%}{%- set ns.c = ns.c + 1 -%}{%- else -%}{%- set ns.a = ns.a + 1 -%}{%- endif -%}{%- endfor -%}**{{ (ns.a) ~ " 個在線 · " ~ (ns.b) ~ " 個離線 · " ~ (ns.c) ~ " 個未知" }}**
+
+              - 前門 — **{{ ("離線" if states('camera.front_door_live_view') == 'unavailable' else ("狀態未知" if states('camera.front_door_live_view') in ['unknown','none',''] else "在線")) }}**
+              - 北牆 — **{{ ("離線" if states('camera.tapo_c425_north_wall_hd_stream_direct') == 'unavailable' else ("狀態未知" if states('camera.tapo_c425_north_wall_hd_stream_direct') in ['unknown','none',''] else "在線")) }}**
+              - 東牆 — **{{ ("離線" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') == 'unavailable' else ("狀態未知" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') in ['unknown','none',''] else "在線")) }}**
+              - 南牆 — **{{ ("離線" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') == 'unavailable' else ("狀態未知" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') in ['unknown','none',''] else "在線")) }}**
+              - 雜物房 — **{{ ("離線" if states('camera.tapo_c200_stockroom_hd_stream_direct') == 'unavailable' else ("狀態未知" if states('camera.tapo_c200_stockroom_hd_stream_direct') in ['unknown','none',''] else "在線")) }}**
+              - 寵物餵食器 — **{{ ("離線" if states('camera.dining_room_smart_pet_feeder') == 'unavailable' else ("狀態未知" if states('camera.dining_room_smart_pet_feeder') in ['unknown','none',''] else "在線")) }}**
+            grid_options:
+              columns: 12
+              rows: 4
+          - type: tile
+            entity: camera.front_door_live_view
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/camera-front-door
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 前門
+          - type: markdown
+            content: |-
+              **北牆** · **冇數據**
+              <!-- absent: camera.tapo_c425_north_wall_hd_stream_direct -->
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: tile
+            entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/camera-east-wall
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 東牆
+          - type: tile
+            entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/camera-south-wall
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 南牆
+          - type: tile
+            entity: camera.tapo_c200_stockroom_hd_stream_direct
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/camera-stockroom
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 雜物房
+          - type: tile
+            entity: camera.dining_room_smart_pet_feeder
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/camera-pet-feeder
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 寵物餵食器
       - type: grid
         column_span: 1
         cards:
@@ -9694,101 +9788,7 @@ views:
             content: <small>呢啲係 V2 嘅警報器格，冇改過。撳一下只會打開詳情，唔會響；警報器只會喺嗰個對話框入面嘅控制先會響。</small>
             grid_options:
               columns: 12
-              rows: auto
-      - type: grid
-        column_span: 2
-        cards:
-          - type: heading
-            heading: 鏡頭狀態
-            heading_style: title
-            grid_options:
-              columns: 12
-              rows: auto
-          - type: markdown
-            content: |-
-              {%- set ns = namespace(a=0, b=0, c=0) -%}{%- for e in ['camera.front_door_live_view','camera.tapo_c425_north_wall_hd_stream_direct','camera.out_door_tapo_c420_east_wall_hd_stream_direct','camera.out_door_tapo_c420_south_wall_hd_stream_direct','camera.tapo_c200_stockroom_hd_stream_direct','camera.dining_room_smart_pet_feeder'] -%}{%- set s = states(e) -%}{%- if s == 'unavailable' -%}{%- set ns.b = ns.b + 1 -%}{%- elif s in ['unknown','none',''] -%}{%- set ns.c = ns.c + 1 -%}{%- else -%}{%- set ns.a = ns.a + 1 -%}{%- endif -%}{%- endfor -%}**{{ (ns.a) ~ " 個在線 · " ~ (ns.b) ~ " 個離線 · " ~ (ns.c) ~ " 個未知" }}**
-
-              - 前門 — **{{ ("離線" if states('camera.front_door_live_view') == 'unavailable' else ("狀態未知" if states('camera.front_door_live_view') in ['unknown','none',''] else "在線")) }}**
-              - 北牆 — **{{ ("離線" if states('camera.tapo_c425_north_wall_hd_stream_direct') == 'unavailable' else ("狀態未知" if states('camera.tapo_c425_north_wall_hd_stream_direct') in ['unknown','none',''] else "在線")) }}**
-              - 東牆 — **{{ ("離線" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') == 'unavailable' else ("狀態未知" if states('camera.out_door_tapo_c420_east_wall_hd_stream_direct') in ['unknown','none',''] else "在線")) }}**
-              - 南牆 — **{{ ("離線" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') == 'unavailable' else ("狀態未知" if states('camera.out_door_tapo_c420_south_wall_hd_stream_direct') in ['unknown','none',''] else "在線")) }}**
-              - 雜物房 — **{{ ("離線" if states('camera.tapo_c200_stockroom_hd_stream_direct') == 'unavailable' else ("狀態未知" if states('camera.tapo_c200_stockroom_hd_stream_direct') in ['unknown','none',''] else "在線")) }}**
-              - 寵物餵食器 — **{{ ("離線" if states('camera.dining_room_smart_pet_feeder') == 'unavailable' else ("狀態未知" if states('camera.dining_room_smart_pet_feeder') in ['unknown','none',''] else "在線")) }}**
-            grid_options:
-              columns: 12
-              rows: auto
-          - type: tile
-            entity: camera.front_door_live_view
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-yue/camera-front-door
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: 前門
-          - type: markdown
-            content: |-
-              **北牆** · **冇數據**
-              <!-- absent: camera.tapo_c425_north_wall_hd_stream_direct -->
-            grid_options:
-              columns: 4
-              rows: auto
-          - type: tile
-            entity: camera.out_door_tapo_c420_east_wall_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-yue/camera-east-wall
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: 東牆
-          - type: tile
-            entity: camera.out_door_tapo_c420_south_wall_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-yue/camera-south-wall
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: 南牆
-          - type: tile
-            entity: camera.tapo_c200_stockroom_hd_stream_direct
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-yue/camera-stockroom
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: 雜物房
-          - type: tile
-            entity: camera.dining_room_smart_pet_feeder
-            tap_action:
-              action: navigate
-              navigation_path: /casaray-v3-yue/camera-pet-feeder
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 4
-              rows: auto
-            name: 寵物餵食器
+              rows: 2
       - type: grid
         column_span: 2
         cards:
@@ -9796,12 +9796,12 @@ views:
             heading: 偵測設定
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: <small>呢度只可以睇。私隱、偵測、通知、門鐘同警報開關要喺舊版保安畫面改 — 撳任何一個就會去嗰度。</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: switch.front_door_motion_detection
@@ -9813,7 +9813,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 前門郁動偵測
           - type: tile
@@ -9826,7 +9826,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 前門門鐘
           - type: markdown
@@ -9834,14 +9834,14 @@ views:
               **北牆私隱模式** · **冇數據**
               <!-- absent: switch.tapo_c425_north_wall_privacy -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **北牆通知** · **冇數據**
               <!-- absent: switch.tapo_c425_north_wall_notifications -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: tile
             entity: switch.tapo_camera_bcca_motion_detection
@@ -9853,7 +9853,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 東牆郁動偵測
           - type: tile
@@ -9866,7 +9866,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 東牆人形偵測
           - type: tile
@@ -9879,7 +9879,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 南牆郁動偵測
           - type: tile
@@ -9892,7 +9892,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 南牆人形偵測
           - type: tile
@@ -9905,7 +9905,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 雜物房私隱模式
           - type: tile
@@ -9918,7 +9918,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 雜物房通知
           - type: tile
@@ -9931,7 +9931,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 寵物餵食器私隱模式
           - type: tile
@@ -9944,7 +9944,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 寵物餵食器警報
       - type: grid
@@ -9954,7 +9954,7 @@ views:
             heading: 更多畫面
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 鏡頭
@@ -9965,7 +9965,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/cameras
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 網絡
@@ -9976,7 +9976,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 屋企狀況
@@ -9987,7 +9987,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 通知
@@ -9998,7 +9998,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房間
@@ -10009,7 +10009,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 主頁
@@ -10020,7 +10020,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 家人
@@ -10031,7 +10031,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 舊版 V2 畫面
@@ -10042,7 +10042,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-yue/v2-security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
