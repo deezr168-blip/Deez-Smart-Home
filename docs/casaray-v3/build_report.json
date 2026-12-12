@@ -10,21 +10,21 @@
       "url_base": "casaray-v3",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 49
+      "views": 50
     },
     "yue": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_yue.yaml",
       "url_base": "casaray-v3-yue",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 49
+      "views": 50
     },
     "km": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_km.yaml",
       "url_base": "casaray-v3-km",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 49
+      "views": 50
     },
     "zh-Hans": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml",
@@ -387,7 +387,7 @@
         "wp.parents_temp"
       ],
       "missing_keys": [],
-      "views": 49
+      "views": 50
     }
   },
   "views": [
@@ -1118,12 +1118,11 @@
     },
     {
       "path": "bills",
-      "kind": "carried",
-      "source": "dashboards/casaray_v2.yaml#bills",
+      "kind": "native",
+      "source": "views/bills.yaml",
       "v2_equivalent": "bills",
       "entities": [
         "input_boolean.car_insurance_paid",
-        "input_boolean.chinese_dashboard",
         "input_boolean.council_rate_paid",
         "input_boolean.elec_bill_paid",
         "input_boolean.gas_bill_paid",
@@ -1149,7 +1148,12 @@
         "input_number.rego_amount",
         "input_number.rego_saving",
         "input_number.water_bill_amount",
-        "input_number.water_saving",
+        "input_number.water_saving"
+      ],
+      "band_grid": 24,
+      "unverified": [],
+      "dark_at_export": [],
+      "v2_entities_not_on_native": [
         "script.record_car_insurance_bill_payment",
         "script.record_council_rates_bill_payment",
         "script.record_electricity_bill_payment",
@@ -1157,8 +1161,74 @@
         "script.record_rego_bill_payment",
         "script.record_water_bill_payment"
       ],
-      "unverified": [],
-      "dark_at_export": []
+      "migration": [
+        {
+          "entity": "script.record_car_insurance_bill_payment",
+          "name": "Record Car Insurance Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_council_rates_bill_payment",
+          "name": "Record Council Rates Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_electricity_bill_payment",
+          "name": "Record Electricity Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_gas_bill_payment",
+          "name": "Record Gas Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_rego_bill_payment",
+          "name": "Record VicRoads Rego Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_water_bill_payment",
+          "name": "Record South East Water Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        }
+      ]
     },
     {
       "path": "bills-details",
@@ -2719,6 +2789,50 @@
         "sensor.vine_s_phone_battery_level",
         "sensor.vine_s_phone_battery_state"
       ]
+    },
+    {
+      "path": "v2-bills",
+      "kind": "classic",
+      "source": "dashboards/casaray_v2.yaml#bills",
+      "v2_equivalent": "bills",
+      "entities": [
+        "input_boolean.car_insurance_paid",
+        "input_boolean.chinese_dashboard",
+        "input_boolean.council_rate_paid",
+        "input_boolean.elec_bill_paid",
+        "input_boolean.gas_bill_paid",
+        "input_boolean.rego_paid",
+        "input_boolean.water_bill_paid",
+        "input_datetime.car_insurance_due",
+        "input_datetime.council_rate_due",
+        "input_datetime.elec_bill_due",
+        "input_datetime.gas_bill_due",
+        "input_datetime.rego_due",
+        "input_datetime.water_bill_due",
+        "input_number.bills_original_ytd",
+        "input_number.bills_paid_ytd",
+        "input_number.bills_saved_ytd",
+        "input_number.car_insurance_amount",
+        "input_number.car_insurance_saving",
+        "input_number.council_rate_amount",
+        "input_number.council_rates_saving",
+        "input_number.elec_bill_amount",
+        "input_number.electricity_saving",
+        "input_number.gas_bill_amount",
+        "input_number.gas_saving",
+        "input_number.rego_amount",
+        "input_number.rego_saving",
+        "input_number.water_bill_amount",
+        "input_number.water_saving",
+        "script.record_car_insurance_bill_payment",
+        "script.record_council_rates_bill_payment",
+        "script.record_electricity_bill_payment",
+        "script.record_gas_bill_payment",
+        "script.record_rego_bill_payment",
+        "script.record_water_bill_payment"
+      ],
+      "unverified": [],
+      "dark_at_export": []
     },
     {
       "path": "weather",

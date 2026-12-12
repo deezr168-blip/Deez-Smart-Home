@@ -99,6 +99,7 @@ native:
   - house-health
   - alerts
   - people
+  - bills
 
 # CR-V3-20 (18/11/26, owner instruction): pages with NO V2 equivalent. Unlike
 # `native:`, a `new_views` path is not expected to exist in
@@ -180,6 +181,19 @@ migration:
       {to: lighting, status: native, note: camera floodlight}
     light.tapo_c425_north_wall_floodlight_timed:
       {to: lighting, status: native, note: camera floodlight}
+  bills:
+    script.record_electricity_bill_payment:
+      {to: v2-bills, status: retained, note: "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"}
+    script.record_gas_bill_payment:
+      {to: v2-bills, status: retained, note: "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"}
+    script.record_water_bill_payment:
+      {to: v2-bills, status: retained, note: "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"}
+    script.record_council_rates_bill_payment:
+      {to: v2-bills, status: retained, note: "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"}
+    script.record_car_insurance_bill_payment:
+      {to: v2-bills, status: retained, note: "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"}
+    script.record_rego_bill_payment:
+      {to: v2-bills, status: retained, note: "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"}
 
 # Bilingual design preview (V3-025): the 19/11/26 mockups' Home, Rooms,
 # Lighting, Climate and Cameras overview, plus the More page their tab bar

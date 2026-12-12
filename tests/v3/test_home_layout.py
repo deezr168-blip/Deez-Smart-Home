@@ -99,6 +99,7 @@ class HomeBands(unittest.TestCase):
                                                 "ray-bedroom", "garage", "guest-room", "lighting",
                                                 "climate", "energy", "people", "house-health",
                                                 "network", "alerts")})
+        reviewed["bills"] = "V3-039"   # rebuilt natively on band 24 (read-only Bills)
         for p in MAN["native"]:
             if p in reviewed:
                 continue

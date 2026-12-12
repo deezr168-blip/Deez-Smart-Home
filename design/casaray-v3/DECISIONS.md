@@ -6,6 +6,23 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-039 · 12/12/26 · Bills rebuilt natively, read-only; wall mode stays WallPanel
+
+Decided: Bills joins `native:`. The new page shows each of the six bills
+(paid or not, due date, amount, saving) and this year's totals, read-only;
+every tile opens the classic Bills view, where V2's six "Record a payment"
+scripts stay (manifest `migration.bills`, status retained), because recording
+a payment changes the year-to-date totals and the owner already uses it there.
+Every entity is an input helper from V2's Bills view in the owner's 29/11 ID
+list. Wall mode: no new page. Home is already composed against the wall
+render (V3-013), every board now fills the iPad (V3-036), and WallPanel's
+screensaver is on the working root (V3-027). Kiosk Mode stays off (lockout
+risk, owner's call).
+Owner: Ray, 12/12/26, "Finish the rest" on the list that named the bills view
+and wall mode.
+
+---
+
 ## V3-038 · 12/12/26 · 3D render prompts and overlays; automation review
 
 Decided: the 3D isometric renders ship as prompts plus `picture-elements`

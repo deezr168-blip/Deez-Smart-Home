@@ -57,13 +57,34 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `cover.aqara_roller_shade_driver_e1` | Aqara Roller Shade Driver E1 | Ray Bedroom | ok | home, ray-bedroom |
 | `cover.aqara_roller_shade_driver_e1_6` | cover.aqara_roller_shade_driver_e1_6 |  | n/a | parents-room |
 | `fan.living_room_air_purifier` | Air purifier | Living Room | ok | living-room |
-| `input_boolean.car_insurance_paid` |     car_insurance_paid | - | ok | home |
-| `input_boolean.council_rate_paid` |     council_rate_paid | - | ok | home |
-| `input_boolean.elec_bill_paid` | Electricity Bill Paid | - | ok | home |
-| `input_boolean.gas_bill_paid` | Gas Bill Paid | - | ok | home |
+| `input_boolean.car_insurance_paid` |     car_insurance_paid | - | ok | home, bills |
+| `input_boolean.council_rate_paid` |     council_rate_paid | - | ok | home, bills |
+| `input_boolean.elec_bill_paid` | Electricity Bill Paid | - | ok | home, bills |
+| `input_boolean.gas_bill_paid` | Gas Bill Paid | - | ok | home, bills |
 | `input_boolean.guest_mode` | Guest Mode | - | ok | people |
-| `input_boolean.rego_paid` |     rego_paid | - | ok | home |
-| `input_boolean.water_bill_paid` |     water_bill_paid | - | ok | home |
+| `input_boolean.rego_paid` |     rego_paid | - | ok | home, bills |
+| `input_boolean.water_bill_paid` |     water_bill_paid | - | ok | home, bills |
+| `input_datetime.car_insurance_due` |     car_insurance_due | - | ok | bills |
+| `input_datetime.council_rate_due` |     council_rate_due | - | ok | bills |
+| `input_datetime.elec_bill_due` | Electricity Bill Due | - | ok | bills |
+| `input_datetime.gas_bill_due` | Gas Bill Due | - | ok | bills |
+| `input_datetime.rego_due` |     rego_due | - | ok | bills |
+| `input_datetime.water_bill_due` |     water_bill_due | - | ok | bills |
+| `input_number.bills_original_ytd` | Bills Before Discounts YTD | - | ok | bills |
+| `input_number.bills_paid_ytd` | Bills Paid YTD | - | ok | bills |
+| `input_number.bills_saved_ytd` | Bills Saved YTD | - | ok | bills |
+| `input_number.car_insurance_amount` |     car_insurance_amount | - | ok | bills |
+| `input_number.car_insurance_saving` | Car Insurance Saving | - | ok | bills |
+| `input_number.council_rate_amount` |     council_rate_amount | - | ok | bills |
+| `input_number.council_rates_saving` | Council Rates Saving | - | ok | bills |
+| `input_number.elec_bill_amount` | Electricity Bill Amount | - | ok | bills |
+| `input_number.electricity_saving` | Electricity Saving | - | ok | bills |
+| `input_number.gas_bill_amount` | Gas Bill Amount | - | ok | bills |
+| `input_number.gas_saving` | Gas Saving | - | ok | bills |
+| `input_number.rego_amount` |     rego_amount | - | ok | bills |
+| `input_number.rego_saving` | VicRoads Rego Saving | - | ok | bills |
+| `input_number.water_bill_amount` |     water_bill_amount | - | ok | bills |
+| `input_number.water_saving` | South East Water Saving | - | ok | bills |
 | `light.bedroom_bedroom` | Bedroom | Ray Bedroom | ok | home, rooms, ray-bedroom, lighting, house-health |
 | `light.bedroom_nightlight` | NightLight | Ray Bedroom | ok | ray-bedroom, lighting |
 | `light.dining_dining` | Dining | Dining | ok | home, rooms, dining, lighting, house-health |
