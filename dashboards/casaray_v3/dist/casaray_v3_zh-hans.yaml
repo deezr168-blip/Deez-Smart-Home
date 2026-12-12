@@ -680,6 +680,50 @@ views:
               columns: full
               rows: auto
           - type: button
+            name: 简易主页
+            icon: mdi:hand-heart-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/easy-home
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 父母房
+            icon: mdi:bed-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/parents-room
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 客厅
+            icon: mdi:sofa-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/living-room
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 厨房
+            icon: mdi:countertop-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/kitchen
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
             name: 账单
             icon: mdi:receipt-text-outline
             show_name: true
@@ -816,6 +860,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -1188,6 +1235,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -1988,6 +2038,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -2561,6 +2614,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -3184,6 +3240,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -3998,6 +4057,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -4664,6 +4726,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -5103,6 +5168,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -5465,6 +5533,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -6423,6 +6494,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -6833,6 +6907,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -7514,6 +7591,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -10013,6 +10093,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -10617,6 +10700,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -11267,6 +11353,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -12897,6 +12986,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -13306,6 +13398,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -13608,6 +13703,9 @@ views:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -26124,11 +26222,25 @@ views:
             grid_options:
               columns: 6
               rows: 2
+          - type: button
+            name: 简易主页
+            icon: mdi:hand-heart-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/easy-home
+            grid_options:
+              columns: 6
+              rows: 2
           - type: custom:navbar-card
             routes:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间
@@ -26280,7 +26392,7 @@ views:
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
               **Garbage**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
             grid_options:
-              columns: 12
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
@@ -26290,7 +26402,7 @@ views:
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
               **Recycling**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
             grid_options:
-              columns: 12
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
@@ -26300,7 +26412,7 @@ views:
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
               **Garden**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
             grid_options:
-              columns: 12
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
@@ -26310,7 +26422,7 @@ views:
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
               **Street sweep**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
             grid_options:
-              columns: 12
+              columns: 6
               rows: auto
       - type: grid
         column_span: 2
@@ -26351,11 +26463,378 @@ views:
             grid_options:
               columns: 6
               rows: 2
+          - type: button
+            name: 简易主页
+            icon: mdi:hand-heart-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/easy-home
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 能源
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/energy
+            grid_options:
+              columns: 6
+              rows: 2
           - type: custom:navbar-card
             routes:
               - url: /casaray-v3-zh/home
                 icon: mdi:home-variant-outline
                 label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
+              - url: /casaray-v3-zh/rooms
+                icon: mdi:floor-plan
+                label: 房间
+              - url: /casaray-v3-zh/energy
+                icon: mdi:lightning-bolt-outline
+                label: 能源
+              - url: /casaray-v3-zh/cameras
+                icon: mdi:cctv
+                label: 摄像头
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3-zh/security
+                    icon: mdi:shield-home-outline
+                    label: 安防
+                  - url: /casaray-v3-zh/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: 灯光
+                  - url: /casaray-v3-zh/climate
+                    icon: mdi:thermometer
+                    label: 气候
+                  - url: /casaray-v3-zh/network
+                    icon: mdi:router-wireless
+                    label: 网络
+                  - url: /casaray-v3-zh/house-health
+                    icon: mdi:home-heart
+                    label: 房屋健康
+                  - url: /casaray-v3-zh/alerts
+                    icon: mdi:bell-outline
+                    label: 通知
+                  - url: /casaray-v3-zh/bills
+                    icon: mdi:receipt-text-outline
+                    label: 账单
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
+  - title: 简易主页
+    path: easy-home
+    icon: mdi:hand-heart-outline
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## 简易主页
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · 预览版</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 首页
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 灯光
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 气候
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 摄像头
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 能源
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 安防
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: |-
+              ## Easy Home
+              The things you check most, in one place. Tap a picture or a big button to see more.
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: 谁在家
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              **Raymond Du.** · **无数据**
+              <!-- absent: person.raymond_du -->
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: person.vinh_du
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/people
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 4
+              rows: 2
+            vertical: true
+          - type: tile
+            entity: person.ai_q_huang
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/people
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 4
+              rows: 2
+            vertical: true
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Right now
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: weather-forecast
+            entity: weather.forecast_home_2
+            show_current: true
+            show_forecast: false
+            grid_options:
+              columns: 12
+              rows: 2
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: 父母房
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: light.parents_room_parents_room
+            vertical: false
+            grid_options:
+              columns: 12
+              rows: 2
+            name: 房间灯
+            features:
+              - type: light-brightness
+            features_position: bottom
+          - type: tile
+            entity: cover.aqara_roller_shade_driver_e1_6
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            grid_options:
+              columns: 12
+              rows: 2
+            name: Roller shade
+            features:
+              - type: cover-open-close
+            features_position: bottom
+          - type: tile
+            entity: sensor.bedroom_motion_sensor_temperature
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 温度
+          - type: markdown
+            content: '{%- set s = states(''climate.bedroom_parents_room_ac'') -%}{%- if s == ''unavailable'' -%}离线 · 无数据{%- elif s in [''unknown'',''none'',''''] -%}状态未知 · 无数据{%- else -%}{{ ({''off'':"关闭",''cool'':"制冷",''heat'':"制热",''fan_only'':"仅送风",''dry'':"Dry",''auto'':"Auto",''heat_cool'':"Heat/cool"}).get(states(''climate.bedroom_parents_room_ac''), states(''climate.bedroom_parents_room_ac'')) }} · Room {{ ((state_attr(''climate.bedroom_parents_room_ac'',''current_temperature'') | float) | round(1) ~ ''°'') if state_attr(''climate.bedroom_parents_room_ac'',''current_temperature'') is number or (state_attr(''climate.bedroom_parents_room_ac'',''current_temperature'') | is_number) else "无数据" }}{%- endif -%}'
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Front door
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: picture-entity
+            entity: camera.front_door_live_view
+            name: Front door
+            camera_view: auto
+            show_state: false
+            show_name: true
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+            grid_options:
+              columns: 12
+              rows: 4
+            visibility:
+              - condition: state
+                entity: camera.front_door_live_view
+                state_not:
+                  - unavailable
+                  - unknown
+          - type: markdown
+            content: |-
+              **Front door** · **{{ "离线" if states('camera.front_door_live_view') == 'unavailable' else "状态未知" }}**
+              Home Assistant 没有收到视频流 · {{ ("电量 " ~ ((states('sensor.front_door_battery') | float) | round(0) | int) ~ "%") if states('sensor.front_door_battery') | is_number else "没有电量读数" }}
+            grid_options:
+              columns: 12
+              rows: 4
+            visibility:
+              - condition: state
+                entity: camera.front_door_live_view
+                state:
+                  - unavailable
+                  - unknown
+      - type: grid
+        column_span: 2
+        cards:
+          - type: button
+            name: 父母房
+            icon: mdi:bed-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/parents-room
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 摄像头
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/cameras
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Weather
+            icon: mdi:weather-partly-cloudy
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/weather
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Rubbish collection
+            icon: mdi:trash-can-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/rubbish-collection
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3-zh/home
+                icon: mdi:home-variant-outline
+                label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
               - url: /casaray-v3-zh/rooms
                 icon: mdi:floor-plan
                 label: 房间

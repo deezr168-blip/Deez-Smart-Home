@@ -269,6 +269,13 @@ sections:
     classic_of: home
     band24: true
     items:
+      # V3-037: Easy Home first (the parents' page), and the three rooms the
+      # household opens most, so the band stays whole: 15 boards + the classic
+      # link = 16 cells, four rows of four on the wall, eight of two on a phone.
+      - [easy-home, nav.easy_home, mdi:hand-heart-outline]
+      - [parents-room, room.parents, mdi:bed-outline]
+      - [living-room, room.living, mdi:sofa-outline]
+      - [kitchen, room.kitchen, mdi:countertop-outline]
       - [bills, nav.bills, mdi:receipt-text-outline]
       - [people, nav.people, mdi:account-group-outline]
       - [house-health, nav.house_health, mdi:home-heart]

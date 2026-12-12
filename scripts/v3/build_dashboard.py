@@ -596,7 +596,9 @@ def build(write=True):
                 nv["sections"][-1]["cards"].append(C.navbar(ctx, nb["routes"], nb["more"]))
             views.append(nv)
             rows.append({"path": p, "kind": "new", "source": f"views/{p}.yaml",
-                         "v2_equivalent": None, "entities": sorted(entities_in(nv))})
+                         "v2_equivalent": None, "entities": sorted(entities_in(nv)),
+                         # V3-037: a new page gets the band_grid 24 gate too
+                         "band_grid": specs[p].get("band_grid", 12)})
         dash = {"title": f"CasaRay V3 ({loc['code']})"}
         # dashboard-level settings of owner-approved custom cards on the working
         # dashboards (V3-027): only WallPanel today. Absent, the output is unchanged.

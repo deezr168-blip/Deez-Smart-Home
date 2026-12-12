@@ -45,8 +45,8 @@ class Authority(unittest.TestCase):
             if e in base:
                 self.assertEqual(base[e]["availability"], "n/a", e)
         self.assertTrue(set(BINS) <= set(full))
-        for e in base:   # no export row is restated or changed
-            if e not in BINS:
+        for e in base:   # no export row is restated or changed (a later supplement adds its own rows)
+            if e not in BINS and full[e].get("source") not in MAN["entity_supplements"][1:]:
                 self.assertEqual(full[e], base[e], e)
 
     def test_reading_a_supplement_does_not_pull_in_the_fresh_list(self):

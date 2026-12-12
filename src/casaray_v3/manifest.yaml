@@ -19,6 +19,7 @@ entity_authority: docs/live/states_export_2026-09-05.txt
 # and states came from; it may only ADD an ID, never restate or override an export row.
 entity_supplements:
   - docs/live/owner_confirmed_entities_2026-11-29.txt
+  - docs/live/verified_entities_2026-12-12.txt
 
 # Build-time localisation: one generated dashboard per locale, each with its
 # own url_path, so no new runtime helper is needed (helpers are out of scope).
@@ -66,6 +67,7 @@ working_root:
 navbar:
   routes:
     - [home, nav.home, mdi:home-variant-outline]
+    - [easy-home, nav.easy_home, mdi:hand-heart-outline]
     - [rooms, nav.rooms, mdi:floor-plan]
     - [energy, nav.energy, mdi:lightning-bolt-outline]
     - [cameras, nav.cameras, mdi:cctv]
@@ -108,6 +110,7 @@ native:
 new_views:
   - weather
   - rubbish-collection
+  - easy-home
 
 # Switches a V3-native view may control. V3-native views are read-only for
 # switches by default; each switch below is a device control that V2 already

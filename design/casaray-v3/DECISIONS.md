@@ -6,6 +6,31 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-037 · 12/12/26 · Easy Home, the parents' page; new pages get the band gate
+
+**Status:** agent change under the owner's instruction of 12/12/26 (see V3-036), on
+`casaray-v3/agent-upgrade-20261212`. DEVELOPMENT ONLY — NOT DEPLOYED.
+
+1. **Easy Home (`easy-home`, a new view).** One screen for the parents, in plain words with
+   large targets: who's home, the weather now, the Parents' room (its Hue room light, the blind
+   with open and close only, the temperature, the air-con in words, read-only), the front door
+   camera, and four big buttons to Parents' room, Cameras, Weather and Rubbish collection. Every
+   card but the room light copies one already on a V3 board, with the same entity and control.
+   English, Cantonese and Khmer strings; Simplified Chinese has the title and falls back to English
+   for the intro.
+2. **One new entity: `light.parents_room_parents_room`.** Its ID is in the owner's 29/11 ID list,
+   and it answered live through the connector on 12/12 as "Parents Room", area Parents Room, off.
+   It is added through a new supplement, `docs/live/verified_entities_2026-12-12.txt`, with the
+   same two kinds of evidence V3-031 asks for. A light tile is a new control on a new page; the
+   owner's 12/12 instruction covers it, and the light is a Hue group (no bulb-power switch).
+3. **Reachable from everywhere.** Easy Home is the second Navbar route (after Home), and the first
+   of Home's More boards, which also gains Parents' room, Living room and Kitchen so the band stays
+   four whole rows. Weather and Rubbish collection link to it.
+4. **New pages now get the band_grid 24 gate.** The build report had no `band_grid` for a
+   `new_views` page, so the gate never ran on Weather or Rubbish collection. It does now, and it
+   found a part-row More boards on each (fixed with one more link) and Rubbish collection's bins
+   already sized for 24 (`scaled: true` keeps them four across).
+
 ## V3-036 · 12/12/26 · Every native board on the 24-unit band; the Living room's duplicate sensors removed
 
 **Status:** agent change (Tier 0: generator, sources and gates), on

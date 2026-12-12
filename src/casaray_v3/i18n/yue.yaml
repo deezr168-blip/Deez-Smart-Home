@@ -570,3 +570,8 @@ day.thu: "星期四"
 day.fri: "星期五"
 day.sat: "星期六"
 day.sun: "星期日"
+
+# V3-037: Easy Home (the parents' page)
+nav.easy_home: "簡易屋企"
+easy.intro: "## 簡易屋企\n最常睇嘅嘢，全部喺呢度。㩒圖片或者大掣睇多啲。"
+easy.room_light: "房燈"

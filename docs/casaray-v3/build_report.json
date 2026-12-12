@@ -10,21 +10,21 @@
       "url_base": "casaray-v3",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 48
+      "views": 49
     },
     "yue": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_yue.yaml",
       "url_base": "casaray-v3-yue",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 48
+      "views": 49
     },
     "km": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_km.yaml",
       "url_base": "casaray-v3-km",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 48
+      "views": 49
     },
     "zh-Hans": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml",
@@ -117,6 +117,7 @@
         "dining.sensitivity",
         "dining.timestamp",
         "dining.volume",
+        "easy.intro",
         "energy.battery_not_installed",
         "energy.expected_today",
         "energy.export_note",
@@ -386,7 +387,7 @@
         "wp.parents_temp"
       ],
       "missing_keys": [],
-      "views": 48
+      "views": 49
     }
   },
   "views": [
@@ -2727,6 +2728,7 @@
       "entities": [
         "weather.forecast_home_2"
       ],
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "weather.forecast_home_2"
@@ -2743,8 +2745,34 @@
         "sensor.waste_collection_schedule_bin_recycling",
         "sensor.waste_collection_schedule_bin_street_sweep"
       ],
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": []
+    },
+    {
+      "path": "easy-home",
+      "kind": "new",
+      "source": "views/easy-home.yaml",
+      "v2_equivalent": null,
+      "entities": [
+        "camera.front_door_live_view",
+        "climate.bedroom_parents_room_ac",
+        "cover.aqara_roller_shade_driver_e1_6",
+        "light.parents_room_parents_room",
+        "person.ai_q_huang",
+        "person.raymond_du",
+        "person.vinh_du",
+        "sensor.bedroom_motion_sensor_temperature",
+        "sensor.front_door_battery",
+        "weather.forecast_home_2"
+      ],
+      "band_grid": 24,
+      "unverified": [],
+      "dark_at_export": [
+        "cover.aqara_roller_shade_driver_e1_6",
+        "person.raymond_du",
+        "weather.forecast_home_2"
+      ]
     }
   ],
   "preview": {

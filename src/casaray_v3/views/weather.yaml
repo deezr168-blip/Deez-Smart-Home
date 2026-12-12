@@ -35,3 +35,4 @@ sections:
       - [home, nav.home, mdi:home-variant-outline]
       - [energy, nav.energy, mdi:lightning-bolt-outline]
       - [climate, nav.climate, mdi:thermometer]
+      - [easy-home, nav.easy_home, mdi:hand-heart-outline]

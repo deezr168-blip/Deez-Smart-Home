@@ -93,6 +93,12 @@ class HomeBands(unittest.TestCase):
     def test_other_views_are_untouched_by_the_option(self):
         reviewed = {"home": "V3-013", "cameras": "V3-014",   # each opted in with its own review
                     "rooms": "V3-035", "security": "V3-035"}
+        # V3-036: every other native board opted in together, each through band_scale: 2,
+        # with the gate's hand fixes recorded in DECISIONS.md
+        reviewed.update({p: "V3-036" for p in ("living-room", "kitchen", "dining", "parents-room",
+                                                "ray-bedroom", "garage", "guest-room", "lighting",
+                                                "climate", "energy", "people", "house-health",
+                                                "network", "alerts")})
         for p in MAN["native"]:
             if p in reviewed:
                 continue

@@ -571,3 +571,8 @@ day.thu: "Thu"
 day.fri: "Fri"
 day.sat: "Sat"
 day.sun: "Sun"
+
+# V3-037: Easy Home (the parents' page)
+nav.easy_home: "Easy Home"
+easy.intro: "## Easy Home\nThe things you check most, in one place. Tap a picture or a big button to see more."
+easy.room_light: "Room light"

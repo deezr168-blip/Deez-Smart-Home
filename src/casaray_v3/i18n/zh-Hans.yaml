@@ -186,3 +186,7 @@ cam.no_battery: "没有电量读数"
 cam.privacy_of: "{name}隐私模式"
 cam.motion_of: "{name}动作检测"
 cam.live_note: "点击摄像头可打开 Home Assistant 的实时画面，并可全屏。“更多面板”中的摄像头页面使用 WebRTC Camera 卡片，需要在 Green 上安装该 HACS 集成。"
+
+# V3-037: Easy Home (the parents' page)
+nav.easy_home: "简易主页"
+easy.room_light: "房间灯"
