@@ -8,6 +8,8 @@
 path: kitchen
 title: room.kitchen
 icon: mdi:countertop-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -76,15 +78,15 @@ sections:
   - span: 2
     heading: h.plug_settings
     cards:
-      - {c: control_tile, entity: switch.k_coffee_p100_led, name: {c: fmt, key: kitchen.led_of, name: {t: kitchen.coffee}}, columns: 4}
-      - {c: readonly_tile, entity: switch.k_coffee_p100_auto_off_enabled, name: {c: fmt, key: kitchen.auto_off_of, name: {t: kitchen.coffee}}, columns: 4, nav: v2-kitchen}
-      - {c: control_tile, entity: number.k_coffee_p100_turn_off_in, name: {c: fmt, key: kitchen.off_in_of, name: {t: kitchen.coffee}}, columns: 4}
-      - {c: control_tile, entity: switch.k_top_p100_led, name: {c: fmt, key: kitchen.led_of, name: {t: kitchen.top_bench}}, columns: 4}
-      - {c: readonly_tile, entity: switch.k_top_p100_auto_off_enabled, name: {c: fmt, key: kitchen.auto_off_of, name: {t: kitchen.top_bench}}, columns: 4, nav: v2-kitchen}
-      - {c: control_tile, entity: number.k_top_p100_turn_off_in, name: {c: fmt, key: kitchen.off_in_of, name: {t: kitchen.top_bench}}, columns: 4}
-      - {c: control_tile, entity: switch.k_bot_p100_led, name: {c: fmt, key: kitchen.led_of, name: {t: kitchen.bottom_bench}}, columns: 4}
-      - {c: readonly_tile, entity: switch.k_bot_p100_auto_off_enabled, name: {c: fmt, key: kitchen.auto_off_of, name: {t: kitchen.bottom_bench}}, columns: 4, nav: v2-kitchen}
-      - {c: control_tile, entity: number.k_bot_p100_turn_off_in, name: {c: fmt, key: kitchen.off_in_of, name: {t: kitchen.bottom_bench}}, columns: 4}
+      - {c: control_tile, entity: switch.k_coffee_p100_led, name: {c: fmt, key: kitchen.led_of, name: {t: kitchen.coffee}}, columns: 3}
+      - {c: readonly_tile, entity: switch.k_coffee_p100_auto_off_enabled, name: {c: fmt, key: kitchen.auto_off_of, name: {t: kitchen.coffee}}, columns: 3, nav: v2-kitchen}
+      - {c: control_tile, entity: number.k_coffee_p100_turn_off_in, name: {c: fmt, key: kitchen.off_in_of, name: {t: kitchen.coffee}}, columns: 6}
+      - {c: control_tile, entity: switch.k_top_p100_led, name: {c: fmt, key: kitchen.led_of, name: {t: kitchen.top_bench}}, columns: 3}
+      - {c: readonly_tile, entity: switch.k_top_p100_auto_off_enabled, name: {c: fmt, key: kitchen.auto_off_of, name: {t: kitchen.top_bench}}, columns: 3, nav: v2-kitchen}
+      - {c: control_tile, entity: number.k_top_p100_turn_off_in, name: {c: fmt, key: kitchen.off_in_of, name: {t: kitchen.top_bench}}, columns: 6}
+      - {c: control_tile, entity: switch.k_bot_p100_led, name: {c: fmt, key: kitchen.led_of, name: {t: kitchen.bottom_bench}}, columns: 3}
+      - {c: readonly_tile, entity: switch.k_bot_p100_auto_off_enabled, name: {c: fmt, key: kitchen.auto_off_of, name: {t: kitchen.bottom_bench}}, columns: 3, nav: v2-kitchen}
+      - {c: control_tile, entity: number.k_bot_p100_turn_off_in, name: {c: fmt, key: kitchen.off_in_of, name: {t: kitchen.bottom_bench}}, columns: 6}
 
   - span: 2
     cards:

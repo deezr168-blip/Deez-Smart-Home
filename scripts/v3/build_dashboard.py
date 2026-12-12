@@ -383,6 +383,32 @@ def resolve(node, ctx):
 BAND_GRIDS = (12, 24)
 
 
+def _double_width(card):
+    """A card written for a 12-unit band, at the same share of a 24-unit one."""
+    if card.get("type") == "custom:navbar-card" or card.get("card_type") == "pop-up":
+        return card
+    import ha_layout as L
+    g = dict(card.get("grid_options") or {})
+    cols = g.get("columns", L.element_grid(card).get("columns", 12))
+    if card.get("type") == "heading":
+        cols = "full"     # a sub-heading spans its band, never sits beside its cards
+    g["columns"] = "full" if cols == "full" or int(cols) * 2 >= 24 else int(cols) * 2
+    return {**card, "grid_options": g}
+
+
+def _as_drawn(card):
+    """State the size a card actually draws (its minimums win over the YAML), so
+    the grid the gate packs is the one the device shows. A button with an icon
+    and a name is two rows high whatever `rows: 1` says."""
+    import ha_layout as L
+    if card.get("type") == "custom:navbar-card" or card.get("card_type") == "pop-up":
+        return card
+    cols, rows = L.effective(card)
+    if (cols, rows) == L.configured(card) or "grid_options" not in card:
+        return card
+    return {**card, "grid_options": {**card["grid_options"], "columns": cols, "rows": rows}}
+
+
 def build_native(spec, ctx):
     """One native view from its spec.
 
@@ -398,6 +424,15 @@ def build_native(spec, ctx):
     band = spec.get("band_grid", 12)
     if band not in BAND_GRIDS:
         raise SystemExit(f"{spec['path']}: band_grid must be one of {BAND_GRIDS}, not {band!r}")
+    # `band_scale: 2` (V3-036, opt-in, needs band_grid 24): the view's two-column
+    # sections were written for 12 units. The build doubles every card width in
+    # them (12 -> full, 6 -> 12, 4 -> 8, 3 -> 6) and draws More boards in its
+    # 24-unit shape, so a whole board moves to the 24-unit band in one line and
+    # only its genuine layout faults are left to fix by hand. Entities, actions,
+    # links and visibility are untouched.
+    scale = spec.get("band_scale", 1)
+    if scale not in (1, 2) or (scale == 2 and band != 24):
+        raise SystemExit(f"{spec['path']}: band_scale 2 needs band_grid 24, got {scale!r} on {band!r}")
     sections = []
     for sec in spec["sections"]:
         if sec.get("topbar"):
@@ -407,13 +442,20 @@ def build_native(spec, ctx):
             sections.append(C.topbar(ctx, spec["path"], spec.get("header_title", spec["title"])))
             continue
         if "c" in sec:
+            if scale == 2 and sec["c"] == "more_boards":
+                sec = {**sec, "band24": True}
             sections.append(resolve(sec, ctx))
             continue
         cards = []
         if sec.get("heading"):
             wide = band == 24 and sec.get("span", 1) == 2
             cards.append(C.heading(ctx, sec["heading"], columns="full" if wide else 12))
-        cards.extend(resolve(sec.get("cards", []), ctx))
+        body = resolve(sec.get("cards", []), ctx)
+        if scale == 2 and sec.get("span", 1) == 2 and not sec.get("scaled"):
+            body = [_double_width(c) for c in body]
+        if scale == 2:
+            body = [_as_drawn(c) for c in body]
+        cards.extend(body)
         sections.append({"type": "grid", "column_span": sec.get("span", 1), "cards": cards})
     view["sections"] = sections
     return view

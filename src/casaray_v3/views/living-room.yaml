@@ -10,6 +10,8 @@
 path: living-room
 title: room.living
 icon: mdi:sofa-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -47,7 +49,7 @@ sections:
       - {c: heading, key: h.scenes, style: subtitle}
       - c: scene_buttons
         prefix: Living room
-        columns: 4
+        columns: 2
         scenes: [scene.living_room_living_room_relax, scene.living_room_living_room_bright,
                  scene.living_room_living_room_read, scene.living_room_living_room_nightlight,
                  scene.living_room_living_room_energize, scene.living_room_living_room_concentrate]
@@ -77,10 +79,7 @@ sections:
         hours: 24
         rows: 3
       - {c: heading, key: h.other_motion, style: subtitle}
-      - {c: sensor_tile, entity: binary_sensor.living_room_living_hue_hue_sensor_motion, name: {t: lr.hue_motion}}
-      - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_temperature, name: {t: lr.hue_temp}}
-      - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_illuminance, name: {t: lr.hue_lux}}
-      - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_battery, name: {t: lr.hue_battery}}
+      - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_battery, name: {t: lr.hue_battery}, columns: 12}
       - {c: sensor_tile, entity: binary_sensor.living_room_living_room_motion_2, name: {t: lr.room_motion}}
       - {c: sensor_tile, entity: sensor.living_room_living_room_illuminance_2, name: {t: lr.room_lux}}
 
@@ -103,12 +102,12 @@ sections:
     heading: h.power_board
     cards:
       - {c: note, key: room.sockets_note}
-      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_1, name: {c: fmt, key: room.socket, n: 1}, columns: 4, nav: v2-living-room}
-      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_2, name: {c: fmt, key: room.socket, n: 2}, columns: 4, nav: v2-living-room}
-      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_3, name: {c: fmt, key: room.socket, n: 3}, columns: 4, nav: v2-living-room}
-      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_4, name: {c: fmt, key: room.socket, n: 4}, columns: 4, nav: v2-living-room}
-      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_5, name: {c: fmt, key: room.socket, n: 5}, columns: 4, nav: v2-living-room}
-      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_child_lock, name: {t: lr.child_lock}, columns: 4, nav: v2-living-room}
+      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_1, name: {c: fmt, key: room.socket, n: 1}, columns: 3, nav: v2-living-room}
+      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_2, name: {c: fmt, key: room.socket, n: 2}, columns: 3, nav: v2-living-room}
+      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_3, name: {c: fmt, key: room.socket, n: 3}, columns: 3, nav: v2-living-room}
+      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_4, name: {c: fmt, key: room.socket, n: 4}, columns: 3, nav: v2-living-room}
+      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_5, name: {c: fmt, key: room.socket, n: 5}, columns: 6, nav: v2-living-room}
+      - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_child_lock, name: {t: lr.child_lock}, columns: 6, nav: v2-living-room}
       - {c: heading, key: h.settings, style: subtitle}
       - {c: control_tile, entity: select.living_room_air_purifier_lamp, name: {t: lr.purifier_lamp}, columns: 3}
       - {c: control_tile, entity: select.genio_power_board_with_usb_livingroom_power_on_behavior, name: {t: lr.board_boot}, columns: 3}

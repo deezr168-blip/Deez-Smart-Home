@@ -11,6 +11,8 @@
 path: alerts
 title: nav.alerts
 icon: mdi:bell-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 

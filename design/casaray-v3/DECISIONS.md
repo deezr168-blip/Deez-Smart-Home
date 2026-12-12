@@ -6,6 +6,38 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-036 · 12/12/26 · Every native board on the 24-unit band; the Living room's duplicate sensors removed
+
+**Status:** agent change (Tier 0: generator, sources and gates), on
+`casaray-v3/agent-upgrade-20261212`, stacked on PR #49 (V3-035) and PR #39 (TASK-037).
+The owner's instruction of 12/12/26 ("Do all upgrade the dashboard ... no need for owner
+approval, unless really need to ... your authorized to approve things yourself") covers the
+whole 15-item upgrade list. DEVELOPMENT ONLY — NOT DEPLOYED.
+
+1. **`band_scale: 2`.** A new opt-in view key, valid only with `band_grid: 24`. The build doubles
+   every card width in the view's two-column sections (12 to full, 6 to 12, 4 to 8, 3 to 6),
+   widens their sub-headings to full and draws More boards in its 24-unit shape. In a scaled view
+   every card's `grid_options` states the size it actually draws (a button with an icon and a
+   name is two rows whatever `rows: 1` says). Entities, actions, links and visibility do not
+   change. Rooms and Security (written for 24 by hand in V3-035) do not use it.
+2. **Sixteen views opted in:** Living room, Kitchen, Dining, Parents' room, Ray's room, Garage,
+   Guest room, Lighting, Climate, Energy, People, House health, Network, Alerts, Weather and
+   Rubbish collection. Every native view is now on the 24-unit band (UIA-001 to UIA-003).
+3. **Hand fixes the gate asked for** so every band packs into whole rows on the wall iPad (24) and
+   a phone (12):
+   - six-scene rows (Living room, Dining, Ray's room, Lighting's Dining set) one row of six on the
+     iPad, three across on a phone;
+   - Lighting's fifteen Ray's room scenes: fourteen four across, the last full width;
+   - Kitchen's plug settings one plug per row (LED | auto-off | turn off in);
+   - Living room's power board four sockets then socket 5 | child lock;
+   - Parents' air-con maintenance: the reset-filter button full width at the end;
+   - Dining's light and wall switch side by side at half width, its nine sensors four across;
+   - single trailing tiles widened (House health, Lighting's wall switches).
+4. **UIA-011 closed.** Living room's Sensors showed the Hue motion, temperature and light level
+   twice. The Other motion copies are gone; every entity is still on the page.
+5. **Gates.** `build --check`, `validate_dashboard.py` (0 failed), `tests/v3` and
+   `ha_validate.sh`. Simulated layout only: no screenshot of the device.
+
 ## V3-035 · 04/12/26 · Rooms and Security on the 24-unit band; the first batch of the UI polish pass
 
 **Status:** agent change (Tier 0: generator source and a preview), prepared on

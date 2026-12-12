@@ -247,9 +247,6 @@
         "lr.chime_volume",
         "lr.doorbell_battery",
         "lr.hue_battery",
-        "lr.hue_lux",
-        "lr.hue_motion",
-        "lr.hue_temp",
         "lr.odor",
         "lr.pm_level",
         "lr.purifier",
@@ -636,7 +633,7 @@
         "switch.living_room_living_hue_hue_sensor_light_sensor_enabled",
         "switch.living_room_living_hue_hue_sensor_motion_sensor_enabled"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.f_contact_sensor_door",
@@ -697,7 +694,7 @@
         "switch.lg_fridge_express_mode",
         "todo.shopping_list"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [],
       "v2_entities_not_on_native": [],
@@ -737,7 +734,7 @@
         "switch.living_room_living_room_light_sensor_enabled",
         "switch.living_room_living_room_motion_sensor_enabled"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.master_bedroom_bedroom_hue_sensor_motion",
@@ -817,7 +814,7 @@
         "switch.parents_room_channel_5_socket",
         "update.bedroom_parents_room_ac_firmware"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6",
@@ -881,7 +878,7 @@
         "switch.r_energy_monitor_p110m_auto_off_enabled",
         "switch.r_energy_monitor_p110m_led"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.lph_se_dcd9_pump",
@@ -915,7 +912,7 @@
         "switch.g_monitor_freezer_p110m_auto_off_enabled",
         "switch.g_monitor_freezer_p110m_led"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [],
       "v2_entities_not_on_native": [],
@@ -937,7 +934,7 @@
         "switch.g_printer_p100_auto_update_enabled",
         "switch.g_printer_p100_led"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "light.guests_room_kogan_tv",
@@ -1002,7 +999,7 @@
         "switch.dinning_light_switch_1",
         "switch.mainroomlight_switch_1"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "light.dining_room_smart_pet_feeder_indicator_light",
@@ -1062,7 +1059,7 @@
         "switch.bedroom_parents_room_ac_timer",
         "weather.forecast_home_2"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "weather.forecast_home_2"
@@ -1106,7 +1103,7 @@
         "sensor.r_energy_monitor_p110m_current_consumption",
         "sensor.r_energy_monitor_p110m_today_s_consumption"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "sensor.electricity_maps_co2_intensity_2",
@@ -1544,7 +1541,7 @@
         "sensor.vine_s_phone_battery_state",
         "zone.home"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "person.raymond_du",
@@ -1651,7 +1648,7 @@
         "update.home_assistant_operating_system_update",
         "update.home_assistant_supervisor_update"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.living_room_matter_zigbee_hub_problem",
@@ -1772,7 +1769,7 @@
         "switch.k_top_p100",
         "switch.r_energy_monitor_p110m"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_cloud_connection",
@@ -1827,7 +1824,7 @@
         "sensor.primo_5_0_1_1_ac_power",
         "sensor.tapo_c425_north_wall_battery_2"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_door",

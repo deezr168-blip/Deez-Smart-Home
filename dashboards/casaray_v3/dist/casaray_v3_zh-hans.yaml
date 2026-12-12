@@ -1323,7 +1323,7 @@ views:
           - type: markdown
             content: 动作 **{{ ("离线" if states('binary_sensor.living_room_living_hue_hue_sensor_motion') == 'unavailable' else ("状态未知" if states('binary_sensor.living_room_living_hue_hue_sensor_motion') in ['unknown','none',''] else ({"on":"有动作","off":"安静"}).get(states('binary_sensor.living_room_living_hue_hue_sensor_motion'), states('binary_sensor.living_room_living_hue_hue_sensor_motion')))) }}**{{ ' · ' }}温度 **{{ ((states('sensor.living_room_living_hue_hue_sensor_temperature') | float) | round(1) ~ ((' ' ~ state_attr('sensor.living_room_living_hue_hue_sensor_temperature','unit_of_measurement')) if state_attr('sensor.living_room_living_hue_hue_sensor_temperature','unit_of_measurement') else '')) if states('sensor.living_room_living_hue_hue_sensor_temperature') | is_number else "无数据" }}**{{ ' · ' }}Light **{{ ("离线" if states('light.living_room_living_room') == 'unavailable' else ("状态未知" if states('light.living_room_living_room') in ['unknown','none',''] else ({"on":"开","off":"关"}).get(states('light.living_room_living_room'), states('light.living_room_living_room')))) }}**{{ ' · ' }}Air quality **{{ ((states('sensor.living_room_air_purifier_air_quality') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.living_room_air_purifier_air_quality','unit_of_measurement')) if state_attr('sensor.living_room_air_purifier_air_quality','unit_of_measurement') else '')) if states('sensor.living_room_air_purifier_air_quality') | is_number else "无数据" }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -1332,13 +1332,13 @@ views:
             heading: 灯光
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: light.living_room_living_room
             vertical: false
             grid_options:
-              columns: 12
+              columns: full
               rows: 2
             name: 客厅
             features:
@@ -1348,40 +1348,40 @@ views:
             entity: light.living_room_hue_ambiance_spot_1
             vertical: false
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Hue spot 1
           - type: tile
             entity: light.living_room_hue_ambiance_spot_2
             vertical: false
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Hue spot 2
           - type: tile
             entity: light.living_room_hue_ambiance_spot_3
             vertical: false
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Hue spot 3
           - type: tile
             entity: light.living_room_hue_ambiance_spot_4
             vertical: false
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Hue spot 4
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''light.living_room_hue_ambiance_spot_1'',''light.living_room_hue_ambiance_spot_2'',''light.living_room_hue_ambiance_spot_3'',''light.living_room_hue_ambiance_spot_4''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Spots on **无数据**{%- else -%}Spots on **{{ ns.on }}**{%- if ns.ok < 4 %} <small>{{ (ns.ok) ~ " of " ~ (4) ~ " reporting" }}</small>{% endif -%}{%- endif -%}'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: heading
             heading: 场景
             heading_style: subtitle
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Relax
@@ -1397,7 +1397,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Bright
             icon: mdi:palette-outline
@@ -1412,7 +1412,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Read
             icon: mdi:palette-outline
@@ -1427,7 +1427,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Nightlight
             icon: mdi:palette-outline
@@ -1442,7 +1442,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Energize
             icon: mdi:palette-outline
@@ -1457,7 +1457,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Concentrate
             icon: mdi:palette-outline
@@ -1472,7 +1472,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
       - type: grid
         column_span: 1
         cards:
@@ -1658,42 +1658,6 @@ views:
               columns: 12
               rows: auto
           - type: tile
-            entity: binary_sensor.living_room_living_hue_hue_sensor_motion
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Living Hue motion
-          - type: tile
-            entity: sensor.living_room_living_hue_hue_sensor_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Living Hue temperature
-          - type: tile
-            entity: sensor.living_room_living_hue_hue_sensor_illuminance
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Living Hue light level
-          - type: tile
             entity: sensor.living_room_living_hue_hue_sensor_battery
             tap_action:
               action: more-info
@@ -1702,7 +1666,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Living Hue battery
           - type: markdown
@@ -1802,47 +1766,47 @@ views:
             heading: 排插
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>Read-only here: what each socket powers is not recorded. The socket controls are on this room''s classic view — tap one to go there.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
               **Socket 1** · **无数据**
               <!-- absent: switch.genio_power_board_with_usb_livingroom_socket_1 -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **Socket 2** · **无数据**
               <!-- absent: switch.genio_power_board_with_usb_livingroom_socket_2 -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **Socket 3** · **无数据**
               <!-- absent: switch.genio_power_board_with_usb_livingroom_socket_3 -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **Socket 4** · **无数据**
               <!-- absent: switch.genio_power_board_with_usb_livingroom_socket_4 -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **Socket 5** · **无数据**
               <!-- absent: switch.genio_power_board_with_usb_livingroom_socket_5 -->
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
           - type: tile
             entity: switch.genio_power_board_with_usb_livingroom_child_lock
@@ -1854,14 +1818,14 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 12
               rows: auto
             name: Board child lock
           - type: heading
             heading: 设备设置
             heading_style: subtitle
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: select.living_room_air_purifier_lamp
@@ -1870,7 +1834,7 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Purifier lamp
           - type: tile
@@ -1880,7 +1844,7 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Board power-on behaviour
           - type: tile
@@ -1893,7 +1857,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: auto
             name: Motion sensing
           - type: tile
@@ -1906,13 +1870,13 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: auto
             name: Light sensing
           - type: markdown
             content: '<small>Sensing switches are read-only here: turning a motion sensor off stops whatever relies on it. Their controls are on the classic view.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -1920,7 +1884,7 @@ views:
           - type: markdown
             content: '<small>Automations: none mapped to this room yet — see the Automations board.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -1929,7 +1893,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: All rooms
@@ -1940,7 +1904,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 灯光
@@ -1951,7 +1915,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/lighting
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 摄像头
@@ -1962,7 +1926,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/cameras
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -1973,7 +1937,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 餐厅
@@ -1984,7 +1948,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/dining
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 厨房
@@ -1995,7 +1959,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/kitchen
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 娱乐
@@ -2006,7 +1970,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/entertainment
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -2017,7 +1981,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-living-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -2159,7 +2123,7 @@ views:
           - type: markdown
             content: Occupancy **{{ ("离线" if states('binary_sensor.k_motion_sensor_occupancy') == 'unavailable' else ("状态未知" if states('binary_sensor.k_motion_sensor_occupancy') in ['unknown','none',''] else ({"on":"有人","off":"Not occupied"}).get(states('binary_sensor.k_motion_sensor_occupancy'), states('binary_sensor.k_motion_sensor_occupancy')))) }}**{{ ' · ' }}冰箱 **{{ ((states('sensor.kitchen_electrolux_fridge_temperature') | float) | round(1) ~ ((' ' ~ state_attr('sensor.kitchen_electrolux_fridge_temperature','unit_of_measurement')) if state_attr('sensor.kitchen_electrolux_fridge_temperature','unit_of_measurement') else '')) if states('sensor.kitchen_electrolux_fridge_temperature') | is_number else "无数据" }}**{{ ' · ' }}Fridge door **{{ ("离线" if states('binary_sensor.lg_fridge_door') == 'unavailable' else ("状态未知" if states('binary_sensor.lg_fridge_door') in ['unknown','none',''] else ({"on":"Open","off":"Closed"}).get(states('binary_sensor.lg_fridge_door'), states('binary_sensor.lg_fridge_door')))) }}**{{ ' · ' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in ['switch.k_coffee_p100','switch.k_top_p100','switch.k_bot_p100'] -%}{%- set s = states(e) -%}{%- if s not in ['unavailable','unknown','none',''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in ['on'] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Bench plugs on **无数据**{%- else -%}Bench plugs on **{{ ns.on }}**{%- if ns.ok < 3 %} <small>{{ (ns.ok) ~ " of " ~ (3) ~ " reporting" }}</small>{% endif -%}{%- endif -%}
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -2167,7 +2131,7 @@ views:
           - type: markdown
             content: '<small>Lighting and climate: no light or climate device is mapped to the kitchen.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -2372,12 +2336,12 @@ views:
             heading: 购物清单
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: todo-list
             entity: todo.shopping_list
             grid_options:
-              columns: 12
+              columns: full
               rows: 6
       - type: grid
         column_span: 2
@@ -2386,7 +2350,7 @@ views:
             heading: 插座设置
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: switch.k_coffee_p100_led
@@ -2395,7 +2359,7 @@ views:
             icon_tap_action:
               action: toggle
             grid_options:
-              columns: 4
+              columns: 6
               rows: 1
             name: Coffee machine LED
           - type: tile
@@ -2408,7 +2372,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Coffee machine auto-off
           - type: tile
@@ -2418,7 +2382,7 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 12
               rows: 1
             name: Coffee machine off in
           - type: tile
@@ -2428,7 +2392,7 @@ views:
             icon_tap_action:
               action: toggle
             grid_options:
-              columns: 4
+              columns: 6
               rows: 1
             name: Top bench LED
           - type: tile
@@ -2441,7 +2405,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Top bench auto-off
           - type: tile
@@ -2451,7 +2415,7 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 12
               rows: 1
             name: Top bench off in
           - type: tile
@@ -2461,7 +2425,7 @@ views:
             icon_tap_action:
               action: toggle
             grid_options:
-              columns: 4
+              columns: 6
               rows: 1
             name: Bottom bench LED
           - type: tile
@@ -2474,7 +2438,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Bottom bench auto-off
           - type: tile
@@ -2484,7 +2448,7 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 12
               rows: 1
             name: Bottom bench off in
       - type: grid
@@ -2493,7 +2457,7 @@ views:
           - type: markdown
             content: '<small>Automations: none mapped to this room yet — see the Automations board.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -2502,7 +2466,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: All rooms
@@ -2513,7 +2477,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 餐厅
@@ -2524,7 +2488,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/dining
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 客厅
@@ -2535,7 +2499,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/living-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -2546,7 +2510,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -2557,7 +2521,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -2568,7 +2532,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 网络
@@ -2579,7 +2543,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -2590,7 +2554,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-kitchen
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -2732,7 +2696,7 @@ views:
           - type: markdown
             content: 动作 **{{ ("离线" if states('binary_sensor.sensor_group_motion') == 'unavailable' else ("状态未知" if states('binary_sensor.sensor_group_motion') in ['unknown','none',''] else ({"on":"有动作","off":"安静"}).get(states('binary_sensor.sensor_group_motion'), states('binary_sensor.sensor_group_motion')))) }}**{{ ' · ' }}温度 **{{ ((states('sensor.living_room_living_room_temperature') | float) | round(1) ~ ((' ' ~ state_attr('sensor.living_room_living_room_temperature','unit_of_measurement')) if state_attr('sensor.living_room_living_room_temperature','unit_of_measurement') else '')) if states('sensor.living_room_living_room_temperature') | is_number else "无数据" }}**{{ ' · ' }}Light **{{ ("离线" if states('light.dining_dining') == 'unavailable' else ("状态未知" if states('light.dining_dining') in ['unknown','none',''] else ({"on":"开","off":"关"}).get(states('light.dining_dining'), states('light.dining_dining')))) }}**{{ ' · ' }}照度 **{{ ((states('sensor.sensor_group_illuminance') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.sensor_group_illuminance','unit_of_measurement')) if state_attr('sensor.sensor_group_illuminance','unit_of_measurement') else '')) if states('sensor.sensor_group_illuminance') | is_number else "无数据" }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -2741,13 +2705,13 @@ views:
             heading: 灯光
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: light.dining_dining
             vertical: false
             grid_options:
-              columns: 6
+              columns: full
               rows: 2
             name: Dining light
             features:
@@ -2758,18 +2722,18 @@ views:
               **Wall switch** · **无数据**
               <!-- absent: switch.dinning_light_switch_1 -->
             grid_options:
-              columns: 6
+              columns: full
               rows: auto
           - type: markdown
             content: <small>The wall switch cuts power to the smart bulbs. Read-only here; tap it for the classic view's control.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: heading
             heading: 场景
             heading_style: subtitle
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Relax
@@ -2785,7 +2749,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Read
             icon: mdi:palette-outline
@@ -2800,7 +2764,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Nightlight
             icon: mdi:palette-outline
@@ -2815,7 +2779,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Energize
             icon: mdi:palette-outline
@@ -2830,7 +2794,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Concentrate
             icon: mdi:palette-outline
@@ -2845,7 +2809,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Midwinter
             icon: mdi:palette-outline
@@ -2860,7 +2824,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
       - type: grid
         column_span: 2
         cards:
@@ -2868,7 +2832,7 @@ views:
             heading: 传感器
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: binary_sensor.sensor_group_motion
@@ -2879,7 +2843,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 动作
           - type: tile
@@ -2891,7 +2855,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 温度
           - type: tile
@@ -2903,7 +2867,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: 照度
           - type: markdown
@@ -2911,28 +2875,28 @@ views:
               **Bedroom Hue motion** · **无数据**
               <!-- absent: binary_sensor.master_bedroom_bedroom_hue_sensor_motion -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **Bedroom Hue temperature** · **无数据**
               <!-- absent: sensor.master_bedroom_bedroom_hue_sensor_temperature -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **Bedroom Hue light level** · **无数据**
               <!-- absent: sensor.master_bedroom_bedroom_hue_sensor_illuminance -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: markdown
             content: |-
               **Bedroom Hue battery** · **无数据**
               <!-- absent: sensor.master_bedroom_bedroom_hue_sensor_battery -->
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
           - type: tile
             entity: binary_sensor.living_room_living_room_motion
@@ -2943,7 +2907,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: 6
               rows: auto
             name: Dining motion
           - type: tile
@@ -2955,7 +2919,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: full
               rows: auto
             name: Dining light level
           - type: tile
@@ -2968,7 +2932,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Motion sensing
           - type: tile
@@ -2981,13 +2945,13 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Light sensing
           - type: markdown
             content: '<small>Sensing switches are read-only here: turning a motion sensor off stops whatever relies on it. Their controls are on the classic view.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -3111,12 +3075,12 @@ views:
           - type: markdown
             content: '<small>Climate: the dining temperature is under Sensors; no climate device is mapped to this room.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>Automations: none mapped to this room yet — see the Automations board.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -3125,7 +3089,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: All rooms
@@ -3136,7 +3100,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 灯光
@@ -3147,7 +3111,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/lighting
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 厨房
@@ -3158,7 +3122,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/kitchen
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 客厅
@@ -3169,7 +3133,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/living-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 摄像头
@@ -3180,7 +3144,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/cameras
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -3191,7 +3155,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -3202,7 +3166,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -3213,7 +3177,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-dining
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -3355,7 +3319,7 @@ views:
           - type: markdown
             content: Occupancy **{{ ("离线" if states('binary_sensor.bedroom_parents_room_ac_room_occupied') == 'unavailable' else ("状态未知" if states('binary_sensor.bedroom_parents_room_ac_room_occupied') in ['unknown','none',''] else ({"on":"有人","off":"Not occupied"}).get(states('binary_sensor.bedroom_parents_room_ac_room_occupied'), states('binary_sensor.bedroom_parents_room_ac_room_occupied')))) }}**{{ ' · ' }}温度 **{{ ((states('sensor.bedroom_motion_sensor_temperature') | float) | round(1) ~ ((' ' ~ state_attr('sensor.bedroom_motion_sensor_temperature','unit_of_measurement')) if state_attr('sensor.bedroom_motion_sensor_temperature','unit_of_measurement') else '')) if states('sensor.bedroom_motion_sensor_temperature') | is_number else "无数据" }}**{{ ' · ' }}湿度 **{{ ((states('sensor.bedroom_motion_sensor_humidity') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.bedroom_motion_sensor_humidity','unit_of_measurement')) if state_attr('sensor.bedroom_motion_sensor_humidity','unit_of_measurement') else '')) if states('sensor.bedroom_motion_sensor_humidity') | is_number else "无数据" }}**{{ ' · ' }}Air-con **{{ ("离线" if states('climate.bedroom_parents_room_ac') == 'unavailable' else ("状态未知" if states('climate.bedroom_parents_room_ac') in ['unknown','none',''] else ({"off":"关闭","cool":"制冷","heat":"制热","fan_only":"仅送风","dry":"Dry","auto":"Auto","heat_cool":"Heat/cool"}).get(states('climate.bedroom_parents_room_ac'), states('climate.bedroom_parents_room_ac')))) }}**{{ ' · ' }}卷帘 **{{ ("离线" if states('cover.aqara_roller_shade_driver_e1_6') == 'unavailable' else ("状态未知" if states('cover.aqara_roller_shade_driver_e1_6') in ['unknown','none',''] else ({"open":"Open","closed":"Closed","opening":"Opening","closing":"Closing"}).get(states('cover.aqara_roller_shade_driver_e1_6'), states('cover.aqara_roller_shade_driver_e1_6')))) }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -3460,7 +3424,7 @@ views:
             heading: 卷帘
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: cover.aqara_roller_shade_driver_e1_6
@@ -3469,7 +3433,7 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: 3
             name: Roller shade
             features:
@@ -3485,7 +3449,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Blind battery
           - type: tile
@@ -3497,7 +3461,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Blind charging
           - type: tile
@@ -3509,7 +3473,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Blind configuration
       - type: grid
@@ -3872,24 +3836,6 @@ views:
               columns: 6
               rows: auto
             name: Filter last reset
-          - type: button
-            name: Reset filter
-            icon: mdi:restart
-            show_state: false
-            show_name: true
-            show_icon: true
-            tap_action:
-              action: perform-action
-              perform_action: button.press
-              target:
-                entity_id: button.bedroom_parents_room_ac_reset_filter
-              confirmation:
-                text: Reset the air-con filter timer? Do this only after the filter has actually been cleaned.
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: 1
           - type: tile
             entity: update.bedroom_parents_room_ac_firmware
             tap_action:
@@ -3921,16 +3867,34 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Sensor core
+          - type: button
+            name: Reset filter
+            icon: mdi:restart
+            show_state: false
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.bedroom_parents_room_ac_reset_filter
+              confirmation:
+                text: Reset the air-con filter timer? Do this only after the filter has actually been cleaned.
+            hold_action:
+              action: none
+            grid_options:
+              columns: 12
+              rows: 2
       - type: grid
         column_span: 2
         cards:
           - type: markdown
             content: '<small>Automations: none mapped to this room yet — see the Automations board.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -3939,7 +3903,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: All rooms
@@ -3950,7 +3914,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 气候
@@ -3961,7 +3925,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/climate
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -3972,7 +3936,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -3983,7 +3947,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 家人
@@ -3994,7 +3958,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 娱乐
@@ -4005,7 +3969,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/entertainment
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Ray's room
@@ -4016,7 +3980,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/ray-bedroom
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -4027,7 +3991,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-parents-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -4169,7 +4133,7 @@ views:
           - type: markdown
             content: Light **{{ ("离线" if states('light.bedroom_bedroom') == 'unavailable' else ("状态未知" if states('light.bedroom_bedroom') in ['unknown','none',''] else ({"on":"开","off":"关"}).get(states('light.bedroom_bedroom'), states('light.bedroom_bedroom')))) }}**{{ ' · ' }}卷帘 **{{ ("离线" if states('cover.aqara_roller_shade_driver_e1') == 'unavailable' else ("状态未知" if states('cover.aqara_roller_shade_driver_e1') in ['unknown','none',''] else ({"open":"Open","closed":"Closed","opening":"Opening","closing":"Closing"}).get(states('cover.aqara_roller_shade_driver_e1'), states('cover.aqara_roller_shade_driver_e1')))) }}**{{ ' · ' }}书桌用电 **{{ ((states('sensor.r_energy_monitor_p110m_current_consumption') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.r_energy_monitor_p110m_current_consumption','unit_of_measurement')) if state_attr('sensor.r_energy_monitor_p110m_current_consumption','unit_of_measurement') else '')) if states('sensor.r_energy_monitor_p110m_current_consumption') | is_number else "无数据" }}**{{ ' · ' }}过载 **{{ ("无数据" if states('binary_sensor.r_energy_monitor_p110m_overloaded') == 'unavailable' else ("状态未知" if states('binary_sensor.r_energy_monitor_p110m_overloaded') in ['unknown','none',''] else ({"on":"过载","off":"正常"}).get(states('binary_sensor.r_energy_monitor_p110m_overloaded'), states('binary_sensor.r_energy_monitor_p110m_overloaded')))) }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -4178,13 +4142,13 @@ views:
             heading: 灯光
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: light.bedroom_bedroom
             vertical: false
             grid_options:
-              columns: 6
+              columns: 12
               rows: 2
             name: Bedroom light
             features:
@@ -4194,7 +4158,7 @@ views:
             entity: light.bedroom_nightlight
             vertical: false
             grid_options:
-              columns: 6
+              columns: 12
               rows: 2
             name: Nightlight
             features:
@@ -4205,18 +4169,18 @@ views:
               **Wall switch** · **无数据**
               <!-- absent: switch.bedroomlight_switch_1 -->
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: markdown
             content: <small>The wall switch cuts power to the smart bulbs. Read-only here; tap it for the classic view's control.</small>
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: heading
             heading: 场景
             heading_style: subtitle
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Read
@@ -4232,7 +4196,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Nightlight
             icon: mdi:palette-outline
@@ -4247,7 +4211,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Nighttime
             icon: mdi:palette-outline
@@ -4262,7 +4226,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Concentrate
             icon: mdi:palette-outline
@@ -4277,7 +4241,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Silverstone
             icon: mdi:palette-outline
@@ -4292,7 +4256,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
           - type: button
             name: Soho
             icon: mdi:palette-outline
@@ -4307,7 +4271,7 @@ views:
               action: none
             grid_options:
               columns: 4
-              rows: 1
+              rows: 2
       - type: grid
         column_span: 1
         cards:
@@ -4591,12 +4555,12 @@ views:
           - type: markdown
             content: '<small>Climate: not on this board yet. The room''s FP300 sensor has a temperature reading that has not been checked live.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>Automations: none mapped to this room yet — see the Automations board.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -4605,7 +4569,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: All rooms
@@ -4616,7 +4580,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 灯光
@@ -4627,7 +4591,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/lighting
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -4638,7 +4602,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -4649,7 +4613,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 客房
@@ -4660,7 +4624,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/guest-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 父母房
@@ -4671,7 +4635,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/parents-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -4682,7 +4646,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -4693,7 +4657,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-ray-bedroom
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -4835,7 +4799,7 @@ views:
           - type: markdown
             content: Freezer plug **{{ ("离线" if states('switch.g_monitor_freezer_p110m') == 'unavailable' else ("状态未知" if states('switch.g_monitor_freezer_p110m') in ['unknown','none',''] else ({"on":"开","off":"关"}).get(states('switch.g_monitor_freezer_p110m'), states('switch.g_monitor_freezer_p110m')))) }}**{{ ' · ' }}Power now **{{ ((states('sensor.g_monitor_freezer_p110m_current_consumption') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.g_monitor_freezer_p110m_current_consumption','unit_of_measurement')) if state_attr('sensor.g_monitor_freezer_p110m_current_consumption','unit_of_measurement') else '')) if states('sensor.g_monitor_freezer_p110m_current_consumption') | is_number else "无数据" }}**{{ ' · ' }}Socket **{{ ("无数据" if states('binary_sensor.g_monitor_freezer_p110m_cloud_connection') == 'unavailable' else ("状态未知" if states('binary_sensor.g_monitor_freezer_p110m_cloud_connection') in ['unknown','none',''] else ({"on":"Online","off":"离线"}).get(states('binary_sensor.g_monitor_freezer_p110m_cloud_connection'), states('binary_sensor.g_monitor_freezer_p110m_cloud_connection')))) }}**{{ ' · ' }}Used today **{{ ((states('sensor.g_monitor_freezer_p110m_today_s_consumption') | float) | round(1) ~ ((' ' ~ state_attr('sensor.g_monitor_freezer_p110m_today_s_consumption','unit_of_measurement')) if state_attr('sensor.g_monitor_freezer_p110m_today_s_consumption','unit_of_measurement') else '')) if states('sensor.g_monitor_freezer_p110m_today_s_consumption') | is_number else "无数据" }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -4843,7 +4807,7 @@ views:
           - type: markdown
             content: '<small>Lighting and climate: no light or climate device is mapped to the garage.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -4984,7 +4948,7 @@ views:
             heading: 设备设置
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: number.g_monitor_freezer_p110m_power_protection
@@ -4993,7 +4957,7 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Power protection
           - type: tile
@@ -5006,7 +4970,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: auto
             name: Auto-off
           - type: tile
@@ -5016,7 +4980,7 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Auto-off in
           - type: tile
@@ -5026,7 +4990,7 @@ views:
             icon_tap_action:
               action: toggle
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Socket LED
       - type: grid
@@ -5035,7 +4999,7 @@ views:
           - type: markdown
             content: '<small>Automations: none mapped to this room yet — see the Automations board.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -5044,7 +5008,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: All rooms
@@ -5055,7 +5019,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -5066,7 +5030,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -5077,7 +5041,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 网络
@@ -5088,7 +5052,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房屋健康
@@ -5099,7 +5063,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 厨房
@@ -5110,7 +5074,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/kitchen
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -5121,7 +5085,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -5132,7 +5096,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-garage
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -5274,7 +5238,7 @@ views:
           - type: markdown
             content: 打印机 **{{ ("离线" if states('switch.g_printer_p100') == 'unavailable' else ("状态未知" if states('switch.g_printer_p100') in ['unknown','none',''] else ({"on":"开","off":"关"}).get(states('switch.g_printer_p100'), states('switch.g_printer_p100')))) }}**{{ ' · ' }}TV backlight **{{ ("离线" if states('light.guests_room_kogan_tv') == 'unavailable' else ("状态未知" if states('light.guests_room_kogan_tv') in ['unknown','none',''] else ({"on":"开","off":"关"}).get(states('light.guests_room_kogan_tv'), states('light.guests_room_kogan_tv')))) }}**{{ ' · ' }}网络 **{{ ("无数据" if states('binary_sensor.eero_wan_status') == 'unavailable' else ("状态未知" if states('binary_sensor.eero_wan_status') in ['unknown','none',''] else ({"on":"Online","off":"离线"}).get(states('binary_sensor.eero_wan_status'), states('binary_sensor.eero_wan_status')))) }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -5392,12 +5356,12 @@ views:
           - type: markdown
             content: '<small>Climate: no climate device is mapped to the guest room yet.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>Automations: none mapped to this room yet — see the Automations board.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -5406,7 +5370,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: All rooms
@@ -5417,7 +5381,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 网络
@@ -5428,7 +5392,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 娱乐
@@ -5439,7 +5403,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/entertainment
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -5450,7 +5414,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Ray's room
@@ -5461,7 +5425,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/ray-bedroom
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -5472,7 +5436,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -5483,7 +5447,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -5494,7 +5458,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-guest-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -5636,7 +5600,7 @@ views:
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''light.living_room_living_room'',''light.dining_dining'',''light.bedroom_bedroom'',''light.bedroom_nightlight'',''light.living_room_hue_ambiance_spot_1'',''light.living_room_hue_ambiance_spot_2'',''light.living_room_hue_ambiance_spot_3'',''light.living_room_hue_ambiance_spot_4''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Lights on **无数据**{%- else -%}Lights on **{{ ns.on }}**{%- if ns.ok < 8 %} <small>{{ (ns.ok) ~ " of " ~ (8) ~ " reporting" }}</small>{% endif -%}{%- endif -%}'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -5645,7 +5609,7 @@ views:
             heading: Whole house
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Evening
@@ -5662,7 +5626,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 2
           - type: button
             name: Night
@@ -5682,7 +5646,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 2
           - type: button
             name: Bright
@@ -5702,7 +5666,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 2
           - type: button
             name: All lights off
@@ -5720,7 +5684,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 2
       - type: grid
         column_span: 1
@@ -5883,7 +5847,7 @@ views:
               **Dinning light Switch 1** · **无数据**
               <!-- absent: switch.dinning_light_switch_1 -->
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: markdown
             content: <small>These switches cut power to smart bulbs. Read-only in V3; they stay on the classic Lighting view.</small>
@@ -5897,7 +5861,7 @@ views:
             heading: Living room scenes
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Bright
@@ -5912,8 +5876,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Concentrate
             icon: mdi:palette-outline
@@ -5927,8 +5891,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Dimmed
             icon: mdi:palette-outline
@@ -5942,8 +5906,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Energize
             icon: mdi:palette-outline
@@ -5957,8 +5921,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Midwinter
             icon: mdi:palette-outline
@@ -5972,8 +5936,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Nightlight
             icon: mdi:palette-outline
@@ -5987,8 +5951,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Read
             icon: mdi:palette-outline
@@ -6002,8 +5966,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Relax
             icon: mdi:palette-outline
@@ -6017,8 +5981,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
       - type: grid
         column_span: 2
         cards:
@@ -6026,7 +5990,7 @@ views:
             heading: Dining scenes
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Concentrate
@@ -6041,8 +6005,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Energize
             icon: mdi:palette-outline
@@ -6056,8 +6020,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Midwinter
             icon: mdi:palette-outline
@@ -6071,8 +6035,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Nightlight
             icon: mdi:palette-outline
@@ -6086,8 +6050,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Read
             icon: mdi:palette-outline
@@ -6101,8 +6065,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: button
             name: Relax
             icon: mdi:palette-outline
@@ -6116,12 +6080,12 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 4
+              rows: 2
           - type: markdown
             content: <small>Scenes show when they were last used; "unknown" just means never used since restart.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -6130,7 +6094,7 @@ views:
             heading: Ray's room scenes
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: Amber bloom
@@ -6145,8 +6109,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Baby's breath
             icon: mdi:palette-outline
@@ -6160,8 +6124,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Blossom
             icon: mdi:palette-outline
@@ -6175,8 +6139,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Concentrate
             icon: mdi:palette-outline
@@ -6190,8 +6154,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Dreamy dusk
             icon: mdi:palette-outline
@@ -6205,8 +6169,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Nature's colors
             icon: mdi:palette-outline
@@ -6220,8 +6184,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Nightlight
             icon: mdi:palette-outline
@@ -6235,8 +6199,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Nighttime
             icon: mdi:palette-outline
@@ -6250,8 +6214,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Pensive
             icon: mdi:palette-outline
@@ -6265,8 +6229,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Read
             icon: mdi:palette-outline
@@ -6280,8 +6244,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Silverstone
             icon: mdi:palette-outline
@@ -6295,8 +6259,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Soho
             icon: mdi:palette-outline
@@ -6310,8 +6274,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Starlight
             icon: mdi:palette-outline
@@ -6325,8 +6289,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Suzuka
             icon: mdi:palette-outline
@@ -6340,8 +6304,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 6
+              rows: 2
           - type: button
             name: Vapor wave
             icon: mdi:palette-outline
@@ -6355,8 +6319,8 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
-              rows: 1
+              columns: 12
+              rows: 2
       - type: grid
         column_span: 2
         cards:
@@ -6364,7 +6328,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 房间
@@ -6375,7 +6339,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 客厅
@@ -6386,7 +6350,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/living-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 餐厅
@@ -6397,7 +6361,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/dining
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 父母房
@@ -6408,7 +6372,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/parents-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Ray's room
@@ -6419,7 +6383,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/ray-bedroom
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 客房
@@ -6430,7 +6394,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/guest-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 车库
@@ -6441,7 +6405,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/garage
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -6452,7 +6416,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-lighting
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -6594,7 +6558,7 @@ views:
           - type: markdown
             content: Inside **{{ ((states('sensor.living_room_living_hue_hue_sensor_temperature') | float) | round(1) ~ ((' ' ~ state_attr('sensor.living_room_living_hue_hue_sensor_temperature','unit_of_measurement')) if state_attr('sensor.living_room_living_hue_hue_sensor_temperature','unit_of_measurement') else '')) if states('sensor.living_room_living_hue_hue_sensor_temperature') | is_number else "无数据" }}**{{ ' · ' }}父母房 **{{ ((states('sensor.bedroom_motion_sensor_temperature') | float) | round(1) ~ ((' ' ~ state_attr('sensor.bedroom_motion_sensor_temperature','unit_of_measurement')) if state_attr('sensor.bedroom_motion_sensor_temperature','unit_of_measurement') else '')) if states('sensor.bedroom_motion_sensor_temperature') | is_number else "无数据" }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -6628,7 +6592,7 @@ views:
               navigation_path: /casaray-v3-zh/v2-parents-room
             grid_options:
               columns: 12
-              rows: 1
+              rows: 2
       - type: grid
         column_span: 1
         cards:
@@ -6774,7 +6738,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 父母房
@@ -6785,7 +6749,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/parents-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 客厅
@@ -6796,7 +6760,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/living-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 餐厅
@@ -6807,7 +6771,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/dining
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -6818,7 +6782,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房屋健康
@@ -6829,7 +6793,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房间
@@ -6840,7 +6804,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -6851,7 +6815,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -6862,7 +6826,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-climate
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -7004,7 +6968,7 @@ views:
           - type: markdown
             content: House now **{{ ((states('sensor.powerpal_gateway_powerpal_power') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.powerpal_gateway_powerpal_power','unit_of_measurement')) if state_attr('sensor.powerpal_gateway_powerpal_power','unit_of_measurement') else '')) if states('sensor.powerpal_gateway_powerpal_power') | is_number else "无数据" }}**{{ ' · ' }}Solar now **{{ ((states('sensor.primo_5_0_1_1_ac_power') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.primo_5_0_1_1_ac_power','unit_of_measurement')) if state_attr('sensor.primo_5_0_1_1_ac_power','unit_of_measurement') else '')) if states('sensor.primo_5_0_1_1_ac_power') | is_number else "无数据" }}**{{ ' · ' }}Solar today **{{ ((states('sensor.primo_5_0_1_1_energy_day') | float) | round(1) ~ ((' ' ~ state_attr('sensor.primo_5_0_1_1_energy_day','unit_of_measurement')) if state_attr('sensor.primo_5_0_1_1_energy_day','unit_of_measurement') else '')) if states('sensor.primo_5_0_1_1_energy_day') | is_number else "无数据" }}**{{ ' · ' }}Grid carbon **{{ ((states('sensor.electricity_maps_co2_intensity_2') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.electricity_maps_co2_intensity_2','unit_of_measurement')) if state_attr('sensor.electricity_maps_co2_intensity_2','unit_of_measurement') else '')) if states('sensor.electricity_maps_co2_intensity_2') | is_number else "无数据" }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -7168,7 +7132,7 @@ views:
             heading: Last 24 hours
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: history-graph
             entities:
@@ -7176,7 +7140,7 @@ views:
               - entity: sensor.primo_5_0_1_1_ac_power
             hours_to_show: 24
             grid_options:
-              columns: 12
+              columns: full
               rows: 4
       - type: grid
         column_span: 1
@@ -7404,7 +7368,7 @@ views:
             heading: Power flow
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: custom:power-flow-card-plus
             entities:
@@ -7417,7 +7381,7 @@ views:
               home:
                 name: Home
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: custom:apexcharts-card
             graph_span: 24h
@@ -7436,17 +7400,17 @@ views:
                 name: Grid import
                 type: area
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>"Home" is solar plus grid import: with no export sensor it reads high while the panels export.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: <small>This band uses two HACS cards, Power Flow Card Plus and ApexCharts. Where one says “Custom element doesn't exist”, it is not installed yet; every reading above works without it.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -7455,7 +7419,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 账单
@@ -7466,7 +7430,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/bills
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房屋健康
@@ -7477,7 +7441,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 气候
@@ -7488,7 +7452,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/climate
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 车库
@@ -7499,7 +7463,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/garage
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Ray's room
@@ -7510,7 +7474,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/ray-bedroom
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -7521,7 +7485,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 通知
@@ -7532,7 +7496,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -7543,7 +7507,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -11008,7 +10972,7 @@ views:
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''person.raymond_du'',''person.vinh_du'',''person.ai_q_huang''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''home''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Home **无数据**{%- else -%}Home **{{ ns.on }}**{%- if ns.ok < 3 %} <small>{{ (ns.ok) ~ " of " ~ (3) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}Guest mode **{{ ("离线" if states(''input_boolean.guest_mode'') == ''unavailable'' else ("状态未知" if states(''input_boolean.guest_mode'') in [''unknown'',''none'',''''] else ({"on":"开","off":"关"}).get(states(''input_boolean.guest_mode''), states(''input_boolean.guest_mode'')))) }}**'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -11208,7 +11172,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 首页
@@ -11219,7 +11183,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房间
@@ -11230,7 +11194,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -11241,7 +11205,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 网络
@@ -11252,7 +11216,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房屋健康
@@ -11263,7 +11227,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 通知
@@ -11274,7 +11238,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 父母房
@@ -11285,7 +11249,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/parents-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -11296,7 +11260,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -12320,7 +12284,7 @@ views:
           - type: markdown
             content: Unavailable entities **{{ ((states('sensor.casa_offline_devices') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.casa_offline_devices','unit_of_measurement')) if state_attr('sensor.casa_offline_devices','unit_of_measurement') else '')) if states('sensor.casa_offline_devices') | is_number else "无数据" }}**{{ ' · ' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in ['update.home_assistant_core_update','update.home_assistant_supervisor_update','update.home_assistant_operating_system_update','update.bedroom_parents_room_ac_firmware'] -%}{%- set s = states(e) -%}{%- if s not in ['unavailable','unknown','none',''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in ['on'] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Updates available **无数据**{%- else -%}Updates available **{{ ns.on }}**{%- if ns.ok < 4 %} <small>{{ (ns.ok) ~ " of " ~ (4) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ ' · ' }}网络 **{{ ("无数据" if states('binary_sensor.eero_wan_status') == 'unavailable' else ("状态未知" if states('binary_sensor.eero_wan_status') in ['unknown','none',''] else ({"on":"Online","off":"离线"}).get(states('binary_sensor.eero_wan_status'), states('binary_sensor.eero_wan_status')))) }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -12329,7 +12293,7 @@ views:
             heading: 总体
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: sensor.casa_offline_devices
@@ -12340,23 +12304,23 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 4
+              columns: full
               rows: auto
             name: Unavailable entities
           - type: markdown
             content: '{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''light.living_room_living_room'',''light.dining_dining'',''light.bedroom_bedroom''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Lights on **无数据**{%- else -%}Lights on **{{ ns.on }}**{%- if ns.ok < 3 %} <small>{{ (ns.ok) ~ " of " ~ (3) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ '' · '' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in [''binary_sensor.living_room_living_hue_hue_sensor_motion'',''binary_sensor.k_motion_sensor_motion'',''binary_sensor.sensor_group_motion'',''binary_sensor.bedroom_motion_sensor_motion''] -%}{%- set s = states(e) -%}{%- if s not in [''unavailable'',''unknown'',''none'',''''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in [''on''] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Rooms with movement **无数据**{%- else -%}Rooms with movement **{{ ns.on }}**{%- if ns.ok < 4 %} <small>{{ (ns.ok) ~ " of " ~ (4) ~ " reporting" }}</small>{% endif -%}{%- endif -%}'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>Unavailable entities are not offline devices: one dead device takes all of its entities with it, and a silent battery or update entity adds to the count without a device being off. The named devices below are counted separately.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>The house-status, rooms-in-use and lights-on summary sensors stay on the classic view: what they count is unverified (CR-213), and a summary count reads 0 while its inputs are dark. The two counts above come from the entities themselves.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -12547,7 +12511,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Ray's room switch
           - type: markdown
@@ -12629,7 +12593,7 @@ views:
             heading: 备份与更新
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: tile
             entity: sensor.backup_last_successful_automatic_backup
@@ -12640,7 +12604,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Last backup
           - type: tile
@@ -12652,7 +12616,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
             name: Next backup
           - type: tile
@@ -12665,7 +12629,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: auto
             name: Home Assistant Core
           - type: tile
@@ -12678,7 +12642,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: auto
             name: Supervisor
           - type: tile
@@ -12691,7 +12655,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: auto
             name: Operating system
           - type: tile
@@ -12701,13 +12665,13 @@ views:
             icon_tap_action:
               action: none
             grid_options:
-              columns: 3
+              columns: 6
               rows: 1
             name: Air-con firmware
           - type: markdown
             content: '<small>Home Assistant''s own updates are read-only here: an install restarts the house system, so it is done from the classic view (tap one to go there). The count covers the four update entities listed.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -12716,7 +12680,7 @@ views:
             heading: Not answering now
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: custom:auto-entities
             card:
@@ -12738,7 +12702,7 @@ views:
                 columns: 12
                 rows: auto
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: custom:auto-entities
             card:
@@ -12760,7 +12724,7 @@ views:
                 columns: 12
                 rows: auto
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: custom:auto-entities
             card:
@@ -12782,7 +12746,7 @@ views:
                 columns: 12
                 rows: auto
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: custom:auto-entities
             card:
@@ -12806,12 +12770,12 @@ views:
                 columns: 12
                 rows: auto
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: <small>These lists use the HACS card auto-entities. Where one says “Custom element doesn't exist”, it is not installed yet; the counts and devices above work without it.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -12820,7 +12784,7 @@ views:
             heading: 监测说明
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -12829,7 +12793,7 @@ views:
               - **Floodlights**: each floodlight belongs to a camera. When a camera goes offline its floodlight stops reporting with it.
               - **Room sensors**: Ray's room, the garage and the guest room have no temperature or movement sensor on these boards, which is why Room conditions shows no reading for them.
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -12838,7 +12802,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 首页
@@ -12849,7 +12813,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 通知
@@ -12860,7 +12824,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 网络
@@ -12871,7 +12835,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -12882,7 +12846,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -12893,7 +12857,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房间
@@ -12904,7 +12868,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 家人
@@ -12915,7 +12879,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/people
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -12926,7 +12890,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -13068,7 +13032,7 @@ views:
           - type: markdown
             content: 网络 **{{ ("无数据" if states('binary_sensor.eero_wan_status') == 'unavailable' else ("状态未知" if states('binary_sensor.eero_wan_status') in ['unknown','none',''] else ({"on":"Online","off":"离线"}).get(states('binary_sensor.eero_wan_status'), states('binary_sensor.eero_wan_status')))) }}**{{ ' · ' }}{%- set ns = namespace(ok=0, on=0) -%}{%- for e in ['binary_sensor.k_coffee_p100_cloud_connection','binary_sensor.k_top_p100_cloud_connection','binary_sensor.k_bot_p100_cloud_connection','binary_sensor.g_printer_p100_cloud_connection','binary_sensor.g_monitor_freezer_p110m_cloud_connection','binary_sensor.r_energy_monitor_p110m_cloud_connection','binary_sensor.k_smart_button_cloud_connection','binary_sensor.k_motion_sensor_cloud_connection','binary_sensor.emergency_button_dad_cloud_connection','binary_sensor.emergency_button_mum_cloud_connection','binary_sensor.f_contact_sensor_cloud_connection','binary_sensor.m_contact_sensor_cloud_connection','binary_sensor.b_contact_sensor_cloud_connection','binary_sensor.network_tp_linkhub_h100_cloud_connection'] -%}{%- set s = states(e) -%}{%- if s not in ['unavailable','unknown','none',''] -%}{%- set ns.ok = ns.ok + 1 -%}{%- if s in ['on'] -%}{%- set ns.on = ns.on + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ns.ok == 0 -%}Cloud-linked online **无数据**{%- else -%}Cloud-linked online **{{ ns.on }}**{%- if ns.ok < 14 %} <small>{{ (ns.ok) ~ " of " ~ (14) ~ " reporting" }}</small>{% endif -%}{%- endif -%}{{ ' · ' }}Remote access **{{ ("无数据" if states('binary_sensor.remote_ui') == 'unavailable' else ("状态未知" if states('binary_sensor.remote_ui') in ['unknown','none',''] else ({"on":"Connected","off":"Not connected"}).get(states('binary_sensor.remote_ui'), states('binary_sensor.remote_ui')))) }}**{{ ' · ' }}Zigbee hub **{{ ("无数据" if states('binary_sensor.living_room_matter_zigbee_hub_problem') == 'unavailable' else ("状态未知" if states('binary_sensor.living_room_matter_zigbee_hub_problem') in ['unknown','none',''] else ({"on":"Problem","off":"正常"}).get(states('binary_sensor.living_room_matter_zigbee_hub_problem'), states('binary_sensor.living_room_matter_zigbee_hub_problem')))) }}**
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -13181,7 +13145,7 @@ views:
             heading: Device connectivity
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -13202,12 +13166,12 @@ views:
               - B/Contact Sensor — **{{ ("Online" if states('binary_sensor.b_contact_sensor_cloud_connection') == 'on' else ("离线" if states('binary_sensor.b_contact_sensor_cloud_connection') == 'off' else "无数据")) }}**{{ (' · signal ' ~ ((states('sensor.b_contact_sensor_signal_level') | float) | round(0) | int)) if states('sensor.b_contact_sensor_signal_level') | is_number else '' }}
               - TP-LinkHub H100 — **{{ ("Online" if states('binary_sensor.network_tp_linkhub_h100_cloud_connection') == 'on' else ("离线" if states('binary_sensor.network_tp_linkhub_h100_cloud_connection') == 'off' else "无数据")) }}**{{ (' · signal ' ~ ((states('sensor.network_tp_linkhub_h100_signal_level') | float) | round(0) | int)) if states('sensor.network_tp_linkhub_h100_signal_level') | is_number else '' }}
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: <small>Signal is the Tapo bar count (higher is better), shown only when a device reports it.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -13216,7 +13180,7 @@ views:
             heading: 已监控设备
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -13227,18 +13191,18 @@ views:
 
               <small>这是 Home Assistant 能读取到的设备，不是路由器的客户端列表。</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: heading
             heading: 尚未监测
             heading_style: subtitle
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>Live speed, latency, data used and reliability have no source entity yet: they need UPnP, a ping sensor or recorded history.</small>'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -13247,7 +13211,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 房屋健康
@@ -13258,7 +13222,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -13269,7 +13233,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 摄像头
@@ -13280,7 +13244,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/cameras
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 通知
@@ -13291,7 +13255,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -13302,7 +13266,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房间
@@ -13313,7 +13277,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/rooms
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 首页
@@ -13324,7 +13288,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -13335,7 +13299,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -13478,7 +13442,7 @@ views:
             content: '{%- set a0 = namespace(hit=0, dark=0) -%}{%- if states(''binary_sensor.eero_wan_status'') != ''on'' -%}{%- set a0.hit = a0.hit + 1 -%}{%- elif false -%}{%- set a0.dark = a0.dark + 1 -%}{%- endif -%}{%- if states(''binary_sensor.g_monitor_freezer_p110m_overloaded'') in [''on''] -%}{%- set a0.hit = a0.hit + 1 -%}{%- elif states(''binary_sensor.g_monitor_freezer_p110m_overloaded'') in [''unavailable'',''unknown'',''none'',''''] -%}{%- set a0.dark = a0.dark + 1 -%}{%- endif -%}{%- if states(''binary_sensor.emergency_button_dad_cloud_connection'') != ''on'' -%}{%- set a0.hit = a0.hit + 1 -%}{%- elif false -%}{%- set a0.dark = a0.dark + 1 -%}{%- endif -%}{%- if states(''binary_sensor.emergency_button_mum_cloud_connection'') != ''on'' -%}{%- set a0.hit = a0.hit + 1 -%}{%- elif false -%}{%- set a0.dark = a0.dark + 1 -%}{%- endif -%}严重 **{%- if a0.dark == 4 and a0.hit == 0 -%}无数据{%- else -%}{{ a0.hit }}{%- endif -%}**{%- if a0.dark and a0.dark < 4 %} <small>{{ (a0.dark) ~ " not reporting" }}</small>{% endif -%}{{ '' · '' }}{%- set a1 = namespace(hit=0, dark=0) -%}{%- if states(''binary_sensor.f_contact_sensor_door'') in [''on''] -%}{%- set a1.hit = a1.hit + 1 -%}{%- elif states(''binary_sensor.f_contact_sensor_door'') in [''unavailable'',''unknown'',''none'',''''] -%}{%- set a1.dark = a1.dark + 1 -%}{%- endif -%}{%- if states(''binary_sensor.b_contact_sensor_door'') in [''on''] -%}{%- set a1.hit = a1.hit + 1 -%}{%- elif states(''binary_sensor.b_contact_sensor_door'') in [''unavailable'',''unknown'',''none'',''''] -%}{%- set a1.dark = a1.dark + 1 -%}{%- endif -%}{%- if states(''binary_sensor.lg_fridge_door'') in [''on''] -%}{%- set a1.hit = a1.hit + 1 -%}{%- elif states(''binary_sensor.lg_fridge_door'') in [''unavailable'',''unknown'',''none'',''''] -%}{%- set a1.dark = a1.dark + 1 -%}{%- endif -%}{%- if (states(''sensor.front_door_battery'') | is_number and (states(''sensor.front_door_battery'') | float) < 30) -%}{%- set a1.hit = a1.hit + 1 -%}{%- elif (states(''sensor.front_door_battery'') in [''unavailable'',''unknown'',''none'',''''] or not (states(''sensor.front_door_battery'') | is_number)) -%}{%- set a1.dark = a1.dark + 1 -%}{%- endif -%}{%- if (states(''sensor.living_room_ringring_battery'') | is_number and (states(''sensor.living_room_ringring_battery'') | float) < 30) -%}{%- set a1.hit = a1.hit + 1 -%}{%- elif (states(''sensor.living_room_ringring_battery'') in [''unavailable'',''unknown'',''none'',''''] or not (states(''sensor.living_room_ringring_battery'') | is_number)) -%}{%- set a1.dark = a1.dark + 1 -%}{%- endif -%}{%- if (states(''sensor.tapo_c425_north_wall_battery_2'') | is_number and (states(''sensor.tapo_c425_north_wall_battery_2'') | float) < 30) -%}{%- set a1.hit = a1.hit + 1 -%}{%- elif (states(''sensor.tapo_c425_north_wall_battery_2'') in [''unavailable'',''unknown'',''none'',''''] or not (states(''sensor.tapo_c425_north_wall_battery_2'') | is_number)) -%}{%- set a1.dark = a1.dark + 1 -%}{%- endif -%}{%- if (states(''sensor.aqara_roller_shade_driver_e1_battery'') | is_number and (states(''sensor.aqara_roller_shade_driver_e1_battery'') | float) < 30) -%}{%- set a1.hit = a1.hit + 1 -%}{%- elif (states(''sensor.aqara_roller_shade_driver_e1_battery'') in [''unavailable'',''unknown'',''none'',''''] or not (states(''sensor.aqara_roller_shade_driver_e1_battery'') | is_number)) -%}{%- set a1.dark = a1.dark + 1 -%}{%- endif -%}{%- if (states(''sensor.aqara_roller_shade_driver_e1_battery_6'') | is_number and (states(''sensor.aqara_roller_shade_driver_e1_battery_6'') | float) < 30) -%}{%- set a1.hit = a1.hit + 1 -%}{%- elif (states(''sensor.aqara_roller_shade_driver_e1_battery_6'') in [''unavailable'',''unknown'',''none'',''''] or not (states(''sensor.aqara_roller_shade_driver_e1_battery_6'') | is_number)) -%}{%- set a1.dark = a1.dark + 1 -%}{%- endif -%}警告 **{%- if a1.dark == 8 and a1.hit == 0 -%}无数据{%- else -%}{{ a1.hit }}{%- endif -%}**{%- if a1.dark and a1.dark < 8 %} <small>{{ (a1.dark) ~ " not reporting" }}</small>{% endif -%}{{ '' · '' }}{%- set a2 = namespace(hit=0, dark=0) -%}{%- if states(''binary_sensor.bedroom_parents_room_ac_filter_clean_required'')
               in [''on''] -%}{%- set a2.hit = a2.hit + 1 -%}{%- elif states(''binary_sensor.bedroom_parents_room_ac_filter_clean_required'') in [''unavailable'',''unknown'',''none'',''''] -%}{%- set a2.dark = a2.dark + 1 -%}{%- endif -%}{%- if states(''sensor.primo_5_0_1_1_ac_power'') == ''unavailable'' -%}{%- set a2.hit = a2.hit + 1 -%}{%- elif states(''sensor.primo_5_0_1_1_ac_power'') in [''unknown'',''none'',''''] -%}{%- set a2.dark = a2.dark + 1 -%}{%- endif -%}{%- if states(''binary_sensor.lph_se_dcd9_pump'') in [''on''] -%}{%- set a2.hit = a2.hit + 1 -%}{%- elif states(''binary_sensor.lph_se_dcd9_pump'') in [''unavailable'',''unknown'',''none'',''''] -%}{%- set a2.dark = a2.dark + 1 -%}{%- endif -%}提示 **{%- if a2.dark == 3 and a2.hit == 0 -%}无数据{%- else -%}{{ a2.hit }}{%- endif -%}**{%- if a2.dark and a2.dark < 3 %} <small>{{ (a2.dark) ~ " not reporting" }}</small>{% endif -%}'
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -13487,7 +13451,7 @@ views:
             heading: 严重
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -13496,7 +13460,7 @@ views:
 
               <small>{{ (ns.dark) ~ " not reporting" }}</small>{% endif -%}{%- elif ns.ok == 0 -%}No check is answering, so nothing can be said about the house.{%- elif ns.dark > 0 -%}{{ "Nothing flagged among " ~ (ns.ok) ~ " checks that answered · " ~ (ns.dark) ~ " not reporting." }}{%- else -%}{{ "All " ~ (4) ~ " checks answered — nothing needs attention." }}{%- endif -%}
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 1
@@ -13540,7 +13504,7 @@ views:
           - type: markdown
             content: <small>此处的严重程度由实时状态计算得出。已读标记、通知历史与免打扰时段尚未实现：本实例没有任何通知或持久化警报实体来保存这些状态，而一个每次刷新就忘记的已读标记比没有更糟。</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -13549,7 +13513,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 首页
@@ -13560,7 +13524,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 房屋健康
@@ -13571,7 +13535,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/house-health
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 安防
@@ -13582,7 +13546,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/security
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 网络
@@ -13593,7 +13557,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/network
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 父母房
@@ -13604,7 +13568,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/parents-room
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 车库
@@ -13615,7 +13579,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/garage
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -13626,7 +13590,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Classic V2 view
@@ -13637,7 +13601,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/v2-alerts
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -26083,7 +26047,7 @@ views:
             heading: Right now
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: |-
@@ -26091,7 +26055,7 @@ views:
               ### {{ (((state_attr('weather.forecast_home_2','temperature') | float) | round(1)) ~ '°') if (states('weather.forecast_home_2') not in ['unavailable', 'unknown', 'none', '']) and (state_attr('weather.forecast_home_2','temperature') | is_number) else "无数据" }}
               Humidity: {{ ((state_attr('weather.forecast_home_2','humidity') | round(0) | int) ~ '%') if (states('weather.forecast_home_2') not in ['unavailable', 'unknown', 'none', '']) and (state_attr('weather.forecast_home_2','humidity') | is_number) else "无数据" }}
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -26100,14 +26064,14 @@ views:
             heading: Forecast
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: weather-forecast
             entity: weather.forecast_home_2
             show_current: true
             show_forecast: true
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
             forecast_type: daily
       - type: grid
@@ -26116,7 +26080,7 @@ views:
           - type: markdown
             content: <small>Weather readings haven't been checked against the live system yet.</small>
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
       - type: grid
         column_span: 2
@@ -26125,7 +26089,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 首页
@@ -26136,7 +26100,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 能源
@@ -26147,7 +26111,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/energy
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: 气候
@@ -26158,7 +26122,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/climate
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:
@@ -26301,7 +26265,7 @@ views:
             heading: Collection schedule
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: markdown
             content: '<small>Preview: these dates are not yet checked against the council''s Find my Bin Day.</small>'
@@ -26316,7 +26280,7 @@ views:
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
               **Garbage**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: markdown
             content: |-
@@ -26326,7 +26290,7 @@ views:
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
               **Recycling**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: markdown
             content: |-
@@ -26336,7 +26300,7 @@ views:
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
               **Garden**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: markdown
             content: |-
@@ -26346,7 +26310,7 @@ views:
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
               **Street sweep**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
       - type: grid
         column_span: 2
@@ -26363,7 +26327,7 @@ views:
             heading: 更多面板
             heading_style: title
             grid_options:
-              columns: 12
+              columns: full
               rows: auto
           - type: button
             name: 首页
@@ -26374,7 +26338,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/home
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: button
             name: Weather
@@ -26385,7 +26349,7 @@ views:
               action: navigate
               navigation_path: /casaray-v3-zh/weather
             grid_options:
-              columns: 4
+              columns: 6
               rows: 2
           - type: custom:navbar-card
             routes:

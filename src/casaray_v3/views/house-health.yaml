@@ -15,6 +15,8 @@
 path: house-health
 title: nav.house_health
 icon: mdi:home-heart
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -38,7 +40,7 @@ sections:
   - span: 2
     heading: h.overall
     cards:
-      - {c: sensor_tile, entity: sensor.casa_offline_devices, name: {t: hh.unavailable_entities}, columns: 4}
+      - {c: sensor_tile, entity: sensor.casa_offline_devices, name: {t: hh.unavailable_entities}, columns: full}
       - c: chips
         parts:
           - c: chip_count
@@ -90,7 +92,7 @@ sections:
       - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_battery, name: {t: hh.living_motion}}
       - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_battery, name: {t: hh.living_hue}}
       - {c: sensor_tile, entity: sensor.living_room_living_room_battery, name: {t: dining.room_motion}}
-      - {c: sensor_tile, entity: sensor.bedroom_bedlightswitch_battery, name: {t: hh.ray_switch}}
+      - {c: sensor_tile, entity: sensor.bedroom_bedlightswitch_battery, name: {t: hh.ray_switch}, columns: 12}
       - {c: sensor_tile, entity: sensor.master_bedroom_bedroom_hue_sensor_battery, name: {t: dining.bedroom_motion}, columns: 12}
   - span: 1
     heading: h.internet
