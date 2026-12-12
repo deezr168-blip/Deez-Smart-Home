@@ -107,7 +107,7 @@ class HomeV3023(unittest.TestCase):
         for code in CODES:
             band = view(dash(code), "home")["sections"][-1]
             buttons = [c for c in band["cards"] if c["type"] == "button"]
-            self.assertEqual(len(buttons), 12, code)
+            self.assertEqual(len(buttons), 16, code)   # V3-037: + Easy Home, Parents, Living room, Kitchen
             self.assertEqual({L.effective(c) for c in buttons}, {(6, 2)}, code)
             self.assertEqual(L.section_holes(band, 24), 0, code)
             self.assertEqual(L.section_holes(band, 12), 0, code)
@@ -127,7 +127,8 @@ class PageScope(unittest.TestCase):
     the rubbish reminder automation stays a proposal that nothing installs."""
 
     def test_weather_and_rubbish_pages_are_in_this_release_and_linked(self):
-        self.assertEqual(MAN.get("new_views"), list(DEFERRED), "new_views is exactly the two pages the owner chose")
+        # V3-037 appended easy-home after the two pages the owner chose
+        self.assertEqual(MAN.get("new_views")[:len(DEFERRED)], list(DEFERRED), "new_views starts with the two pages the owner chose")
         for p in DEFERRED:
             self.assertTrue((B.SRC / "views" / f"{p}.yaml").exists(), p)
         for code in CODES:

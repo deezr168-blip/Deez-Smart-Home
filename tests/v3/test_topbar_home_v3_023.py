@@ -113,7 +113,7 @@ class HomeV3023(unittest.TestCase):
                     if any(c.get("type") == "button" and "rubbish-collection" in str(c.get("tap_action"))
                            for c in s.get("cards", [])))
         buttons = [c for c in band["cards"] if c["type"] == "button"]
-        self.assertEqual(len(buttons), 12)
+        self.assertEqual(len(buttons), 16)   # V3-037: + Easy Home, Parents, Living room, Kitchen
         self.assertEqual({L.effective(c) for c in buttons}, {(6, 2)})
         self.assertEqual(L.section_holes(band, 24), 0)
         self.assertEqual(L.section_holes(band, 12), 0)

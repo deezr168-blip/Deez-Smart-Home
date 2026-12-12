@@ -6,6 +6,20 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-038 · 12/12/26 · 3D render prompts and overlays; automation review
+
+Decided: the 3D isometric renders ship as prompts plus `picture-elements`
+overlay templates in `docs/casaray-v3/renders/README.md`, not as board
+cards, because the images do not exist yet and a card pointing at a missing
+image would show a broken frame. Overlays use only entities already on V3
+boards and open more-info on tap, so they add no device control.
+Automation review in `docs/casaray-v3/AUTOMATION_REVIEW_2026-12-12.md`:
+no change made; finding A-1 (alerts do not re-raise after a restart) is left
+for the owner because it changes when alerts fire.
+Owner: Ray asked for the full upgrade on 12/12/26 (see V3-036).
+
+---
+
 ## V3-037 · 12/12/26 · Easy Home, the parents' page; new pages get the band gate
 
 **Status:** agent change under the owner's instruction of 12/12/26 (see V3-036), on
