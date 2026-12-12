@@ -11,6 +11,8 @@
 path: weather
 title: nav.weather
 icon: mdi:weather-partly-cloudy
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -33,3 +35,4 @@ sections:
       - [home, nav.home, mdi:home-variant-outline]
       - [energy, nav.energy, mdi:lightning-bolt-outline]
       - [climate, nav.climate, mdi:thermometer]
+      - [easy-home, nav.easy_home, mdi:hand-heart-outline]

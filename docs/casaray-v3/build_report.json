@@ -10,21 +10,21 @@
       "url_base": "casaray-v3",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 48
+      "views": 50
     },
     "yue": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_yue.yaml",
       "url_base": "casaray-v3-yue",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 48
+      "views": 50
     },
     "km": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_km.yaml",
       "url_base": "casaray-v3-km",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 48
+      "views": 50
     },
     "zh-Hans": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml",
@@ -117,6 +117,7 @@
         "dining.sensitivity",
         "dining.timestamp",
         "dining.volume",
+        "easy.intro",
         "energy.battery_not_installed",
         "energy.expected_today",
         "energy.export_note",
@@ -247,9 +248,6 @@
         "lr.chime_volume",
         "lr.doorbell_battery",
         "lr.hue_battery",
-        "lr.hue_lux",
-        "lr.hue_motion",
-        "lr.hue_temp",
         "lr.odor",
         "lr.pm_level",
         "lr.purifier",
@@ -389,7 +387,7 @@
         "wp.parents_temp"
       ],
       "missing_keys": [],
-      "views": 48
+      "views": 50
     }
   },
   "views": [
@@ -636,7 +634,7 @@
         "switch.living_room_living_hue_hue_sensor_light_sensor_enabled",
         "switch.living_room_living_hue_hue_sensor_motion_sensor_enabled"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.f_contact_sensor_door",
@@ -697,7 +695,7 @@
         "switch.lg_fridge_express_mode",
         "todo.shopping_list"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [],
       "v2_entities_not_on_native": [],
@@ -737,7 +735,7 @@
         "switch.living_room_living_room_light_sensor_enabled",
         "switch.living_room_living_room_motion_sensor_enabled"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.master_bedroom_bedroom_hue_sensor_motion",
@@ -817,7 +815,7 @@
         "switch.parents_room_channel_5_socket",
         "update.bedroom_parents_room_ac_firmware"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.aqara_roller_shade_driver_e1_configuration_status_6",
@@ -881,7 +879,7 @@
         "switch.r_energy_monitor_p110m_auto_off_enabled",
         "switch.r_energy_monitor_p110m_led"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.lph_se_dcd9_pump",
@@ -915,7 +913,7 @@
         "switch.g_monitor_freezer_p110m_auto_off_enabled",
         "switch.g_monitor_freezer_p110m_led"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [],
       "v2_entities_not_on_native": [],
@@ -937,7 +935,7 @@
         "switch.g_printer_p100_auto_update_enabled",
         "switch.g_printer_p100_led"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "light.guests_room_kogan_tv",
@@ -1002,7 +1000,7 @@
         "switch.dinning_light_switch_1",
         "switch.mainroomlight_switch_1"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "light.dining_room_smart_pet_feeder_indicator_light",
@@ -1062,7 +1060,7 @@
         "switch.bedroom_parents_room_ac_timer",
         "weather.forecast_home_2"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "weather.forecast_home_2"
@@ -1106,7 +1104,7 @@
         "sensor.r_energy_monitor_p110m_current_consumption",
         "sensor.r_energy_monitor_p110m_today_s_consumption"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "sensor.electricity_maps_co2_intensity_2",
@@ -1120,12 +1118,11 @@
     },
     {
       "path": "bills",
-      "kind": "carried",
-      "source": "dashboards/casaray_v2.yaml#bills",
+      "kind": "native",
+      "source": "views/bills.yaml",
       "v2_equivalent": "bills",
       "entities": [
         "input_boolean.car_insurance_paid",
-        "input_boolean.chinese_dashboard",
         "input_boolean.council_rate_paid",
         "input_boolean.elec_bill_paid",
         "input_boolean.gas_bill_paid",
@@ -1151,7 +1148,12 @@
         "input_number.rego_amount",
         "input_number.rego_saving",
         "input_number.water_bill_amount",
-        "input_number.water_saving",
+        "input_number.water_saving"
+      ],
+      "band_grid": 24,
+      "unverified": [],
+      "dark_at_export": [],
+      "v2_entities_not_on_native": [
         "script.record_car_insurance_bill_payment",
         "script.record_council_rates_bill_payment",
         "script.record_electricity_bill_payment",
@@ -1159,8 +1161,74 @@
         "script.record_rego_bill_payment",
         "script.record_water_bill_payment"
       ],
-      "unverified": [],
-      "dark_at_export": []
+      "migration": [
+        {
+          "entity": "script.record_car_insurance_bill_payment",
+          "name": "Record Car Insurance Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_council_rates_bill_payment",
+          "name": "Record Council Rates Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_electricity_bill_payment",
+          "name": "Record Electricity Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_gas_bill_payment",
+          "name": "Record Gas Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_rego_bill_payment",
+          "name": "Record VicRoads Rego Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        },
+        {
+          "entity": "script.record_water_bill_payment",
+          "name": "Record South East Water Bill Payment",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"
+        }
+      ]
     },
     {
       "path": "bills-details",
@@ -1544,7 +1612,7 @@
         "sensor.vine_s_phone_battery_state",
         "zone.home"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "person.raymond_du",
@@ -1651,7 +1719,7 @@
         "update.home_assistant_operating_system_update",
         "update.home_assistant_supervisor_update"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.living_room_matter_zigbee_hub_problem",
@@ -1772,7 +1840,7 @@
         "switch.k_top_p100",
         "switch.r_energy_monitor_p110m"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_cloud_connection",
@@ -1827,7 +1895,7 @@
         "sensor.primo_5_0_1_1_ac_power",
         "sensor.tapo_c425_north_wall_battery_2"
       ],
-      "band_grid": 12,
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_door",
@@ -2723,6 +2791,50 @@
       ]
     },
     {
+      "path": "v2-bills",
+      "kind": "classic",
+      "source": "dashboards/casaray_v2.yaml#bills",
+      "v2_equivalent": "bills",
+      "entities": [
+        "input_boolean.car_insurance_paid",
+        "input_boolean.chinese_dashboard",
+        "input_boolean.council_rate_paid",
+        "input_boolean.elec_bill_paid",
+        "input_boolean.gas_bill_paid",
+        "input_boolean.rego_paid",
+        "input_boolean.water_bill_paid",
+        "input_datetime.car_insurance_due",
+        "input_datetime.council_rate_due",
+        "input_datetime.elec_bill_due",
+        "input_datetime.gas_bill_due",
+        "input_datetime.rego_due",
+        "input_datetime.water_bill_due",
+        "input_number.bills_original_ytd",
+        "input_number.bills_paid_ytd",
+        "input_number.bills_saved_ytd",
+        "input_number.car_insurance_amount",
+        "input_number.car_insurance_saving",
+        "input_number.council_rate_amount",
+        "input_number.council_rates_saving",
+        "input_number.elec_bill_amount",
+        "input_number.electricity_saving",
+        "input_number.gas_bill_amount",
+        "input_number.gas_saving",
+        "input_number.rego_amount",
+        "input_number.rego_saving",
+        "input_number.water_bill_amount",
+        "input_number.water_saving",
+        "script.record_car_insurance_bill_payment",
+        "script.record_council_rates_bill_payment",
+        "script.record_electricity_bill_payment",
+        "script.record_gas_bill_payment",
+        "script.record_rego_bill_payment",
+        "script.record_water_bill_payment"
+      ],
+      "unverified": [],
+      "dark_at_export": []
+    },
+    {
       "path": "weather",
       "kind": "new",
       "source": "views/weather.yaml",
@@ -2730,6 +2842,7 @@
       "entities": [
         "weather.forecast_home_2"
       ],
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": [
         "weather.forecast_home_2"
@@ -2746,8 +2859,34 @@
         "sensor.waste_collection_schedule_bin_recycling",
         "sensor.waste_collection_schedule_bin_street_sweep"
       ],
+      "band_grid": 24,
       "unverified": [],
       "dark_at_export": []
+    },
+    {
+      "path": "easy-home",
+      "kind": "new",
+      "source": "views/easy-home.yaml",
+      "v2_equivalent": null,
+      "entities": [
+        "camera.front_door_live_view",
+        "climate.bedroom_parents_room_ac",
+        "cover.aqara_roller_shade_driver_e1_6",
+        "light.parents_room_parents_room",
+        "person.ai_q_huang",
+        "person.raymond_du",
+        "person.vinh_du",
+        "sensor.bedroom_motion_sensor_temperature",
+        "sensor.front_door_battery",
+        "weather.forecast_home_2"
+      ],
+      "band_grid": 24,
+      "unverified": [],
+      "dark_at_export": [
+        "cover.aqara_roller_shade_driver_e1_6",
+        "person.raymond_du",
+        "weather.forecast_home_2"
+      ]
     }
   ],
   "preview": {

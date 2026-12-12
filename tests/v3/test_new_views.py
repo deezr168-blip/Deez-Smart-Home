@@ -105,7 +105,7 @@ class NewViewsEmission(unittest.TestCase):
             real_dash = B.yaml.safe_load(real_outputs[loc["output"]])
             want = _views_by_path(stripped_dash)
             got = {p: v for p, v in _views_by_path(real_dash).items()
-                   if p not in ("weather", "rubbish-collection")}
+                   if p not in MAN["new_views"]}
             _assert_same_views(self, got, want, msg_prefix=f"[{loc['code']}] ")
 
     def test_exact_comparison_rejects_duplicated_or_inserted_card(self):

@@ -19,6 +19,8 @@
 path: parents-room
 title: room.parents
 icon: mdi:bed-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -128,16 +130,16 @@ sections:
     cards:
       - {c: sensor_tile, entity: binary_sensor.bedroom_parents_room_ac_filter_clean_required, name: {t: parents.filter}}
       - {c: sensor_tile, entity: sensor.bedroom_parents_room_ac_filter_last_reset, name: {t: parents.filter_reset_at}}
+      - {c: control_tile, entity: update.bedroom_parents_room_ac_firmware, name: {t: parents.firmware}}
+      - {c: sensor_tile, entity: binary_sensor.bedroom_motion_sensor_connectivity, name: {t: parents.sensor_link}}
+      - {c: sensor_tile, entity: binary_sensor.bedroom_motion_sensor_main_sensor, name: {t: parents.sensor_core}, columns: 12}
       - c: confirm_button
         label_key: parents.reset_filter
         icon: mdi:restart
         action: button.press
         target: button.bedroom_parents_room_ac_reset_filter
         confirm_key: parents.reset_confirm
-        columns: 6
-      - {c: control_tile, entity: update.bedroom_parents_room_ac_firmware, name: {t: parents.firmware}}
-      - {c: sensor_tile, entity: binary_sensor.bedroom_motion_sensor_connectivity, name: {t: parents.sensor_link}}
-      - {c: sensor_tile, entity: binary_sensor.bedroom_motion_sensor_main_sensor, name: {t: parents.sensor_core}}
+        columns: 12
 
   - span: 2
     cards:

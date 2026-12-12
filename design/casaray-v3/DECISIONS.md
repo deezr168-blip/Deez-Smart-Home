@@ -6,6 +6,94 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-039 · 12/12/26 · Bills rebuilt natively, read-only; wall mode stays WallPanel
+
+Decided: Bills joins `native:`. The new page shows each of the six bills
+(paid or not, due date, amount, saving) and this year's totals, read-only;
+every tile opens the classic Bills view, where V2's six "Record a payment"
+scripts stay (manifest `migration.bills`, status retained), because recording
+a payment changes the year-to-date totals and the owner already uses it there.
+Every entity is an input helper from V2's Bills view in the owner's 29/11 ID
+list. Wall mode: no new page. Home is already composed against the wall
+render (V3-013), every board now fills the iPad (V3-036), and WallPanel's
+screensaver is on the working root (V3-027). Kiosk Mode stays off (lockout
+risk, owner's call).
+Owner: Ray, 12/12/26, "Finish the rest" on the list that named the bills view
+and wall mode.
+
+---
+
+## V3-038 · 12/12/26 · 3D render prompts and overlays; automation review
+
+Decided: the 3D isometric renders ship as prompts plus `picture-elements`
+overlay templates in `docs/casaray-v3/renders/README.md`, not as board
+cards, because the images do not exist yet and a card pointing at a missing
+image would show a broken frame. Overlays use only entities already on V3
+boards and open more-info on tap, so they add no device control.
+Automation review in `docs/casaray-v3/AUTOMATION_REVIEW_2026-12-12.md`:
+no change made; finding A-1 (alerts do not re-raise after a restart) is left
+for the owner because it changes when alerts fire.
+Owner: Ray asked for the full upgrade on 12/12/26 (see V3-036).
+
+---
+
+## V3-037 · 12/12/26 · Easy Home, the parents' page; new pages get the band gate
+
+**Status:** agent change under the owner's instruction of 12/12/26 (see V3-036), on
+`casaray-v3/agent-upgrade-20261212`. DEVELOPMENT ONLY — NOT DEPLOYED.
+
+1. **Easy Home (`easy-home`, a new view).** One screen for the parents, in plain words with
+   large targets: who's home, the weather now, the Parents' room (its Hue room light, the blind
+   with open and close only, the temperature, the air-con in words, read-only), the front door
+   camera, and four big buttons to Parents' room, Cameras, Weather and Rubbish collection. Every
+   card but the room light copies one already on a V3 board, with the same entity and control.
+   English, Cantonese and Khmer strings; Simplified Chinese has the title and falls back to English
+   for the intro.
+2. **One new entity: `light.parents_room_parents_room`.** Its ID is in the owner's 29/11 ID list,
+   and it answered live through the connector on 12/12 as "Parents Room", area Parents Room, off.
+   It is added through a new supplement, `docs/live/verified_entities_2026-12-12.txt`, with the
+   same two kinds of evidence V3-031 asks for. A light tile is a new control on a new page; the
+   owner's 12/12 instruction covers it, and the light is a Hue group (no bulb-power switch).
+3. **Reachable from everywhere.** Easy Home is the second Navbar route (after Home), and the first
+   of Home's More boards, which also gains Parents' room, Living room and Kitchen so the band stays
+   four whole rows. Weather and Rubbish collection link to it.
+4. **New pages now get the band_grid 24 gate.** The build report had no `band_grid` for a
+   `new_views` page, so the gate never ran on Weather or Rubbish collection. It does now, and it
+   found a part-row More boards on each (fixed with one more link) and Rubbish collection's bins
+   already sized for 24 (`scaled: true` keeps them four across).
+
+## V3-036 · 12/12/26 · Every native board on the 24-unit band; the Living room's duplicate sensors removed
+
+**Status:** agent change (Tier 0: generator, sources and gates), on
+`casaray-v3/agent-upgrade-20261212`, stacked on PR #49 (V3-035) and PR #39 (TASK-037).
+The owner's instruction of 12/12/26 ("Do all upgrade the dashboard ... no need for owner
+approval, unless really need to ... your authorized to approve things yourself") covers the
+whole 15-item upgrade list. DEVELOPMENT ONLY — NOT DEPLOYED.
+
+1. **`band_scale: 2`.** A new opt-in view key, valid only with `band_grid: 24`. The build doubles
+   every card width in the view's two-column sections (12 to full, 6 to 12, 4 to 8, 3 to 6),
+   widens their sub-headings to full and draws More boards in its 24-unit shape. In a scaled view
+   every card's `grid_options` states the size it actually draws (a button with an icon and a
+   name is two rows whatever `rows: 1` says). Entities, actions, links and visibility do not
+   change. Rooms and Security (written for 24 by hand in V3-035) do not use it.
+2. **Sixteen views opted in:** Living room, Kitchen, Dining, Parents' room, Ray's room, Garage,
+   Guest room, Lighting, Climate, Energy, People, House health, Network, Alerts, Weather and
+   Rubbish collection. Every native view is now on the 24-unit band (UIA-001 to UIA-003).
+3. **Hand fixes the gate asked for** so every band packs into whole rows on the wall iPad (24) and
+   a phone (12):
+   - six-scene rows (Living room, Dining, Ray's room, Lighting's Dining set) one row of six on the
+     iPad, three across on a phone;
+   - Lighting's fifteen Ray's room scenes: fourteen four across, the last full width;
+   - Kitchen's plug settings one plug per row (LED | auto-off | turn off in);
+   - Living room's power board four sockets then socket 5 | child lock;
+   - Parents' air-con maintenance: the reset-filter button full width at the end;
+   - Dining's light and wall switch side by side at half width, its nine sensors four across;
+   - single trailing tiles widened (House health, Lighting's wall switches).
+4. **UIA-011 closed.** Living room's Sensors showed the Hue motion, temperature and light level
+   twice. The Other motion copies are gone; every entity is still on the page.
+5. **Gates.** `build --check`, `validate_dashboard.py` (0 failed), `tests/v3` and
+   `ha_validate.sh`. Simulated layout only: no screenshot of the device.
+
 ## V3-035 · 04/12/26 · Rooms and Security on the 24-unit band; the first batch of the UI polish pass
 
 **Status:** agent change (Tier 0: generator source and a preview), prepared on

@@ -56,9 +56,9 @@ class Navbar(unittest.TestCase):
             nb = navbars(view("home", code))[0]
             main, more = nb["routes"][:-1], nb["routes"][-1]
             self.assertEqual([r["url"] for r in main],
-                             [f"/{loc['url_base']}/{p}" for p in ("home", "rooms", "energy", "cameras")])
+                             [f"/{loc['url_base']}/{p}" for p in ("home", "easy-home", "rooms", "energy", "cameras")])   # V3-037 adds Easy Home
             self.assertEqual([r["label"] for r in main],
-                             [V.loc_t(loc, k) for k in ("nav.home", "nav.rooms", "nav.energy", "nav.cameras")])
+                             [V.loc_t(loc, k) for k in ("nav.home", "nav.easy_home", "nav.rooms", "nav.energy", "nav.cameras")])
             self.assertEqual(more["label"], V.loc_t(loc, "nav.more"))
             self.assertEqual(more["tap_action"], {"action": "open-popup"})
             self.assertEqual([i["url"].split("/")[-1] for i in more["popup"]],

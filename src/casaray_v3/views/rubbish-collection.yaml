@@ -23,6 +23,8 @@ path: rubbish-collection
 title: nav.rubbish
 header_title: nav.rubbish_short   # the full title is wider than the header cell on a phone (V3-023)
 icon: mdi:trash-can-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -30,6 +32,7 @@ sections:
   # on 29/11/26. A PREVIEW until the owner checks these dates against the council's
   # Find my Bin Day: the first note says so on the page itself.
   - span: 2
+    scaled: true   # V3-036: already sized for the 24-unit band (bins four across)
     heading: h.rubbish_collection
     cards:
       - {c: note, key: rubbish.preview, columns: full}
@@ -46,3 +49,5 @@ sections:
     items:
       - [home, nav.home, mdi:home-variant-outline]
       - [weather, nav.weather, mdi:weather-partly-cloudy]
+      - [easy-home, nav.easy_home, mdi:hand-heart-outline]
+      - [energy, nav.energy, mdi:lightning-bolt-outline]

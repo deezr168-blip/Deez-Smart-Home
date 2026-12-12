@@ -20,7 +20,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 10 | `lighting` | native | `views/lighting.yaml` | 46 | — | 28 |
 | 11 | `climate` | native | `views/climate.yaml` | 11 | — | 1 |
 | 12 | `energy` | native | `views/energy.yaml` | 27 | — | 2 |
-| 13 | `bills` | carried | `dashboards/casaray_v2.yaml#bills` | 34 | — | — |
+| 13 | `bills` | native | `views/bills.yaml` | 27 | — | — |
 | 14 | `bills-details` | carried | `dashboards/casaray_v2.yaml#bills-details` | 116 | — | 13 |
 | 15 | `security` | native | `views/security.yaml` | 29 | — | 12 |
 | 16 | `cameras` | native | `views/cameras.yaml` | 18 | — | 10 |
@@ -54,8 +54,10 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 44 | `v2-house-health` | classic | `dashboards/casaray_v2.yaml#house-health` | 37 | — | 12 |
 | 45 | `v2-alerts` | classic | `dashboards/casaray_v2.yaml#alerts` | 15 | — | 5 |
 | 46 | `v2-people` | classic | `dashboards/casaray_v2.yaml#people` | 16 | — | 9 |
-| 47 | `weather` | new | `views/weather.yaml` | 1 | — | 1 |
-| 48 | `rubbish-collection` | new | `views/rubbish-collection.yaml` | 4 | — | — |
+| 47 | `v2-bills` | classic | `dashboards/casaray_v2.yaml#bills` | 34 | — | — |
+| 48 | `weather` | new | `views/weather.yaml` | 1 | — | 1 |
+| 49 | `rubbish-collection` | new | `views/rubbish-collection.yaml` | 4 | — | — |
+| 50 | `easy-home` | new | `views/easy-home.yaml` | 10 | — | 3 |
 
 ## Native rebuilds: where every V2 entity now lives
 
@@ -117,6 +119,17 @@ Every V2 entity of this view is on its native rebuild.
 
 Every V2 entity of this view is on its native rebuild.
 
+### bills (6: 6 retained)
+
+| Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
+|---|---|---|---|---|---|
+| `script.record_car_insurance_bill_payment` | Record Car Insurance Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_council_rates_bill_payment` | Record Council Rates Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_electricity_bill_payment` | Record Electricity Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_gas_bill_payment` | Record Gas Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_rego_bill_payment` | Record VicRoads Rego Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_water_bill_payment` | Record South East Water Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+
 ### security (0: none)
 
 Every V2 entity of this view is on its native rebuild.
@@ -153,7 +166,7 @@ Every V2 entity of this view is on its native rebuild.
 
 | Locale | Output | url_path | Views | Keys on fallback | Missing keys |
 |---|---|---|---|---|---|
-| en | `dashboards/casaray_v3.yaml` | `/casaray-v3` | 48 | 0 | 0 |
-| yue | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `/casaray-v3-yue` | 48 | 0 | 0 |
-| km | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `/casaray-v3-km` | 48 | 0 | 0 |
-| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 48 | 357 | 0 |
+| en | `dashboards/casaray_v3.yaml` | `/casaray-v3` | 50 | 0 | 0 |
+| yue | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `/casaray-v3-yue` | 50 | 0 | 0 |
+| km | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `/casaray-v3-km` | 50 | 0 | 0 |
+| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 50 | 355 | 0 |
