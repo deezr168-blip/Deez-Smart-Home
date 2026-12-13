@@ -36,3 +36,21 @@ reach devices or people: a nightly "lights left on" reminder (notification
 only), a freezer-plug off alert for `switch.g_monitor_freezer_p110m`
 (a notification, never an auto-on), and a fridge-door-open alert on
 `binary_sensor.lg_fridge_door` after 3 minutes.
+
+## Follow-up 13/12/2026: fridge and freezer alerts added
+
+The owner picked the fridge and freezer candidates. Both are in
+`packages/casaray_automation.yaml` as watchdogs 7 and 8, notification only:
+
+- `casaray_fridge_door_open`: `binary_sensor.lg_fridge_door` on for 3 minutes.
+  Unknown and unavailable never match, so a dropped ThinQ link stays silent.
+  `casaray_fridge_door_closed` dismisses it.
+- `casaray_freezer_plug_off`: `switch.g_monitor_freezer_p110m` off for 1 minute,
+  plus a start check (2 minutes after Home Assistant starts, alert if the plug
+  is really off) so an off that happened during a restart is not missed.
+  Unavailable never alerts. Nothing switches the plug back on.
+  `casaray_freezer_plug_on` dismisses it.
+
+Each raises a persistent notification (fixed id, so repeats replace) and pushes
+to `notify.deez` (Ray's phone, live notify entity "Deez") with
+`notify.send_message`. The lights-left-on reminder is still not added.
