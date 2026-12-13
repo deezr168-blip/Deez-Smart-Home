@@ -481,7 +481,14 @@
       <div class="chev">${icon('chevron-right')}</div></button>`;
   }
   function roomIds(r) {
-    return [r.temp, r.motion, r.door, r.cover, ...(r.lights || []).map((l) => l.id), ...(r.power || []).map((p) => p.id), ...(r.media || [])].filter(Boolean);
+    return [
+      r.temp, r.hum, r.motion, r.occupied, r.lux, r.door, r.cover,
+      r.fridge?.temp, r.fridge?.door, r.feeder,
+      ...(r.air || []).flatMap((a) => [a.id, a.pm]),
+      ...(r.lights || []).map((l) => l.id),
+      ...(r.power || []).flatMap((p) => [p.id, p.w]),
+      ...(r.media || []),
+    ].filter(Boolean);
   }
 
   // Monitored load over the last 12 hours. Shape only; demo data.
@@ -731,7 +738,7 @@
     const nowSec = sec(h2('h.now', 'weather-partly-cloudy') + `<div class="stack">${weather}
       ${grid1([tile({ ids: 'sensor.energy_production_today_remaining', ic: 'solar-power', name: lang() === 'zh' ? '今日太阳能' : 'Solar expected today',
         sub: rem == null ? t('s.no_data') : (lang() === 'zh' ? `预计还有 ${fmt(rem)} kWh` : `${fmt(rem)} kWh still forecast`), state: rem == null ? 'na' : 'off' }), occTile])}
-      ${monitoredTile()}</div>`);
+      ${monitoredTile()}</div>`, 'right-now');
 
     const people = PEOPLE.map((p) => {
       if (na(p.id)) return `<div class="card person na"><div class="avatar">${p.n[0]}</div><div><div class="name">${p.n}</div><div class="sub">${t('s.no_data')}</div></div>${eid(p.id)}</div>`;
@@ -744,9 +751,9 @@
     const taps = [['light.living_room', 'k.living_lights', 'sofa'], ['light.dining', 'k.dining_lights', 'lightbulb'],
       ['fan.living_room_air_purifier', 'k.purifier', 'fan'], ['climate.bedroom_parents_room_ac', 'k.parents_ac', 'snowflake', 'room-parents']]
       .map(([id, k, ic, nav]) => tapCard(id, k, ic, nav));
-    const oneTapSec = sec(h2('h.onetap', 'gauge') + `<div class="taps">${taps.join('')}</div>`, 'full');
+    const oneTapSec = sec(h2('h.onetap', 'gauge') + `<div class="taps">${taps.join('')}</div>`, 'full one-tap');
 
-    const roomsSec = sec(h2('h.rooms', 'home') + grid(ROOMS.filter((r) => r.id !== 'backyard' && r.id !== 'guest').map(roomRow), 2, 1), 'full');
+    const roomsSec = sec(h2('h.rooms', 'home') + grid(ROOMS.map(roomRow), 2, 1), 'full home-rooms');
 
     const list = st('todo.shopping_list');
     const items = na('todo.shopping_list') ? null : list.a?.items || [];
@@ -758,24 +765,27 @@
         : `<div class="card na"><div class="sub">${t('s.nothing_on_list')}</div></div>`;
     const d = doorsSummary();
     const secSummary = tile({ tag: 'button', action: 'data-go="security"', ids: DOORS.map((x) => x.id), ic: 'shield-home', name: t('h.security'),
-      state: !d.known ? 'na' : d.open.length ? 'on' : 'green',
+      state: d.open.length ? 'on' : (!d.known || d.dark ? 'na' : 'green'),
       sub: `${!d.known ? t('s.no_data') : d.open.length ? join(d.open.map((x) => nm(x.n))) + ' ' + t('s.open').toLowerCase() : d.dark ? `${d.known} ${t('s.closed').toLowerCase()} · ${d.dark} ${t('s.no_data').toLowerCase()}` : t('s.all_closed')} · ${t('m.x_of_y', { x: camerasOnline(), y: CAMERAS.length })} ${lang() === 'zh' ? '摄像头在线' : 'cameras online'}` });
-    const sideSec = sec(h2('h.shopping', 'cart') + shop + h2('h.security', 'shield-home') + secSummary);
+    const securitySec = sec(h2('h.security', 'shield-home') + secSummary, 'full security-summary');
+    const shoppingSec = sec(h2('h.shopping', 'cart') + shop, 'full shopping-home');
 
 
     const boards = NAV.filter(([k]) => k !== 'home').map(([k, ic]) =>
       `<button type="button" class="card" data-go="${k}"><div class="ic">${icon(ic)}</div><div class="name">${t('nav.' + k)}</div></button>`);
-    const boardsSec = sec(h2('u.more_boards', 'dots-horizontal') + `<div class="boards">${grid(boards, 5, 2)}</div>`, 'full');
+    const boardsSec = sec(h2('u.more_boards', 'dots-horizontal') + `<div class="boards">${grid(boards, 5, 2)}</div>`, 'full more-boards-home');
 
     const st_ = statusSentence(att);
     const wxPill = chipsFor('home');
     const hero = `<section class="sec full hero"><div class="hero-text"><div class="greet">${greeting()}</div>
       <p class="status">${st_.people} <span class="flag ${st_.tone}">${st_.flag}</span></p></div>
       <div class="hero-chips" role="list">${wxPill}</div></section>`;
-    const attnSec = sec(h2('h.attention', 'alert', unknownNote) + alerts, `full attn ${st_.tone}`);
+    const attnSec = sec(h2('h.attention', 'alert', unknownNote) + alerts, `attn ${st_.tone}`);
+    const monitoringBand = `<div class="band home-monitor-band">${energyNow}${attnSec}</div>`;
+    const supportBand = `<div class="band home-support-band">${whoSec}${nowSec}</div>`;
 
-    return `<div class="board b3 home">${hero}${attnSec}<div class="band">${whoSec}${energyNow}</div>${oneTapSec}
-      ${roomsSec}${nowSec}${sideSec}${boardsSec}</div>`;
+    return `<div class="board b3 home">${hero}${roomsSec}${securitySec}${monitoringBand}${oneTapSec}
+      ${supportBand}${shoppingSec}${boardsSec}</div>`;
   };
 
   function wholeHouseTile() {

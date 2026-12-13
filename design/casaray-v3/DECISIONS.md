@@ -6,6 +6,35 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-028 · 14/12/26 · The Home command follows the supplied PDF's room-first hierarchy
+
+**Status: owner decision (14/12/26).** After reviewing the conflict with the
+existing V3 Home order, the owner chose to replace that hierarchy with the
+Home design in the supplied *Casa Ray Dashboard.pdf*. This applies to the
+isolated V3 prototype only; production dashboards and the live Home Assistant
+instance remain untouched.
+
+1. **Order:** greeting/status, all eight room summaries, Security summary,
+   Energy beside Needs attention, One tap, Who's home beside Right now,
+   Shopping list, then More boards.
+2. **Preserve capabilities:** the redesign changes priority and placement,
+   not the current Home feature set. Existing controls, honesty branches,
+   bilingual labels, shopping-list interaction and navigation remain.
+   Recent activity, the forecast, monitored-load chart and proposed
+   whole-house scenes keep their V3-007 destinations.
+3. **Room evidence:** reuse the existing `ROOMS` definitions and entity IDs.
+   Show Guest room and Backyard as they are defined; do not infer any
+   camera-to-room relationship from the mockup or the uninspected Room
+   Capture file.
+4. **Supersedes:** the former Home ordering and first-screen requirements in
+   V3-005/V3-007 only. Their state-honesty, safety and control decisions
+   remain authoritative. No other board inherits this hierarchy.
+5. **Verification boundary:** test and inspect the local prototype in both
+   languages and supported viewports. This is not a deployment or evidence
+   of live Home Assistant rendering.
+
+---
+
 ## V3-007 · 05/10/26 · Owner review of PR #4: air-con is navigation, Home is shorter
 
 **Status:** owner decisions, recorded and applied in the prototype.

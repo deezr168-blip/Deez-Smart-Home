@@ -72,11 +72,12 @@ this file.
     work. A change outside `design/casaray-v3/` needs explicit approval from
     Ray first.
   - **V3-005 is owner-confirmed (05/10/26):** D is the primary design base,
-    C shapes Home's information hierarchy and presentation, and A and B may
-    be used as supporting patterns where they improve usability without
-    conflicting with D and C. It is not a wholesale merge of all four
-    concepts, and V3-007 stays authoritative. A chosen style is not rolled
-    across other destinations until the owner asks for each one.
+    and A and B may be used as supporting patterns where they improve
+    usability without conflicting with D. It is not a wholesale merge of all
+    four concepts. The owner's PDF-based Home hierarchy in V3-028 supersedes
+    the previous Home ordering from V3-005/V3-007; their safety and control
+    decisions remain in force. A chosen style is not rolled across other
+    destinations until the owner asks for each one.
 - **No authentication or backup changes.** Do not touch Home Assistant users,
   tokens, auth providers, `secrets.yaml`, the deployment bridge
   (`/config/deploy_deez_dashboard.sh`, `scripts/deploy_env.sh`,
@@ -197,21 +198,13 @@ vocabulary before the prototype is finalised.
 
 ## Home dashboard
 
-Home answers "is the house all right, and what do I usually do next?" at a
-glance, **with minimal or no scrolling on the wall iPad** (1180 × 820).
-Content, in priority order:
-
-1. time and date (`DD/MM/YY`), weather
-2. presence — who is home
-3. consumption (grid import) and solar production
-4. security — cameras online / offline / unknown, anything in alert
-5. lighting — what is on, one-tap scenes
-6. climate — current temperature and AC state
-7. notifications — what needs attention
-8. frequent household controls
-
-Anything that does not fit the first screen on the iPad is a link to its
-destination, not a scroll.
+Home follows the owner's PDF-based room-first hierarchy (V3-028, 14/12/26):
+status and weather, all eight room summaries, the Security summary, then
+Energy beside Needs attention. One tap, presence, Right now, the shopping
+list and More boards remain below those primary sections. This explicitly
+supersedes the previous Home ordering and its no-scroll-first-screen rule;
+it does not remove functionality or relax state-honesty, bilingual, or
+control-safety requirements. The broader detailed boards remain one tap away.
 
 ## Rooms
 
