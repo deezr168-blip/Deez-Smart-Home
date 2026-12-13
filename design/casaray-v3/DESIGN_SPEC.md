@@ -10,8 +10,8 @@ Screenshots referenced below are in `screenshots/`.
 ## 1. Principles
 
 1. **Glanceable from across the room.** The wall iPad is read from about three
-   metres. The chip strip and Needs attention answer "is anything wrong?"
-   before the viewer reaches the first card.
+   metres. Home's room summaries are the primary command surface; Security,
+   Energy and Needs attention follow immediately.
 2. **Honest before reassuring.** Every summary has a third branch. The
    outage scenario (`10_wall_home_outage.png`) is part of the spec: it is what
    the page must look like when devices stop answering.
@@ -90,51 +90,57 @@ at 1440px and above, where there is room for it.
 **Navigation stays in the page.** `kiosk_mode` hides HA's sidebar and header,
 so the rail, the tab bar and Home's More boards grid are the only way around.
 
-### Home bands (wall iPad)
+### Home bands (wall iPad; owner direction V3-028)
 
 | Band | Layout |
 |---|---|
 | Top bar | Title · Demo data pill · Language · Theme · Demo controls · Clock |
-| Hero | Greeting, status sentence, Outside · Inside (V3-005; replaces the chip strip) |
-| Needs attention | Full width, alert cards two across (three across from five alerts) |
-| Who's home \| Energy now | Three people \| Solar · Grid import · Export truth strip |
+| Status | Greeting, status sentence, Outside · Inside |
+| Rooms | Full width, all eight room rows in two columns (one on phone) |
+| Security | Full-width summary of doors and camera availability |
+| Energy \| Needs attention | Energy truth strip beside the alert cards |
 | One tap | Full width, four across (two across below 1,024 px) |
-| Rooms | Full width, six room rows two across |
-| Right now \| Shopping list + Security | Current weather, solar forecast, Parents' room occupancy, monitored power \| list + security summary |
+| Who's home \| Right now | Three people \| weather, solar forecast, Parents' room occupancy, monitored power |
+| Shopping list | Full width |
 | More boards | Full width, every destination except Home |
 
 Recent activity, the four-day forecast, the 12-hour monitored-power chart
 and the proposed whole-house scenes are no longer on Home (V3-007); they sit
 on House health, Climate, Energy and Lighting.
 
-On desktop the board flows three across with `grid-auto-flow: dense`, so
-Rooms fills the space beside Right now and Who's home.
+V3-028 supersedes the earlier Home ordering and first-screen requirements in
+V3-005/V3-007, not their state-honesty, safety or control decisions. Existing
+Home capabilities remain below the room-first and safety/energy sections.
+The Room Capture file is not used to assign devices to rooms; room summaries
+reuse only the established `ROOMS` mapping.
 
 
-### 4a. Home first screen (V3-005)
+### 4a. Home first screen (V3-028)
 
-The first 1180 × 820 viewport carries four things without scrolling, in both
-languages, with up to five alerts (four alerts two across; five or more three
-across with one line of detail).
-
-Owner-accepted (05/10/26, `DECISIONS.md` V3-005 and the V3-007 addendum):
-this is the Home as built. The five-alert layout keeps its one-line detail,
-and a full-page height of 1,640 px is a preferred target, not a requirement:
-the Evening and Everyone-away days run slightly over because of alert growth,
-and first-viewport hierarchy is not traded for height.
+The first 1180 × 820 viewport prioritizes the greeting and all eight room
+summaries in both languages. Security and Energy / Needs attention follow;
+the existing controls and supporting cards remain below them. This is the
+owner-directed replacement for V3-005's previous first-screen composition.
 
 | Band | Content | Level |
 |---|---|---|
-| Hero | Greeting, one status sentence, Outside / Inside | 1: 36 / 21 px |
-| Needs attention | Alert cards, two across (three across and one line of detail from five alerts) | 1 for the exception, 18 / 15.5 px cards |
-| Who's home \| Energy now | Three person cards, 5/12 · energy truth strip, 7/12 | 2: 20 px names, 36 px figures |
-| One tap | Four 128 px controls, each with state and action | 2: 20 px names, 24 px state |
-| Below the fold | Rooms · Right now (current weather, solar forecast, Parents' room, monitored power) \| Shopping list + Security · More boards | 3 |
+| Status | Greeting, one status sentence, Outside / Inside | 1: 36 / 21 px |
+| Rooms | Eight room summaries, two across | Primary command surface |
+| Security | Door state and camera availability summary | Safety overview |
+| Energy \| Needs attention | Three-source energy truth strip beside honest alert cards | Status and exceptions |
+| Below the fold | One tap · Who's home \| Right now · Shopping list · More boards | Existing Home capabilities retained |
 
 **Type levels.** Level 1 is the house status and any major exception.
 Level 2 is people, energy and the state of a primary control. Level 3 is
 labels and metadata (14.5 px), and never the only place an important fact
 appears. Other boards keep their old sizes until they are redesigned.
+
+The room grid is tested at 1180 × 820 in English and Simplified Chinese.
+The earlier requirement to fit people, the energy strip and One tap above
+the fold is superseded; do not hide or remove their cards to preserve it.
+With all eight room cards and the existing features retained, demo scenarios
+measure 1,852–2,076 px tall at that viewport; the review scenario stays below
+1,900 px and every tested scenario below 2,200 px.
 
 **Status sentence.** "Raymond and Vinh are home, Ai is out. 4 things need a
 look." Built from the same checks as Needs attention. If nothing is flagged

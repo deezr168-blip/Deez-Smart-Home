@@ -40,7 +40,9 @@ has no entity for.
 | Board | Entities |
 |---|---|
 | Top bar | `input_boolean.chinese_dashboard` (the language toggle, as in V2) |
-| Home hero | `weather.forecast_home` (Outside), `sensor.living_room_living_hue_hue_sensor_temperature` (Inside), `person.*` ×3 (the status sentence) |
+| Home status | `weather.forecast_home` (Outside), `sensor.living_room_living_hue_hue_sensor_temperature` (Inside), `person.*` ×3 (the status sentence) |
+| Home room summaries (all eight rooms) | Existing room-specific IDs in the `ROOMS` definitions: temperature, motion / occupancy, doors, lights, covers, power, climate, fridge, feeder and media where configured. Home and Rooms share these definitions; no new camera-to-room attribution is added. |
+| Home Security summary | Doors `binary_sensor.f_contact_sensor_door`, `binary_sensor.b_contact_sensor_door`, `binary_sensor.m_contact_sensor_door`; six camera entities listed below for online count |
 | Needs attention | batteries (6 sensors, below), `event.master_bedroom_emergency_button_dad_main`, `event.master_bedroom_emergency_button_mum_main` + `binary_sensor.emergency_button_dad_cloud_connection`, `binary_sensor.emergency_button_mum_cloud_connection`, bill helpers, `binary_sensor.b_contact_sensor_door`, lights + people, `sensor.primo_5_0_1_1_ac_power` |
 | Right now | `weather.forecast_home`, `sensor.energy_production_today_remaining`, `binary_sensor.bedroom_parents_room_ac_room_occupied`, `sensor.casa_monitored_power` (compact tile) |
 | Who's home | `person.raymond_du`, `person.vinh_du`, `person.ai_q_huang` |

@@ -267,19 +267,46 @@ async function shot(page, name, full = false) {
   }
 
 
-  // ------------------------------------------- 6. Home first screen --
-  // V3-005: the first 1180×820 viewport carries house status, people, the
-  // energy truth strip and One tap, without scrolling, in both languages.
+  // ------------------------------------------- 6. Home command hierarchy --
+  // The owner-directed PDF puts the room summaries first, then Security and
+  // Energy / Needs attention. Existing Home capabilities remain below.
   {
+    {
+      const p = await newPage(browser, VIEWPORTS.wall);
+      const hierarchy = await p.evaluate(() => {
+        const home = document.querySelector('.board.home');
+        return [...home.children].map((el) => {
+          if (el.matches('.hero')) return 'status';
+          if (el.matches('.home-rooms')) return 'rooms';
+          if (el.matches('.security-summary')) return 'security';
+          if (el.matches('.home-monitor-band')) return [...el.children].map((child) =>
+            child.classList.contains('energy-now') ? 'energy' : child.classList.contains('attn') ? 'attention' : 'unknown').join('/');
+          if (el.matches('.one-tap')) return 'one-tap';
+          if (el.matches('.home-support-band')) return 'people/right-now';
+          if (el.matches('.shopping-home')) return 'shopping';
+          if (el.matches('.more-boards-home')) return 'more-boards';
+          return 'unknown';
+        });
+      });
+      check('home hierarchy: follows the PDF room-first sequence and retains supporting sections',
+        hierarchy.join(' > ') === 'status > rooms > security > energy/attention > one-tap > people/right-now > shopping > more-boards',
+        hierarchy.join(' > '));
+      const roomRoutes = await p.locator('.home-rooms [data-go^="room-"]').evaluateAll((els) => els.map((el) => el.dataset.go).sort());
+      check('home rooms: all eight room summaries are included',
+        roomRoutes.join(',') === ROOMS.map((r) => 'room-' + r).sort().join(','),
+        roomRoutes.join(', '));
+      await p.context().close();
+    }
+
     const FIRST = async (p) => p.evaluate(() => {
       const r = (sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom) }; };
       const fs = (sel) => { const e = document.querySelector(sel); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; };
-      const clipped = [...document.querySelectorAll('#view .status, #view .tname, #view .tact, #view .alerts .name, #view .ecell, #view .person .name, #view .greet')]
+      const clipped = [...document.querySelectorAll('#view .status, #view .home-rooms .name, #view .home-rooms .meta, #view .tname, #view .tact, #view .alerts .name, #view .ecell, #view .person .name, #view .greet')]
         .filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.className + ':' + e.textContent.trim().slice(0, 20));
-      return { hero: r('.hero'), attn: r('.attn'), who: r('.who'), energy: r('.energy-now'), taps: r('.taps'), vh: window.innerHeight,
+      return { hero: r('.hero'), rooms: r('.home-rooms'), vh: window.innerHeight,
         sizes: { greet: fs('.greet'), status: fs('.status'), alert: fs('.alerts .name'), person: fs('.person .name'), fig: fs('.eval .n, .eval.word'), tname: fs('.tname') }, clipped };
     });
-    const fits = (f) => ['hero', 'attn', 'who', 'energy', 'taps'].every((k) => f[k] && f[k].top >= 0) && f.taps.bottom <= f.vh;
+    const fits = (f) => f.hero && f.rooms && f.hero.top >= 0 && f.rooms.top >= 0 && f.rooms.bottom <= f.vh;
     for (const [label, scenario] of [['Evening (4 alerts)', null], ['Concept review snapshot', 'review'], ['Everyone away (5 alerts)', 'away'], ['Device outage', 'outage']]) {
       for (const zh of [false, true]) {
         const p = await newPage(browser, VIEWPORTS.wall);
@@ -287,7 +314,7 @@ async function shot(page, name, full = false) {
         if (zh) await p.locator('[data-lang]').click();
         await p.waitForTimeout(100);
         const f = await FIRST(p);
-        check(`home first screen: ${label} ${zh ? '中文' : 'EN'} fits status, people, energy and One tap in 1180×820`, fits(f), JSON.stringify({ tapsBottom: f.taps && f.taps.bottom, vh: f.vh }));
+        check(`home first screen: ${label} ${zh ? '中文' : 'EN'} shows the room-first command grid in 1180×820`, fits(f), JSON.stringify({ roomsBottom: f.rooms && f.rooms.bottom, vh: f.vh }));
         check(`home first screen: ${label} ${zh ? '中文' : 'EN'} nothing clipped`, f.clipped.length === 0, f.clipped.join(' | '));
         if (!scenario && !zh) {
           const s = f.sizes;
@@ -342,7 +369,8 @@ async function shot(page, name, full = false) {
       await p.context().close();
     }
 
-    // Home length and where the removed sections went (V3 owner decision, V3-007).
+    // Keep the full Home useful while the PDF's room-first hierarchy moves
+    // supporting capabilities below the primary room and safety sections.
     {
       const heights = {};
       for (const [label, scenario] of [['evening', null], ['review', 'review'], ['away', 'away'], ['outage', 'outage']]) {
@@ -351,8 +379,8 @@ async function shot(page, name, full = false) {
         heights[label] = await p.evaluate(() => document.documentElement.scrollHeight);
         await p.context().close();
       }
-      check('home length: Concept review snapshot is about 2 screens or less (≤ 1700 px)', heights.review <= 1700, JSON.stringify(heights));
-      check('home length: worst case (4–5 alerts) stays under 1800 px, well under the old 2353', Math.max(...Object.values(heights)) <= 1800, JSON.stringify(heights));
+      check('home length: Concept review snapshot stays under 1900 px', heights.review <= 1900, JSON.stringify(heights));
+      check('home length: every alert scenario stays under 2200 px', Math.max(...Object.values(heights)) <= 2200, JSON.stringify(heights));
       const p = await newPage(browser, VIEWPORTS.wall);
       const home = await p.locator('#view').innerText();
       check('home: proposed whole-house row and Recent activity are no longer on Home', !/Whole-house scenes/.test(home) && !/Recent activity/.test(home) && (await p.locator('[data-onetap]').count()) === 0);
@@ -368,9 +396,8 @@ async function shot(page, name, full = false) {
       await p.context().close();
     }
 
-    // QA pass on PR #4 (05/10/26): Chinese Home length, and a guarantee that the
-    // detail the dense (five-alert) layout cuts to one line is still one tap
-    // away. Every Needs-attention card must be a button with a real destination.
+    // Keep bilingual Home length bounded and ensure every Needs-attention card
+    // still opens a real destination.
     {
       const zhHeights = {}, badCards = [];
       for (const [label, scenario] of [['evening', null], ['review', 'review'], ['away', 'away'], ['outage', 'outage']]) {
@@ -385,7 +412,7 @@ async function shot(page, name, full = false) {
           await p.context().close();
         }
       }
-      check('home length (中文): every scenario stays under 1800 px', Math.max(...Object.values(zhHeights)) <= 1800, JSON.stringify(zhHeights));
+      check('home length (中文): every scenario stays under 2200 px', Math.max(...Object.values(zhHeights)) <= 2200, JSON.stringify(zhHeights));
       check('home alerts: every Needs-attention card is a button that opens a real board', badCards.length === 0, badCards.join(' | '));
     }
   }
@@ -404,12 +431,13 @@ async function shot(page, name, full = false) {
       }
       for (const k of ['event.master_bedroom_emergency_button_dad_main', 'event.master_bedroom_emergency_button_mum_main']) s[k] = { s: '2026-10-09T10:00:00+00:00' };
       s['sensor.primo_5_0_1_1_ac_power'] = { s: '1620' };
-      s['binary_sensor.b_contact_sensor_door'] = { s: dark ? 'unavailable' : 'off' };
+      for (const id of ['binary_sensor.f_contact_sensor_door', 'binary_sensor.b_contact_sensor_door', 'binary_sensor.m_contact_sensor_door']) s[id] = { s: dark ? 'unavailable' : 'off' };
       s['input_boolean.chinese_dashboard'].s = zh ? 'on' : 'off';
       window.__casaray.go('home');
       const at = window.__casaray.attention();
       const card = document.querySelector('.attn .card');
-      return { alerts: at.alerts.length, unknown: at.unknown, cls: card.className, ic: card.querySelector('.ic').className, text: document.querySelector('.attn').innerText.replace(/\n+/g, ' | '), hero: document.querySelector('.hero .status').innerText };
+      const security = document.querySelector('.security-summary .card');
+      return { alerts: at.alerts.length, unknown: at.unknown, cls: card.className, ic: card.querySelector('.ic').className, text: document.querySelector('.attn').innerText.replace(/\n+/g, ' | '), hero: document.querySelector('.hero .status').innerText, security: security.className, securityIcon: security.querySelector('.ic').className };
     }, [dark, zh]);
 
     for (const zh of [false, true]) {
@@ -417,6 +445,7 @@ async function shot(page, name, full = false) {
       let p = await newPage(browser, VIEWPORTS.wall);
       let r = await quietHouse(p, { dark: true, zh });
       check(`all-clear: 0 alerts + 1 unanswered check is grey, not green ${L}`, r.alerts === 0 && r.unknown === 1 && /\bgrey\b/.test(r.cls) && !/green/.test(r.cls + r.ic), `${r.cls} / ${r.ic}`);
+      check(`security summary: unanswered doors are grey, not green ${L}`, /\bna\b/.test(r.security) && !/\bgreen\b/.test(r.security), r.security);
       check(`all-clear: uncertainty card says nothing is flagged but a check could not answer ${L}`, zh ? /暂未发现问题/.test(r.text) && /无法响应/.test(r.text) : /Nothing is flagged, but 1 check could not answer/.test(r.text), r.text);
       check(`all-clear: uncertainty card never says "Nothing needs attention" or "normal" ${L}`, !/Nothing needs attention|came back normal|暂无需要注意|都正常/.test(r.text), r.text);
       check(`all-clear: hero sentence agrees with the card ${L}`, zh ? /暂未发现问题/.test(r.hero) : /Nothing is flagged, but 1 check could not answer/.test(r.hero), r.hero);
@@ -424,6 +453,16 @@ async function shot(page, name, full = false) {
       p = await newPage(browser, VIEWPORTS.wall);
       r = await quietHouse(p, { dark: false, zh });
       check(`all-clear: every check answered and nothing wrong is green ${L}`, r.alerts === 0 && r.unknown === 0 && /\bgreen\b/.test(r.cls) && (zh ? /暂无需要注意/.test(r.text) : /Nothing needs attention/.test(r.text)), `${r.cls} / ${r.text}`);
+      check(`security summary: every closed door is green ${L}`, /\bgreen\b/.test(r.securityIcon), r.securityIcon);
+      const openDoor = await p.evaluate(() => {
+        const s = window.__casaray.state();
+        s['binary_sensor.f_contact_sensor_door'] = { s: 'on' };
+        s['binary_sensor.b_contact_sensor_door'] = { s: 'unavailable' };
+        s['binary_sensor.m_contact_sensor_door'] = { s: 'unavailable' };
+        window.__casaray.go('home');
+        return document.querySelector('.security-summary .card').className;
+      });
+      check(`security summary: a known open door stays amber despite other unknowns ${L}`, /\bon\b/.test(openDoor) && !/\bgreen\b/.test(openDoor), openDoor);
       await p.context().close();
     }
 
