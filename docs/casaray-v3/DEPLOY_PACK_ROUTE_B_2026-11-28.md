@@ -1,5 +1,7 @@
 # CasaRay V3 — deploy pack, Route B plus V3-030 (28 November 2026, refreshed 29 November)
 
+> **Superseded on 15/12/2026** by `DEPLOY_PACK_2026-12-15.md`. Kept for the record; do not paste from it.
+
 **Status: NOT DEPLOYED. Preparation only.** This pack authorises nothing. Applying a dashboard
 to the Green is TASK-029 in `docs/project-tasks/TASK_REGISTER.md`: protected, blocked, and not
 approved. The owner does every step below by hand in the Home Assistant web UI. The agent that
