@@ -10,6 +10,21 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [FIX] Atlas Ledger: editing and saving an existing bill works again
+
+Atlas Ledger is the bills app that Atlas links to. It runs on the owner's PC only. Its code and data are
+kept out of this public repository, so this entry is the only record of the change here.
+
+- **Cause:** the app makes a new page key each time it starts. A page opened before a restart kept the old
+  key, so every save was refused before it reached the bill.
+- **Fix:** an open page now gets the current key from the app and saves normally. Only the fields that were
+  changed are written, always to the same record.
+- The Edit form now holds every bill, payment, discount, source and notes field. "Amount we paid" sits
+  beside the payment status, shows in the register and counts in totals and charts.
+- The form says when changes are unsaved, saving, saved or failed, and asks before closing with unsaved edits.
+- With the owner's approval, one real bill was edited, saved, reloaded and put back. No other bill changed.
+- Atlas, Halo, Casa and Home Command: not affected. Halo and Casa have no copy of this register.
+
 ### [CASA] Casa v4: Good night also turns off the ceiling lights
 
 Decision record: V3-044. Changed on the `casa-v4` preview only.
