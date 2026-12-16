@@ -6,6 +6,22 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-043 · 17/12/26 · Home counts unpaid bills itself, and Casa v4 gets the Parents' room quick actions
+
+**Status:** owner approved both on 17/12/26: "yes add the quick actions and fix the gas bill".
+
+- **Home counts the six paid switches that the Bills boards use.** It relied on
+  `sensor.bills_unpaid_count`, a template sensor that nothing has provided since the 12/12/26 restart. The
+  owner had been told the cause was an old gas switch. The fix was widened to the real cause, so every
+  unpaid bill shows, not only gas.
+- **Applied to Home Command first, then Atlas, Halo and Casa.** It is shared behaviour, so the same
+  template went to all four. Their looks did not change.
+- **The Parents' room quick actions are new controls**, limited to the ceiling light and the light strip.
+  "All off" never touches the sockets or the air-con. Sleep uses the Hue Nightlight scene.
+
+**Open, for the owner:** whether Good night on Casa v4 also turns off the ceiling lights; and when Casa
+v4 replaces the live iPhone dashboard.
+
 ## V3-042 · 17/12/26 · Casa v4 has a slide-out menu, and its Home follows the photos
 
 **Status:** owner decision. It answers the first two open points in V3-041.

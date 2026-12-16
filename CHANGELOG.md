@@ -10,6 +10,28 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [FIX] Unpaid bills show on Home again
+
+Decision record: V3-043. A fix to shared behaviour. No dashboard's look changed.
+
+- **Cause:** "Needs attention" took its total from `sensor.bills_unpaid_count`, which has been
+  unavailable since 12/12/2026. Gap G10 first blamed an old gas switch. That was wrong.
+- **Fix:** Home counts the same six paid switches as the Bills boards. If a switch is missing, it counts
+  as not reporting, never as paid.
+- Home Command was changed and checked first. Then Atlas, Halo and Casa, with the owner's approval.
+- Atlas, Halo, Casa and Home Command: one template changed on each Home board, each stored copy matched
+  the build, and each page now shows the unpaid bill. Backups were taken first.
+
+### [CASA] Casa v4: quick actions in the Parents' room
+
+Decision record: V3-043. Changed on the `casa-v4` preview only.
+
+- Added All off, Relax, Sleep and Reading, as in the owner's photo. They control the ceiling light and
+  the light strip only, and a button does nothing while its light is offline.
+- Each button was pressed with device commands blocked, and sent one command to the right lights. Not
+  yet tried on the real lights or on the iPhone itself.
+- Atlas, Halo, Casa and Home Command: not affected by this change.
+
 ### [CASA] Casa v4: slide-out menu, photo-led Home, Parents' room and Kitchen
 
 Decision record: V3-042. Changed on the `casa-v4` preview only.
@@ -20,7 +42,7 @@ Decision record: V3-042. Changed on the `casa-v4` preview only.
 - Added the Parents' room and the Kitchen. They use only controls the live iPhone dashboard already has.
 - Checked at 390 × 844 in both languages: nothing cut off, no sideways scrolling, no error cards. The
   stored copy matched the build. Not yet checked on the iPhone itself.
-- Found gap G10: Home and Bills read different gas bill switches on the live dashboards. Not fixed.
+- Found gap G10: Home on the live dashboards misses the unpaid gas bill. Fixed the same day, above.
 - Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
 
 ### [CASA] Casa confirmed, its design source recorded, and Casa v4 started
