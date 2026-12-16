@@ -6,6 +6,19 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-046 · 17/12/26 · Casa v4: "All off" in Ray's room and Dining
+
+**Status:** owner approved on 17/12/26: "yes add all off to ray's room and dining". It answers the first
+open point in V3-045.
+
+- **It turns off that room's lights only.** In Ray's room, the ceiling light and the night light, never the
+  desk plug, TV or shade. In Dining, the ceiling light and the dining lights, never the pet feeder.
+- **It sits first in Quick actions, full width.** The photos put it first. The four buttons already there
+  were kept, so a fifth in two columns would have left a gap.
+- **It names the lights it can reach.** With Dining's Hue lamps offline it reads "Ceiling light".
+
+**Open, for the owner:** when Casa v4 replaces the live iPhone dashboard.
+
 ## V3-045 · 17/12/26 · Casa v4 gets Ray's room and Dining
 
 **Status:** owner approved on 17/12/26: "now build ray's room then dining", then "yes save ray's room and

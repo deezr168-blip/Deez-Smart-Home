@@ -10,6 +10,20 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [CASA] Casa v4: "All off" in Ray's room and Dining
+
+Decision record: V3-046. Changed on the `casa-v4` preview only.
+
+- Each room has a full-width "All off" at the top of Quick actions. It turns off that room's lights only:
+  never the desk plug, TV, shade or pet feeder.
+- It names the lights it can reach, and does nothing when none of them answer.
+- Checked at iPhone size in English and Chinese: no error cards, nothing cut off. Each button was pressed
+  with device commands blocked and sent one command, for that room's lights. Not yet tried on the real lights.
+- Known, and older than this change: a Casa v4 page sometimes opens without its side margins and top bar
+  layout, because the `card-mod` styling arrives late. It stayed that way in 1 of 16 fresh loads on a PC.
+  Reopening the page clears it. Not fixed yet.
+- Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
+
 ### [CASA] Casa v4: Ray's room and Dining
 
 Decision record: V3-045. Changed on the `casa-v4` preview only.
