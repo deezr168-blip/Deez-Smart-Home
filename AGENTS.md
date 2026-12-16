@@ -18,6 +18,8 @@ disagrees with it, **this file wins** and the older text is being removed (secti
 - **Home Assistant MCP is the dashboard access path for equipped sessions.** Verify tools
   in the current session. Codex has verified dashboard reads and a reversible write to
   `casaray-v3-mockup-preview`. Dashboard access does not grant host or device permissions.
+- **The household has four named dashboards** (owner rule, 17/12/2026). Atlas (PC), Halo (iPad) and
+  Casa (iPhone) are production. Home Command is the live test environment. Section 11 has the rules.
 
 ## 2. Branches and pull requests
 
@@ -45,8 +47,8 @@ disagrees with it, **this file wins** and the older text is being removed (secti
 |---|---|---|
 | **0** | Docs, tests, generator and gate changes, previews, the register, opening PRs, and merging your own PR into the build branch when **all four gates pass on the merge result and CI is green** and no Tier 3 item is touched | **The agent acts; report afterwards** |
 | **1** | Applying a build to a separate **preview** dashboard (never the live one), once a deploy path exists | **The agent acts; report afterwards** |
-| **2** | Promoting to the live `casaray-v3` dashboard | **Standing approval for routine upgrades** (section 6). The agent stops and asks on any trigger there |
-| **3** | Anything in section 4 | **Stop and ask the owner**, with options and pros and cons |
+| **2** | Promoting to the live `casaray-v3` dashboard (Home Command, the live test environment) | **Standing approval for routine upgrades** (section 6). The agent stops and asks on any trigger there |
+| **3** | Anything in section 4, including every deployment to Atlas, Halo or Casa | **Stop and ask the owner**, with options and pros and cons |
 
 Merging a PR is Tier 0 only for paths in section 1. **The rule files themselves, the device-control
 guard, workflows and any deploy script are Tier 3 whoever wrote the change**, because they decide
@@ -56,6 +58,8 @@ what every agent may do.
 
 Always ask the owner, whatever the task, before:
 
+- **deploying any change to Atlas, Halo or Casa** (section 11). A request from the owner that names
+  the change and the dashboard is that approval;
 - touching authentication, users, tokens, `secrets.yaml`, SSH or Git credentials, remote access,
   router, DNS or firewall, backups, HA OS or supervisor operations, Zigbee or Matter credentials;
 - creating, storing or requesting a Home Assistant token for any purpose;
@@ -90,6 +94,9 @@ register already records. A denied item is not raised again without new evidence
 The owner chose this on 29/11/2026 (TASK-035). **It takes effect only when this file is merged, a
 deploy path exists (`design/casaray-v3/HOST_PULL_DEPLOY_DESIGN.md`) and preview acceptance has been
 defined and approved.** Until then nothing goes live without the owner, by hand, using the deploy pack.
+
+**Scope since 17/12/2026:** this standing approval names `casaray-v3` only, which is now Home
+Command. It never covers Atlas, Halo or Casa.
 
 MCP can shorten preview and read-back work now. Replacing the approved live Path D
 with MCP requires an explicit update to TASK-034. Read and write capability alone
@@ -158,7 +165,9 @@ listed so that, if one reappears, it is recognised as stale:
 - `design/casaray-v3/CLAUDE.md`: V3 is "not a deployment", no live deployment, only the integrator
   commits to `casaray-v3-design`, "outside `design/casaray-v3/` needs Ray's approval" (C9);
 - `MAINTENANCE.md`: the V2 deploy bridge and 03:30 auto-deploy as the deployment path;
-- the `improve-system` skill's V2 push rule (TASK-007).
+- the `improve-system` skill's V2 push rule (TASK-007);
+- `design/casaray-v3/CLAUDE.md`: landscape iPad is the primary display for every decision, and the
+  information hierarchy is decided again for each device. Atlas now sets structure (section 11).
 
 Kept unchanged: the protected list, the device-control prohibition, the validation pipeline, the
 bilingual and geometry conventions (V2 conventions apply to V2 files), and the register's
@@ -167,3 +176,40 @@ Approve / Deny / Pause rules.
 **Drift guard.** `session-orient` reports **C10** when a superseded statement reappears in a rule
 file, and `tests/test_rule_consistency.py` fails the build on the same check and on any rule file
 that stops pointing here. Fix the stale file; do not edit the check to match it.
+
+## 11. Dashboards: one framework, three identities, one test environment
+
+Owner rule, 17/12/2026: **"One shared framework, three unique visual identities, one dedicated
+live-testing environment."**
+
+**Before modifying a dashboard, determine whether the requested change concerns shared framework
+functionality or an individual dashboard's visual identity.**
+
+1. **Atlas (PC) is the master production structural reference**: structure, functionality,
+   navigation and card hierarchy. It governs structure, not looks.
+2. **Halo (iPad) must remain structurally aligned with Atlas.**
+3. **Casa (iPhone) must remain structurally aligned with Atlas.**
+4. **Home Command is the dedicated live-testing environment**, isolated from production. New
+   experimental features are developed and reviewed there first.
+5. **Structural changes must consider all three production dashboards.** Record the impact on each,
+   even when it is "not affected".
+6. **Visual changes stay on the dashboard they were asked for**, unless the owner explicitly asks
+   otherwise.
+7. **Production deployment requires the owner's approval**, for the named change on the named
+   dashboard.
+8. **Structural synchronisation is never permission to overwrite another dashboard's visual
+   identity.**
+
+Label every change `[FRAMEWORK]`, `[ATLAS]`, `[HALO]`, `[CASA]`, `[LIVE TEST]`, `[FIX]`, `[RELEASE]`
+or `[DOCS]`.
+
+- [Registry](docs/DASHBOARD_REGISTRY.md): paths, roles, known gaps and owner exceptions. **Check the
+  path before every write:** `halo-preview-pc` is Atlas, not Halo.
+- [Architecture](docs/DASHBOARD_ARCHITECTURE.md): what is shared and what is independent.
+- [Design standards](docs/DESIGN_STANDARDS.md): visual separation and screen sizes. All three
+  production dashboards use the same Home Assistant themes, so never edit a theme to restyle one.
+- [Development workflow](docs/DEVELOPMENT_WORKFLOW.md): testing, approval, regression checks,
+  branches and commit messages.
+
+The live dashboards do not meet all of these rules yet. The registry lists the gaps. Report a gap;
+do not close it on a production dashboard without approval. A recorded owner exception is not a gap.

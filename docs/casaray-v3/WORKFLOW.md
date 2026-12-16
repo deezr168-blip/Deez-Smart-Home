@@ -59,6 +59,10 @@ inspection for device controls unless the owner separately authorizes a test.
 
 ## Promote and recover
 
+Here "live" means `casaray-v3`, which is Home Command, the live test environment. Releases to
+Atlas, Halo and Casa are production: follow the
+[dashboard development workflow](../DEVELOPMENT_WORKFLOW.md), and get the owner's approval for each.
+
 TASK-034 specifies the live write path and TASK-035 scopes standing approval.
 MCP supports read-back today. Until the owner adopts an eligible automated
 path and accepts the preview criteria, live promotion follows the existing

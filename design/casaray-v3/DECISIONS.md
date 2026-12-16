@@ -6,6 +6,26 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-036 · 17/12/26 · Four named dashboards: Atlas leads structure, each keeps its own look, Home Command is for testing
+
+**Status:** **owner instruction, 17/12/26.** Rules and documents only: no dashboard was changed.
+(V3-033 to V3-035 are on other branches.)
+
+- **Decided.** Atlas (PC) is the master for structure, functionality and card hierarchy. Halo (iPad)
+  and Casa (iPhone) follow that structure and keep their own looks. Home Command is the live test
+  environment. Production deployment needs the owner's approval.
+- **Replaces.** The iPad-first rule, and the rule that each device decides its own information
+  hierarchy, in this folder's `CLAUDE.md`. It also replaces Home Command's role as a production
+  dashboard, which the owner had approved in the 14/12/26 Atlas cutover.
+- **Narrows.** The TASK-035 standing approval names `casaray-v3` only, so it never reaches Atlas,
+  Halo or Casa.
+- **Branches.** The recommended `main` / `develop` model was compared with the existing one, and the
+  existing one was kept. Reasons: `docs/DEVELOPMENT_WORKFLOW.md` section 5.
+- **Still open.** The live dashboards do not meet every rule yet. Gaps G1 to G8 are in
+  `docs/DASHBOARD_REGISTRY.md`.
+- **Register.** No task or decision row was added here. Unmerged branches already use later `DEC`
+  numbers than this one can see, so a new row would collide. Add it once they merge.
+
 ## V3-032 · 29/11/26 · One rule set for every agent: AGENTS.md, authority tiers, and the host pull deploy as the target
 
 **Status:** **owner decision, 29/11/26** (selections recorded as TASK-034 and TASK-035;

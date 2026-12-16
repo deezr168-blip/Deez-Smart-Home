@@ -10,6 +10,38 @@ live promotions, and the rules worth keeping. **Where this file disagrees with
 when the owner names V2 work. Resume from the recorded state; do not re-audit
 from scratch.
 
+## Dashboard governance — mandatory (owner rule, 17/12/2026)
+
+**"One shared framework, three unique visual identities, one dedicated live-testing
+environment."**
+
+**Before modifying a dashboard, determine whether the requested change concerns shared
+framework functionality or an individual dashboard's visual identity.**
+
+1. **Atlas (PC) is the master production structural reference**: structure, functionality,
+   navigation and card hierarchy. It governs structure, not looks.
+2. **Halo (iPad) must remain structurally aligned with Atlas.**
+3. **Casa (iPhone) must remain structurally aligned with Atlas.**
+4. **Home Command is the dedicated live-testing environment**, isolated from production. New
+   experimental features are developed and reviewed there first.
+5. **Structural changes must consider all three production dashboards.** Record the impact on each,
+   even when it is "not affected".
+6. **Visual changes stay on the dashboard they were asked for**, unless the owner explicitly asks
+   otherwise.
+7. **Production deployment requires the owner's approval**, for the named change on the named
+   dashboard.
+8. **Structural synchronisation is never permission to overwrite another dashboard's visual
+   identity.**
+
+Full rules: `AGENTS.md` section 11. Before any dashboard work, read
+[the registry](docs/DASHBOARD_REGISTRY.md), because the Home Assistant paths do not match
+the names. Then use [the architecture](docs/DASHBOARD_ARCHITECTURE.md),
+[design standards](docs/DESIGN_STANDARDS.md) and
+[development workflow](docs/DEVELOPMENT_WORKFLOW.md) as the task needs.
+
+The V2 design conventions further down (iPad first, surface treatment in the theme) apply to
+the frozen V2 file. They do not set the structure or the look of Atlas, Halo or Casa.
+
 ## What this repository is
 
 **CasaRay V3 is the build target** (owner decision 01/11/2026,
