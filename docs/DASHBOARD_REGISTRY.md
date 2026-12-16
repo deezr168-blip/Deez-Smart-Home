@@ -64,7 +64,7 @@ change and needs approval.
 | G6 | Second language | Each dashboard has its own switch. Atlas's is labelled EN/YUE (Cantonese). Halo and Casa use Simplified Chinese with pinyin | Owner to confirm whether this should be the same everywhere |
 | G7 | Visual independence | All three use the same `CasaRay V3` and `CasaRay` themes, and Casa began as a port of Halo. See [design standards](DESIGN_STANDARDS.md) | Separate styling before either look changes |
 | G8 | Names | The stored titles above still say Halo on the iPhone | Rename the title only, with approval |
-| G10 | Gas bill status | The Home boards of Atlas, Halo, Casa and Home Command read `input_boolean.gas_bill_paid`. The Halo, Casa and Home Command Bills boards read `input_boolean.home_command_gas_bill_paid`. The two do not follow each other, so Home can miss a bill that Bills shows as unpaid. Casa v4 reads the Bills one | Point the four Home boards at the Bills switch, with approval |
+| G10 | Unpaid bills on two old pages | `sensor.bills_unpaid_count` has been unavailable since 12/12/2026, so no unpaid bill could show. The four Home boards were fixed on 17/12/2026 and now count the same six paid switches as the Bills boards. Home Command's older `v2-home` page and the hidden `home-command-preview` dashboard still read the dead sensor | Same fix on those two pages, or retire them |
 
 G9 (Casa Home cards) was closed by the owner on 17/12/2026. It is now exception E3.
 
