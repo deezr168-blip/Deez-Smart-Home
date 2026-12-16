@@ -6,6 +6,20 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-042 · 17/12/26 · Casa v4 has a slide-out menu, and its Home follows the photos
+
+**Status:** owner decision. It answers the first two open points in V3-041.
+
+- **The menu slides out from the left.** It replaces the icon strip and gives the cards the full width
+  of the phone.
+- **Casa's Home shows the cards in the owner's photos**, not Atlas's card list. This is exception E3 in
+  `docs/DASHBOARD_REGISTRY.md`. Atlas still sets the boards and their order.
+- **The Parents' room and then the Kitchen were built next**, at the owner's request. Cards in the photos
+  with no real device behind them are left out, not faked.
+
+**Open, for the owner:** the Parents' room quick actions in the photo (all off, relax, reading, sleep),
+which would be new controls; and when Casa v4 replaces the live iPhone dashboard.
+
 ## V3-041 · 17/12/26 · Casa is the iPhone dashboard, and its look follows the owner's photos
 
 **Status:** owner decision.
