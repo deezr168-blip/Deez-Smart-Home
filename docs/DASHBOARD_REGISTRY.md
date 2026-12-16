@@ -57,14 +57,16 @@ change and needs approval.
 | # | Gap | What the records show | What it needs |
 |---|---|---|---|
 | G1 | Home Command is not yet isolated | On 14/12/2026 the owner approved a production cutover that put the Atlas boards on Home Command. The 17/12/2026 rule makes it the test environment instead | Owner to confirm that no household device still uses it every day. On 17/12/2026 it was still Home Assistant's default dashboard for the whole house, and five other dashboards linked to it, so its path must not be renamed or removed |
-| G2 | Navigation position | Atlas Home has a left-side menu. Halo and Casa have a button menu under each board | A framework change on Halo and Casa. Casa v4 has a left-side strip |
+| G2 | Navigation position | Atlas Home has a left-side menu. Halo and Casa have a button menu under each board | A framework change on Halo and Casa. Casa v4 has a menu that slides out from the left (owner's choice, 17/12/2026) |
 | G3 | Navigation contents | Atlas lists Rooms, Cameras and Rate comparison. The Halo and Casa board menus list Security and leave those three out | Agree one list, with Atlas as the reference |
 | G4 | Bills | Atlas opens a separate "Atlas Ledger" dashboard. Halo and Casa keep 11 bills pages of their own | Owner to choose which model is the framework |
 | G5 | Scenes page | Atlas has one. Halo and Casa had none on 16/12/2026 | Assess for Halo and Casa |
 | G6 | Second language | Each dashboard has its own switch. Atlas's is labelled EN/YUE (Cantonese). Halo and Casa use Simplified Chinese with pinyin | Owner to confirm whether this should be the same everywhere |
 | G7 | Visual independence | All three use the same `CasaRay V3` and `CasaRay` themes, and Casa began as a port of Halo. See [design standards](DESIGN_STANDARDS.md) | Separate styling before either look changes |
 | G8 | Names | The stored titles above still say Halo on the iPhone | Rename the title only, with approval |
-| G9 | Casa Home cards | The owner's Casa designs show Home cards and an order that differ from Atlas Home | Owner to choose: Casa Home follows the photos, or follows Atlas's card list in Casa's style |
+| G10 | Gas bill status | The Home boards of Atlas, Halo, Casa and Home Command read `input_boolean.gas_bill_paid`. The Halo, Casa and Home Command Bills boards read `input_boolean.home_command_gas_bill_paid`. The two do not follow each other, so Home can miss a bill that Bills shows as unpaid. Casa v4 reads the Bills one | Point the four Home boards at the Bills switch, with approval |
+
+G9 (Casa Home cards) was closed by the owner on 17/12/2026. It is now exception E3.
 
 ## Owner exceptions
 
@@ -74,15 +76,17 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
 |---|---|---|---|
 | E1 | Halo, Casa | No Cameras buttons on the room boards | 09/12/2026 |
 | E2 | All | The language a device is set to is the owner's choice. If you switch it for a check, put it back | 17/12/2026 |
+| E3 | Casa | Casa's Home shows the cards in the owner's Casa design photos, in the photos' order, not Atlas's card list. The menu still lists Atlas's boards in Atlas's order | 17/12/2026 |
 
 ## Not part of the four
 
 - `casaray-v2` and `deez-smart-home` are frozen: reference and recovery only (AGENTS.md section 1).
 - **`casa-v4` is the next version of Casa, in preview.** The owner asked for it on 17/12/2026. It is a
-  separate dashboard, visible to administrators only, with Home, Rooms and Living room built so far.
-  Its menu follows Atlas's board order, and boards not built yet open on `halo-preview-iphone`. Casa
-  stays `halo-preview-iphone` until the owner approves the change-over. The two share one language
-  switch. Like the other three, its configuration is kept privately, not here.
+  separate dashboard, visible to administrators only, with Home, Rooms, Living room, Parents' room
+  and Kitchen built so far. Its menu follows Atlas's board order, and boards not built yet open on
+  `halo-preview-iphone`. Casa stays `halo-preview-iphone` until the owner approves the change-over.
+  The two share one language switch. Like the other three, its configuration is kept privately, not
+  here.
 - `casaray-v3-next`, the side-by-side copy from the 15/12/2026 deploy pack, was deleted from Home
   Assistant on 17/12/2026 at the owner's request. A private backup was checked first. The deploy
   pack still describes it.

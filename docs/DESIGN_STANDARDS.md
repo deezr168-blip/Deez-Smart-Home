@@ -47,9 +47,9 @@ applies to the V2 file only.
 
 - **Keep the logical card order.** When columns stack, they follow Atlas's reading order: left to
   right, then top to bottom.
-- **Casa's left-side navigation is on trial.** A full menu does not fit beside content at 390 px.
-  `casa-v4` uses a narrow strip of icons that stays in view. The owner has not yet chosen between that
-  and a panel that opens from the left.
+- **Casa's menu slides out from the left** (owner, 17/12/2026), because a full menu does not fit beside
+  content at 390 px. Its button stays in view at the top of every page. `casa-v4` has it; the live
+  iPhone dashboard does not yet.
 - Touch targets are at least 44 × 44 px on Halo and Casa, and nothing depends on hovering.
 - Nothing essential is smaller than 13 px, and no label is cut off in either language.
 - No page scrolls sideways. A wide table scrolls inside its own card.

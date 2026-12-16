@@ -10,6 +10,19 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [CASA] Casa v4: slide-out menu, photo-led Home, Parents' room and Kitchen
+
+Decision record: V3-042. Changed on the `casa-v4` preview only.
+
+- Replaced the icon strip with a menu that slides out from the left. It lists Atlas's boards in
+  Atlas's order.
+- Home now shows the cards in the owner's Casa photos (exception E3 in the registry).
+- Added the Parents' room and the Kitchen. They use only controls the live iPhone dashboard already has.
+- Checked at 390 × 844 in both languages: nothing cut off, no sideways scrolling, no error cards. The
+  stored copy matched the build. Not yet checked on the iPhone itself.
+- Found gap G10: Home and Bills read different gas bill switches on the live dashboards. Not fixed.
+- Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
+
 ### [CASA] Casa confirmed, its design source recorded, and Casa v4 started
 
 Decision record: V3-041.
