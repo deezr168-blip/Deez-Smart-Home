@@ -6,6 +6,18 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-044 · 17/12/26 · Good night on Casa v4 includes the ceiling lights
+
+**Status:** owner approved on 17/12/26: "yes make good night turn off the ceiling lights too". It answers
+the first open point in V3-043.
+
+- **Good night turns off the three ceiling lights** (Ray's room, the Parents' room, the dining room) as
+  well as the Hue lights it already covered. This is a new control, on the `casa-v4` preview only.
+- **The Parents' light strip is left alone.** The owner was asked about ceiling lights only, and Sleep
+  uses the strip as a night light.
+
+**Open, for the owner:** when Casa v4 replaces the live iPhone dashboard.
+
 ## V3-043 · 17/12/26 · Home counts unpaid bills itself, and Casa v4 gets the Parents' room quick actions
 
 **Status:** owner approved both on 17/12/26: "yes add the quick actions and fix the gas bill".

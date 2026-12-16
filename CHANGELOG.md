@@ -10,6 +10,17 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [CASA] Casa v4: Good night also turns off the ceiling lights
+
+Decision record: V3-044. Changed on the `casa-v4` preview only.
+
+- Good night on Home now also turns off the ceiling lights in Ray's room, the Parents' room and the
+  dining room. It already turned off the Hue lights in the living room, dining room and Ray's room.
+- It leaves the Parents' light strip alone, because the Sleep button uses it as a night light.
+- The button was pressed with device commands blocked, and sent one command to those six lights. Not yet
+  tried on the real lights or on the iPhone itself.
+- Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
+
 ### [FIX] Unpaid bills show on Home again
 
 Decision record: V3-043. A fix to shared behaviour. No dashboard's look changed.
