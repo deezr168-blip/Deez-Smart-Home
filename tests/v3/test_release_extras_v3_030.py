@@ -26,11 +26,11 @@ MAN = B.load_yaml(B.SRC / "manifest.yaml")
 CODES = [x["code"] for x in MAN["locales"]]
 AC = "climate.bedroom_parents_room_ac"
 DEFERRED = ("weather", "rubbish-collection")
-EXPORT = {line.split("|")[0] for line in
-          (ROOT / "docs/live/states_export_2026-09-05.txt").read_text(encoding="utf-8").splitlines() if "|" in line}
+# What the Green has now: the 05/09 export merged with the fresh ID list (29/11); an ID only the old export knows is "absent".
+EXPORT = {e for e, v in B.load_export(ROOT / "docs/live/states_export_2026-09-05.txt").items() if v["availability"] != "absent"}
 CAMS = ["camera.front_door_live_view", "camera.tapo_c425_north_wall_hd_stream_direct",
-        "camera.tapo_c420_east_wall_hd_stream_direct", "camera.tapo_c420_south_wall_hd_stream_direct",
-        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.smart_pet_feeder"]
+        "camera.out_door_tapo_c420_east_wall_hd_stream_direct", "camera.out_door_tapo_c420_south_wall_hd_stream_direct",
+        "camera.tapo_c200_stockroom_hd_stream_direct", "camera.dining_room_smart_pet_feeder"]
 
 
 def dash(code="en"):
@@ -94,18 +94,20 @@ class HomeV3023(unittest.TestCase):
         self.assertIn("sensor.casa_monitored_power", cards[0]["content"])
 
     def test_people_at_the_vertical_tile_minimum(self):
+        # person.raymond_du is not on the Green (29/11): its place is a No data card of the same size
         people = [c for s in view(dash(), "home")["sections"] for c in s.get("cards", [])
-                  if c.get("entity", "").startswith("person.")]
+                  if c.get("entity", "").startswith("person.") or "<!-- absent: person." in c.get("content", "")]
         self.assertEqual(len(people), 3)
         self.assertEqual({L.effective(c) for c in people}, {(4, 2)})
 
     def test_more_boards_four_across_on_the_wall_two_on_a_phone(self):
-        """V3-024/V3-030: without the deferred Weather and Rubbish collection pages the
-        band is eight cards, which fill whole rows at 6 units on both devices."""
+        """V3-024/V3-030, widened by V3-031: Route B had eight cards because the Weather and
+        Rubbish collection pages were deferred. With both linked (owner, 29/11 and 30/11) the band is
+        twelve, which still fill whole rows at 6 units on both devices."""
         for code in CODES:
             band = view(dash(code), "home")["sections"][-1]
             buttons = [c for c in band["cards"] if c["type"] == "button"]
-            self.assertEqual(len(buttons), 8, code)
+            self.assertEqual(len(buttons), 16, code)   # V3-037: + Easy Home, Parents, Living room, Kitchen
             self.assertEqual({L.effective(c) for c in buttons}, {(6, 2)}, code)
             self.assertEqual(L.section_holes(band, 24), 0, code)
             self.assertEqual(L.section_holes(band, 12), 0, code)
@@ -118,22 +120,29 @@ class HomeV3023(unittest.TestCase):
 
 
 
-class DeferredScope(unittest.TestCase):
-    def test_weather_and_rubbish_pages_are_not_in_this_release(self):
-        self.assertFalse(MAN.get("new_views"), "new_views belongs to PR #21's deferred pages")
+class PageScope(unittest.TestCase):
+    """Route B (V3-030) deferred the Weather and Rubbish collection pages. The owner then chose PR #21's
+    pages, with the bin schedule as a preview (V3-031, 29/11/26), and asked on 30/11/26 for the bin
+    schedule to reach the V3 preview. So they are in this build, in every locale and linked from Home;
+    the rubbish reminder automation stays a proposal that nothing installs."""
+
+    def test_weather_and_rubbish_pages_are_in_this_release_and_linked(self):
+        # V3-037 appended easy-home after the two pages the owner chose
+        self.assertEqual(MAN.get("new_views")[:len(DEFERRED)], list(DEFERRED), "new_views starts with the two pages the owner chose")
         for p in DEFERRED:
-            self.assertFalse((B.SRC / "views" / f"{p}.yaml").exists(), p)
+            self.assertTrue((B.SRC / "views" / f"{p}.yaml").exists(), p)
         for code in CODES:
             d = dash(code)
             paths = [v["path"] for v in d["views"]]
             for p in DEFERRED:
-                self.assertNotIn(p, paths, code)
+                self.assertIn(p, paths, code)
             links = [n.get("navigation_path", "") for n in walk(d)]
             for p in DEFERRED:
-                self.assertFalse([x for x in links if x.rstrip("/").endswith("/" + p)], (code, p))
+                self.assertTrue([x for x in links if x.rstrip("/").endswith("/" + p)], (code, p))
 
     def test_rubbish_reminder_automation_is_not_installed(self):
-        self.assertFalse((ROOT / "docs/casaray-v3/proposals/rubbish_reminder_automation.yaml").exists())
+        # the proposal may sit in docs/ (inert); nothing under packages/ may carry it
+        self.assertEqual(list((ROOT / "packages").glob("**/rubbish_reminder*")), [])
         for f in (ROOT / "packages").glob("**/*.yaml"):
             self.assertNotRegex(f.read_text(encoding="utf-8").lower(), r"rubbish|bin collection",
                                 f"{f.relative_to(ROOT)} must not carry the deferred reminder")
@@ -157,10 +166,13 @@ class CameraSafety(unittest.TestCase):
     def test_camera_ids_are_the_verified_six(self):
         for code in CODES:
             d = dash(code)
-            used = {n["entity"] for n in walk(d) if str(n.get("entity", "")).startswith("camera.")}
+            # the native views only: the carried V2 views still name the IDs the Green dropped, as V2 does today
+            used = {n["entity"] for v in d["views"] if v["path"] in MAN["native"] for n in walk(v)
+                    if str(n.get("entity", "")).startswith("camera.")}
             self.assertTrue(used <= EXPORT, (code, sorted(used - EXPORT)))
             pics = [n["entity"] for n in walk(view(d, "cameras")) if n.get("type") == "picture-entity"]
-            self.assertEqual(pics, CAMS, code)
+            # the North wall has no camera entity on the Green: a No data card, not a picture (owner, 29/11)
+            self.assertEqual(pics, [e for e in CAMS if e != "camera.tapo_c425_north_wall_hd_stream_direct"], code)
 
     def test_camera_surfaces_change_nothing(self):
         """Cameras and Home's front-door slot: a tap opens the camera's own

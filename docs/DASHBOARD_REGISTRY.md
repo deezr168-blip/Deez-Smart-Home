@@ -43,7 +43,8 @@ before writing to it.
 - **Atlas, Halo and Casa are not in this repository.** They are stored in Home Assistant, and
   their exports are kept privately because they contain household data.
 - **Home Command** is generated here as `dashboards/casaray_v3.yaml`, but the live copy has been
-  edited directly since. Never paste the generated file over it without comparing first.
+  edited directly since. Some of its pages exist only in Home Assistant, so pasting the generated
+  file over it would erase them (see the [deploy pack](casaray-v3/DEPLOY_PACK_2026-12-15.md)).
 - So a merge into any branch changes nothing on the household's screens.
 
 ## Known gaps between the rules and what is live
@@ -75,6 +76,9 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
 ## Not part of the four
 
 - `casaray-v2` and `deez-smart-home` are frozen: reference and recovery only (AGENTS.md section 1).
+- `casaray-v3-next` is a side-by-side copy of the generated build, prepared in the 15/12/2026 deploy
+  pack. It is a test candidate, not production, and there is no record that it has been added to
+  Home Assistant.
 - The release rehearsal and mockup preview dashboards were retired on 12/12/2026. Older documents
   still mention them.
 - Atlas Ledger and the family safety dashboards are separate dashboards that the four link to.

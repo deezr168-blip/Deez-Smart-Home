@@ -100,14 +100,64 @@ def load_yaml(path, loader=DupKeyLoader):
         return yaml.load(fh, Loader=loader)
 
 
-def load_export(path):
+def read_rows(path):
+    """The rows of one export-shaped file, as written (entity_id|name|area|availability). No merging."""
     ex = {}
     with open(path, encoding="utf-8") as fh:
-        lines = fh.readlines()
-    for line in lines:
-        parts = line.rstrip("\n").split("|")
-        if len(parts) >= 4 and "." in parts[0]:
-            ex[parts[0]] = {"name": parts[1], "area": parts[2], "availability": parts[3]}
+        for line in fh.readlines():
+            parts = line.rstrip("\n").split("|")
+            if len(parts) >= 4 and "." in parts[0]:
+                ex[parts[0]] = {"name": parts[1], "area": parts[2], "availability": parts[3]}
+    return ex
+
+
+def load_export(path):
+    """The entity authority: the 05/09 export (names, areas) merged with the newest fresh ID list
+    (docs/live/entity_ids_*.txt, what exists on the Green now). An ID only in the fresh list has no
+    name or availability on record ("n/a"); an ID only in the old export is gone from the Green and
+    is marked "absent". The fresh list only ever ADDS knowledge about existence."""
+    ex = read_rows(path)
+    fresh = sorted(Path(path).resolve().parent.glob("entity_ids_*.txt"))
+    if fresh:
+        now = {l.strip() for l in fresh[-1].read_text(encoding="utf-8").splitlines()
+               if l.strip() and not l.startswith("#")}
+        for e in now - set(ex):
+            ex[e] = {"name": e, "area": "", "availability": "n/a"}
+        for e in set(ex) - now:
+            ex[e] = dict(ex[e], availability="absent")
+        # IDs confirmed gone after that list was exported (src/casaray_v3/entity_removals_<date>.txt). Only a removal
+        # file dated on or after the newest fresh list counts: a later full export supersedes it.
+        for rm in sorted(SRC.glob("entity_removals_*.txt")):
+            if rm.name.split("_")[-1] < fresh[-1].name.split("_")[-1]:
+                continue
+            for l in rm.read_text(encoding="utf-8").splitlines():
+                e = l.strip()
+                if e and not e.startswith("#"):
+                    ex[e] = dict(ex.get(e, {"name": e, "area": ""}), availability="absent")
+    return ex
+
+
+def load_authority(man):
+    """The entity authority: the 05/09 states export merged with the fresh ID list, plus the
+    owner-confirmed supplements the manifest lists (V3-031). A supplement may only ADD an ID the 05/09
+    export lacks: one already in that export is refused, so no export row is ever restated or
+    overridden, and a file that does not say where its IDs and states came from is refused too. An ID the
+    fresh list also has takes the supplement's name and availability, which are richer than "n/a"."""
+    base = ROOT / man["entity_authority"]
+    ex = load_export(base)
+    raw = read_rows(base)        # the 05/09 export as written: what a supplement may not restate
+    for rel in man.get("entity_supplements") or []:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if "# IDs:" not in text or "# States:" not in text:
+            raise SystemExit(f"entity_supplements: {rel} does not say where its IDs and states came from")
+        sup = read_rows(ROOT / rel)
+        if not sup:
+            raise SystemExit(f"entity_supplements: {rel} has no entity rows")
+        dup = sorted(set(sup) & set(raw))
+        if dup:
+            raise SystemExit(f"entity_supplements: {rel} repeats IDs already in the export: {dup}")
+        for e, row in sup.items():
+            ex[e] = dict(row, source=rel)
     return ex
 
 
@@ -135,6 +185,17 @@ def dump(obj):
 # ------------------------------------------------------------------ context
 
 class Ctx:
+    # Entity IDs the dashboards name but the Green does not have (src/casaray_v3/absent_entities.yaml):
+    # {entity_id: {"label": friendly name}}. A tile or camera slot for one is a static No data card
+    # (components.absent_card). Set once by build() before any Ctx is used.
+    absent: dict = {}
+
+    def is_absent(self, entity):
+        return entity in self.absent
+
+    def absent_label(self, entity):
+        return (self.absent.get(entity) or {}).get("label") or entity
+
     def __init__(self, locale, catalogues, export, url_base):
         self.locale = locale
         self.cats = catalogues
@@ -322,6 +383,32 @@ def resolve(node, ctx):
 BAND_GRIDS = (12, 24)
 
 
+def _double_width(card):
+    """A card written for a 12-unit band, at the same share of a 24-unit one."""
+    if card.get("type") == "custom:navbar-card" or card.get("card_type") == "pop-up":
+        return card
+    import ha_layout as L
+    g = dict(card.get("grid_options") or {})
+    cols = g.get("columns", L.element_grid(card).get("columns", 12))
+    if card.get("type") == "heading":
+        cols = "full"     # a sub-heading spans its band, never sits beside its cards
+    g["columns"] = "full" if cols == "full" or int(cols) * 2 >= 24 else int(cols) * 2
+    return {**card, "grid_options": g}
+
+
+def _as_drawn(card):
+    """State the size a card actually draws (its minimums win over the YAML), so
+    the grid the gate packs is the one the device shows. A button with an icon
+    and a name is two rows high whatever `rows: 1` says."""
+    import ha_layout as L
+    if card.get("type") == "custom:navbar-card" or card.get("card_type") == "pop-up":
+        return card
+    cols, rows = L.effective(card)
+    if (cols, rows) == L.configured(card) or "grid_options" not in card:
+        return card
+    return {**card, "grid_options": {**card["grid_options"], "columns": cols, "rows": rows}}
+
+
 def build_native(spec, ctx):
     """One native view from its spec.
 
@@ -337,19 +424,38 @@ def build_native(spec, ctx):
     band = spec.get("band_grid", 12)
     if band not in BAND_GRIDS:
         raise SystemExit(f"{spec['path']}: band_grid must be one of {BAND_GRIDS}, not {band!r}")
+    # `band_scale: 2` (V3-036, opt-in, needs band_grid 24): the view's two-column
+    # sections were written for 12 units. The build doubles every card width in
+    # them (12 -> full, 6 -> 12, 4 -> 8, 3 -> 6) and draws More boards in its
+    # 24-unit shape, so a whole board moves to the 24-unit band in one line and
+    # only its genuine layout faults are left to fix by hand. Entities, actions,
+    # links and visibility are untouched.
+    scale = spec.get("band_scale", 1)
+    if scale not in (1, 2) or (scale == 2 and band != 24):
+        raise SystemExit(f"{spec['path']}: band_scale 2 needs band_grid 24, got {scale!r} on {band!r}")
     sections = []
     for sec in spec["sections"]:
         if sec.get("topbar"):
-            sections.append(C.topbar(ctx, spec["path"], spec["title"]))
+            # `header_title` (optional): a shorter key for the top bar's header
+            # cell, for a title too long for it on a phone (V3-023). Absent,
+            # the view title is used and the output is unchanged.
+            sections.append(C.topbar(ctx, spec["path"], spec.get("header_title", spec["title"])))
             continue
         if "c" in sec:
+            if scale == 2 and sec["c"] == "more_boards":
+                sec = {**sec, "band24": True}
             sections.append(resolve(sec, ctx))
             continue
         cards = []
         if sec.get("heading"):
             wide = band == 24 and sec.get("span", 1) == 2
             cards.append(C.heading(ctx, sec["heading"], columns="full" if wide else 12))
-        cards.extend(resolve(sec.get("cards", []), ctx))
+        body = resolve(sec.get("cards", []), ctx)
+        if scale == 2 and sec.get("span", 1) == 2 and not sec.get("scaled"):
+            body = [_double_width(c) for c in body]
+        if scale == 2:
+            body = [_as_drawn(c) for c in body]
+        cards.extend(body)
         sections.append({"type": "grid", "column_span": sec.get("span", 1), "cards": cards})
     view["sections"] = sections
     return view
@@ -362,6 +468,23 @@ def rewrite_links(node, old, new):
         return [rewrite_links(x, old, new) for x in node]
     if isinstance(node, dict):
         return {k: rewrite_links(v, old, new) for k, v in node.items()}
+    return node
+
+
+def rename_entities(node, ren, _rx=None):
+    """Replace every renamed entity ID (manifest `entity_renames`, old -> new) wherever it appears in a
+    string, as a whole token: `light.dining` becomes `light.dining_dining` but `light.dining_room` is
+    left alone. Used on the V2 views V3 carries, so they name the ID the Green has now."""
+    if not ren:
+        return node
+    rx = _rx or re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(k) for k in sorted(ren, key=len, reverse=True))
+                           + r")(?![A-Za-z0-9_])")
+    if isinstance(node, str):
+        return rx.sub(lambda m: ren[m.group(1)], node)
+    if isinstance(node, list):
+        return [rename_entities(x, ren, rx) for x in node]
+    if isinstance(node, dict):
+        return {k: rename_entities(v, ren, rx) for k, v in node.items()}
     return node
 
 
@@ -386,6 +509,8 @@ WORKING_ROOT_KEYS = ("wallpanel",)   # V3-027: Kiosk Mode stays off the working 
 
 def build(write=True):
     man = load_yaml(SRC / "manifest.yaml")
+    absent_file = SRC / "absent_entities.yaml"
+    Ctx.absent = dict((load_yaml(absent_file).get("entities") or {})) if absent_file.is_file() else {}
     base = man["baseline"]
     v2_path = ROOT / base["file"]
     v2_raw = v2_path.read_bytes()
@@ -393,7 +518,7 @@ def build(write=True):
     if sha != base["sha256"]:
         raise SystemExit(f"BASELINE DRIFT: {base['file']} sha256 {sha} != pinned {base['sha256']}")
     v2 = yaml.safe_load(v2_raw)
-    export = load_export(ROOT / man["entity_authority"])
+    export = load_authority(man)
     cats = {p.stem: load_yaml(p) for p in sorted((SRC / "i18n").glob("*.yaml"))}
     specs = {}
     for p in sorted((SRC / "views").glob("*.yaml")):
@@ -405,9 +530,31 @@ def build(write=True):
 
     v2_views = v2["views"]
     v2_paths = [v["path"] for v in v2_views]
+
+    # Pages with no V2 equivalent (CR-V3-20): the loop below cannot discover
+    # them from v2_views, so they are listed separately and validated up
+    # front, once, rather than per locale.
+    new_paths = man.get("new_views", []) or []
+    if len(new_paths) != len(set(new_paths)):
+        dupes = sorted({p for p in new_paths if new_paths.count(p) > 1})
+        raise SystemExit(f"new_views: duplicate path(s) {dupes}")
+    for p in new_paths:
+        if p not in specs:
+            raise SystemExit(f"new_views: {p!r} has no source in src/casaray_v3/views/")
+        if p in v2_paths:
+            raise SystemExit(f"new_views: {p!r} collides with an existing V2 view path "
+                             "(use `native:` to rebuild an existing V2 view instead)")
+        if p in man["native"]:
+            raise SystemExit(f"new_views: {p!r} is also listed in `native:` — a path is "
+                             "either a V2 rebuild or a new page, never both")
+        if p.startswith("v2-"):
+            raise SystemExit(f"new_views: {p!r} starts with the reserved `v2-` prefix "
+                             "(classic-copy paths use it)")
+
     outputs, report = {}, {"baseline": {"file": base["file"], "sha256": sha, "ref": base["ref"]},
                            "locales": {}, "views": []}
 
+    renames = man.get("entity_renames") or {}   # IDs the Green renamed: V2's old ID -> the one it has now
     for li, loc in enumerate(man["locales"]):
         ctx = Ctx(loc, cats, export, loc["url_base"])
         ctx.theme = man["theme"]
@@ -427,19 +574,31 @@ def build(write=True):
                              "v2_equivalent": p, "entities": sorted(entities_in(nv)),
                              "band_grid": specs[p].get("band_grid", 12)})
             else:
-                cv = rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"])
+                cv = rename_entities(rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"]), renames)
                 cv["theme"] = man["classic_theme"]
                 views.append(cv)
                 rows.append({"path": p, "kind": "carried", "source": f"{base['file']}#{p}",
                              "v2_equivalent": p, "entities": sorted(entities_in(cv))})
         for p in man["native"]:  # classic copies of every rebuilt V2 view
             v = v2_views[v2_paths.index(p)]
-            cv = rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"])
+            cv = rename_entities(rewrite_links(copy.deepcopy(v), base["url_base"], loc["url_base"]), renames)
             cv["path"], cv["subview"], cv["theme"] = f"v2-{p}", True, man["classic_theme"]
             cv["title"] = f"{v.get('title', p)} (V2)"
             views.append(cv)
             rows.append({"path": f"v2-{p}", "kind": "classic", "source": f"{base['file']}#{p}",
                          "v2_equivalent": p, "entities": sorted(entities_in(cv))})
+        for p in new_paths:  # pages with no V2 equivalent (CR-V3-20), appended last so
+                             # existing output is byte-identical when new_views is empty
+            ctx.used = set()
+            nv = build_native(specs[p], ctx)
+            if man.get("navbar"):   # V3-028's navbar on the new pages too: they are V3 pages
+                nb = man["navbar"]
+                nv["sections"][-1]["cards"].append(C.navbar(ctx, nb["routes"], nb["more"]))
+            views.append(nv)
+            rows.append({"path": p, "kind": "new", "source": f"views/{p}.yaml",
+                         "v2_equivalent": None, "entities": sorted(entities_in(nv)),
+                         # V3-037: a new page gets the band_grid 24 gate too
+                         "band_grid": specs[p].get("band_grid", 12)})
         dash = {"title": f"CasaRay V3 ({loc['code']})"}
         # dashboard-level settings of owner-approved custom cards on the working
         # dashboards (V3-027): only WallPanel today. Absent, the output is unchanged.
@@ -470,9 +629,12 @@ def build(write=True):
                 report["views"].append(r)
             for r in report["views"]:
                 if r["kind"] == "native":
-                    v2e = entities_in(v2_views[v2_paths.index(r["path"])]) - {"input_boolean.chinese_dashboard"}
-                    r["migration"] = check_migration(r["path"], v2e, man.get("migration", {}).get(r["path"], {}),
-                                                     report["views"], export)
+                    # V2 names the old ID of a renamed device: compare by the ID the Green has now
+                    ren = man.get("entity_renames", {}) or {}
+                    v2e = {ren.get(e, e) for e in entities_in(v2_views[v2_paths.index(r["path"])])} \
+                        - {"input_boolean.chinese_dashboard"}
+                    declared = {ren.get(k, k): v for k, v in (man.get("migration", {}).get(r["path"], {}) or {}).items()}
+                    r["migration"] = check_migration(r["path"], v2e, declared, report["views"], export)
 
     pv = build_preview(man, cats, export, man["theme"])
     if pv:

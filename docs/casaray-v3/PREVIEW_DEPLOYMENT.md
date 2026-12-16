@@ -425,6 +425,13 @@ Before relying on it, open Settings → Entities and confirm that `weather.forec
 the weather entity that answers (the phone dashboard showed 23 °C Sunny on 21/11; the
 connector cannot see weather entities, so which one it uses is unconfirmed).
 
+**Rubbish collection (V3-031).** The page reads four sensors from the Waste Collection
+Schedule integration (HACS, installed), whose Greater Dandenong City Council source the owner
+set up in the Home Assistant UI on 29/11/26. The property address lives only there. Each
+sensor's value template must be `{{ value.date.strftime('%Y-%m-%d') }}`; any other state reads
+"No data" on the page. The page says "Preview" until the owner has compared each bin's date
+with the council's Find my Bin Day.
+
 **How to verify, read-only, after installing:**
 
 1. **Resources:** Settings → Dashboards → ⋮ → Resources lists one JavaScript module per card.
@@ -437,6 +444,8 @@ connector cannot see weather entities, so which one it uses is unconfirmed).
    in Media → My media; a touch returns to the dashboard.
 5. **Home weather:** the Weather band shows the time over DD/MM/YY, the hourly strip and five
    days, and its temperature matches the Outside reading in the chip strip above.
+6. **Rubbish collection:** each of the four bins shows a weekday and a DD/MM/YY date, not
+   "No data", and each matches Find my Bin Day for the property.
 
 **Not on the working dashboards:** Kiosk Mode (removed after the kiosk mode lockout; the
 owner's call, V3-027) and Bubble Card / Advanced Camera Card (waiting on six entity IDs). The

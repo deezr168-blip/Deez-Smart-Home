@@ -12,7 +12,7 @@ functionality or an individual dashboard's visual identity.**
 
 ### [DOCS] Atlas-led shared framework and independent visual identities
 
-Documentation and rules only. No live dashboard was changed. Decision record: V3-036.
+Documentation and rules only. No live dashboard was changed. Decision record: V3-040.
 
 **Added**
 

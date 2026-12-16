@@ -13,11 +13,11 @@ sections:
     heading: pv.all_rooms
     cards:
       - {c: preview_room, name_key: room.living, icon: mdi:sofa-outline, target: '#living-room',
-         status: {entity: light.living_room, label_key: pv.lights, words: {"on": pv.on, "off": pv.off}}}
+         status: {entity: light.living_room_living_room, label_key: pv.lights, words: {"on": pv.on, "off": pv.off}}}
       - {c: preview_room, name_key: room.kitchen, icon: mdi:pot-steam-outline, target: kitchen,
          status: {entity: binary_sensor.k_motion_sensor_motion, label_key: pv.motion, words: {"on": pv.movement, "off": pv.quiet}}}
       - {c: preview_room, name_key: room.dining, icon: mdi:table-chair, target: '#dining',
-         status: {entity: light.dining, label_key: pv.lights, words: {"on": pv.on, "off": pv.off}}}
+         status: {entity: light.dining_dining, label_key: pv.lights, words: {"on": pv.on, "off": pv.off}}}
       - {c: preview_room, name_key: pv.room_parents, icon: mdi:bed-king-outline, target: parents-room,
          status: {entity: sensor.bedroom_motion_sensor_temperature, label_key: pv.temperature, deg: 0}}
       - {c: preview_room, name_key: pv.room_ray, icon: mdi:bed-outline, target: '#ray-room',
@@ -31,14 +31,14 @@ sections:
   - span: 2
     cards:
       - {c: preview_bubble_room, hash: '#living-room', name_key: room.living, icon: mdi:sofa-outline,
-         lights: [[light.living_room, pv.light_living]],
+         lights: [[light.living_room_living_room, pv.light_living]],
          readings: [[sensor.living_room_living_hue_hue_sensor_temperature, pv.temperature, mdi:thermometer],
                     [binary_sensor.living_room_living_hue_hue_sensor_motion, pv.living_motion, mdi:motion-sensor],
                     [binary_sensor.f_contact_sensor_door, room.front_door, mdi:door]]}
       # binary_sensor.living_room_living_room_motion is the Dining motion sensor (export: "Dining
       # Room Motion Sensor Motion", area Dining) despite its ID
       - {c: preview_bubble_room, hash: '#dining', name_key: room.dining, icon: mdi:table-chair,
-         lights: [[light.dining, pv.light_dining]],
+         lights: [[light.dining_dining, pv.light_dining]],
          readings: [[binary_sensor.living_room_living_room_motion, pv.dining_motion, mdi:motion-sensor]]}
       - {c: preview_bubble_room, hash: '#ray-room', name_key: pv.room_ray, icon: mdi:bed-outline,
          lights: [[light.bedroom_bedroom, pv.light_ray], [light.bedroom_nightlight, pv.light_night]]}

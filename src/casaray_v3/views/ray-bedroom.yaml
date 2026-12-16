@@ -14,6 +14,8 @@
 path: ray-bedroom
 title: room.ray
 icon: mdi:bed-king-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -47,7 +49,7 @@ sections:
       - {c: heading, key: h.scenes, style: subtitle}
       - c: scene_buttons
         prefix: Bedroom
-        columns: 4
+        columns: 2
         scenes: [scene.bedroom_bedroom_read, scene.bedroom_bedroom_nightlight, scene.bedroom_bedroom_nighttime,
                  scene.bedroom_bedroom_concentrate, scene.bedroom_bedroom_silverstone, scene.bedroom_bedroom_soho]
 

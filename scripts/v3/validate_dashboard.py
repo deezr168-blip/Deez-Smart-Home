@@ -35,10 +35,13 @@ PROTECTED_SWITCH = re.compile(
     r"privacy|detection|notification|chime|alarm|siren"   # cameras and alerting
     r"|sensor_enabled"                                     # turning a motion / light sensor off
     r"|child_lock"                                         # a safety lock
-    r"|socket_\d"                                          # power-strip sockets: what each powers is not recorded
+    r"|reverse_motor"                                      # a blind's motor direction: a wrong flip drives it the wrong way
+    r"|socket_\d|channel_\d_socket"                        # power-strip sockets (old and current IDs): what each powers is not recorded
     r"|climate_react|_ac_timer")                           # air-con behaviour (V3-008)
 BULB_POWER = {"switch.mainroomlight_switch_1", "switch.bedroomlight_switch_1",
-              "switch.dinning_light_switch_1"}
+              "switch.dinning_light_switch_1",
+              # the same relays under the IDs the Green has now (docs/live/entity_ids_2026-11-29.txt)
+              "switch.rays_room_bedroomlight_switch", "switch.dining_room_dinning_light_switch"}
 # Appliance power that is critical (the freezer) or whose load is not recorded
 # (kitchen bench plugs, the coffee machine), with the auto-off that can cut it.
 CRITICAL_LOADS = {
@@ -64,9 +67,46 @@ def protected_setting(entity):
             or bool(SYSTEM_UPDATE.search(entity)))
 
 
+_RENAMED_BACK = None
+
+
+def v2_id(entity):
+    """The ID the pinned V2 baseline knows for an entity the Green has since renamed (manifest
+    `entity_renames` is old -> new), so a V3 tile is compared with the V2 tile it came from."""
+    global _RENAMED_BACK
+    if _RENAMED_BACK is None:
+        man = B.load_yaml(B.SRC / "manifest.yaml")
+        _RENAMED_BACK = {n: o for o, n in (man.get("entity_renames") or {}).items()}
+    return _RENAMED_BACK.get(entity, entity)
+
+
 def v2_tiles(v2_view, entity):
+    entity = v2_id(entity)
     return [c for s in v2_view.get("sections", []) for c in walk_cards(s.get("cards", []), True)
             if c.get("type") == "tile" and c.get("entity") == entity]
+
+
+ABSENT_NOTE = re.compile(r"<!-- absent: [a-z_]+\.[a-z0-9_]+ -->")
+
+
+def card_entities(node, out=None):
+    """Entity IDs a CARD or a visibility condition names (an `entity` or `camera_image` key, or an
+    `entities` list). Not the IDs inside a markdown template: states() of an entity the Green does not
+    have reads 'unknown', which a template already draws honestly, but a card for one errors."""
+    out = set() if out is None else out
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in ("entity", "camera_image") and isinstance(v, str) and B.ENTITY_RX.fullmatch(v):
+                out.add(v)
+            elif k == "entities" and isinstance(v, list):
+                for x in v:
+                    if isinstance(x, str) and B.ENTITY_RX.fullmatch(x):
+                        out.add(x)
+            card_entities(v, out)
+    elif isinstance(node, list):
+        for x in node:
+            card_entities(x, out)
+    return out
 
 
 def acting(card):
@@ -625,11 +665,16 @@ def validate(g: Gate):
     base = man["baseline"]
     sha = hashlib.sha256((ROOT / base["file"]).read_bytes()).hexdigest()
     g.check(sha == base["sha256"], "V2 baseline unchanged (sha256 pinned)", sha)
-    export = B.load_export(ROOT / man["entity_authority"])
+    export = B.load_authority(man)   # the 05/09 export + owner-confirmed supplements (V3-031)
     v2 = yaml.safe_load((ROOT / base["file"]).read_text(encoding="utf-8"))
     v2_paths = [v["path"] for v in v2["views"]]
     v2_by_path = {v["path"]: v for v in v2["views"]}
     controls = man.get("controls", {}) or {}
+    absent_file = B.SRC / "absent_entities.yaml"
+    absent = ((B.load_yaml(absent_file).get("entities") or {}) if absent_file.is_file() else {})
+    back = sorted(e for e in absent if export.get(e, {}).get("availability", "absent") != "absent")
+    g.check(not back, "absent_entities.yaml lists only IDs the Green does not have (remove one when it returns)",
+            str(back[:10]))
     # The allowlist itself: each entry a real V2 toggle, never a protected class.
     for e, ctl in sorted(controls.items()):
         src = v2_tiles(v2_by_path.get(ctl.get("v2_view"), {}), e)
@@ -695,7 +740,28 @@ def validate(g: Gate):
         unknown = sorted(e for e in ents if e not in export)
         g.check(not unknown, f"{tag} every referenced entity exists in the states export", str(unknown[:10]))
 
-        native = [v for v in views if v["path"] in man["native"]]
+        # CR-V3-20: pages with no V2 equivalent (`new_views`) get every safety,
+        # geometry and honesty check a V2 rebuild gets — a new page is not a
+        # lower-trust path through this gate. The same goes for the stale-ID checks just below.
+        new_view_paths = set(man.get("new_views", []) or [])
+        native_paths = set(man["native"]) | new_view_paths
+
+        # Entities the Green has dropped (in the 05/09 export, not in the fresh list: load_export marks them
+        # "absent"). A card for one errors or hides, so a native view draws it as No data instead; a renamed one
+        # is named by its new ID everywhere, carried V2 views included.
+        gone = lambda e: export.get(e, {}).get("availability") == "absent"
+        stale_native = sorted({e for v in views if v["path"] in native_paths for e in card_entities(v) if gone(e)})
+        g.check(not stale_native, f"{tag} no native card or visibility condition names an entity the Green does not "
+                "have (absent_entities.yaml draws it as No data)", str(stale_native[:10]))
+        old_ids = set(man.get("entity_renames") or {})
+        still = sorted(e for e in B.entities_in(ABSENT_NOTE.sub("", text)) if e in old_ids)
+        g.check(not still, f"{tag} no renamed entity is still named by its old ID", str(still[:10]))
+        carried_gone = sorted({e for v in views if v["path"] not in native_paths for e in card_entities(v) if gone(e)})
+        if carried_gone:
+            g.note(f"{tag} {len(carried_gone)} entities the Green no longer has are still named by carried or classic "
+                   "V2 views (carried verbatim: V2 draws them the same way today); the native views draw them as No data")
+
+        native = [v for v in views if v["path"] in native_paths]
         for v in native:
             vt = f"{tag}[{v['path']}]"
             cards = list(walk_cards(v))
@@ -726,8 +792,8 @@ def validate(g: Gate):
             g.check(not tb, f"{vt} shared top bar: time over DD/MM/YY, six named rail buttons (>= 3 units), "
                     "one height, whole rows on wall and phone, current page inert and tinted", str(tb))
             band = next((r.get("band_grid", 12) for r in rep["views"] if r["path"] == v["path"]), 12)
+            spec = B.load_yaml(B.SRC / "views" / f"{v['path']}.yaml")
             if band == 24:
-                spec = B.load_yaml(B.SRC / "views" / f"{v['path']}.yaml")
                 heads, holes, clamps = band_problems(v, spec)
                 g.check(not heads, f"{vt} band_grid 24: every two-column band heading is full width", str(heads))
                 g.check(not holes, f"{vt} band_grid 24: every band packs into whole rows on the wall iPad "

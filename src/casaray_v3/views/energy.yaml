@@ -6,6 +6,8 @@
 path: energy
 title: nav.energy
 icon: mdi:lightning-bolt-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -16,7 +18,7 @@ sections:
           - {c: chip_value, label_key: chip.house, entity: sensor.powerpal_gateway_powerpal_power}
           - {c: chip_value, label_key: chip.solar, entity: sensor.primo_5_0_1_1_ac_power}
           - {c: chip_value, label_key: energy.solar_today, entity: sensor.primo_5_0_1_1_energy_day, digits: 1}
-          - {c: chip_value, label_key: energy.grid_carbon, entity: sensor.electricity_maps_co2_intensity}
+          - {c: chip_value, label_key: energy.grid_carbon, entity: sensor.electricity_maps_co2_intensity_2}
 
   - span: 1
     heading: h.house
@@ -56,7 +58,7 @@ sections:
       - {c: sensor_tile, entity: sensor.casa_solar_expected_today, name: {t: energy.expected_today}}
       - {c: sensor_tile, entity: sensor.power_highest_peak_time_today, name: {t: energy.peak_today}}
       - {c: sensor_tile, entity: sensor.power_highest_peak_time_tomorrow, name: {t: energy.peak_tomorrow}}
-      - {c: sensor_tile, entity: sensor.electricity_maps_grid_fossil_fuel_percentage, name: {t: energy.grid_fossil}}
+      - {c: sensor_tile, entity: sensor.electricity_maps_grid_fossil_fuel_percentage_2, name: {t: energy.grid_fossil}}
   - span: 1
     heading: h.circuits
     cards:

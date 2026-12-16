@@ -1,0 +1,11 @@
+# Entities the owner confirmed after the 05/09/26 states export (V3-031, 29/11/26).
+# Same columns as the export: entity_id, friendly name, area, availability on the date above.
+# IDs: the owner's Settings > Entities list (screenshot, 29/11/26).
+# States: read live through the read-only Home Assistant connector, 29/11/26.
+# Integration: Waste Collection Schedule, Greater Dandenong City Council source, set up by
+# the owner in the Home Assistant UI on 29/11/26. Not evidence of availability after that date.
+# Add a row only with the same two kinds of evidence; never an ID already in the export.
+sensor.waste_collection_schedule_bin_garbage|Waste Collection Schedule Bin Garbage|-|ok
+sensor.waste_collection_schedule_bin_garden|Waste Collection Schedule Bin Garden|-|ok
+sensor.waste_collection_schedule_bin_recycling|Waste Collection Schedule Bin Recycling|-|ok
+sensor.waste_collection_schedule_bin_street_sweep|Waste Collection Schedule Bin Street Sweep|-|ok

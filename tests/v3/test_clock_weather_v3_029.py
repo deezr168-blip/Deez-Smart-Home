@@ -9,7 +9,7 @@ with its default header rows and two patterns set (time HH:mm over date
 dd/MM/yy). The hourly strip and daily list stay the card's defaults.
 
 Offline: nothing here proves the card renders on a device. Nothing here proves
-weather.forecast_home is the entity that answers, either; the owner confirms
+weather.forecast_home_2 is the entity that answers, either; the owner confirms
 that in an isolated preview on Home Assistant.
 """
 import copy
@@ -27,7 +27,7 @@ import validate_dashboard as V  # noqa: E402
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 EXPORT = B.load_export(ROOT / MAN["entity_authority"])
 LOCS = {l["code"]: l for l in MAN["locales"]}
-W = "weather.forecast_home"
+W = "weather.forecast_home_2"
 CWC = "custom:clock-weather-card"
 LOCALE = {"en": "en-au", "yue": "zh-hant", "zh-Hans": "zh-hans", "km": "km"}
 

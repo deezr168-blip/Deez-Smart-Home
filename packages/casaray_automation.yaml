@@ -14,7 +14,8 @@
 #   command_line     repo-vs-live sync status
 #   template         low battery, stale data, sync problem flags
 #   script           the three manual buttons
-#   automation       nightly deploy, and six watchdogs
+#   automation       nightly deploy, six watchdogs, fridge door and freezer
+#                    plug alerts (the only ones that also push to a phone)
 #
 # ON NOTIFICATIONS
 # Every notification uses a fixed `notification_id`, so a repeat REPLACES the
@@ -570,3 +571,106 @@ automation:
       - action: persistent_notification.dismiss
         data:
           notification_id: casaray_offline
+
+  # --- 7. fridge door left open ---------------------------------------------
+  # Notification only. Nothing here touches the fridge.
+  # Push goes to notify.deez, Ray's phone (live notify entity "Deez", listed in
+  # docs/live/entity_ids_2026-11-29.txt); the persistent notification is the
+  # record on the dashboard and clears itself when the door closes.
+  - id: casaray_fridge_door_open
+    alias: CasaRay — fridge door left open
+    description: >-
+      binary_sensor.lg_fridge_door reporting open for three minutes. Unknown
+      and unavailable never match to: "on", so a dropped LG ThinQ connection
+      stays silent. A door still open across a restart reports again after
+      three minutes, which is wanted: the food is still warming.
+    mode: single
+    max_exceeded: silent
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.lg_fridge_door
+        to: "on"
+        for: "00:03:00"
+    actions:
+      - action: persistent_notification.create
+        data:
+          notification_id: casaray_fridge_door
+          title: Fridge door open
+          message: The fridge door has been open for three minutes.
+      - action: notify.send_message
+        target:
+          entity_id: notify.deez
+        data:
+          title: Fridge door open
+          message: The fridge door has been open for three minutes.
+
+  - id: casaray_fridge_door_closed
+    alias: CasaRay — fridge door closed
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.lg_fridge_door
+        to: "off"
+    actions:
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: casaray_fridge_door
+
+  # --- 8. freezer plug off ------------------------------------------------------
+  # ALERT ONLY. This never turns the plug back on: whoever switched it off may
+  # have done it on purpose (defrosting, cleaning), and an automation that
+  # re-powers a compressor is a Tier 3 device control.
+  - id: casaray_freezer_plug_off
+    alias: CasaRay — freezer plug off
+    description: >-
+      switch.g_monitor_freezer_p110m reporting off for one minute. Only a real
+      "off" counts: unavailable or unknown (the Tapo cloud dropping) never
+      matches. The start trigger catches a plug that went off while Home
+      Assistant was down, because that change arrives as unavailable to off
+      and the state trigger alone would miss it.
+    mode: single
+    max_exceeded: silent
+    triggers:
+      - trigger: state
+        entity_id: switch.g_monitor_freezer_p110m
+        to: "off"
+        for: "00:01:00"
+      - trigger: homeassistant
+        event: start
+    actions:
+      # On the start trigger, give the Tapo integration time to report, then
+      # require a real off. On the state trigger this is already true.
+      - if:
+          - condition: template
+            value_template: "{{ trigger.platform == 'homeassistant' }}"
+        then:
+          - delay: "00:02:00"
+      - condition: state
+        entity_id: switch.g_monitor_freezer_p110m
+        state: "off"
+      - action: persistent_notification.create
+        data:
+          notification_id: casaray_freezer_plug
+          title: Freezer plug is off
+          message: >-
+            The garage freezer plug is switched off. Check it was meant to be.
+            Nothing will switch it back on automatically.
+      - action: notify.send_message
+        target:
+          entity_id: notify.deez
+        data:
+          title: Freezer plug is off
+          message: >-
+            The garage freezer plug is switched off. Check it was meant to be.
+
+  - id: casaray_freezer_plug_on
+    alias: CasaRay — freezer plug back on
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: switch.g_monitor_freezer_p110m
+        to: "on"
+    actions:
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: casaray_freezer_plug

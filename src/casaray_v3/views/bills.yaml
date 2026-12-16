@@ -1,0 +1,109 @@
+# V3 Bills — the household bills, rebuilt natively (V3-039, 12/12/26, Ray:
+# "Finish the rest"). Read-only: each bill shows paid or not, its due date and
+# its amount, and a tap goes to the classic Bills view, where V2's "Record a
+# payment" scripts are, exactly as before. No script, helper change or toggle
+# exists on this page (recording a payment changes the year-to-date totals, so
+# it stays where the owner already uses it).
+#
+# Every entity is an input helper from V2's Bills view, checked against the
+# owner's 29/11 ID list. band_grid 24 with band_scale 2 (V3-036): sections are
+# written for 12 units and doubled by the build.
+path: bills
+title: nav.bills
+icon: mdi:receipt-text-outline
+band_grid: 24
+band_scale: 2
+sections:
+  - topbar: true
+
+  - span: 2
+    cards:
+      - c: chips
+        parts:
+          - c: chip_count
+            label_key: bill.unpaid
+            entities: [input_boolean.elec_bill_paid, input_boolean.gas_bill_paid,
+                       input_boolean.water_bill_paid, input_boolean.council_rate_paid,
+                       input_boolean.car_insurance_paid, input_boolean.rego_paid]
+            on_states: ["off"]
+          - {c: chip_value, label_key: bill.paid_ytd, entity: input_number.bills_paid_ytd}
+          - {c: chip_value, label_key: bill.saved_ytd, entity: input_number.bills_saved_ytd}
+
+  - span: 1
+    heading: bill.elec
+    cards:
+      - c: chips
+        parts:
+          - {c: chip_state, label_key: bill.status, entity: input_boolean.elec_bill_paid, words: {"on": bill.is_paid, "off": bill.is_unpaid}, unavailable: s.no_data}
+      - {c: readonly_tile, entity: input_datetime.elec_bill_due, name: {t: bill.due}, columns: 12, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.elec_bill_amount, name: {t: bill.amount}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.electricity_saving, name: {t: bill.saved}, columns: 6, nav: v2-bills}
+  - span: 1
+    heading: bill.gas
+    cards:
+      - c: chips
+        parts:
+          - {c: chip_state, label_key: bill.status, entity: input_boolean.gas_bill_paid, words: {"on": bill.is_paid, "off": bill.is_unpaid}, unavailable: s.no_data}
+      - {c: readonly_tile, entity: input_datetime.gas_bill_due, name: {t: bill.due}, columns: 12, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.gas_bill_amount, name: {t: bill.amount}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.gas_saving, name: {t: bill.saved}, columns: 6, nav: v2-bills}
+  - span: 1
+    heading: bill.water
+    cards:
+      - c: chips
+        parts:
+          - {c: chip_state, label_key: bill.status, entity: input_boolean.water_bill_paid, words: {"on": bill.is_paid, "off": bill.is_unpaid}, unavailable: s.no_data}
+      - {c: readonly_tile, entity: input_datetime.water_bill_due, name: {t: bill.due}, columns: 12, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.water_bill_amount, name: {t: bill.amount}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.water_saving, name: {t: bill.saved}, columns: 6, nav: v2-bills}
+  - span: 1
+    heading: bill.council
+    cards:
+      - c: chips
+        parts:
+          - {c: chip_state, label_key: bill.status, entity: input_boolean.council_rate_paid, words: {"on": bill.is_paid, "off": bill.is_unpaid}, unavailable: s.no_data}
+      - {c: readonly_tile, entity: input_datetime.council_rate_due, name: {t: bill.due}, columns: 12, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.council_rate_amount, name: {t: bill.amount}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.council_rates_saving, name: {t: bill.saved}, columns: 6, nav: v2-bills}
+  - span: 1
+    heading: bill.car_insurance
+    cards:
+      - c: chips
+        parts:
+          - {c: chip_state, label_key: bill.status, entity: input_boolean.car_insurance_paid, words: {"on": bill.is_paid, "off": bill.is_unpaid}, unavailable: s.no_data}
+      - {c: readonly_tile, entity: input_datetime.car_insurance_due, name: {t: bill.due}, columns: 12, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.car_insurance_amount, name: {t: bill.amount}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.car_insurance_saving, name: {t: bill.saved}, columns: 6, nav: v2-bills}
+  - span: 1
+    heading: bill.rego
+    cards:
+      - c: chips
+        parts:
+          - {c: chip_state, label_key: bill.status, entity: input_boolean.rego_paid, words: {"on": bill.is_paid, "off": bill.is_unpaid}, unavailable: s.no_data}
+      - {c: readonly_tile, entity: input_datetime.rego_due, name: {t: bill.due}, columns: 12, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.rego_amount, name: {t: bill.amount}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.rego_saving, name: {t: bill.saved}, columns: 6, nav: v2-bills}
+
+  - span: 1
+    heading: bill.this_year
+    cards:
+      - {c: readonly_tile, entity: input_number.bills_paid_ytd, name: {t: bill.paid_ytd}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.bills_saved_ytd, name: {t: bill.saved_ytd}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.bills_original_ytd, name: {t: bill.original_ytd}, columns: 12, nav: v2-bills}
+  - span: 1
+    heading: bill.record
+    cards:
+      - {c: prose, key: bill.record_note}
+      - {c: nav_button, label_key: bill.record, icon: mdi:cash-check, target: v2-bills, columns: 12, rows: 2}
+
+  - c: more_boards
+    classic_of: bills
+    band24: true
+    items:
+      - [home, nav.home, mdi:home-variant-outline]
+      - [energy, nav.energy, mdi:lightning-bolt-outline]
+      - [rubbish-collection, nav.rubbish, mdi:trash-can-outline]
+      - [alerts, nav.alerts, mdi:bell-outline]
+      - [rooms, nav.rooms, mdi:floor-plan]
+      - [people, nav.people, mdi:account-group-outline]
+      - [house-health, nav.house_health, mdi:home-heart]
