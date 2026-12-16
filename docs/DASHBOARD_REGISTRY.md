@@ -82,11 +82,11 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
 
 - `casaray-v2` and `deez-smart-home` are frozen: reference and recovery only (AGENTS.md section 1).
 - **`casa-v4` is the next version of Casa, in preview.** The owner asked for it on 17/12/2026. It is a
-  separate dashboard, visible to administrators only, with Home, Rooms, Living room, Parents' room
-  and Kitchen built so far. Its menu follows Atlas's board order, and boards not built yet open on
-  `halo-preview-iphone`. Casa stays `halo-preview-iphone` until the owner approves the change-over.
-  The two share one language switch. Like the other three, its configuration is kept privately, not
-  here.
+  separate dashboard, visible to administrators only, with Home, Rooms, Living room, Parents' room,
+  Kitchen, Ray's room and Dining built so far. Its menu follows Atlas's board order, and boards not
+  built yet open on `halo-preview-iphone`. Casa stays `halo-preview-iphone` until the owner approves
+  the change-over. The two share one language switch. Like the other three, its configuration is
+  kept privately, not here.
 - `casaray-v3-next`, the side-by-side copy from the 15/12/2026 deploy pack, was deleted from Home
   Assistant on 17/12/2026 at the owner's request. A private backup was checked first. The deploy
   pack still describes it.
