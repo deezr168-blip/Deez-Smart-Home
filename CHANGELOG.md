@@ -10,6 +10,20 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [CASA] Casa confirmed, its design source recorded, and Casa v4 started
+
+Decision record: V3-041.
+
+- The owner confirmed that Casa is the iPhone dashboard, `halo-preview-iphone`, and supplied the
+  photos its look must follow.
+- Added `casa-v4` to Home Assistant as a separate, administrator-only preview with Home, Rooms and
+  Living room. The stored copy matched the build, and it was checked at 390 × 844 in both languages:
+  nothing cut off, no sideways scrolling, no error cards. Not yet checked on the iPhone itself.
+- Deleted `casaray-v3-next` from Home Assistant at the owner's request, after a checked backup.
+- Atlas: not affected, not opened for writing. Halo: not affected, not opened for writing. Casa: not
+  affected, stored configuration identical before and after. Home Command: not affected, stored
+  configuration identical after the deletion.
+
 ### [DOCS] Atlas-led shared framework and independent visual identities
 
 Documentation and rules only. No live dashboard was changed. Decision record: V3-040.
@@ -35,5 +49,5 @@ Documentation and rules only. No live dashboard was changed. Decision record: V3
 
 **Known gaps**
 
-- The live dashboards do not meet every rule yet. The registry lists eight gaps, including navigation
+- The live dashboards do not meet every rule yet. The registry lists nine gaps, including navigation
   position, the bills pages and the shared theme.

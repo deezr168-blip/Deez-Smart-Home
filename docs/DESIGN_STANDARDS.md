@@ -11,11 +11,16 @@ not repeated here.
 |---|---|---|
 | Atlas | The Atlas board designs applied on 14/12/2026 | Own layout and artwork, shared theme |
 | Halo | The owner's Halo board designs, applied from 08/12/2026 | Own layout, shared theme |
-| Casa | None of its own yet | A single-column port of Halo, shared theme |
+| Casa | The owner's 20 Casa design photos of 17/12/2026 | Live: a single-column port of Halo, shared theme. The new look is being built separately as `casa-v4` |
 | Home Command | Undecided | Carries Atlas boards from the 14/12/2026 cutover |
 
-Casa needs a design of its own from the owner. Until there is one, keep its current look and do not
-invent an identity for it.
+**Casa's look comes from the owner's photos.** They show a near-black blue background, glass cards
+with thin borders, uppercase section headings, blue for the selected item, and a photo behind each
+room. The photos decide how Casa looks. Atlas still decides which boards exist and their order. The
+photos are kept privately because they show household details, so ask the owner for them.
+
+The photos also show devices this house does not have, such as an alarm panel, a car charger and a
+dishwasher. Leave those out; never draw a status for a device that is not there.
 
 ## Keeping a visual change on one dashboard
 
@@ -42,8 +47,9 @@ applies to the V2 file only.
 
 - **Keep the logical card order.** When columns stack, they follow Atlas's reading order: left to
   right, then top to bottom.
-- **Casa's left-side navigation is not designed yet.** A full menu does not fit beside content at
-  390 px. Whether it becomes a narrow strip or a panel that opens from the left is the owner's choice.
+- **Casa's left-side navigation is on trial.** A full menu does not fit beside content at 390 px.
+  `casa-v4` uses a narrow strip of icons that stays in view. The owner has not yet chosen between that
+  and a panel that opens from the left.
 - Touch targets are at least 44 × 44 px on Halo and Casa, and nothing depends on hovering.
 - Nothing essential is smaller than 13 px, and no label is cut off in either language.
 - No page scrolls sideways. A wide table scrolls inside its own card.
