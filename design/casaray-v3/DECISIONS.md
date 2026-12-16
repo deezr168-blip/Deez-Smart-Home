@@ -6,6 +6,20 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-045 · 17/12/26 · Casa v4 gets Ray's room and Dining
+
+**Status:** owner approved on 17/12/26: "now build ray's room then dining", then "yes save ray's room and
+dining to casa-v4".
+
+- **Both rooms follow the owner's photos**, on the `casa-v4` preview only. Cards in the photos with no real
+  device behind them are left out, not faked.
+- **Quick actions use only scenes the live iPhone dashboard already has.** Dining's do nothing, and say
+  "Lights offline", while its Hue lamps are not answering.
+- **Ray's desk plug is shown, not switched.** Tapping it opens the live Ray's room controls.
+
+**Open, for the owner:** whether to add the photos' "All off" to both rooms; and when Casa v4 replaces the
+live iPhone dashboard.
+
 ## V3-044 · 17/12/26 · Good night on Casa v4 includes the ceiling lights
 
 **Status:** owner approved on 17/12/26: "yes make good night turn off the ceiling lights too". It answers

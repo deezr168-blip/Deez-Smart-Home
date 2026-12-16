@@ -10,6 +10,20 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [CASA] Casa v4: Ray's room and Dining
+
+Decision record: V3-045. Changed on the `casa-v4` preview only.
+
+- Added both rooms from the owner's photos. Their cards on Home and Rooms now open in Casa v4.
+- Ray's room quick actions: Focus, Reading, Sleep and Night. Dining: Dinner, Bright, Clean and Night. Each
+  one uses a light scene that is already on the live iPhone dashboard.
+- Left out because no real device exists: Ray's air-con, speaker and timers, and Dining's sockets, speaker,
+  air-con, timers and room sensors. "All off" is in the photos but is a new control, so it waits for the owner.
+- Checked at iPhone size in English and Chinese: no error cards, nothing cut off. Buttons were pressed with
+  device commands blocked. Not yet tried on the real lights or on the iPhone itself.
+- Known: names and states on Home Assistant's own tiles, such as "Ceiling light", stay in English.
+- Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
+
 ### [FIX] Atlas Ledger: editing and saving an existing bill works again
 
 Atlas Ledger is the bills app that Atlas links to. It runs on the owner's PC only. Its code and data are
