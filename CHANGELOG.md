@@ -10,6 +10,21 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [FIX] Halo and Casa: small layout fixes
+
+Approved by the owner on 17/12/2026 after seeing a before-and-after picture. Styling and card sizes only: no
+card, device or link changed.
+
+- **Both:** the last degree sign in the weather cards no longer fades out. The weather word on Climate fits.
+- **Casa:** on the Classic Security page the fridge door card no longer runs under the graph. Four names there
+  and one date on Home subscriptions now fit.
+- **Halo:** the house picture on Home sits higher. The door cards and graph on Classic Security fill the width,
+  and a long Chinese status on Classic House health fits.
+- **Stored configuration verified:** both boards were read back after saving and match the approved drafts.
+- **Checked in a browser:** 25 live pages per board, in the language each device uses. Nothing is cut off.
+- **Not yet checked on the devices:** the owner's iPad and iPhone.
+- Atlas, Home Command and `casa-v4`: not changed.
+
 ### [FRAMEWORK] Halo and Casa: Atlas's menu on the left, and a Scenes page
 
 Decision record: V3-047. Closes registry gaps G2, G3 and G5. G4 (bills) became exception E4. The owner saw
