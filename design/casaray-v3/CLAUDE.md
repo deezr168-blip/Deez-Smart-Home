@@ -261,8 +261,10 @@ summary that links here.
 
 ## Displays and layout
 
-**Landscape iPad is the primary display** (the wall-mounted kiosk). Design it
-first and judge every decision there.
+**Atlas (PC) sets the structure; each device keeps its own look** (`AGENTS.md`
+section 11, owner rule 17/12/2026). This replaces the earlier rule that the
+landscape iPad leads every decision. The wall iPad (Halo) stays the reference
+for touch sizes and for reading at a distance:
 
 - Reference frame: iPad landscape, **1180 × 820 CSS px** and **1366 × 1024**.
   Kiosk mode means no Home Assistant header or sidebar — navigation must live
@@ -270,16 +272,16 @@ first and judge every decision there.
 - Touch targets **≥ 44 × 44 px**; no hover-only affordances.
 - Legible at arm's length: nothing essential below 13 px.
 
-**Responsive desktop and mobile layouts** are redesigned for their device,
-not the iPad layout scaled — the information hierarchy is re-decided for each:
+**Responsive layouts** are redesigned for their device, not scaled. The
+presentation changes; the pages, navigation order and card order follow Atlas:
 
-- **Mobile (≤ 600 px, iPhone portrait 390 × 844):** single column; the
-  controls you actually touch come first (the V2 mobile render's order — needs
-  attention, one-tap scenes, rooms — is the starting point); bottom or
-  in-page navigation; no horizontal scroll.
-- **Tablet (601–1199 px):** the primary layout.
-- **Desktop (≥ 1200 px):** wider grid, same hierarchy; do not invent
+- **Mobile (≤ 600 px, iPhone portrait 390 × 844):** single column, in Atlas's
+  card order; left-side navigation; no horizontal scroll.
+- **Tablet (601–1199 px):** same hierarchy, touch-first.
+- **Desktop (≥ 1200 px):** the structural reference; do not invent
   desktop-only features.
+
+Sizes and checks for each dashboard: `docs/DESIGN_STANDARDS.md`.
 
 Remember the V2 finding (`DR-013`): the live wall iPad resolved Home
 Assistant's sections view to **two** columns. Any V3 layout that relies on
