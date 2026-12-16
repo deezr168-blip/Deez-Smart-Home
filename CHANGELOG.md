@@ -10,6 +10,20 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [FIX] Casa v4: pages no longer open without their layout
+
+Changed on the `casa-v4` preview only. Approved by the owner on 17/12/26.
+
+- Cause: `card-mod` only styles cards that load after it, and Home Assistant does not wait for it. When it
+  was late, the outermost card stayed unstyled until the page was reopened.
+- Fix: every page now sits inside `custom:mod-card`, which is part of `card-mod`. Home Assistant holds the page
+  back until that card exists, so the page is drawn once and fully styled. Nothing else on the pages changed.
+- Checked by delaying `card-mod` on purpose. The old pages lost their layout at 0.4 and 1.5 seconds. The new
+  ones came up fully styled at every delay tried, from 0.4 to 6 seconds, and all seven pages were covered.
+- Known: if `card-mod` takes more than 2 seconds, Home Assistant shows its own "Configuration error" card
+  until it arrives, then the page appears. Without `card-mod` installed, the pages would not open.
+- Not yet checked on the iPhone itself. Atlas, Halo, Casa and Home Command: not changed by this fix.
+
 ### [CASA] Casa v4: "All off" in Ray's room and Dining
 
 Decision record: V3-046. Changed on the `casa-v4` preview only.
@@ -21,7 +35,7 @@ Decision record: V3-046. Changed on the `casa-v4` preview only.
   with device commands blocked and sent one command, for that room's lights. Not yet tried on the real lights.
 - Known, and older than this change: a Casa v4 page sometimes opens without its side margins and top bar
   layout, because the `card-mod` styling arrives late. It stayed that way in 1 of 16 fresh loads on a PC.
-  Reopening the page clears it. Not fixed yet.
+  Reopening the page clears it. Fixed later the same day, see the entry above.
 - Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
 
 ### [CASA] Casa v4: Ray's room and Dining
