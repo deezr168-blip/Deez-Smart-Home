@@ -6,6 +6,21 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-041 · 17/12/26 · Casa is the iPhone dashboard, and its look follows the owner's photos
+
+**Status:** owner decision.
+
+- **Casa is `halo-preview-iphone`.** The mapping in V3-040 was inferred; the owner has now confirmed it.
+- **Casa's look follows the 20 photos the owner supplied.** Atlas still sets the boards and their order.
+  The photos stay out of this repository because they show household details.
+- **Built as Casa v4**, a separate dashboard (`casa-v4`), so the live iPhone dashboard is untouched.
+  Home, Rooms and Living room come first.
+- **`casaray-v3-next` is deleted.** The owner chose it from the V3 dashboards offered. Home Command
+  (`casaray-v3`) was not part of that choice.
+
+**Open, for the owner:** the narrow icon strip or a menu that opens from the left; whether Casa Home
+follows the photos' cards or Atlas's; and when Casa v4 replaces the live iPhone dashboard.
+
 ## V3-040 · 17/12/26 · Four named dashboards: Atlas leads structure, each keeps its own look, Home Command is for testing
 
 **Status:** **owner instruction, 17/12/26.** Rules and documents only: no dashboard was changed.
