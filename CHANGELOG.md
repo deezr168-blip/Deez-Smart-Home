@@ -10,6 +10,29 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [HALO] Halo iPad: room standard, both languages, and five Classic pages retired
+
+Asked for by the owner on 17/12/2026: bring Halo up to the Atlas PC and Casa v4 structure, keep Halo's look.
+Live board `halo-preview-ipad` only. Atlas, Casa, `casa-v4` and Home Command were read for comparison and not
+changed. Reusable helpers are in `src/halo/` (no entity IDs, no live config).
+
+- **Rooms:** Living room, Parents' room, Ray's room, Dining, Kitchen, Guest room and Garage use "01 / Room"
+  artwork with readings on the image and "02 / Room controls" beside it. Rooms without a sensor leave the
+  reading blank. The Garage freezer stays read-only.
+- **TVs:** Living room, Dad's, Ray's and the guest TV share one layout with power on the right and a
+  YouTube, Netflix and Prime row, using the action each TV supports. The guest TV shows disabled slots.
+- **Language switch:** English mode shows English; Chinese mode shows Traditional Chinese, Pinyin and
+  English across headings, cards and settings. View titles stay bilingual because HA cannot switch them.
+- **Home, Rooms, House Map, Weather and Energy:** bin reminder in the top bar, duplicate cards removed.
+- **Details sections:** plug settings, air purifier, scenes and device information moved from Classic pages.
+  Parents' room gains its LED strip, as on Atlas.
+- **Classic pages retired:** Kitchen, Living room, Ray's room, Parents' room and House health, after every
+  incoming link was moved and a rollback copy made. Classic Garage, Dining and Security stay: they hold the
+  freezer safeguard and camera or siren controls that need the owner's yes before moving.
+- **Checked in a browser:** all 46 pages in English mode at iPad landscape and portrait width, with no
+  sideways scrolling. Not yet checked on the iPad itself. No device was operated.
+- **Rollback:** two full copies of the board were saved on the owner's PC before the changes.
+
 ### [FIX] Halo and Casa: leftover Overview button removed
 
 Approved by the owner on 17/12/2026. On the Classic Parents' room page an old Overview button opened Home
