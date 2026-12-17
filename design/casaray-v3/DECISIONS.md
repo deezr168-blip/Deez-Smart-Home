@@ -6,6 +6,21 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-047 · 17/12/26 · Halo and Casa get Atlas's menu and a Scenes page
+
+**Status:** owner approved on 17/12/26, after seeing the drafts: save both boards, and keep the bills pages
+inside each board.
+
+- **One menu list, Atlas's.** Same destinations, order and groups. Halo shows it as a fixed bar on the left.
+  Casa slides it out from the left, because a full menu does not fit beside content on an iPhone.
+- **Bills stay inside Halo and Casa** (exception E4). Atlas Ledger's bill list runs only on the owner's PC,
+  so linking to it would give the iPad and iPhone a page they cannot open.
+- **Scenes ask first on the Scenes page only.** The same scenes on the Lighting page still run on one tap,
+  which is how Atlas works too.
+- **The language switch stays at the top of each page,** not in the menu as on Atlas (G6 is still open).
+
+**Open, for the owner:** a tap-through on the real iPad and iPhone.
+
 ## V3-046 · 17/12/26 · Casa v4: "All off" in Ray's room and Dining
 
 **Status:** owner approved on 17/12/26: "yes add all off to ray's room and dining". It answers the first

@@ -10,6 +10,48 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [FIX] Halo and Casa: small layout fixes
+
+Approved by the owner on 17/12/2026 after seeing a before-and-after picture. Styling and card sizes only: no
+card, device or link changed.
+
+- **Both:** the last degree sign in the weather cards no longer fades out. The weather word on Climate fits.
+- **Casa:** on the Classic Security page the fridge door card no longer runs under the graph. Four names there
+  and one date on Home subscriptions now fit.
+- **Halo:** the house picture on Home sits higher. The door cards and graph on Classic Security fill the width,
+  and a long Chinese status on Classic House health fits.
+- **Stored configuration verified:** both boards were read back after saving and match the approved drafts.
+- **Checked in a browser:** 25 live pages per board, in the language each device uses. Nothing is cut off.
+- **Not yet checked on the devices:** the owner's iPad and iPhone.
+- Atlas, Home Command and `casa-v4`: not changed.
+
+### [FRAMEWORK] Halo and Casa: Atlas's menu on the left, and a Scenes page
+
+Decision record: V3-047. Closes registry gaps G2, G3 and G5. G4 (bills) became exception E4. The owner saw
+the drafts and approved saving both boards on 17/12/2026.
+
+- **Menu position (G2).** Halo has a bar fixed on the left. Casa has a Menu button at the top of every page,
+  and the menu slides out from the left. Each keeps its own colours, shape and icons.
+- **Menu contents (G3).** The same destinations in the same order and groups as Atlas: Home, House Map,
+  Rooms, Controls, Security, Utilities, Weather, Bin Day, Bills, Family and More. "Edit dashboard" shows to
+  administrators only, as on Atlas. The registry's note about a "Rate comparison" entry was out of date:
+  Atlas's menu no longer has one.
+- **Scenes page (G5).** The 29 scenes on Atlas's Scenes page, in the same four groups. Each asks for
+  confirmation first, as on Atlas.
+- **Bills (G4).** Owner's choice: Halo and Casa keep their own 11 bills pages (E4).
+- **Removed from both boards:** the old button menu under 39 pages, and Home's second strip (Online safety,
+  People, Automations, Tracked devices). All of those pages are in the new menu.
+- **Kept:** no Cameras buttons on the room boards (E1; Cameras is in the menu's Security group), each
+  device's language (E2) and the language switches (G6).
+- **Halo spacing:** the menu takes 76 px of width, so headers, some status tiles, the climate forecast and
+  the scene buttons were tightened. No card was removed and no page reads a different device.
+- **Stored configuration verified:** both boards were read back after saving and match the approved drafts.
+- **Checked in a browser, before saving:** all 51 pages of each board, at 1180 x 820 and 390 x 844, in
+  English and Chinese. No page scrolls sideways, every page has the menu, and the change cuts off no text.
+  One scene was pressed on Casa with device commands blocked: it asked first, then sent that scene only.
+- **Not yet checked on the devices:** the owner's iPad and iPhone.
+- Atlas, Home Command and `casa-v4`: not changed.
+
 ### [FIX] Casa v4: pages no longer open without their layout
 
 Changed on the `casa-v4` preview only. Approved by the owner on 17/12/26.

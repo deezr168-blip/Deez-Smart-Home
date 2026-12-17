@@ -57,16 +57,14 @@ change and needs approval.
 | # | Gap | What the records show | What it needs |
 |---|---|---|---|
 | G1 | Home Command is not yet isolated | On 14/12/2026 the owner approved a production cutover that put the Atlas boards on Home Command. The 17/12/2026 rule makes it the test environment instead | Owner to confirm that no household device still uses it every day. On 17/12/2026 it was still Home Assistant's default dashboard for the whole house, and five other dashboards linked to it, so its path must not be renamed or removed |
-| G2 | Navigation position | Atlas Home has a left-side menu. Halo and Casa have a button menu under each board | A framework change on Halo and Casa. Casa v4 has a menu that slides out from the left (owner's choice, 17/12/2026) |
-| G3 | Navigation contents | Atlas lists Rooms, Cameras and Rate comparison. The Halo and Casa board menus list Security and leave those three out | Agree one list, with Atlas as the reference |
-| G4 | Bills | Atlas opens a separate "Atlas Ledger" dashboard. Halo and Casa keep 11 bills pages of their own | Owner to choose which model is the framework |
-| G5 | Scenes page | Atlas has one. Halo and Casa had none on 16/12/2026 | Assess for Halo and Casa |
 | G6 | Second language | Each dashboard has its own switch. Atlas's is labelled EN/YUE (Cantonese). Halo and Casa use Simplified Chinese with pinyin | Owner to confirm whether this should be the same everywhere |
 | G7 | Visual independence | All three use the same `CasaRay V3` and `CasaRay` themes, and Casa began as a port of Halo. See [design standards](DESIGN_STANDARDS.md) | Separate styling before either look changes |
 | G8 | Names | The stored titles above still say Halo on the iPhone | Rename the title only, with approval |
 | G10 | Unpaid bills on two old pages | `sensor.bills_unpaid_count` has been unavailable since 12/12/2026, so no unpaid bill could show. The four Home boards were fixed on 17/12/2026 and now count the same six paid switches as the Bills boards. Home Command's older `v2-home` page and the hidden `home-command-preview` dashboard still read the dead sensor | Same fix on those two pages, or retire them |
 
-G9 (Casa Home cards) was closed by the owner on 17/12/2026. It is now exception E3.
+G2 (menu position), G3 (menu contents) and G5 (Scenes page) were closed on 17/12/2026 for Halo and Casa.
+G4 (bills) and G9 (Casa Home cards) were closed by the owner the same day, as exceptions E4 and E3. How
+each was checked is in the [changelog](../CHANGELOG.md).
 
 ## Owner exceptions
 
@@ -77,6 +75,7 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
 | E1 | Halo, Casa | No Cameras buttons on the room boards | 09/12/2026 |
 | E2 | All | The language a device is set to is the owner's choice. If you switch it for a check, put it back | 17/12/2026 |
 | E3 | Casa | Casa's Home shows the cards in the owner's Casa design photos, in the photos' order, not Atlas's card list. The menu still lists Atlas's boards in Atlas's order | 17/12/2026 |
+| E4 | Halo, Casa | Bills stay as 11 pages inside each board, with their own small bills menu. "Bills" sits in the main menu where Atlas has "Atlas Ledger". Atlas Ledger's bill list runs only on the owner's PC, so an iPad or iPhone cannot open it | 17/12/2026 |
 
 ## Not part of the four
 
