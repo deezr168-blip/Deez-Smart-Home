@@ -10,6 +10,21 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
+### [FIX] Halo and Casa: leftover Overview button removed
+
+Approved by the owner on 17/12/2026. On the Classic Parents' room page an old Overview button opened Home
+Assistant's own Overview page, outside the dashboard, and on Casa it sat partly under the Menu button. It is
+removed from both dashboards. Nothing else changed, and both were read back after saving.
+
+### [FRAMEWORK] The iPhone dashboard is now named Casa
+
+Approved by the owner on 17/12/2026. Closes registry gap G8.
+
+- **Name:** Home Assistant's sidebar and the stored title now say "Casa · iPhone" instead of "Halo · iPhone".
+- **Labels:** the small HALO label at the top of 36 pages now says CASA. Nothing else on those pages changed.
+- **Address unchanged:** it is still `halo-preview-iphone`, so links and bookmarks keep working.
+- **Stored configuration verified:** read back after each save. Only the title, those labels and one picture description differ.
+
 ### [FIX] Halo and Casa: small layout fixes
 
 Approved by the owner on 17/12/2026 after seeing a before-and-after picture. Styling and card sizes only: no
