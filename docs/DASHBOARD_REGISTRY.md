@@ -30,7 +30,7 @@ dashboards were checked in live Home Assistant on 17/12/2026.
 |---|---|
 | Atlas | Log entries named `atlas-pc-*` from 14/12 and 15/12/2026 all target `halo-preview-pc` |
 | Halo | Stored title on 16/12/2026 was "Halo · iPad" |
-| Casa | Confirmed by the owner on 17/12/2026. Its stored title still says "Halo · iPhone" (G8) |
+| Casa | Confirmed by the owner on 17/12/2026. Stored title renamed to "Casa · iPhone" the same day, with the owner's approval |
 | Home Command | Stored title on 14/12/2026 was "Home Command" |
 
 ### Who maintains what
@@ -59,7 +59,6 @@ change and needs approval.
 | G1 | Home Command is not yet isolated | On 14/12/2026 the owner approved a production cutover that put the Atlas boards on Home Command. The 17/12/2026 rule makes it the test environment instead | Owner to confirm that no household device still uses it every day. On 17/12/2026 it was still Home Assistant's default dashboard for the whole house, and five other dashboards linked to it, so its path must not be renamed or removed |
 | G6 | Second language | Each dashboard has its own switch. Atlas's is labelled EN/YUE (Cantonese). Halo and Casa use Simplified Chinese with pinyin | Owner to confirm whether this should be the same everywhere |
 | G7 | Visual independence | All three use the same `CasaRay V3` and `CasaRay` themes, and Casa began as a port of Halo. See [design standards](DESIGN_STANDARDS.md) | Separate styling before either look changes |
-| G8 | Names | The stored titles above still say Halo on the iPhone | Rename the title only, with approval |
 | G10 | Unpaid bills on two old pages | `sensor.bills_unpaid_count` has been unavailable since 12/12/2026, so no unpaid bill could show. The four Home boards were fixed on 17/12/2026 and now count the same six paid switches as the Bills boards. Home Command's older `v2-home` page and the hidden `home-command-preview` dashboard still read the dead sensor | Same fix on those two pages, or retire them |
 
 G2 (menu position), G3 (menu contents) and G5 (Scenes page) were closed on 17/12/2026 for Halo and Casa.
