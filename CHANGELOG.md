@@ -10,6 +10,22 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [ATLAS] Atlas PC: 05 Needs attention heading matches 02 to 04
+
+Follows the owner's "05 will be needs attention" task. Saved live to the Home view of `halo-preview-pc` through
+the owner's Chrome on 19/12/2026, about 00:50 Melbourne, after the live config read back unchanged since the
+reorder above (hash `582f66747da84050`). Read back after saving: hash `7773850ca62fe32c`; every other page is
+byte-for-byte unchanged.
+
+- **Rollback copy first:** hidden, admin-only dashboard `rollback-atlas-05-head-18-12` ("Rollback · Atlas PC ·
+  before 05 heading 18/12") holds the exact board from before this change (read back, same hash).
+- **Heading:** 05 now has its own navy heading card, styled like 04: small label "05 / NEEDS ATTENTION"
+  (需要留意 · Xūyào liúyì) over the title "House checks" (家居检查 · Jiājū jiǎnchá · House checks), following
+  `input_boolean.halo_pc_chinese`.
+- **Checks card:** the same card as before, under the heading, with only its old bold "05 / Needs attention" title
+  line taken out. Its 17 checks, wording and style are unchanged.
+- **Removed:** nothing. Checked after saving: the Home page reads 02, 03, 04, 05 in order with no error cards.
+
 ### [ATLAS] Atlas PC: Home page sections reordered (People 02, Room control 03, Utility 04, Needs attention 05)
 
 Asked for by the owner on 18/12/2026 ("Atlas home page move the person tracker to upper right as 02/ people
