@@ -12,7 +12,24 @@ functionality or an individual dashboard's visual identity.**
 
 ### [LIVE TEST] Home Command: Laundry page with the Miele washer, status only
 
-Requested by the owner on 18/12/2026 ("Add miele washer card to laundry room"). In Git only: nothing is live.
+**Live 18/12/2026, with the owner's yes ("4 boards: CasaRay, Halo, Atlas, Solstice"):** the Laundry page was
+added straight to four live boards through the owner's browser, as one new hidden sub-page each, not by pasting
+the generated file. Before each save the board was re-read, copied to a hidden admin-only rollback dashboard
+(`rollback-laundry-<board>`), checked against that copy, then saved and read back.
+
+| Board (sidebar name) | HA path | Way in |
+|---|---|---|
+| Solstice (the live Home Command) | `casaray-v3` | Laundry tile in the Rooms status grid, after Fridge door |
+| Halo · iPad | `halo-preview-ipad` | Laundry / 洗衣房 tiles after Guest room on Rooms |
+| Atlas PC | `halo-preview-pc` | the existing "Laundry · Miele TwinDos" heading on Rooms now opens it |
+| CasaRay · Living House | `casaray-living-house` | Laundry in the card's left side panel |
+
+Each live page uses native heading, tile, markdown and button cards only, the board's own theme, header and
+menu, and shows the washer as Unavailable while HA cannot reach it. Casa iPhone was not touched. To undo one
+board, save its `rollback-laundry-*` copy back over it, but re-read first: other agents edited these boards
+the same night.
+
+Requested by the owner on 18/12/2026 ("Add miele washer card to laundry room"). The notes below describe the repo change; the live boards are covered above.
 
 - **Added:** a new Laundry page on Home Command (`casaray-v3`, all four language builds) showing the washer's
   status, program, time remaining, finish time, program phase, door, fault and temperature, plus a chip strip
