@@ -10,6 +10,17 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [FIX] Halo: Weather page back to the Halo design
+
+Approved by the owner on 19/12/2026 ("Save Weather").
+
+- **Weather (iPad):** the purple "Rainwatch" page is replaced by the earlier blue Halo page: weather now, hourly
+  and daily forecasts, sunrise and sunset, and the next bin day. The newer BoM rain radar is kept.
+- **Languages:** each view keeps to its own language again: English, or Simplified Chinese with pinyin. The radar
+  card's own layer menu is in English only.
+- **Removed:** the Rainwatch title card and its purple section cards. **Unchanged:** every other page. Read back
+  after saving.
+
 ### [FIX] Halo: East and South wall cameras, Security, Laundry and Dining
 
 Approved by the owner on 19/12/2026 ("Save both").
