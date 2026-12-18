@@ -17,10 +17,13 @@ Asked for by the owner on 18/12/2026; he named the four boards for the live chan
 - **What:** a Person Tracker Card for Raymond, Vinh and Ai Q, Compact layout, with a heading and a note
   that names the card. In Git it is a new band at the end of Home Command's People page, in all four
   language builds.
-- **Solstice (`casaray-v3`, Home Command's sidebar name now):** one section added live on People.
-- **Atlas:** one section added live on People (not stored in Git).
-- **Halo:** one section added live on People, before the navbar (not stored in Git).
-- **CasaRay · Living House:** a new People page, since its Home page is a single full-screen card.
+- **Moved to Home the same evening** at the owner's ask ("Move the person tracker to the home page aka
+  overall page"); the People-page sections from the first pass were removed.
+- **Solstice (`casaray-v3`, Home Command's sidebar name now):** on Home, after the solar, grid and bin row,
+  three cards across in the board's light card style. Git still builds it on People; live differs.
+- **Atlas:** on Home, after the two-column grid (not stored in Git).
+- **Halo:** on Home, before the navbar (not stored in Git).
+- **CasaRay · Living House:** under the house card on Home; the separate People page was removed.
 - **Casa:** not affected. Maintained by Dot; left unchanged.
 - **Raymond's ID:** `person.raymond`. The Git build's older People tiles still use the dropped
   `person.raymond_du`; live Solstice already uses `person.raymond`.

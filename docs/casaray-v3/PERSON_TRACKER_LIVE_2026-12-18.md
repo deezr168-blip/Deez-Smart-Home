@@ -6,20 +6,24 @@ one board at a time. Each board was read fresh immediately before its save, beca
 editing the same boards that evening, and read back after. Casa (`halo-preview-iphone`, Dot's) was not
 touched. Person Tracker Card 1.4.21 was already installed through HACS; no HACS or setting was changed.
 
-| Board (sidebar name) | Path | What was added | Before (config SHA-256, first 16) |
-|---|---|---|---|
-| Solstice (was Home Command) | `casaray-v3` | One section on People, before the summary row (index 5 of 10) | whole `f1c1bb72a8d14327`, People `09b68e10ca1cb66c` |
-| Atlas PC | `halo-preview-pc` | One section on People, before the closing note (index 2 of 4) | whole `3a4099c11a84ea5f`, People `eb3dc3f2f8415079` |
-| Halo · iPad | `halo-preview-ipad` | One section on People, before the navbar (index 3 of 5) | whole `e9af23a64f292bfe`, People `1dafeef4bff2fb97` |
-| CasaRay · Living House | `casaray-living-house` | A second page, People (`/casaray-living-house/people`); its panel Home page is unchanged | whole `cb6ab6c01db49bf3` |
+First placed on each board's People page (before-hashes: Solstice whole `f1c1bb72a8d14327`, People
+`09b68e10ca1cb66c`; Atlas whole `3a4099c11a84ea5f`, People `eb3dc3f2f8415079`; Halo whole `e9af23a64f292bfe`,
+People `1dafeef4bff2fb97`; Living House whole `cb6ab6c01db49bf3`).
 
-The Living House board was one panel page holding only `custom:living-house-card`, which cannot share the
-page, so the cards went on a page of their own. Home Assistant now shows two tabs at the top of that board.
+**Moved to Home, 18/12/26 about 22:50 Melbourne,** after the owner asked "Move the person tracker to the home
+page aka overall page". The People-page sections were removed (each People page is back to its original
+content) and the cards now sit on each board's Home page:
 
-## What each section holds
+| Board (sidebar name) | Path | Where it sits on Home |
+|---|---|---|
+| Solstice (was Home Command) | `casaray-v3` | Main column, after the solar, grid and bin row and before the nav buttons (index 4): a label in the board's own "03 / PEOPLE" style, then three cards across, each in the light card style (`#fffaf0`, border `#ded7c7`). Whole config before the move `492868101668a43a` (other tasks had saved since the first pass). |
+| Atlas PC | `halo-preview-pc` | Home stack, after the two-column grid (index 3): a "03 / PEOPLE" label, then three cards across. |
+| Halo · iPad | `halo-preview-ipad` | Home section, just before the navbar: a heading, then three full-width cards. |
+| CasaRay · Living House | `casaray-living-house` | The Home panel is now a vertical stack: the house card first, three cards across under it. The separate People page was removed; the Laundry page added by another task stays. |
 
-A heading, the three cards and a note, in a `column_span: 2` section: two cards across on the wall, one
-across on a phone.
+## What each card holds
+
+Solstice, Atlas and Living House use a three-across grid; Halo keeps `grid_options` full width.
 
 ```yaml
 type: custom:person-tracker-card
@@ -57,6 +61,7 @@ Each heading follows the style the board's own People headings already use.
 
 ## Undo
 
-Remove the section whose cards are `custom:person-tracker-card` from the People page of `casaray-v3`,
-`halo-preview-pc` and `halo-preview-ipad`, and remove the `people` page from `casaray-living-house`. The
-page then hashes back to the "Before" value above.
+Remove the cards whose type is `custom:person-tracker-card` (and the label or heading placed with them) from
+the Home page of `casaray-v3`, `halo-preview-pc` and `halo-preview-ipad`. On `casaray-living-house`, set the
+Home panel's single card back to the `custom:living-house-card` that is now the first card of its stack.
+Nothing else on those pages was changed by this move.

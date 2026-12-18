@@ -18,6 +18,9 @@ PC Chrome, one board at a time, each read fresh immediately before its save and 
 [PERSON_TRACKER_LIVE_2026-12-18.md](../../docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md): Solstice
 (`casaray-v3`), Atlas (`halo-preview-pc`) and Halo (`halo-preview-ipad`) each gained one section on People;
 CasaRay · Living House (`casaray-living-house`, a single panel page) gained a People page. Casa iPhone untouched.
+Later that evening the owner asked "Move the person tracker to the home page aka overall page": the cards now
+sit on each board's Home page (Living House: under the house card) and the People-page sections were removed.
+The Git generator still places the band on Home Command's People page; moving it there is a follow-up.
 
 - **One card per person, three people.** `person.raymond`, `person.vinh_du` and `person.ai_q_huang`, the
   IDs the Green has now (live lookup 18/12/26). `person.chatgpt` is left out: it is not a household member.
