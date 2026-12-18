@@ -1925,28 +1925,23 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: Living room
+          - type: custom:temperature-humidity-card
+            title: Living room
             icon: mdi:sofa-outline
-            temperature: sensor.living_room_living_hue_hue_sensor_temperature
-            labels:
-              cold: Cold
-              warm: Warm
-              dry: Dry
-              humid: Humid
-              unavailable: Unavailable
-              humidity: Humidity
-              min: Min
-              max: Max
-              no_data: No data
+            temperature_entity: sensor.living_room_living_hue_hue_sensor_temperature
+            cold_label: Cold
+            warm_label: Warm
+            dry_label: Dry
+            humid_label: Humid
+            unavailable_label: Unavailable
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>This band uses the CasaRay comfort card, a file kept in this repository. Where it says “Custom element doesn't exist”, the file is not added to Home Assistant yet; the readings at the top of the page work without it.</small>
+            content: <small>This band uses the Temperature & Humidity Card, installed through HACS. If it says “Custom element doesn't exist”, check that card is still installed; the readings at the top of the page work without it. The card shows Humidity, Min and Max in English.</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:
@@ -3141,28 +3136,23 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: Dining
+          - type: custom:temperature-humidity-card
+            title: Dining
             icon: mdi:table-chair
-            temperature: sensor.living_room_living_room_temperature
-            labels:
-              cold: Cold
-              warm: Warm
-              dry: Dry
-              humid: Humid
-              unavailable: Unavailable
-              humidity: Humidity
-              min: Min
-              max: Max
-              no_data: No data
+            temperature_entity: sensor.living_room_living_room_temperature
+            cold_label: Cold
+            warm_label: Warm
+            dry_label: Dry
+            humid_label: Humid
+            unavailable_label: Unavailable
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>This band uses the CasaRay comfort card, a file kept in this repository. Where it says “Custom element doesn't exist”, the file is not added to Home Assistant yet; the readings at the top of the page work without it.</small>
+            content: <small>This band uses the Temperature & Humidity Card, installed through HACS. If it says “Custom element doesn't exist”, check that card is still installed; the readings at the top of the page work without it. The card shows Humidity, Min and Max in English.</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:
@@ -3970,29 +3960,24 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: Parents' room
+          - type: custom:temperature-humidity-card
+            title: Parents' room
             icon: mdi:bed-king-outline
-            temperature: sensor.bedroom_motion_sensor_temperature
-            humidity: sensor.bedroom_motion_sensor_humidity
-            labels:
-              cold: Cold
-              warm: Warm
-              dry: Dry
-              humid: Humid
-              unavailable: Unavailable
-              humidity: Humidity
-              min: Min
-              max: Max
-              no_data: No data
+            temperature_entity: sensor.bedroom_motion_sensor_temperature
+            humidity_entity: sensor.bedroom_motion_sensor_humidity
+            cold_label: Cold
+            warm_label: Warm
+            dry_label: Dry
+            humid_label: Humid
+            unavailable_label: Unavailable
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>This band uses the CasaRay comfort card, a file kept in this repository. Where it says “Custom element doesn't exist”, the file is not added to Home Assistant yet; the readings at the top of the page work without it.</small>
+            content: <small>This band uses the Temperature & Humidity Card, installed through HACS. If it says “Custom element doesn't exist”, check that card is still installed; the readings at the top of the page work without it. The card shows Humidity, Min and Max in English.</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:

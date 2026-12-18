@@ -1925,28 +1925,23 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: 客厅
+          - type: custom:temperature-humidity-card
+            title: 客厅
             icon: mdi:sofa-outline
-            temperature: sensor.living_room_living_hue_hue_sensor_temperature
-            labels:
-              cold: 冷
-              warm: 热
-              dry: 干燥
-              humid: 潮湿
-              unavailable: 离线
-              humidity: 湿度
-              min: 最低
-              max: 最高
-              no_data: 无数据
+            temperature_entity: sensor.living_room_living_hue_hue_sensor_temperature
+            cold_label: 冷
+            warm_label: 热
+            dry_label: 干燥
+            humid_label: 潮湿
+            unavailable_label: 离线
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>此区域使用 CasaRay comfort card（本仓库中的文件）。如显示“Custom element doesn't exist”，说明尚未将该文件加入 Home Assistant；页面顶部的读数不受影响。</small>
+            content: <small>此区域使用通过 HACS 安装的 Temperature & Humidity Card。如显示“Custom element doesn't exist”，请检查该卡片是否仍已安装；页面顶部的读数不受影响。卡片中的 Humidity、Min、Max 以英文显示。</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:
@@ -3141,28 +3136,23 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: 餐厅
+          - type: custom:temperature-humidity-card
+            title: 餐厅
             icon: mdi:table-chair
-            temperature: sensor.living_room_living_room_temperature
-            labels:
-              cold: 冷
-              warm: 热
-              dry: 干燥
-              humid: 潮湿
-              unavailable: 离线
-              humidity: 湿度
-              min: 最低
-              max: 最高
-              no_data: 无数据
+            temperature_entity: sensor.living_room_living_room_temperature
+            cold_label: 冷
+            warm_label: 热
+            dry_label: 干燥
+            humid_label: 潮湿
+            unavailable_label: 离线
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>此区域使用 CasaRay comfort card（本仓库中的文件）。如显示“Custom element doesn't exist”，说明尚未将该文件加入 Home Assistant；页面顶部的读数不受影响。</small>
+            content: <small>此区域使用通过 HACS 安装的 Temperature & Humidity Card。如显示“Custom element doesn't exist”，请检查该卡片是否仍已安装；页面顶部的读数不受影响。卡片中的 Humidity、Min、Max 以英文显示。</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:
@@ -3970,29 +3960,24 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: 父母房
+          - type: custom:temperature-humidity-card
+            title: 父母房
             icon: mdi:bed-king-outline
-            temperature: sensor.bedroom_motion_sensor_temperature
-            humidity: sensor.bedroom_motion_sensor_humidity
-            labels:
-              cold: 冷
-              warm: 热
-              dry: 干燥
-              humid: 潮湿
-              unavailable: 离线
-              humidity: 湿度
-              min: 最低
-              max: 最高
-              no_data: 无数据
+            temperature_entity: sensor.bedroom_motion_sensor_temperature
+            humidity_entity: sensor.bedroom_motion_sensor_humidity
+            cold_label: 冷
+            warm_label: 热
+            dry_label: 干燥
+            humid_label: 潮湿
+            unavailable_label: 离线
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>此区域使用 CasaRay comfort card（本仓库中的文件）。如显示“Custom element doesn't exist”，说明尚未将该文件加入 Home Assistant；页面顶部的读数不受影响。</small>
+            content: <small>此区域使用通过 HACS 安装的 Temperature & Humidity Card。如显示“Custom element doesn't exist”，请检查该卡片是否仍已安装；页面顶部的读数不受影响。卡片中的 Humidity、Min、Max 以英文显示。</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:

@@ -1608,36 +1608,35 @@ def wallpanel(ctx, idle_time=120, temperature="sensor.bedroom_motion_sensor_temp
             "cards": [clock, temp, door_card]}
 
 
-# ---------------------------------------------------------------- CasaRay comfort card
+# ---------------------------------------------------------------- Room comfort card
 # Owner, 18/12/26: "Swap out the temp and humidity cards for these in every room", with a
-# photo of a gauge-style Temperature & Humidity card. No published card matched it, so
-# it is built here: src/casaray_v3/cards/casaray-comfort-card.js, read-only (no service
-# calls), tested by tests/v3/comfort_card_test.js. Like the V3-027 cards it sits in its
-# own band after the page's native readings, with a note; until the file is added to
-# Home Assistant's resources that band says "Custom element doesn't exist", and the
-# page's chip strip still shows the same readings natively.
+# photo of the Temperature & Humidity Card. That card is already installed through HACS
+# (resource /local/community/temperature-humidity-card/temperature-humidity-card.js,
+# checked live 18/12/26); the owner chose it over a repo-built copy ("Switch to installed
+# card"). It reads sensors only. Like the V3-027 cards it sits in its own band after the
+# page's native readings, with a note naming it. Options used are the card's own editor
+# fields; "Humidity", "Min" and "Max" are drawn by the card in English.
 
-COMFORT = "custom:casaray-comfort-card"
+COMFORT = "custom:temperature-humidity-card"
 COMFORT_VIEWS = ("living-room", "parents-room", "dining")
-COMFORT_LABELS = {"cold": "comfort.cold", "warm": "comfort.warm", "dry": "comfort.dry",
-                  "humid": "comfort.humid", "unavailable": "comfort.unavailable",
-                  "humidity": "chip.humidity", "min": "comfort.min", "max": "comfort.max",
-                  "no_data": "s.no_data"}
+COMFORT_LABELS = {"cold_label": "comfort.cold", "warm_label": "comfort.warm",
+                  "dry_label": "comfort.dry", "humid_label": "comfort.humid",
+                  "unavailable_label": "comfort.unavailable"}
 
 
-def comfort(ctx, temperature, name_key, icon, humidity=None, columns=6, rows=4):
+def comfort(ctx, temperature, name_key, icon, humidity=None, columns=6, rows=6):
     """One room's comfort card: temperature (and humidity when the room has a sensor),
-    today's min and max with a trend line, and a Cold / Warm / Dry / Humid chip.
-    An entity the Green does not have is never handed to the card: the room keeps
+    the last 24 hours' min and max with a trend line, and a Cold / Warm / Dry / Humid
+    state. An entity the Green does not have is never handed to the card: the room keeps
     a No data card instead (absent_entities.yaml)."""
     ents = [temperature] + ([humidity] if humidity else [])
     ctx.use(ents)
     if ctx.is_absent(temperature):
         return absent_card(ctx, temperature, None, columns, rows)
-    card = {"type": COMFORT, "name": ctx.t(name_key), "icon": icon, "temperature": temperature}
+    card = {"type": COMFORT, "title": ctx.t(name_key), "icon": icon, "temperature_entity": temperature}
     if humidity and not ctx.is_absent(humidity):
-        card["humidity"] = humidity
-    card["labels"] = {k: ctx.t(v) for k, v in COMFORT_LABELS.items()}
+        card["humidity_entity"] = humidity
+    card.update({k: ctx.t(v) for k, v in COMFORT_LABELS.items()})
     card["grid_options"] = grid(columns, rows)
     return card
 

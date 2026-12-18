@@ -597,13 +597,11 @@ bill.this_year: "今年"
 bill.record: "登記付款"
 bill.record_note: "交費同登記付款喺舊版帳單頁做，嗰度亦會更新今年嘅總數。"
 
-# CasaRay comfort card (owner, 18/12/26)
+# Room comfort card (owner, 18/12/26)
 h.comfort: 房間舒適度
 comfort.cold: 凍
 comfort.warm: 熱
 comfort.dry: 乾
 comfort.humid: 潮濕
 comfort.unavailable: 離線
-comfort.min: 最低
-comfort.max: 最高
-comfort.needs: "呢度用 CasaRay comfort card，係放喺呢個庫嘅檔案。如果顯示「Custom element doesn't exist」，即係 Home Assistant 未加入呢個檔案；頁頂嘅讀數唔使佢都照樣顯示。"
+comfort.needs: "呢度用 Temperature & Humidity Card，經 HACS 安裝。如果顯示「Custom element doesn't exist」，請檢查張卡仲喺唔喺度；頁頂嘅讀數唔使佢都照樣顯示。張卡嘅 Humidity、Min、Max 係英文。"

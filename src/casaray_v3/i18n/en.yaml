@@ -598,13 +598,11 @@ bill.this_year: "This year"
 bill.record: "Record a payment"
 bill.record_note: "Paying a bill and recording it are done on the classic Bills page, which also updates this year's totals."
 
-# CasaRay comfort card (owner, 18/12/26): room temperature and humidity gauge
+# Room comfort card (owner, 18/12/26): room temperature and humidity gauge
 h.comfort: Room comfort
 comfort.cold: Cold
 comfort.warm: Warm
 comfort.dry: Dry
 comfort.humid: Humid
 comfort.unavailable: Unavailable
-comfort.min: Min
-comfort.max: Max
-comfort.needs: "This band uses the CasaRay comfort card, a file kept in this repository. Where it says “Custom element doesn't exist”, the file is not added to Home Assistant yet; the readings at the top of the page work without it."
+comfort.needs: "This band uses the Temperature & Humidity Card, installed through HACS. If it says “Custom element doesn't exist”, check that card is still installed; the readings at the top of the page work without it. The card shows Humidity, Min and Max in English."

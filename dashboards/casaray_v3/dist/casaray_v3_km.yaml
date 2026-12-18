@@ -1925,28 +1925,23 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: បន្ទប់ទទួលភ្ញៀវ
+          - type: custom:temperature-humidity-card
+            title: បន្ទប់ទទួលភ្ញៀវ
             icon: mdi:sofa-outline
-            temperature: sensor.living_room_living_hue_hue_sensor_temperature
-            labels:
-              cold: ត្រជាក់
-              warm: ក្ដៅ
-              dry: ស្ងួត
-              humid: សើម
-              unavailable: មិនអាចប្រើបាន
-              humidity: សំណើម
-              min: ទាបបំផុត
-              max: ខ្ពស់បំផុត
-              no_data: គ្មានទិន្នន័យ
+            temperature_entity: sensor.living_room_living_hue_hue_sensor_temperature
+            cold_label: ត្រជាក់
+            warm_label: ក្ដៅ
+            dry_label: ស្ងួត
+            humid_label: សើម
+            unavailable_label: មិនអាចប្រើបាន
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>ផ្នែកនេះប្រើ CasaRay comfort card ដែលជាឯកសារក្នុងឃ្លាំងនេះ។ បើវាបង្ហាញ «Custom element doesn't exist» មានន័យថាឯកសារនេះមិនទាន់បានបញ្ចូលក្នុង Home Assistant ទេ។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។</small>
+            content: <small>ផ្នែកនេះប្រើ Temperature & Humidity Card ដែលបានដំឡើងតាម HACS។ បើវាបង្ហាញ «Custom element doesn't exist» សូមពិនិត្យថាកាតនេះនៅតែបានដំឡើង។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។ កាតនេះបង្ហាញ Humidity, Min និង Max ជាភាសាអង់គ្លេស។</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:
@@ -3141,28 +3136,23 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: បន្ទប់បាយ
+          - type: custom:temperature-humidity-card
+            title: បន្ទប់បាយ
             icon: mdi:table-chair
-            temperature: sensor.living_room_living_room_temperature
-            labels:
-              cold: ត្រជាក់
-              warm: ក្ដៅ
-              dry: ស្ងួត
-              humid: សើម
-              unavailable: មិនអាចប្រើបាន
-              humidity: សំណើម
-              min: ទាបបំផុត
-              max: ខ្ពស់បំផុត
-              no_data: គ្មានទិន្នន័យ
+            temperature_entity: sensor.living_room_living_room_temperature
+            cold_label: ត្រជាក់
+            warm_label: ក្ដៅ
+            dry_label: ស្ងួត
+            humid_label: សើម
+            unavailable_label: មិនអាចប្រើបាន
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>ផ្នែកនេះប្រើ CasaRay comfort card ដែលជាឯកសារក្នុងឃ្លាំងនេះ។ បើវាបង្ហាញ «Custom element doesn't exist» មានន័យថាឯកសារនេះមិនទាន់បានបញ្ចូលក្នុង Home Assistant ទេ។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។</small>
+            content: <small>ផ្នែកនេះប្រើ Temperature & Humidity Card ដែលបានដំឡើងតាម HACS។ បើវាបង្ហាញ «Custom element doesn't exist» សូមពិនិត្យថាកាតនេះនៅតែបានដំឡើង។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។ កាតនេះបង្ហាញ Humidity, Min និង Max ជាភាសាអង់គ្លេស។</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:
@@ -3970,29 +3960,24 @@ views:
             grid_options:
               columns: full
               rows: auto
-          - type: custom:casaray-comfort-card
-            name: បន្ទប់ឪពុកម្ដាយ
+          - type: custom:temperature-humidity-card
+            title: បន្ទប់ឪពុកម្ដាយ
             icon: mdi:bed-king-outline
-            temperature: sensor.bedroom_motion_sensor_temperature
-            humidity: sensor.bedroom_motion_sensor_humidity
-            labels:
-              cold: ត្រជាក់
-              warm: ក្ដៅ
-              dry: ស្ងួត
-              humid: សើម
-              unavailable: មិនអាចប្រើបាន
-              humidity: សំណើម
-              min: ទាបបំផុត
-              max: ខ្ពស់បំផុត
-              no_data: គ្មានទិន្នន័យ
+            temperature_entity: sensor.bedroom_motion_sensor_temperature
+            humidity_entity: sensor.bedroom_motion_sensor_humidity
+            cold_label: ត្រជាក់
+            warm_label: ក្ដៅ
+            dry_label: ស្ងួត
+            humid_label: សើម
+            unavailable_label: មិនអាចប្រើបាន
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
           - type: markdown
-            content: <small>ផ្នែកនេះប្រើ CasaRay comfort card ដែលជាឯកសារក្នុងឃ្លាំងនេះ។ បើវាបង្ហាញ «Custom element doesn't exist» មានន័យថាឯកសារនេះមិនទាន់បានបញ្ចូលក្នុង Home Assistant ទេ។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។</small>
+            content: <small>ផ្នែកនេះប្រើ Temperature & Humidity Card ដែលបានដំឡើងតាម HACS។ បើវាបង្ហាញ «Custom element doesn't exist» សូមពិនិត្យថាកាតនេះនៅតែបានដំឡើង។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។ កាតនេះបង្ហាញ Humidity, Min និង Max ជាភាសាអង់គ្លេស។</small>
             grid_options:
               columns: 12
-              rows: 4
+              rows: 6
       - type: grid
         column_span: 2
         cards:

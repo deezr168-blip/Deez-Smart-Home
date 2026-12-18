@@ -75,7 +75,7 @@ sections:
       - {c: readonly_tile, entity: select.dining_room_smart_pet_feeder_motion_detection_sensitivity, name: {t: dining.sensitivity}, columns: 12, nav: v2-dining}
       - {c: note, key: dining.feeder_note}
 
-  # Room comfort (owner, 18/12/26): the CasaRay comfort card replaces this room's
+  # Room comfort (owner, 18/12/26): the Temperature & Humidity Card (HACS) replaces this room's
   # temperature tile. It comes after every native reading on the page (V3-027 rule);
   # the chip strip at the top keeps the same reading natively. No humidity sensor here.
   - span: 2
@@ -83,7 +83,7 @@ sections:
     cards:
       - {c: comfort, temperature: sensor.living_room_living_room_temperature, name_key: room.dining,
          icon: mdi:table-chair}
-      - {c: note, key: comfort.needs, columns: 6, rows: 4}
+      - {c: note, key: comfort.needs, columns: 6, rows: 6}
 
   - span: 2
     cards:

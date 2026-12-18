@@ -598,13 +598,11 @@ bill.this_year: "ឆ្នាំនេះ"
 bill.record: "កត់ត្រាការបង់ប្រាក់"
 bill.record_note: "ការបង់ និងកត់ត្រាវិក្កយបត្រ ធ្វើនៅទំព័រវិក្កយបត្រចាស់ ដែលក៏ធ្វើបច្ចុប្បន្នភាពសរុបឆ្នាំនេះដែរ។"
 
-# CasaRay comfort card (owner, 18/12/26) — draft, not native-reviewed
+# Room comfort card (owner, 18/12/26) — draft, not native-reviewed
 h.comfort: ភាពស្រួលក្នុងបន្ទប់
 comfort.cold: ត្រជាក់
 comfort.warm: ក្ដៅ
 comfort.dry: ស្ងួត
 comfort.humid: សើម
 comfort.unavailable: មិនអាចប្រើបាន
-comfort.min: ទាបបំផុត
-comfort.max: ខ្ពស់បំផុត
-comfort.needs: "ផ្នែកនេះប្រើ CasaRay comfort card ដែលជាឯកសារក្នុងឃ្លាំងនេះ។ បើវាបង្ហាញ «Custom element doesn't exist» មានន័យថាឯកសារនេះមិនទាន់បានបញ្ចូលក្នុង Home Assistant ទេ។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។"
+comfort.needs: "ផ្នែកនេះប្រើ Temperature & Humidity Card ដែលបានដំឡើងតាម HACS។ បើវាបង្ហាញ «Custom element doesn't exist» សូមពិនិត្យថាកាតនេះនៅតែបានដំឡើង។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។ កាតនេះបង្ហាញ Humidity, Min និង Max ជាភាសាអង់គ្លេស។"

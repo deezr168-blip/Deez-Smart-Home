@@ -211,13 +211,11 @@ bill.this_year: "今年"
 bill.record: "登记付款"
 bill.record_note: "缴费和登记付款在旧版账单页面完成，那里也会更新今年的总额。"
 
-# CasaRay comfort card (owner, 18/12/26)
+# Room comfort card (owner, 18/12/26)
 h.comfort: 房间舒适度
 comfort.cold: 冷
 comfort.warm: 热
 comfort.dry: 干燥
 comfort.humid: 潮湿
 comfort.unavailable: 离线
-comfort.min: 最低
-comfort.max: 最高
-comfort.needs: "此区域使用 CasaRay comfort card（本仓库中的文件）。如显示“Custom element doesn't exist”，说明尚未将该文件加入 Home Assistant；页面顶部的读数不受影响。"
+comfort.needs: "此区域使用通过 HACS 安装的 Temperature & Humidity Card。如显示“Custom element doesn't exist”，请检查该卡片是否仍已安装；页面顶部的读数不受影响。卡片中的 Humidity、Min、Max 以英文显示。"

@@ -1,13 +1,11 @@
-"""V3-048: the CasaRay comfort card.  DEVELOPMENT ONLY.
+"""V3-048: the room comfort card (Temperature & Humidity Card, installed via HACS).
+DEVELOPMENT ONLY.
 
     python3 -m unittest discover -s tests/v3 -v
 
-Runs the card's own node checks (tests/v3/comfort_card_test.js) and checks that the
-generated Home Command uses the card only where V3-048 put it, with verified sensors,
-a note naming the product, and labels in each language. No network, no Home Assistant.
+Checks that the generated Home Command uses the card only where V3-048 put it, with
+verified sensors and every state label in each language. No network, no Home Assistant.
 """
-import shutil
-import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -18,7 +16,6 @@ sys.path.insert(0, str(ROOT / "scripts" / "v3"))
 import build_dashboard as B  # noqa: E402
 import components as C  # noqa: E402
 
-CARD = ROOT / "src" / "casaray_v3" / "cards" / "casaray-comfort-card.js"
 EXPECTED = {
     "living-room": ("sensor.living_room_living_hue_hue_sensor_temperature", None),
     "parents-room": ("sensor.bedroom_motion_sensor_temperature", "sensor.bedroom_motion_sensor_humidity"),
@@ -42,19 +39,6 @@ def walk(node):
             yield from walk(v)
 
 
-class CardScript(unittest.TestCase):
-    @unittest.skipUnless(shutil.which("node"), "node is not installed")
-    def test_node_checks_pass(self):
-        out = subprocess.run(["node", str(ROOT / "tests" / "v3" / "comfort_card_test.js")],
-                             capture_output=True, text=True, timeout=60)
-        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
-
-    def test_card_reads_only(self):
-        src = CARD.read_text(encoding="utf-8")
-        for word in ("callService", "fetch(", "XMLHttpRequest", "innerHTML = this._config"):
-            self.assertNotIn(word, src)
-
-
 class Generated(unittest.TestCase):
     def test_card_only_on_v3_048_rooms(self):
         for lang, path in DIST.items():
@@ -69,10 +53,10 @@ class Generated(unittest.TestCase):
                 self.assertEqual(len(cards), 1, (lang, path_))
                 card = cards[0]
                 temp, hum = EXPECTED[path_]
-                self.assertEqual(card["temperature"], temp, (lang, path_))
-                self.assertEqual(card.get("humidity"), hum, (lang, path_))
-                self.assertEqual(set(card["labels"]), set(C.COMFORT_LABELS), (lang, path_))
-                self.assertTrue(all(str(v).strip() for v in card["labels"].values()), (lang, path_))
+                self.assertEqual(card["temperature_entity"], temp, (lang, path_))
+                self.assertEqual(card.get("humidity_entity"), hum, (lang, path_))
+                self.assertTrue(all(str(card.get(k, "")).strip() for k in C.COMFORT_LABELS), (lang, path_))
+                self.assertTrue(str(card.get("title", "")).strip(), (lang, path_))
 
     def test_old_temperature_tiles_gone(self):
         dash = B.load_yaml(DIST["en"])

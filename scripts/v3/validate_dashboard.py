@@ -341,12 +341,12 @@ WORKING_CUSTOM = dict(C.WORKING_CUSTOM, home={C.CLOCK_WEATHER}, **{p: {C.COMFORT
 WORKING_INNER = C.WORKING_INNER
 PRODUCT = {"custom:power-flow-card-plus": "Power Flow Card Plus", "custom:apexcharts-card": "ApexCharts",
            "custom:auto-entities": "auto-entities", C.CLOCK_WEATHER: "Clock Weather Card",
-           C.COMFORT: "CasaRay comfort card"}
+           C.COMFORT: "Temperature & Humidity Card"}
 # V3-029: the owner put the weather on Home mid-page; the chip strip's Outside reading
 # (same entity, native) above it is the fallback, so the band-order rule does not apply
 ORDER_EXEMPT = {"home": {C.CLOCK_WEATHER}}
 # the comfort card reads sensors only: no actions, no service calls, no extra options
-COMFORT_KEYS = {"type", "name", "icon", "temperature", "humidity", "labels", "grid_options"}
+COMFORT_KEYS = {"type", "title", "icon", "temperature_entity", "humidity_entity", "grid_options"} | set(C.COMFORT_LABELS)
 CWC_KEYS = {"type", "entity", "locale", "sections", "grid_options"}
 CWC_SEGMENTS = {"icon", "weather", "spacer", "time", "date"}
 DATA_TYPES = {"tile", "history-graph", "picture-entity", "weather-forecast", "todo-list", "media-control"}
@@ -523,13 +523,13 @@ def custom_problems(view, label_ok=None):
         elif t == C.COMFORT:
             if set(c) - COMFORT_KEYS:
                 bad.append(f"comfort card: unreviewed options {sorted(set(c) - COMFORT_KEYS)}")
-            if not str(c.get("temperature", "")).startswith("sensor."):
+            if not str(c.get("temperature_entity", "")).startswith("sensor."):
                 bad.append("comfort card: temperature is not a sensor")
-            if "humidity" in c and not str(c["humidity"]).startswith("sensor."):
+            if "humidity_entity" in c and not str(c["humidity_entity"]).startswith("sensor."):
                 bad.append("comfort card: humidity is not a sensor")
-            if not label_ok(str(c.get("name", ""))):
-                bad.append("comfort card without a name")
-            if set(c.get("labels") or {}) != set(C.COMFORT_LABELS):
+            if not label_ok(str(c.get("title", ""))):
+                bad.append("comfort card without a title")
+            if not all(str(c.get(k, "")).strip() for k in C.COMFORT_LABELS):
                 bad.append("comfort card: every state label is set from the catalogue")
         elif t == "custom:auto-entities":
             for rule in (c.get("filter") or {}).get("include", []):
