@@ -341,7 +341,8 @@ WORKING_CUSTOM = dict(C.WORKING_CUSTOM, home={C.CLOCK_WEATHER}, **{p: {C.COMFORT
 WORKING_INNER = C.WORKING_INNER
 PRODUCT = {"custom:power-flow-card-plus": "Power Flow Card Plus", "custom:apexcharts-card": "ApexCharts",
            "custom:auto-entities": "auto-entities", C.CLOCK_WEATHER: "Clock Weather Card",
-           C.COMFORT: "Temperature & Humidity Card"}
+           C.COMFORT: "Temperature & Humidity Card", C.PERSON_TRACKER: "Person Tracker Card"}
+PTC_KEYS = {"type", "entity", "layout", "state", "tap_action", "grid_options"}   # V3-048
 # V3-029: the owner put the weather on Home mid-page; the chip strip's Outside reading
 # (same entity, native) above it is the fallback, so the band-order rule does not apply
 ORDER_EXEMPT = {"home": {C.CLOCK_WEATHER}}
@@ -531,6 +532,23 @@ def custom_problems(view, label_ok=None):
                 bad.append("comfort card without a title")
             if not all(str(c.get(k, "")).strip() for k in C.COMFORT_LABELS):
                 bad.append("comfort card: every state label is set from the catalogue")
+        elif t == C.PERSON_TRACKER:
+            if set(c) - PTC_KEYS:
+                bad.append(f"person tracker: unreviewed options {sorted(set(c) - PTC_KEYS)}")
+            if not str(c.get("entity", "")).startswith("person."):
+                bad.append("person tracker: entity is not a person entity")
+            if c.get("layout") != "compact":
+                bad.append(f"person tracker: layout {c.get('layout')!r} not reviewed")
+            if (c.get("tap_action") or {}).get("action") not in READ_ACTIONS:
+                bad.append(f"person tracker: tap_action {c.get('tap_action')!r} acts")
+            states = {s_.get("value"): s_.get("name") for s_ in c.get("state") or []}
+            if set(states) != {v for v, _ in C.PERSON_TRACKER_STATES}:
+                bad.append(f"person tracker: states {sorted(states)}: home, away, unknown and unavailable "
+                           "each need their own word")
+            if not all(label_ok(str(n)) for n in states.values()):
+                bad.append("person tracker: a state name is empty")
+            if states.get("unknown") == states.get("not_home") or states.get("unavailable") == states.get("not_home"):
+                bad.append("person tracker: not reporting must never read as away")
         elif t == "custom:auto-entities":
             for rule in (c.get("filter") or {}).get("include", []):
                 if set(rule) - {"domain", "state"}:

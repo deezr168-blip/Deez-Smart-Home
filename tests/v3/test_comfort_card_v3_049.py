@@ -1,9 +1,9 @@
-"""V3-048: the room comfort card (Temperature & Humidity Card, installed via HACS).
+"""V3-049: the room comfort card (Temperature & Humidity Card, installed via HACS).
 DEVELOPMENT ONLY.
 
     python3 -m unittest discover -s tests/v3 -v
 
-Checks that the generated Home Command uses the card only where V3-048 put it, with
+Checks that the generated Home Command uses the card only where V3-049 put it, with
 verified sensors and every state label in each language. No network, no Home Assistant.
 """
 import sys
@@ -40,7 +40,7 @@ def walk(node):
 
 
 class Generated(unittest.TestCase):
-    def test_card_only_on_v3_048_rooms(self):
+    def test_card_only_on_v3_049_rooms(self):
         for lang, path in DIST.items():
             dash = B.load_yaml(path)
             found = {}

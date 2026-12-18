@@ -24,7 +24,73 @@ Asked for by the owner on 18/12/2026. Not deployed from this repo.
 - **Live boards (outside the repo, 18/12/2026, owner's word):** Solstice parents' room; Halo Ray's room and
   parents' room; Atlas Ray's room and parents' room. CasaRay Living House unchanged. Rollback copies are in
   Chrome on the owner's PC, not here. See `docs/casaray-v3/COMFORT_CARD.md`.
-- **Checks:** a gate rule for the card (V3-048) and a unittest file.
+- **Checks:** a gate rule for the card (V3-049) and a unittest file.
+### [DOCS] CLAUDE.md brought up to date
+
+Asked for by the owner on 18/12/2026 ("Improve claude.md file"). Rule files are Tier 3, so this waits on the
+owner's merge.
+
+- **Root `CLAUDE.md`:** cut from 522 to about 290 lines. It now opens with the dashboards and their Home
+  Assistant paths (Home Command shows as Solstice in the sidebar; CasaRay · Living House listed), a repository map and the V3 commands and gates. Entity rules point at the current lists (the
+  manifest's supplements and the 29/11 ID list) instead of only the 05/09 export. Language rules cover the four V3
+  locales and what each live board shows. Rules added from the owner's standing instructions: unavailable never
+  shows as 0 W, Off or Closed; validate before any approved reload and prefer a subsystem reload; native cards
+  first; kiosk changes are Tier 3. The V2 geometry and chip-strip conventions are kept as short rules with their
+  DR and check numbers, marked V2-only.
+- **`design/casaray-v3/CLAUDE.md`:** the entity, current-dashboard and language facts updated, and the commit
+  check now names the build-line paths in `AGENTS.md` section 1 instead of `design/casaray-v3/` alone.
+- **Unchanged:** both standing rules (Context First item numbering kept, since skills cite it), the *Do not
+  touch* list, every approval gate, and `AGENTS.md`. No dashboard, script or source file changed.
+
+### [LIVE TEST] Home Command: Laundry page with the Miele washer, status only
+
+**Live 18/12/2026, with the owner's yes ("4 boards: CasaRay, Halo, Atlas, Solstice"):** the Laundry page was
+added straight to four live boards through the owner's browser, as one new hidden sub-page each, not by pasting
+the generated file. Before each save the board was re-read, copied to a hidden admin-only rollback dashboard
+(`rollback-laundry-<board>`), checked against that copy, then saved and read back.
+
+| Board (sidebar name) | HA path | Way in |
+|---|---|---|
+| Solstice (the live Home Command) | `casaray-v3` | Laundry tile in the Rooms status grid, after Fridge door |
+| Halo · iPad | `halo-preview-ipad` | Laundry / 洗衣房 tiles after Guest room on Rooms |
+| Atlas PC | `halo-preview-pc` | the existing "Laundry · Miele TwinDos" heading on Rooms now opens it |
+| CasaRay · Living House | `casaray-living-house` | Laundry in the card's left side panel |
+
+Each live page uses native heading, tile, markdown and button cards only, the board's own theme, header and
+menu, and shows the washer as Unavailable while HA cannot reach it. Casa iPhone was not touched. To undo one
+board, save its `rollback-laundry-*` copy back over it, but re-read first: other agents edited these boards
+the same night.
+
+Requested by the owner on 18/12/2026 ("Add miele washer card to laundry room"). The notes below describe the repo change; the live boards are covered above.
+
+- **Added:** a new Laundry page on Home Command (`casaray-v3`, all four language builds) showing the washer's
+  status, program, time remaining, finish time, program phase, door, fault and temperature, plus a chip strip
+  with status, time left and door. A Laundry tile on the Rooms board opens it.
+- **Status only:** the washer's start and stop buttons and its power switch are not on the page.
+- **Unavailable shown honestly:** native tiles show Home Assistant's own Unavailable, and the chips say Offline
+  or No data. Every washer entity was `unavailable` in the 05/09/2026 export; today's state was not checked.
+- **Entities:** all eight are in the 05/09/2026 export and the owner's 29/11/2026 entity list.
+- **Atlas, Halo, Casa:** not affected. Their configurations are not in this repository and none was changed;
+  Casa (`halo-preview-iphone`) is left to its own agent. Carrying the page to them is a production change that
+  needs the owner's approval.
+- **Strings:** Cantonese and Khmer are drafts that need a native reader, like the rest of those catalogues.
+### [PRODUCTION] Person Tracker Card live on Solstice, Atlas, Halo and CasaRay · Living House
+
+Asked for by the owner on 18/12/2026; he named the four boards for the live change. V3-048.
+
+- **What:** a Person Tracker Card for Raymond, Vinh and Ai Q, Compact layout, with a heading and a note
+  that names the card. In Git it is a new band at the end of Home Command's People page, in all four
+  language builds.
+- **Solstice (`casaray-v3`, Home Command's sidebar name now):** one section added live on People.
+- **Atlas:** one section added live on People (not stored in Git).
+- **Halo:** one section added live on People, before the navbar (not stored in Git).
+- **CasaRay · Living House:** a new People page, since its Home page is a single full-screen card.
+- **Casa:** not affected. Maintained by Dot; left unchanged.
+- **Raymond's ID:** `person.raymond`. The Git build's older People tiles still use the dropped
+  `person.raymond_du`; live Solstice already uses `person.raymond`.
+- **Checked:** build check, validator, `ha_validate.sh`, the V3 tests, and each live board read back and
+  viewed (three cards, no error card from this change). Before-hashes and undo steps are in
+  `docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md`.
 
 ### [FIX] Halo and Casa: rows that fit, Entertainment tidied
 

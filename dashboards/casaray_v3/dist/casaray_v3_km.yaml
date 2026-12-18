@@ -1113,6 +1113,19 @@ views:
               columns: 6
               rows: auto
             name: ទូទឹកកក
+          - type: tile
+            entity: sensor.washing_machine_status
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/laundry
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: full
+              rows: auto
+            name: បន្ទប់បោកគក់
       - type: grid
         column_span: 2
         cards:
@@ -11204,6 +11217,71 @@ views:
             grid_options:
               columns: 12
               rows: 4
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: តាមដានមនុស្ស
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.raymond
+            layout: compact
+            state:
+              - value: home
+                name: នៅផ្ទះ
+              - value: not_home
+                name: ចេញក្រៅ
+              - value: unknown
+                name: គ្មានទិន្នន័យ
+              - value: unavailable
+                name: ដាច់បណ្ដាញ
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.vinh_du
+            layout: compact
+            state:
+              - value: home
+                name: នៅផ្ទះ
+              - value: not_home
+                name: ចេញក្រៅ
+              - value: unknown
+                name: គ្មានទិន្នន័យ
+              - value: unavailable
+                name: ដាច់បណ្ដាញ
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.ai_q_huang
+            layout: compact
+            state:
+              - value: home
+                name: នៅផ្ទះ
+              - value: not_home
+                name: ចេញក្រៅ
+              - value: unknown
+                name: គ្មានទិន្នន័យ
+              - value: unavailable
+                name: ដាច់បណ្ដាញ
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>ផ្នែកនេះប្រើកាត HACS គឺ Person Tracker Card។ បើឃើញ «Custom element doesn't exist» មានន័យថាឧបករណ៍នេះមិនទាន់ផ្ទុកកាតនេះទេ ហើយការអានទាំងអស់ខាងលើនៅតែដំណើរការ។ នៅផ្ទះ ចេញក្រៅ គ្មានទិន្នន័យ និងដាច់បណ្ដាញ ជាពាក្យរបស់ផ្ទាំងនេះ ចំណែកពាក្យផ្ទាល់របស់កាត ដូចជារយៈពេលតាំងពីមានការផ្លាស់ប្ដូរ នៅតែជាភាសាអង់គ្លេស។</small>
+            grid_options:
+              columns: 12
+              rows: auto
       - type: grid
         column_span: 2
         cards:
@@ -27489,6 +27567,332 @@ views:
             tap_action:
               action: navigate
               navigation_path: /casaray-v3-km/rubbish-collection
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3-km/home
+                icon: mdi:home-variant-outline
+                label: ទំព័រដើម
+              - url: /casaray-v3-km/easy-home
+                icon: mdi:hand-heart-outline
+                label: ផ្ទះងាយស្រួល
+              - url: /casaray-v3-km/rooms
+                icon: mdi:floor-plan
+                label: បន្ទប់
+              - url: /casaray-v3-km/energy
+                icon: mdi:lightning-bolt-outline
+                label: ថាមពល
+              - url: /casaray-v3-km/cameras
+                icon: mdi:cctv
+                label: កាមេរ៉ា
+              - icon: mdi:dots-horizontal
+                label: ច្រើនទៀត
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3-km/security
+                    icon: mdi:shield-home-outline
+                    label: សន្តិសុខ
+                  - url: /casaray-v3-km/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: ភ្លើង
+                  - url: /casaray-v3-km/climate
+                    icon: mdi:thermometer
+                    label: អាកាសធាតុ
+                  - url: /casaray-v3-km/network
+                    icon: mdi:router-wireless
+                    label: បណ្ដាញ
+                  - url: /casaray-v3-km/house-health
+                    icon: mdi:home-heart
+                    label: សុខភាពផ្ទះ
+                  - url: /casaray-v3-km/alerts
+                    icon: mdi:bell-outline
+                    label: ការជូនដំណឹង
+                  - url: /casaray-v3-km/bills
+                    icon: mdi:receipt-text-outline
+                    label: វិក្កយបត្រ
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
+  - title: បន្ទប់បោកគក់
+    path: laundry
+    icon: mdi:washing-machine
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    subview: true
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## បន្ទប់បោកគក់
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · កំណែមើលជាមុន</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: ទំព័រដើម
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: ភ្លើង
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: អាកាសធាតុ
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: កាមេរ៉ា
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: ថាមពល
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: សន្តិសុខ
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: ម៉ាស៊ីនបោកខោអាវ **{{ ("ដាច់បណ្ដាញ" if states('sensor.washing_machine_status') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('sensor.washing_machine_status') in ['unknown','none',''] else ({"off":"បិទ","on":"បើក","in_use":"កំពុងដំណើរការ","programmed":"បានកំណត់","waiting_to_start":"រង់ចាំចាប់ផ្តើម","pause":"បានផ្អាក","program_ended":"រួចរាល់","program_interrupted":"ត្រូវបានរំខាន","failure":"កំហុស","idle":"ទំនេរ","not_connected":"មិនបានភ្ជាប់"}).get(states('sensor.washing_machine_status'), states('sensor.washing_machine_status')))) }}**{{ ' · ' }}ពេលនៅសល់ **{{ ((states('sensor.washing_machine_remaining_time') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.washing_machine_remaining_time','unit_of_measurement')) if state_attr('sensor.washing_machine_remaining_time','unit_of_measurement') else '')) if states('sensor.washing_machine_remaining_time') | is_number else "គ្មានទិន្នន័យ" }}**{{ ' · ' }}ទ្វារ **{{ ("គ្មានទិន្នន័យ" if states('binary_sensor.washing_machine_door') == 'unavailable' else ("មិនដឹងស្ថានភាព" if states('binary_sensor.washing_machine_door') in ['unknown','none',''] else ({"on":"បើកចំហ","off":"បិទជិត"}).get(states('binary_sensor.washing_machine_door'), states('binary_sensor.washing_machine_door')))) }}**
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: ម៉ាស៊ីនបោកខោអាវ
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.washing_machine_status
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: ស្ថានភាព
+          - type: tile
+            entity: sensor.washing_machine_program
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: កម្មវិធី
+          - type: tile
+            entity: sensor.washing_machine_remaining_time
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: ពេលវេលានៅសល់
+          - type: tile
+            entity: sensor.washing_machine_finish_at
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: បញ្ចប់នៅ
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: ព័ត៌មានលម្អិតនៃវដ្ត
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.washing_machine_program_phase
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: ដំណាក់កាលកម្មវិធី
+          - type: tile
+            entity: binary_sensor.washing_machine_door
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: ទ្វារ
+          - type: tile
+            entity: binary_sensor.washing_machine_failure
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: កំហុស
+          - type: tile
+            entity: sensor.washing_machine_target_temperature
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: សីតុណ្ហភាព
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: <small>បង្ហាញតែស្ថានភាពប៉ុណ្ណោះ៖ ការចាប់ផ្តើម ការបញ្ឈប់ និងការបើកបិទ ធ្វើនៅលើម៉ាស៊ីន ឬកម្មវិធី Miele។ ពេល Home Assistant ភ្ជាប់ម៉ាស៊ីនមិនបាន ការអាននីមួយៗបង្ហាញថាមិនអាចប្រើបាន។</small>
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: <small>លេខសម្គាល់របស់ម៉ាស៊ីនបោកខោអាវត្រូវនឹងបញ្ជីថ្ងៃ 29/11/26។ ថាតើវាកំពុងរាយការណ៍ថ្ងៃនេះឬអត់ មិនបានពិនិត្យពីកំណែនេះទេ។</small>
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: ទំព័រផ្សេងទៀត
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: button
+            name: បន្ទប់ទាំងអស់
+            icon: mdi:floor-plan
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/rooms
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: ទំព័រដើម
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/home
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: ថាមពល
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/energy
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: សុខភាពផ្ទះ
+            icon: mdi:home-heart
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-km/house-health
             grid_options:
               columns: 6
               rows: 2

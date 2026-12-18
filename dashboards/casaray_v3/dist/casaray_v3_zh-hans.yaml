@@ -1113,6 +1113,19 @@ views:
               columns: 6
               rows: auto
             name: 冰箱
+          - type: tile
+            entity: sensor.washing_machine_status
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/laundry
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: full
+              rows: auto
+            name: 洗衣房
       - type: grid
         column_span: 2
         cards:
@@ -11204,6 +11217,71 @@ views:
             grid_options:
               columns: 12
               rows: 4
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 人员追踪
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.raymond
+            layout: compact
+            state:
+              - value: home
+                name: 在家
+              - value: not_home
+                name: 外出
+              - value: unknown
+                name: 无数据
+              - value: unavailable
+                name: 离线
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.vinh_du
+            layout: compact
+            state:
+              - value: home
+                name: 在家
+              - value: not_home
+                name: 外出
+              - value: unknown
+                name: 无数据
+              - value: unavailable
+                name: 离线
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.ai_q_huang
+            layout: compact
+            state:
+              - value: home
+                name: 在家
+              - value: not_home
+                name: 外出
+              - value: unknown
+                name: 无数据
+              - value: unavailable
+                name: 离线
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>这里使用 HACS 卡片 Person Tracker Card。如果看到“Custom element doesn't exist”，说明这台设备还没有加载这张卡片；上面的所有读数照常可用。在家、外出、无数据和离线是本面板的用词；卡片自带的文字，例如多久之前有变化，仍为英文。</small>
+            grid_options:
+              columns: 12
+              rows: auto
       - type: grid
         column_span: 2
         cards:
@@ -27489,6 +27567,332 @@ views:
             tap_action:
               action: navigate
               navigation_path: /casaray-v3-zh/rubbish-collection
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3-zh/home
+                icon: mdi:home-variant-outline
+                label: 首页
+              - url: /casaray-v3-zh/easy-home
+                icon: mdi:hand-heart-outline
+                label: 简易主页
+              - url: /casaray-v3-zh/rooms
+                icon: mdi:floor-plan
+                label: 房间
+              - url: /casaray-v3-zh/energy
+                icon: mdi:lightning-bolt-outline
+                label: 能源
+              - url: /casaray-v3-zh/cameras
+                icon: mdi:cctv
+                label: 摄像头
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3-zh/security
+                    icon: mdi:shield-home-outline
+                    label: 安防
+                  - url: /casaray-v3-zh/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: 灯光
+                  - url: /casaray-v3-zh/climate
+                    icon: mdi:thermometer
+                    label: 气候
+                  - url: /casaray-v3-zh/network
+                    icon: mdi:router-wireless
+                    label: 网络
+                  - url: /casaray-v3-zh/house-health
+                    icon: mdi:home-heart
+                    label: 房屋健康
+                  - url: /casaray-v3-zh/alerts
+                    icon: mdi:bell-outline
+                    label: 通知
+                  - url: /casaray-v3-zh/bills
+                    icon: mdi:receipt-text-outline
+                    label: 账单
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
+  - title: 洗衣房
+    path: laundry
+    icon: mdi:washing-machine
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    subview: true
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## 洗衣房
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · 预览版</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 首页
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 灯光
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 气候
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 摄像头
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 能源
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 安防
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: 洗衣机 **{{ ("离线" if states('sensor.washing_machine_status') == 'unavailable' else ("状态未知" if states('sensor.washing_machine_status') in ['unknown','none',''] else ({"off":"关","on":"开","in_use":"运行中","programmed":"已设定","waiting_to_start":"等待启动","pause":"已暂停","program_ended":"已完成","program_interrupted":"已中断","failure":"故障","idle":"空闲","not_connected":"Not connected"}).get(states('sensor.washing_machine_status'), states('sensor.washing_machine_status')))) }}**{{ ' · ' }}剩余 **{{ ((states('sensor.washing_machine_remaining_time') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.washing_machine_remaining_time','unit_of_measurement')) if state_attr('sensor.washing_machine_remaining_time','unit_of_measurement') else '')) if states('sensor.washing_machine_remaining_time') | is_number else "无数据" }}**{{ ' · ' }}机门 **{{ ("无数据" if states('binary_sensor.washing_machine_door') == 'unavailable' else ("状态未知" if states('binary_sensor.washing_machine_door') in ['unknown','none',''] else ({"on":"Open","off":"Closed"}).get(states('binary_sensor.washing_machine_door'), states('binary_sensor.washing_machine_door')))) }}**
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: 洗衣机
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.washing_machine_status
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 状态
+          - type: tile
+            entity: sensor.washing_machine_program
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 程序
+          - type: tile
+            entity: sensor.washing_machine_remaining_time
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 剩余时间
+          - type: tile
+            entity: sensor.washing_machine_finish_at
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 完成时间
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: 洗衣详情
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.washing_machine_program_phase
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 程序阶段
+          - type: tile
+            entity: binary_sensor.washing_machine_door
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 机门
+          - type: tile
+            entity: binary_sensor.washing_machine_failure
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 故障
+          - type: tile
+            entity: sensor.washing_machine_target_temperature
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 温度
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: <small>仅显示状态：启动、停止和电源请在洗衣机或 Miele 应用上操作。Home Assistant 连不上洗衣机时，各项显示为不可用。</small>
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: <small>洗衣机的实体 ID 与 29/11/26 的实体列表一致。今天是否在线，此版本未检查。</small>
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 更多面板
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: button
+            name: All rooms
+            icon: mdi:floor-plan
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/rooms
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 首页
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/home
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 能源
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/energy
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 房屋健康
+            icon: mdi:home-heart
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-zh/house-health
             grid_options:
               columns: 6
               rows: 2

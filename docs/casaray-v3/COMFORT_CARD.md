@@ -10,7 +10,7 @@ room", with a picture of the card). The card is **already installed through HACS
 (resource `/local/community/temperature-humidity-card/temperature-humidity-card.js`, checked live on
 18/12/26), so nothing needs adding. An earlier draft built a copy of the card in this repo; the owner
 chose the installed card instead ("Switch to installed card", 18/12/26) and that copy was removed.
-Decision: `design/casaray-v3/DECISIONS.md` V3-048.
+Decision: `design/casaray-v3/DECISIONS.md` V3-049.
 
 - **Unavailable readings:** an unavailable temperature reads "—°C" with the unavailable label (tested
   live 18/12/26). It is never drawn as a number.
