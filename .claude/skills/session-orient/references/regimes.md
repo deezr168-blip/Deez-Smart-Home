@@ -4,15 +4,21 @@
 copy, with the source of each line. If the two disagree, the instruction files
 named in the *Source* column win, and both this file and the tool need fixing.
 
+**Since 29/11/26 `AGENTS.md` is the single rule set for every agent and wins over every
+file named below** (owner-merged, TASK-036). The regimes now carry its rules: one
+integration branch (`feature/casaray-v3-build`), short-lived agent branches that reach it by
+pull request, the authority tiers, and V2 frozen. Every regime lists `AGENTS.md` first in
+*must read*.
+
 ## Branch to rule set
 
 | Branch pattern | Key | Rule set |
 |---|---|---|
-| `casaray-v3-design` | `v3-integrator` | V3 design, integration branch |
-| `casaray-v3/agent-*` | `v3-specialist` | V3 design, specialist branch |
+| `casaray-v3-design` | `v3-integrator` | V3 legacy design branch (not the integration branch any more) |
+| `casaray-v3/agent-*` | `v3-specialist` | V3 short-lived agent branch: the build-line rules |
 | `feature/casaray-v3-build` | `v3-build` | V3 offline Lovelace build, build branch |
 | `feature/casaray-v3-*` (any other) | `v3-build-feature` | V3 build, feature branch (`-home-mockup`, `-cameras-layout`) |
-| `ha-deploy` | `v2-deploy` | CasaRay V2 deployment branch |
+| `ha-deploy` | `v2-deploy` | CasaRay V2 deployment branch, **frozen** (recovery work only) |
 | `claude/*` | `v2-session` | Session branch; push target **not stated** |
 | `recovery/*` | `recovery` | Owner-gated; no rule file checked out |
 | anything else (`main`, `autonomous/*`, `casaray-v3/hardening-1`, detached) | `unknown` | **Ask.** Do not assume V2 or V3 |
@@ -22,48 +28,55 @@ named in the root rules as the V2 mirror but matches `claude/*`, so a session on
 it still gets "confirm the target": being the mirror and being the working branch
 are different things.
 
-## V3: `v3-integrator` and `v3-specialist`
+## V3: `v3-integrator` (legacy design branch)
 
 | Item | Rule | Source |
 |---|---|---|
-| May write | `design/casaray-v3/` only; anything else needs explicit approval from Ray | `design/casaray-v3/CLAUDE.md`, *Hard boundaries* |
-| Integrator push | `origin casaray-v3-design`. Only the integrator commits to, merges into and pushes it | same, *Branches* |
-| Specialist push | own `casaray-v3/agent-*` branch only; never merge into `casaray-v3-design` | same |
-| Never | commit, merge, rebase, push or open a PR against `ha-deploy`; deploy, sync, reload or restart; change device or configuration state | same |
+| May write | `design/casaray-v3/` only; anything else needs the owner | `AGENTS.md` sections 3 and 4 |
+| Push | `origin casaray-v3-design`. It is no longer the integration branch: open pull requests into `feature/casaray-v3-build` | `AGENTS.md` section 2 |
+| Never | commit, merge, rebase, push or open a PR against `ha-deploy`; deploy, sync, reload or restart; change device or configuration state | `design/casaray-v3/CLAUDE.md`, *Hard boundaries* |
 | Never | force-push, history rewrite | `.claude/settings.json` deny list |
-| Gates | `verify_entities.py`; the Playwright harness `test_and_capture.cjs`; `ha_validate.sh` only if anything outside the V3 tree changed | `design/casaray-v3/README.md` *Checks*; `CLAUDE.md` *Relationship to the root rules* |
-| Tracking | SHA stamping and `PROJECT_STATE.md` / `DASHBOARD_*.md` are V2 only; V3 records history in `DECISIONS.md` | same |
-| Owner review | show a render or screenshot at each design milestone before building on it | same, *Workflow* step 5 |
+| Gates | `verify_entities.py`; the Playwright harness `test_and_capture.cjs`; `ha_validate.sh` only if anything outside the V3 tree changed | `design/casaray-v3/README.md` *Checks* |
+| Owner review | show a render or screenshot at each design milestone before building on it | `design/casaray-v3/CLAUDE.md`, *Workflow* step 5 |
 
-Drift needles (text this table was written from): `Integration branch:
-`casaray-v3-design``, `No changes to `ha-deploy``, `casaray-v3/agent-*`, `explicit
-approval from Ray`. Matching ignores line wraps.
+Drift needles: `One integration branch: `feature/casaray-v3-build`` (`AGENTS.md`),
+`No changes to `ha-deploy``, `casaray-v3/agent-*` (V3 `CLAUDE.md`). Matching ignores line wraps.
 
-## V3 build: `v3-build` and `v3-build-feature`
+## V3 build: `v3-build`, `v3-build-feature` and `v3-specialist`
 
-Added 16/11/26. These branches exist because the owner directed a build
-(`DECISIONS.md` V3-009, 01/11/26). The rule file `design/casaray-v3/CLAUDE.md` was not amended and
-still describes V3 as design-only on two kinds of branch, so the tool reports that as **C9**.
+These branches exist because the owner directed a build (`DECISIONS.md` V3-009, 01/11/26).
+`casaray-v3/agent-*` (`v3-specialist`) uses the same rules since 29/11/26: `AGENTS.md`
+section 2 makes it a short-lived branch that reaches the build branch by pull request.
 
 | Item | Rule | Source |
 |---|---|---|
-| May write | `design/casaray-v3/`, `src/casaray_v3/`, `scripts/v3/`, `tests/v3/`, `docs/casaray-v3/`, generated `dashboards/casaray_v3*.yaml`. Anything else needs explicit approval from Ray | V3-009: that instruction is the approval the hard boundaries require |
-| Never | deploy, sync, register, reload or restart; live writes; any change to `ha-deploy` or a recovery branch | V3-009: "Everything else in those boundaries stands" |
-| Never | apply a dashboard to the Green without the owner's approval; V3-013 and V3-014 each say "nothing goes to the Green without that approval" | `DECISIONS.md` V3-013, V3-014 |
-| Push | own branch only. A feature branch reaches `feature/casaray-v3-build` by pull request, on the owner's approval | V3-013, V3-014 (the merge of `7f16e79` was owner-approved) |
-| Gates | `build_dashboard.py --check`, `validate_dashboard.py`, `python3 -m unittest discover -s tests/v3`, `ha_validate.sh` | `docs/casaray-v3/VALIDATION.md` |
+| May write | `design/casaray-v3/`, `src/casaray_v3/`, `scripts/v3/`, `tests/v3/`, `docs/casaray-v3/`, generated `dashboards/casaray_v3*.yaml`, and `docs/project-tasks/` (the register). Anything else, any rule file, the guard, a workflow or a deploy script needs the owner | `AGENTS.md` sections 1, 3 and 4; V3-009; TASK-016 |
+| Never | deploy, sync, register, reload or restart; live writes **until the host pull deploy exists and the owner has accepted it**; any change to `ha-deploy` or a recovery branch | `AGENTS.md` sections 4 and 6; V3-009 |
+| Never | apply a dashboard to the Green without the owner (today, by hand) | `AGENTS.md` section 6; `DECISIONS.md` V3-013, V3-014 |
+| Push | own branch only, then a pull request into `feature/casaray-v3-build`. You may merge your own PR when all four gates pass on the merge result, CI is green and no Tier 3 item is touched | `AGENTS.md` sections 2 and 3 |
+| Gates | `build_dashboard.py --check`, `validate_dashboard.py`, `python3 -m unittest discover -s tests/v3`, `ha_validate.sh` | `AGENTS.md` section 8; `docs/casaray-v3/VALIDATION.md` |
 | Importing is not deploying | the owner's hand import of V3 does not deploy any later change; the live dashboard is diffed against the pinned commit before an update | `docs/casaray-v3/PREVIEW_DEPLOYMENT.md` |
 
-Drift needles: `V3 becomes a Lovelace build target`, `no deployment, no `ha-deploy` or recovery-branch
-change` (both in `DECISIONS.md`), `No changes to `ha-deploy`` (V3 `CLAUDE.md`). These exist only on
-the build line, so a branch without them never resolves to these rule sets and is never checked
-against them.
+Drift needles: `One integration branch: `feature/casaray-v3-build`` (`AGENTS.md`), `V3 becomes a
+Lovelace build target`, `no deployment, no `ha-deploy` or recovery-branch change` (both in
+`DECISIONS.md`), `No changes to `ha-deploy`` (V3 `CLAUDE.md`). These exist only on the build
+line, so a branch without them never resolves to these rule sets and is never checked against
+them.
+
+## Contradictions the tool reports
+
+`AGENTS.md` settles C1 (push target), C5 (reading `PROJECT_STATE.md`) and C9 (V3 branch model), so
+they are reported **only on a branch that does not have `AGENTS.md` yet** (with **C11**, "AGENTS.md
+missing: merge the build branch"). Once it is present the tool instead reports **C10**,
+*superseded rule text*, whenever a statement `AGENTS.md` replaced reappears in an instruction
+file (`SUPERSEDED` in `orient.py`). That is the guard against two rule sets drifting apart again.
 
 ## V2: `v2-deploy`
 
 | Item | Rule | Source |
 |---|---|---|
-| Push | `origin ha-deploy` **and** `origin ha-deploy:claude/ha-dashboard-upgrades-wui7ig`, every batch | root `CLAUDE.md`, *Working rules* |
+| Frozen | change `ha-deploy` only for recovery work the owner names; V3 is the build target | `AGENTS.md` section 1 |
+| Push (recovery work) | `origin ha-deploy` **and** `origin ha-deploy:claude/ha-dashboard-upgrades-wui7ig`, every batch | root `CLAUDE.md`, *Working rules* |
 | Fast-forward first | local `ha-deploy` must be fast-forwarded, or the push reports "Everything up-to-date" and never deploys | same |
 | Gate | `bash scripts/ha_validate.sh`, exit 0 or do not push; `verify_change.sh` for a structural and render diff | same; `improve-system` |
 | Stamping | commit with a placeholder, then a one-line `docs: stamp` commit; never amend; a rebase invalidates a stamp (`86ec579`) | same |
@@ -87,12 +100,12 @@ not only at the root.
 
 ## What is intentionally not in the table
 
-- **Whether the integration branch may open a pull request.** No repository file
-  says. Ask.
-- **Whether `PROJECT_STATE.md` is read in full.** Root step 1 says yes; step 3 and
-  the file's own *Context Loading Strategy* say selectively. The tool reports the
-  contradiction as C5 and does not choose.
-- **Who may push `feature/casaray-v3-build`.** V3-009 does not say. The tool says so in its notes.
+- **Whether the integration branch may open a pull request.** Superseded: `AGENTS.md`
+  section 2 says the build branch is the integration branch and work reaches it by pull request.
+- **Whether `PROJECT_STATE.md` is read in full.** Settled: selectively (root `CLAUDE.md` session
+  start, `AGENTS.md` section 9). C5 is only reported on a branch without `AGENTS.md`.
+- **Who may push `feature/casaray-v3-build`.** Settled: nobody pushes it directly; agents open a
+  pull request from their own branch (`AGENTS.md` section 2).
 - **Whether `casaray-v3/hardening-1` is a V3 specialist branch.** It does not match
   `casaray-v3/agent-*`, so it is `unknown`. Its content is V3 (the HVAC contract, V3-008), but
   the branch is unmerged and unmapped, so the tool asks instead of guessing.

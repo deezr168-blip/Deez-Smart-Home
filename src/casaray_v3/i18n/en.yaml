@@ -2,6 +2,7 @@
 # Placeholders in {braces} are filled by the build, at runtime, from a template.
 app.name: CasaRay
 app.dev_banner: Development build — not deployed
+app.preview_banner: "Preview"   # the shared top bar's marker (V3-024, release preview)
 
 nav.home: Home
 nav.rooms: Rooms
@@ -28,6 +29,7 @@ room.parents: Parents' room
 room.ray: Ray's room
 room.garage: Garage
 room.backyard: Backyard
+dev.fridge: Fridge
 room.guest: Guest room
 room.stockroom: Stockroom
 room.north_wall: North wall
@@ -117,6 +119,7 @@ ac.mode_heat_cool: Heat/cool
 ac.room: Room
 ac.target: Target
 ac.current: "Current: {mode}"
+ac.parents_name: Parents' air-con   # names which air-con (V3-023, V3-030)
 ac.readonly_note: "V3 shows the air-con read-only until the V3-008 control contract is approved. Controls stay on the classic Parents' room view."
 ac.open_controls: Air-con controls (classic)
 
@@ -137,6 +140,36 @@ energy.two_circuits: "Powerpal and Fronius only — export and whole-house consu
 
 weather.sunrise: Sunrise
 weather.sunset: Sunset
+
+# Weather page (CR-V3-20) — a dedicated board, not just Home's chip. Current
+# condition words are HA core's fixed weather-domain vocabulary
+# (homeassistant/const.py ATTR_CONDITION_*), translated here, not invented.
+nav.weather: Weather
+h.weather_now: Right now
+weather.humidity: Humidity
+weather.cond.clear-night: Clear
+weather.cond.cloudy: Cloudy
+weather.cond.exceptional: Exceptional conditions
+weather.cond.fog: Foggy
+weather.cond.hail: Hail
+weather.cond.lightning: Lightning
+weather.cond.lightning-rainy: Thunderstorms
+weather.cond.partlycloudy: Partly cloudy
+weather.cond.pouring: Pouring rain
+weather.cond.rainy: Rainy
+weather.cond.snowy: Snowy
+weather.cond.snowy-rainy: Snow and rain
+weather.cond.sunny: Sunny
+weather.cond.windy: Windy
+weather.cond.windy-variant: Windy
+weather.unverified_note: "Weather readings haven't been checked against the live system yet."
+
+# Rubbish Collection page (CR-V3-20) — no collection-schedule entity exists
+# on this instance (checked against docs/live/states_export_2026-09-05.txt),
+# so this page states that plainly rather than guessing a bin or a weekday.
+nav.rubbish: Rubbish collection
+nav.rubbish_short: Rubbish
+h.rubbish_collection: Collection schedule
 
 lang.label: Language
 
@@ -219,8 +252,8 @@ att.siren_on: "{name} siren sounding"
 sec.hub: "Tapo H200 hub"
 sec.siren_note: "These are the V2 siren tiles, unchanged. A tap opens details rather than sounding anything; a siren sounds only from the control inside that dialog."
 sec.detection_note: "Read-only here. Privacy, detection, alert, chime and alarm switches change on the classic Security view — tap any of them to go there."
-det.motion: "{name} motion detection"
-det.person: "{name} person detection"
+det.motion: "{name} motion"
+det.person: "{name} person"
 det.privacy: "{name} privacy"
 det.alerts: "{name} alerts"
 det.chime: "{name} chime"
@@ -490,8 +523,7 @@ rs.printer_off: "Printer off"
 rs.freezer: "Freezer {v}"
 rs.ac: "Air-con {mode}"
 
-# Cameras and the compact top bar (V3-014)
-app.preview_banner: "Preview"
+# Cameras (V3-014)
 cam.no_stream: "No stream from Home Assistant"
 cam.battery: "Battery {v}%"
 cam.no_battery: "No battery reading"
@@ -521,3 +553,47 @@ h.weather: "Weather"
 
 # Clock Weather Card on Home (V3-029)
 weather.needs: "This band uses the HACS card Clock Weather Card. Where it says “Custom element doesn't exist”, it is not installed yet; the Outside reading at the top works without it."
+
+# Rubbish collection bins (V3-031)
+rubbish.preview: "Preview: these dates are not yet checked against the council's Find my Bin Day."
+rubbish.caveat: "Read from the council once a day. Only each bin's next date comes from the council; later dates are calculated, so public-holiday changes don't show."
+rubbish.garbage: "Garbage"
+rubbish.recycling: "Recycling"
+rubbish.garden: "Garden"
+rubbish.street_sweep: "Street sweep"
+rubbish.today: "Today"
+rubbish.tomorrow: "Tomorrow"
+rubbish.in_days: "in {n} days"
+day.mon: "Mon"
+day.tue: "Tue"
+day.wed: "Wed"
+day.thu: "Thu"
+day.fri: "Fri"
+day.sat: "Sat"
+day.sun: "Sun"
+
+# V3-037: Easy Home (the parents' page)
+nav.easy_home: "Easy Home"
+easy.intro: "## Easy Home\nThe things you check most, in one place. Tap a picture or a big button to see more."
+easy.room_light: "Room light"
+
+# V3-039: Bills, rebuilt natively (read-only; recording a payment stays on the classic page)
+bill.unpaid: "Unpaid"
+bill.paid_ytd: "Paid this year"
+bill.saved_ytd: "Saved this year"
+bill.original_ytd: "Before savings this year"
+bill.status: "Status"
+bill.is_paid: "Paid"
+bill.is_unpaid: "Not paid"
+bill.due: "Due"
+bill.amount: "Amount"
+bill.saved: "Saved"
+bill.elec: "Electricity"
+bill.gas: "Gas"
+bill.water: "Water"
+bill.council: "Council rates"
+bill.car_insurance: "Car insurance"
+bill.rego: "Car registration"
+bill.this_year: "This year"
+bill.record: "Record a payment"
+bill.record_note: "Paying a bill and recording it are done on the classic Bills page, which also updates this year's totals."

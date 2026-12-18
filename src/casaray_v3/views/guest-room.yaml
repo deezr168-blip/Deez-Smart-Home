@@ -9,6 +9,8 @@
 path: guest-room
 title: room.guest
 icon: mdi:bed-single-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
 sections:
   - topbar: true
 
@@ -22,7 +24,7 @@ sections:
             words: {"on": s.on, "off": s.off}
           - c: chip_state
             label_key: chip.tv_backlight
-            entity: light.kogan_tv
+            entity: light.guests_room_kogan_tv
             words: {"on": s.on, "off": s.off}
           - c: chip_state
             label_key: chip.internet
@@ -34,7 +36,7 @@ sections:
   - span: 1
     heading: h.lighting
     cards:
-      - {c: light_tile, entity: light.kogan_tv, name: {t: guest.tv_backlight}, columns: 12, brightness: false}
+      - {c: light_tile, entity: light.guests_room_kogan_tv, name: {t: guest.tv_backlight}, columns: 12, brightness: false}
   - span: 1
     heading: h.printer
     cards:

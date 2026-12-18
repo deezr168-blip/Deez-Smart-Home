@@ -8,52 +8,56 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 
 | # | Path | Kind | Source | Entities | Not in export | Dark at 05/09 export |
 |---|---|---|---|---|---|---|
-| 1 | `home` | native | `views/home.yaml` | 52 | — | 5 |
-| 2 | `rooms` | native | `views/rooms.yaml` | 18 | — | 1 |
-| 3 | `living-room` | native | `views/living-room.yaml` | 46 | — | 10 |
+| 1 | `home` | native | `views/home.yaml` | 53 | — | 11 |
+| 2 | `rooms` | native | `views/rooms.yaml` | 18 | — | 2 |
+| 3 | `living-room` | native | `views/living-room.yaml` | 43 | — | 19 |
 | 4 | `kitchen` | native | `views/kitchen.yaml` | 22 | — | — |
-| 5 | `dining` | native | `views/dining.yaml` | 27 | — | 6 |
-| 6 | `parents-room` | native | `views/parents-room.yaml` | 33 | — | 2 |
-| 7 | `ray-bedroom` | native | `views/ray-bedroom.yaml` | 30 | — | 7 |
+| 5 | `dining` | native | `views/dining.yaml` | 27 | — | 19 |
+| 6 | `parents-room` | native | `views/parents-room.yaml` | 37 | — | 13 |
+| 7 | `ray-bedroom` | native | `views/ray-bedroom.yaml` | 30 | — | 8 |
 | 8 | `garage` | native | `views/garage.yaml` | 12 | — | — |
 | 9 | `guest-room` | native | `views/guest-room.yaml` | 9 | — | 3 |
-| 10 | `lighting` | native | `views/lighting.yaml` | 46 | — | 23 |
-| 11 | `climate` | native | `views/climate.yaml` | 11 | — | — |
-| 12 | `energy` | native | `views/energy.yaml` | 27 | — | — |
-| 13 | `bills` | carried | `dashboards/casaray_v2.yaml#bills` | 34 | — | — |
-| 14 | `bills-details` | carried | `dashboards/casaray_v2.yaml#bills-details` | 116 | — | 12 |
-| 15 | `security` | native | `views/security.yaml` | 29 | — | 5 |
-| 16 | `cameras` | native | `views/cameras.yaml` | 18 | — | 4 |
+| 10 | `lighting` | native | `views/lighting.yaml` | 46 | — | 28 |
+| 11 | `climate` | native | `views/climate.yaml` | 11 | — | 1 |
+| 12 | `energy` | native | `views/energy.yaml` | 27 | — | 2 |
+| 13 | `bills` | native | `views/bills.yaml` | 27 | — | — |
+| 14 | `bills-details` | carried | `dashboards/casaray_v2.yaml#bills-details` | 116 | — | 13 |
+| 15 | `security` | native | `views/security.yaml` | 29 | — | 12 |
+| 16 | `cameras` | native | `views/cameras.yaml` | 18 | — | 10 |
 | 17 | `camera-front-door` | carried | `dashboards/casaray_v2.yaml#camera-front-door` | 3 | — | 1 |
-| 18 | `camera-north-wall` | carried | `dashboards/casaray_v2.yaml#camera-north-wall` | 2 | — | — |
+| 18 | `camera-north-wall` | carried | `dashboards/casaray_v2.yaml#camera-north-wall` | 2 | — | 2 |
 | 19 | `camera-east-wall` | carried | `dashboards/casaray_v2.yaml#camera-east-wall` | 2 | — | 1 |
 | 20 | `camera-south-wall` | carried | `dashboards/casaray_v2.yaml#camera-south-wall` | 2 | — | 1 |
 | 21 | `camera-stockroom` | carried | `dashboards/casaray_v2.yaml#camera-stockroom` | 1 | — | — |
-| 22 | `camera-pet-feeder` | carried | `dashboards/casaray_v2.yaml#camera-pet-feeder` | 4 | — | — |
-| 23 | `people` | native | `views/people.yaml` | 15 | — | — |
+| 22 | `camera-pet-feeder` | carried | `dashboards/casaray_v2.yaml#camera-pet-feeder` | 4 | — | 4 |
+| 23 | `people` | native | `views/people.yaml` | 15 | — | 9 |
 | 24 | `automations` | carried | `dashboards/casaray_v2.yaml#automations` | 8 | — | — |
-| 25 | `entertainment` | carried | `dashboards/casaray_v2.yaml#entertainment` | 10 | — | 2 |
-| 26 | `house-health` | native | `views/house-health.yaml` | 41 | — | 8 |
-| 27 | `network` | native | `views/network.yaml` | 56 | — | 11 |
-| 28 | `alerts` | native | `views/alerts.yaml` | 14 | — | 3 |
-| 29 | `v2-home` | classic | `dashboards/casaray_v2.yaml#home` | 51 | — | 5 |
-| 30 | `v2-lighting` | classic | `dashboards/casaray_v2.yaml#lighting` | 47 | — | 23 |
-| 31 | `v2-climate` | classic | `dashboards/casaray_v2.yaml#climate` | 12 | — | — |
-| 32 | `v2-cameras` | classic | `dashboards/casaray_v2.yaml#cameras` | 21 | — | 4 |
-| 33 | `v2-energy` | classic | `dashboards/casaray_v2.yaml#energy` | 27 | — | — |
-| 34 | `v2-security` | classic | `dashboards/casaray_v2.yaml#security` | 30 | — | 5 |
-| 35 | `v2-network` | classic | `dashboards/casaray_v2.yaml#network` | 57 | — | 11 |
-| 36 | `v2-ray-bedroom` | classic | `dashboards/casaray_v2.yaml#ray-bedroom` | 31 | — | 7 |
+| 25 | `entertainment` | carried | `dashboards/casaray_v2.yaml#entertainment` | 10 | — | 4 |
+| 26 | `house-health` | native | `views/house-health.yaml` | 41 | — | 13 |
+| 27 | `network` | native | `views/network.yaml` | 56 | — | 20 |
+| 28 | `alerts` | native | `views/alerts.yaml` | 15 | — | 6 |
+| 29 | `v2-home` | classic | `dashboards/casaray_v2.yaml#home` | 51 | — | 12 |
+| 30 | `v2-lighting` | classic | `dashboards/casaray_v2.yaml#lighting` | 47 | — | 28 |
+| 31 | `v2-climate` | classic | `dashboards/casaray_v2.yaml#climate` | 12 | — | 1 |
+| 32 | `v2-cameras` | classic | `dashboards/casaray_v2.yaml#cameras` | 21 | — | 11 |
+| 33 | `v2-energy` | classic | `dashboards/casaray_v2.yaml#energy` | 27 | — | 2 |
+| 34 | `v2-security` | classic | `dashboards/casaray_v2.yaml#security` | 30 | — | 12 |
+| 35 | `v2-network` | classic | `dashboards/casaray_v2.yaml#network` | 57 | — | 20 |
+| 36 | `v2-ray-bedroom` | classic | `dashboards/casaray_v2.yaml#ray-bedroom` | 31 | — | 8 |
 | 37 | `v2-guest-room` | classic | `dashboards/casaray_v2.yaml#guest-room` | 10 | — | 3 |
 | 38 | `v2-rooms` | classic | `dashboards/casaray_v2.yaml#rooms` | 17 | — | 1 |
-| 39 | `v2-living-room` | classic | `dashboards/casaray_v2.yaml#living-room` | 47 | — | 10 |
+| 39 | `v2-living-room` | classic | `dashboards/casaray_v2.yaml#living-room` | 44 | — | 19 |
 | 40 | `v2-kitchen` | classic | `dashboards/casaray_v2.yaml#kitchen` | 23 | — | — |
-| 41 | `v2-dining` | classic | `dashboards/casaray_v2.yaml#dining` | 28 | — | 6 |
-| 42 | `v2-parents-room` | classic | `dashboards/casaray_v2.yaml#parents-room` | 34 | — | 2 |
+| 41 | `v2-dining` | classic | `dashboards/casaray_v2.yaml#dining` | 28 | — | 19 |
+| 42 | `v2-parents-room` | classic | `dashboards/casaray_v2.yaml#parents-room` | 34 | — | 9 |
 | 43 | `v2-garage` | classic | `dashboards/casaray_v2.yaml#garage` | 13 | — | — |
-| 44 | `v2-house-health` | classic | `dashboards/casaray_v2.yaml#house-health` | 38 | — | 8 |
-| 45 | `v2-alerts` | classic | `dashboards/casaray_v2.yaml#alerts` | 15 | — | 3 |
-| 46 | `v2-people` | classic | `dashboards/casaray_v2.yaml#people` | 16 | — | — |
+| 44 | `v2-house-health` | classic | `dashboards/casaray_v2.yaml#house-health` | 37 | — | 12 |
+| 45 | `v2-alerts` | classic | `dashboards/casaray_v2.yaml#alerts` | 15 | — | 5 |
+| 46 | `v2-people` | classic | `dashboards/casaray_v2.yaml#people` | 16 | — | 9 |
+| 47 | `v2-bills` | classic | `dashboards/casaray_v2.yaml#bills` | 34 | — | — |
+| 48 | `weather` | new | `views/weather.yaml` | 1 | — | 1 |
+| 49 | `rubbish-collection` | new | `views/rubbish-collection.yaml` | 4 | — | — |
+| 50 | `easy-home` | new | `views/easy-home.yaml` | 10 | — | 3 |
 
 ## Native rebuilds: where every V2 entity now lives
 
@@ -115,6 +119,17 @@ Every V2 entity of this view is on its native rebuild.
 
 Every V2 entity of this view is on its native rebuild.
 
+### bills (6: 6 retained)
+
+| Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
+|---|---|---|---|---|---|
+| `script.record_car_insurance_bill_payment` | Record Car Insurance Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_council_rates_bill_payment` | Record Council Rates Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_electricity_bill_payment` | Record Electricity Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_gas_bill_payment` | Record Gas Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_rego_bill_payment` | Record VicRoads Rego Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+| `script.record_water_bill_payment` | Record South East Water Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
+
 ### security (0: none)
 
 Every V2 entity of this view is on its native rebuild.
@@ -151,7 +166,7 @@ Every V2 entity of this view is on its native rebuild.
 
 | Locale | Output | url_path | Views | Keys on fallback | Missing keys |
 |---|---|---|---|---|---|
-| en | `dashboards/casaray_v3.yaml` | `/casaray-v3` | 46 | 0 | 0 |
-| yue | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `/casaray-v3-yue` | 46 | 0 | 0 |
-| km | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `/casaray-v3-km` | 46 | 0 | 0 |
-| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 46 | 319 | 0 |
+| en | `dashboards/casaray_v3.yaml` | `/casaray-v3` | 50 | 0 | 0 |
+| yue | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `/casaray-v3-yue` | 50 | 0 | 0 |
+| km | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `/casaray-v3-km` | 50 | 0 | 0 |
+| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 50 | 355 | 0 |

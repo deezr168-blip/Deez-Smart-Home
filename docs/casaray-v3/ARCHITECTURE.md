@@ -134,6 +134,7 @@ Each is enforced by `validate_dashboard.py` and `tests/v3`.
   as its fallback. All six come from HACS;
   none is installed by this repository (`PREVIEW_DEPLOYMENT.md`). The gate
   allows nothing else.
+  What HACS has installed, per the owner's screenshots: `docs/casaray-v3/HACS_INSTALLED.md`.
 - Carried / classic views: as V2 — `custom:webrtc-camera` (6 camera subviews)
   and `card_mod` (217 uses). Their installation on the Green is not verified
   from here.

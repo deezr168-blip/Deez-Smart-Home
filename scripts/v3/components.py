@@ -71,8 +71,9 @@ def markdown(content, columns=12, rows="auto"):
             "grid_options": grid(columns, rows)}
 
 
-def note(ctx, key, columns=12):
-    return markdown("<small>" + ctx.t(key) + "</small>", columns)
+def note(ctx, key, columns=12, rows="auto"):
+    """`rows` sizes a note that sits beside a taller section (V3-035)."""
+    return markdown("<small>" + ctx.t(key) + "</small>", columns, rows)
 
 
 def prose(ctx, key, columns=12):
@@ -83,7 +84,29 @@ def prose(ctx, key, columns=12):
 
 # ---------------------------------------------------------------- tiles
 
+def absent_card(ctx, entity, name=None, columns=6, rows="auto", camera=False):
+    """The stand-in for a tile or camera slot whose entity the Green does not have.
+
+    One static card of the same size that names the thing and says No data, and does NOT name the
+    entity: Home Assistant Core errors on an unknown entity, so a tile or a visibility condition
+    for it either draws an empty warning card that only admins can read, or hides the card
+    altogether (V3-025). Nothing is claimed: no state, no 'closed', no number. A camera slot adds
+    'No stream from Home Assistant'. The ID is listed in src/casaray_v3/absent_entities.yaml and
+    leaves the list when the entity returns."""
+    ctx.use(entity)   # it still has a place on the view (the migration accounting), as No data
+    label = name or ctx.absent_label(entity)
+    body = "**" + label + "** · **" + ctx.t("s.no_data") + "**"
+    if camera:
+        body += "\n" + ctx.t("cam.no_stream")
+    # An HTML comment renders as nothing but names the entity this slot stands in for, so the view's
+    # entity accounting (entities_in, the migration check) still sees it and a reviewer can too.
+    body += "\n<!-- absent: " + entity + " -->"
+    return markdown(body, columns, rows)
+
+
 def light_tile(ctx, entity, name=None, columns=6, brightness=True):
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, name, columns, 2 if brightness else 1)
     ctx.use(entity)
     t = {"type": "tile", "entity": entity, "vertical": False,
          "grid_options": grid(columns, 2 if brightness else 1)}
@@ -97,6 +120,8 @@ def light_tile(ctx, entity, name=None, columns=6, brightness=True):
 
 def readonly_tile(ctx, entity, name=None, columns=6, nav=None, state_content=None, vertical=False):
     """State shown, nothing toggled: neither tap nor icon tap can act."""
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, name, columns, 2 if vertical else "auto")
     ctx.use(entity)
     t = {"type": "tile", "entity": entity,
          "tap_action": {"action": "navigate", "navigation_path": ctx.link(nav)} if nav
@@ -122,6 +147,10 @@ def sensor_tile(ctx, entity, name=None, columns=6, nav=None, state_content=None,
     """A reading. Without `nav`, a tap opens its details (history), as a V2
     tile does; only for read-only domains, whose dialog has no control."""
     t = readonly_tile(ctx, entity, name, columns, nav, state_content, vertical)
+    if ctx.is_absent(entity):
+        if rows:
+            t["grid_options"]["rows"] = rows
+        return t
     if rows:
         t["grid_options"]["rows"] = rows
     if not nav and entity.split(".")[0] in READ_ONLY_DOMAINS:
@@ -130,6 +159,8 @@ def sensor_tile(ctx, entity, name=None, columns=6, nav=None, state_content=None,
 
 
 def person_tile(ctx, entity, nav="people", columns=4, rows=2):
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, None, columns, rows)
     t = readonly_tile(ctx, entity, None, columns, nav)
     t["vertical"] = True
     t["grid_options"] = grid(columns, rows)
@@ -286,12 +317,16 @@ def chip_plugs(ctx, label_key, total, plugs, digits=1):
     return pre + ctx.t(label_key) + " **{{ " + val + " }}**{{ " + note + " }}"
 
 
-def plugs_card(ctx, label_key, total, plugs, detail_key, nav=None, columns=12, digits=1):
+def plugs_card(ctx, label_key, total, plugs, detail_key, nav=None, columns=12, digits=1, note_key=None):
     """The mockups' Monitored power card: the two-plug total, which plugs, and
-    how many answered; a tap opens the board that shows each plug."""
+    how many answered; a tap opens the board that shows each plug.
+
+    note_key (V3-023): the footnote that qualifies the figure, inside the card
+    it qualifies, as the render draws it, rather than as a card of its own."""
     pre, val, note = _plugs(ctx, total, plugs, digits)
+    foot = ("\n<small>" + ctx.t(note_key) + "</small>") if note_key else ""
     card = markdown(pre + "**" + ctx.t(label_key) + "**\n{{ " + val + " }} · " + ctx.t(detail_key)
-                    + "{{ " + note + " }}", columns)
+                    + "{{ " + note + " }}" + foot, columns)
     if nav:
         card["tap_action"] = {"action": "navigate", "navigation_path": ctx.link(nav)}
     return card
@@ -446,9 +481,14 @@ def ac_mode_expr(ctx, entity):
     return "(" + m + ").get(states('" + entity + "'), states('" + entity + "'))"
 
 
-def ac_summary(ctx, entity, nav=None, columns=12, rows="auto"):
+def ac_summary(ctx, entity, nav=None, columns=12, rows="auto", name_key=None, compact=False):
     """Read-only air-con card (V3-008 R1/R7): mode as reported, room and
-    target from the entity's own attributes, "No data" otherwise."""
+    target from the entity's own attributes, "No data" otherwise.
+
+    name_key (V3-023): a first line naming which air-con this is — the card
+    otherwise reads only "Current: Cool". compact: the name, then the mode and
+    the room temperature on one line (V3-007's own "Off · room 23.3°" form),
+    for a slot the size of a button. Without either, the card is unchanged."""
     ctx.use(entity)
     nd = jstr(ctx.t("s.no_data"))
 
@@ -456,6 +496,23 @@ def ac_summary(ctx, entity, nav=None, columns=12, rows="auto"):
         v = "state_attr('" + entity + "','" + attr + "')"
         return ("{{ ((" + v + " | float) | round(1) ~ '°') if " + v + " is number or ("
                 + v + " | is_number) else " + nd + " }}")
+    if name_key or compact:
+        head = ("**" + ctx.t(name_key) + "**<br>") if name_key else ""
+        if compact:
+            live = ("{{ " + ac_mode_expr(ctx, entity) + " }} · " + ctx.t("ac.room") + " "
+                    + temp("current_temperature"))
+        else:
+            live = ("{{ " + ctx.jt("ac.current", mode=ac_mode_expr(ctx, entity)) + " }}\n\n"
+                    + ctx.t("ac.room") + " " + temp("current_temperature") + " · "
+                    + ctx.t("ac.target") + " " + temp("temperature"))
+        body = ("{%- set s = states('" + entity + "') -%}" + head
+                + "{%- if s == 'unavailable' -%}" + ctx.t("s.offline") + " · " + ctx.t("s.no_data")
+                + "{%- elif s in ['unknown','none',''] -%}" + ctx.t("s.state_unknown") + " · " + ctx.t("s.no_data")
+                + "{%- else -%}" + live + "{%- endif -%}")
+        card = markdown(body, columns, rows)
+        if nav:
+            card["tap_action"] = {"action": "navigate", "navigation_path": ctx.link(nav)}
+        return card
     body = ("{%- set s = states('" + entity + "') -%}"
             "{%- if s == 'unavailable' -%}**" + ctx.t("s.offline") + "** · " + ctx.t("s.no_data")
             + "{%- elif s in ['unknown','none',''] -%}**" + ctx.t("s.state_unknown") + "** · " + ctx.t("s.no_data")
@@ -503,7 +560,22 @@ def camera_card(ctx, entity, name_key, subview=None, columns=6, rows=4, full_scr
     unavailable. Exactly one of the two is visible, so the grid keeps its
     shape. `battery` adds the camera's battery reading to that card: a camera
     whose battery answers while its stream does not is a stream problem, not
-    a dead camera."""
+    a dead camera.
+
+    V3-030: the twin also covers `unknown`, and says "State unknown" there
+    rather than Offline. hui-image still fetches an unknown camera's image (a
+    broken image, no word). Offline and unknown are different states and say
+    different words (V3 rule: four camera states, never colour alone).
+    A camera entity that does not exist at all: frontend 20260826.7 reads it
+    as `unknown`, so the twin shows; the newer frontend seen on the Green on
+    20/11/26 sends the condition to Core, which errors, and BOTH cards hide
+    (ha_layout.visible). Camera health still names that camera.
+
+    A camera entity the Green is KNOWN not to have (src/casaray_v3/absent_entities.yaml) gets one
+    static No data card in its slot instead (absent_card), so the slot neither vanishes nor draws a
+    broken picture."""
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, ctx.t(name_key), columns, rows, camera=True)
     ctx.use(entity)
     tap = ({"action": "more-info"} if full_screen == "more-info" else
            {"action": "navigate", "navigation_path": ctx.link(subview)})
@@ -513,15 +585,18 @@ def camera_card(ctx, entity, name_key, subview=None, columns=6, rows=4, full_scr
            "grid_options": grid(columns, rows)}
     if not offline:
         return pic
-    pic["visibility"] = [{"condition": "state", "entity": entity, "state_not": "unavailable"}]
-    body = "**" + ctx.t(name_key) + "** · **" + ctx.t("s.offline") + "**\n" + ctx.t("cam.no_stream")
+    dark = ["unavailable", "unknown"]
+    pic["visibility"] = [{"condition": "state", "entity": entity, "state_not": list(dark)}]
+    word = ("{{ " + jstr(ctx.t("s.offline")) + " if states('" + entity + "') == 'unavailable' else "
+            + jstr(ctx.t("s.state_unknown")) + " }}")
+    body = "**" + ctx.t(name_key) + "** · **" + word + "**\n" + ctx.t("cam.no_stream")
     if battery:
         ctx.use(battery)
         b = "states('" + battery + "')"
         body += (" · {{ (" + ctx.jt("cam.battery", v="(" + b + " | float) | round(0) | int") + ") if "
                  + b + " | is_number else " + jstr(ctx.t("cam.no_battery")) + " }}")
     twin = markdown(body, columns, rows)
-    twin["visibility"] = [{"condition": "state", "entity": entity, "state": "unavailable"}]
+    twin["visibility"] = [{"condition": "state", "entity": entity, "state": list(dark)}]
     return [pic, twin]
 
 
@@ -548,10 +623,64 @@ def weather(ctx, entity, forecast=False, columns=12, forecast_type="daily", curr
     return c
 
 
+# HA core's fixed weather-domain condition vocabulary (homeassistant/const.py
+# ATTR_CONDITION_*), not house-specific data: a `weather` entity's `state` is
+# always one of these or unavailable/unknown, so this is a translation table,
+# not an invented value.
+WEATHER_CONDITIONS = [
+    "clear-night", "cloudy", "exceptional", "fog", "hail", "lightning",
+    "lightning-rainy", "partlycloudy", "pouring", "rainy", "snowy",
+    "snowy-rainy", "sunny", "windy", "windy-variant",
+]
+
+
+def weather_detail(ctx, entity, columns=12):
+    """Current condition in words, temperature and humidity, each reading its
+    own branch for unavailable/unknown rather than trusting the native card's
+    own rendering alone (CR-V3-20)."""
+    ctx.use(entity)
+    # `word_expr` translates its own values (it takes state -> translation
+    # KEY, not resolved text) — pass the keys through untouched or every
+    # condition word gets looked up twice, which (harmlessly) renders right
+    # but logs 15 false "missing" keys per locale (CR-V3-20 build fix).
+    words = {c: f"weather.cond.{c}" for c in WEATHER_CONDITIONS}
+    cond = word_expr(ctx, entity, words)
+    # CR-V3-20 (ChatGPT review on PR #21): deg_expr()'s own `attr` form only
+    # checks whether the ATTRIBUTE is numeric, on the assumption that Home
+    # Assistant always clears an entity's attributes while it is dark. That
+    # is not guaranteed — an integration can leave a stale numeric attribute
+    # behind on an entity whose overall state has gone unavailable/unknown.
+    # Reading from the entity's own state here, not deg_expr(), so both
+    # readings are gated on overall availability FIRST, the same way
+    # word_expr() already gates the condition word above: a retained-looking
+    # number must never survive the entity itself going dark.
+    s = "states('" + entity + "')"
+    avail = s + " not in ['unavailable', 'unknown', 'none', '']"
+    temp_attr = "state_attr('" + entity + "','temperature')"
+    temp = ("(((" + temp_attr + " | float) | round(1)) ~ '°') if (" + avail + ") and ("
+            + temp_attr + " | is_number) else " + jstr(ctx.t("s.no_data")))
+    hum_attr = "state_attr('" + entity + "','humidity')"
+    hum = ("((" + hum_attr + " | round(0) | int) ~ '%') if (" + avail + ") and ("
+           + hum_attr + " | is_number) else " + jstr(ctx.t("s.no_data")))
+    content = (
+        "## {{ " + cond + " }}\n"
+        "### {{ " + temp + " }}\n"
+        + ctx.t("weather.humidity") + ": {{ " + hum + " }}"
+    )
+    return markdown(content, columns)
+
+
 def history(ctx, entities, hours=24, rows=4):
-    """Native history-graph; HA itself draws gaps where an entity was dark."""
+    """Native history-graph; HA itself draws gaps where an entity was dark.
+
+    An entity the Green does not have (absent_entities.yaml) is left out of the graph: a history-graph
+    for an unknown entity draws a warning only admins can read. The tiles beside the graph already say
+    No data for it. If every entity is absent the graph is one No data card."""
     ctx.use(entities)
-    return {"type": "history-graph", "entities": [{"entity": e} for e in entities],
+    live = [e for e in entities if not ctx.is_absent(e)]
+    if not live:
+        return absent_card(ctx, entities[0], None, 12, rows)
+    return {"type": "history-graph", "entities": [{"entity": e} for e in live],
             "hours_to_show": hours, "grid_options": grid(12, rows)}
 
 
@@ -673,6 +802,8 @@ def control_tile(ctx, entity, name=None, columns=6, rows=None, features=None):
     the icon toggles only where Home Assistant's tile would. Switches may only
     use this when listed in the manifest's `controls` (gated: provenance on the
     V2 view, never a protected class)."""
+    if ctx.is_absent(entity):
+        return absent_card(ctx, entity, name, columns, rows if rows else (2 if features else 1))
     ctx.use(entity)
     dom = entity.split(".")[0]
     t = {"type": "tile", "entity": entity,
@@ -700,7 +831,13 @@ def v2_verbatim(ctx, view, entities):
         if len(found) != 1:
             raise SystemExit(f"v2_verbatim: {e} has {len(found)} tiles on V2 {view}, need exactly 1")
         ctx.use(e)
-        out.append(ctx.rewrite(copy.deepcopy(found[0])))
+        card = ctx.rewrite(copy.deepcopy(found[0]))
+        if ctx.is_absent(e):
+            # The entity is not on the Green (V3-025): a No data card of the V2 tile's own size, never a
+            # tile for an unknown entity. Nothing is lost: there is nothing to sound.
+            go = card.get("grid_options") or {}
+            card = absent_card(ctx, e, card.get("name"), go.get("columns", 12), go.get("rows", "auto"))
+        out.append(card)
     return out
 
 
@@ -725,10 +862,10 @@ def shown_when(ctx, card, entity, state):
     return c
 
 
-def room_conditions(ctx, rooms, bare_key):
+def room_conditions(ctx, rooms, bare_key, columns=12):
     """One line per instrumented room: temperature and movement, each with its
     own No data branch; uninstrumented rooms are counted into one closing line
-    (V2 Rooms' room conditions)."""
+    (V2 Rooms' room conditions). `columns: full` for a band_grid 24 band."""
     nd = jstr(ctx.t("s.no_data"))
     rows, bare = [], 0
     for r in rooms:
@@ -751,7 +888,7 @@ def room_conditions(ctx, rooms, bare_key):
     body = "\n".join(rows)
     if bare:
         body += "\n\n<small>" + ctx.t(bare_key).replace("{n}", str(bare)) + "</small>"
-    return markdown(body)
+    return markdown(body, columns)
 
 
 def freezer_status(ctx, plug, overload):
@@ -951,7 +1088,7 @@ def _attr_deg(ctx, entity, attr, digits=0):
             + " and " + v + " | is_number) else " + jstr(_pair(ctx, "s.no_data")[0]))
 
 
-def preview_header(ctx, title_key, weather="weather.forecast_home"):
+def preview_header(ctx, title_key, weather="weather.forecast_home_2"):
     """The mockups' header band: CasaRay｜page, the preview badge, the weather,
     then the time above the date (DD/MM/YY, repository rule; the mockup's 18/11
     drops the year) with the weekday in both languages."""
@@ -1006,7 +1143,7 @@ def preview_greeting(ctx, columns=12, rows=2):
     return markdown(expr + "## {{ g[0] }}，" + qa + "\n{{ g[1] }}, " + qb, columns, rows)
 
 
-def preview_weather(ctx, entity="weather.forecast_home", columns=12, rows=2):
+def preview_weather(ctx, entity="weather.forecast_home_2", columns=12, rows=2):
     """The mockups' weather card: the temperature large, the condition in both
     languages. While the entity does not answer (or the instance has no such
     entity) it is the named No data card: 天氣 Weather · 無資料 No data."""
@@ -1531,3 +1668,32 @@ def clock_weather(ctx, entity):
     ]
     return {"type": CLOCK_WEATHER, "entity": entity, "locale": CWC_LOCALE[ctx.locale["code"]],
             "sections": {"header": {"rows": rows}}, "grid_options": grid("full")}
+
+
+# ---------------------------------------------------------------- bin collection (V3-031)
+# Waste Collection Schedule sensors set up by the owner on 29/11/26 (Greater Dandenong City
+# Council source), each with the value template {{ value.date.strftime('%Y-%m-%d') }}, so the
+# state is the bin's next collection date. Anything else is "No data": unavailable, unknown,
+# the sensor's default wording ("Recycling in 11 days"), a bare number (as_datetime would read
+# it as a UNIX timestamp) and a date already past (data not refreshed). A date is never guessed.
+
+WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def bin_card(ctx, entity, name_key, columns=6):
+    """One bin: its name, then the weekday and DD/MM/YY date of its next collection and how
+    far away it is (today, tomorrow, in N days) - or No data."""
+    ctx.use(entity)
+    days = "[" + ", ".join(jstr(ctx.t("day." + d)) for d in WEEKDAYS) + "]"
+    in_n = jstr(ctx.t("rubbish.in_days")).replace("{n}", '" ~ n ~ "')
+    content = (
+        "{%- set s = states('" + entity + "') | string -%}\n"
+        "{%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}\n"
+        "{%- set d = as_datetime(s, none) if ok else none -%}\n"
+        "{%- set n = (d.date() - now().date()).days if d is not none else none -%}\n"
+        "**" + ctx.t(name_key) + "**<br>"
+        "{%- if n is none or n < 0 %}" + ctx.t("s.no_data") + "{%- else %}"
+        "{{ " + days + "[d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · "
+        "{{ " + jstr(ctx.t("rubbish.today")) + " if n == 0 else (" + jstr(ctx.t("rubbish.tomorrow"))
+        + " if n == 1 else " + in_n + ") }}{%- endif %}")
+    return markdown(content, columns)

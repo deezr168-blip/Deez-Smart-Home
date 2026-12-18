@@ -1,5 +1,35 @@
 # `ha-deploy` — Home Assistant dashboard deployment branch
 
+> **Working on the V3 line? Start at `AGENTS.md`.** It is the single rule set for
+> every agent (GPT and Claude). This README describes the V2 `ha-deploy`
+> deployment path, which is **frozen**: it changes only for recovery work the
+> owner names. V2 is no longer the build target (V3-009), and which dashboard is
+> live now is the owner's report, not this file's.
+
+## The household dashboards
+
+"One shared framework, three unique visual identities, one dedicated live-testing environment."
+
+| Name | Platform | Role |
+|---|---|---|
+| **Atlas** | PC | Production, and the master reference for structure |
+| **Halo** | iPad | Production. Atlas's structure, its own look |
+| **Casa** | iPhone | Production. Atlas's structure, its own look |
+| **Home Command** | Any device | Live testing. Nothing moves from here to production without the owner's approval |
+
+Before modifying a dashboard, determine whether the requested change concerns shared framework
+functionality or an individual dashboard's visual identity.
+
+- [Dashboard registry](docs/DASHBOARD_REGISTRY.md): paths, roles and known gaps
+- [Dashboard architecture](docs/DASHBOARD_ARCHITECTURE.md): what is shared and what is not
+- [Design standards](docs/DESIGN_STANDARDS.md): separate looks and screen sizes
+- [Development workflow](docs/DEVELOPMENT_WORKFLOW.md): testing, approval, branches and commits
+- [Changelog](CHANGELOG.md)
+
+Everything below this point describes the frozen V2 branch.
+
+## The V2 deployment branch
+
 This branch mirrors the layout of Home Assistant's `/config` directory. Its
 root corresponds to `/config`, with no `ha-config/` wrapper.
 

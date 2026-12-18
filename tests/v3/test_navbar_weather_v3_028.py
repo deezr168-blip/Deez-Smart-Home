@@ -25,7 +25,7 @@ import validate_dashboard as V  # noqa: E402
 
 MAN = B.load_yaml(B.SRC / "manifest.yaml")
 LOCS = {l["code"]: l for l in MAN["locales"]}
-W = "weather.forecast_home"
+W = "weather.forecast_home_2"
 
 
 def dash(code="en"):
@@ -46,7 +46,7 @@ class Navbar(unittest.TestCase):
             d = dash(code)
             paths = [v["path"] for v in d["views"]]
             for v in d["views"]:
-                if v["path"] in MAN["native"]:
+                if v["path"] in MAN["native"] or v["path"] in (MAN.get("new_views") or []):   # V3 pages
                     self.assertEqual(V.navbar_problems(v, loc["url_base"], paths), [], (code, v["path"]))
                 else:
                     self.assertEqual(navbars(v), [], (code, v["path"], "carried and classic V2 views stay V2"))
@@ -56,9 +56,9 @@ class Navbar(unittest.TestCase):
             nb = navbars(view("home", code))[0]
             main, more = nb["routes"][:-1], nb["routes"][-1]
             self.assertEqual([r["url"] for r in main],
-                             [f"/{loc['url_base']}/{p}" for p in ("home", "rooms", "energy", "cameras")])
+                             [f"/{loc['url_base']}/{p}" for p in ("home", "easy-home", "rooms", "energy", "cameras")])   # V3-037 adds Easy Home
             self.assertEqual([r["label"] for r in main],
-                             [V.loc_t(loc, k) for k in ("nav.home", "nav.rooms", "nav.energy", "nav.cameras")])
+                             [V.loc_t(loc, k) for k in ("nav.home", "nav.easy_home", "nav.rooms", "nav.energy", "nav.cameras")])
             self.assertEqual(more["label"], V.loc_t(loc, "nav.more"))
             self.assertEqual(more["tap_action"], {"action": "open-popup"})
             self.assertEqual([i["url"].split("/")[-1] for i in more["popup"]],
@@ -124,7 +124,9 @@ class HomeWeather(unittest.TestCase):
     def test_who_is_home_re_measured(self):
         sec = next(s for s in view("home")["sections"]
                    if any(c.get("entity", "").startswith("person.") for c in s["cards"]))
-        rows = [c["grid_options"]["rows"] for c in sec["cards"] if c.get("type") == "tile"]
+        # a person the Green does not have (person.raymond_du, 29/11) keeps its place as a No data card of the same size
+        rows = [c["grid_options"]["rows"] for c in sec["cards"]
+                if c.get("type") == "tile" or "<!-- absent: " in c.get("content", "")]
         self.assertEqual(rows, [2, 2, 2, 2])
 
     def test_only_the_frontends_forecast_types(self):

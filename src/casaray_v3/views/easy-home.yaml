@@ -1,0 +1,59 @@
+# V3 Easy Home — new page (V3-037, 12/12/26). The parents' page: one screen,
+# big targets, plain words, nothing hidden behind a gesture. It brings
+# together what the household checks most, each card a copy of one already on
+# another V3 board (same entity, same control, same honest No data):
+#  * who's home (Home's three person tiles);
+#  * the weather now (Weather's source, weather.forecast_home_2);
+#  * the Parents' room: its Hue room light, the blind (owner-approved control,
+#    TASK-038, exactly as on Parents' room), temperature and the air-con in
+#    words (read-only, V3-008);
+#  * the front door camera (Home's card, offline shown as offline);
+#  * four large buttons to the boards they go to next.
+# The Parents' room light group (light.parents_room_parents_room) is new to
+# V3: its ID is in the owner's 29/11 ID list and it answered live on 12/12
+# (docs/live/verified_entities_2026-12-12.txt).
+path: easy-home
+title: nav.easy_home
+icon: mdi:hand-heart-outline
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
+sections:
+  - topbar: true
+
+  - span: 2
+    cards:
+      - {c: prose, key: easy.intro}
+
+  # Who's home | weather now
+  - span: 1
+    heading: h.whos_home
+    cards:
+      - {c: person_tile, entity: person.raymond_du, rows: 2}
+      - {c: person_tile, entity: person.vinh_du, rows: 2}
+      - {c: person_tile, entity: person.ai_q_huang, rows: 2}
+  - span: 1
+    heading: h.weather_now
+    cards:
+      - {c: weather, entity: weather.forecast_home_2, columns: 12, rows: 2}
+
+  # Parents' room | front door
+  - span: 1
+    heading: room.parents
+    cards:
+      - {c: light_tile, entity: light.parents_room_parents_room, name: {t: easy.room_light}, columns: 12}
+      - {c: control_tile, entity: cover.aqara_roller_shade_driver_e1_6, name: {t: ray.shade}, columns: 12,
+         rows: 2, features: [cover-open-close]}
+      - {c: sensor_tile, entity: sensor.bedroom_motion_sensor_temperature, name: {t: chip.temperature}}
+      - {c: ac_summary, entity: climate.bedroom_parents_room_ac, columns: 6, compact: true}
+  - span: 1
+    heading: room.front_door
+    cards:
+      - {c: camera_card, entity: camera.front_door_live_view, name_key: room.front_door, columns: 12,
+         full_screen: more-info, offline: true, battery: sensor.front_door_battery}
+
+  - span: 2
+    cards:
+      - {c: nav_button, label_key: room.parents, icon: mdi:bed-outline, target: parents-room, columns: 3, rows: 2}
+      - {c: nav_button, label_key: nav.cameras, icon: mdi:cctv, target: cameras, columns: 3, rows: 2}
+      - {c: nav_button, label_key: nav.weather, icon: mdi:weather-partly-cloudy, target: weather, columns: 3, rows: 2}
+      - {c: nav_button, label_key: nav.rubbish, icon: mdi:trash-can-outline, target: rubbish-collection, columns: 3, rows: 2}

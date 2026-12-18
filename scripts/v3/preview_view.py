@@ -18,7 +18,8 @@ native card (tile, button, markdown, heading, weather, camera, to-do). Fonts,
 icon sizes and the camera image differ from the device. Values are the
 fixture's synthetic states, never live readings.
 
---shots captures the wall iPad (1180 x 820) and a phone (390 x 844), full
+--shots captures the wall iPad (1180 x 820), the iPad and a 1440 x 900 desktop
+browser with Home Assistant's header and sidebar, and a phone (390 x 844), full
 page, with Chromium through Playwright (node). --icons points at a folder of
 Material Design Icons SVGs named <icon>.svg; without one, icons are dots.
 """
@@ -44,13 +45,15 @@ import render_check as R  # noqa: E402
 ROOT = HERE.parents[1]
 # ipad: the wall iPad in kiosk (no Home Assistant chrome). ipad_chrome: the same iPad with Home
 # Assistant's 56 px header and docked 256 px sidebar showing, as on a dashboard with no kiosk_mode
-# (the 20/11/26 live trial of casaray-v3-mockup). phone: an iPhone in portrait.
-VIEWPORTS = {"ipad": (1180, 820), "ipad_chrome": (924, 764), "phone": (390, 844)}
+# (the 20/11/26 live trial of casaray-v3-mockup). phone: an iPhone in portrait. desktop: a
+# 1440 x 900 browser with the same header and sidebar, the content area left (1184 x 844).
+VIEWPORTS = {"ipad": (1180, 820), "ipad_chrome": (924, 764), "phone": (390, 844),
+             "desktop": (1184, 844)}
 
 # Demo attributes for the preview only, shown where the fixture has no
 # attribute; never read from a device. Values are illustrative.
 DEMO_ATTRS = {
-    "weather.forecast_home": {"temperature": 10, "humidity": 96, "temperature_unit": "°C"},
+    "weather.forecast_home_2": {"temperature": 10, "humidity": 96, "temperature_unit": "°C"},
     "sensor.casa_monitored_power": {"unit_of_measurement": "W"},
     "sensor.casa_solar_expected_today": {"unit_of_measurement": "kWh"},
     "sensor.g_monitor_freezer_p110m_current_consumption": {"unit_of_measurement": "W"},
@@ -346,9 +349,11 @@ grid-auto-rows:auto;row-gap:8px;column-gap:8px}
 .ha-card{background:var(--v3-card);border:1px solid var(--v3-border);border-radius:18px;box-sizing:border-box;height:100%;overflow:hidden}
 .md{padding:16px;overflow-y:auto;word-wrap:break-word}
 .md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}
+/* ha-markdown at 20260826.7: h2 = --ha-font-size-xl bold, headings line-height initial, the UA's own
+   block margins (only the first and last child are reset) */
 .md p{margin:1em 0}.md h2{font-size:20px;font-weight:700;line-height:normal;margin:.83em 0}
-.md h3{font-size:1.17em;font-weight:700;line-height:normal;margin:1em 0}.md ul{margin:1em 0;padding-left:40px}
-.md small{color:var(--v3-text-2)}.md strong{font-weight:700}
+.md h3{font-size:1.17em;font-weight:700;line-height:normal;margin:1em 0}.md ul{margin:.3em 0;padding-left:1.3em}
+.md small{color:var(--v3-text-2)}.md strong{font-weight:600}
 .md.text-only{background:none;border:none;padding:2px 4px}
 .heading{display:flex;align-items:flex-end;min-height:24px;height:100%;padding:0 4px;font-size:16px}
 .heading.sub{font-size:14px;color:var(--v3-text-2)}

@@ -25,6 +25,12 @@ Live state and the restart answer are in the two sections after the browser-only
 the design, the merge (`7f16e79`) and deploying it. Steps U1–U4 are in the next section. It
 counts as deployed only after Ray reports U4 from the wall iPad.
 
+**Route B candidate (28/11/26), prepared, not approved for deployment:** the build branch at
+merge `32af19e` (PR #31: #24, #26 and #29 on top of #16). Its short, current runbook, with the
+pinned links, hashes, preflight, device checks and rollback, is
+`docs/casaray-v3/DEPLOY_PACK_ROUTE_B_2026-11-28.md`. It is TASK-029 in the register, blocked
+on TASK-027. It counts as deployed only after the owner reports the on-device result.
+
 Ray approved deploying V3 as a separate preview beside V2
 (01/11/26). The first attempt stopped at step 2, live access, because the session that
 picked it up runs in Anthropic's cloud, not on Ray's laptop:
@@ -406,16 +412,25 @@ the last two, in each card's own repository:
 | Navbar card (V3-028) | `joseluis9595/lovelace-navbar-card` | the foot of every native page | "Custom element doesn't exist" at the foot; the native top bar on the same page still navigates |
 | Clock Weather Card (V3-029) | `pkissling/clock-weather-card` | Home → Weather | "Custom element doesn't exist" in that band; the chip strip's Outside reading still works |
 
-**Install status, from the owner's HACS list** (21/11; `docs/casaray-v3/HACS_INSTALLED.md` on
-PR #21's branch): Power Flow Card Plus, auto-entities, Navbar card and Clock Weather Card are
-installed. ApexCharts is not listed and the owner is installing it. WallPanel is not listed;
-until it is installed, nothing happens. Options for Navbar card and Clock Weather Card were
-read from each card's own repository; see V3-028 and V3-029.
+**Install status, as reported by the owner, not seen by the agent.** From the owner's HACS list
+on 21/11 (`docs/casaray-v3/HACS_INSTALLED.md` on PR #21's branch): Power Flow Card Plus,
+auto-entities, Navbar card and Clock Weather Card were installed. On 27/11 the owner reported
+in chat that ApexCharts and WallPanel are now installed too, so all six are reported
+installed. Nothing here has been read from the Green: confirm it with step 1 below before
+relying on it. Options for Navbar card and Clock Weather Card were read from each card's own
+repository; see V3-028 and V3-029.
 
 **Weather (V3-029).** Home's Weather band is Clock Weather Card on `weather.forecast_home`.
 Before relying on it, open Settings → Entities and confirm that `weather.forecast_home` is
 the weather entity that answers (the phone dashboard showed 23 °C Sunny on 21/11; the
 connector cannot see weather entities, so which one it uses is unconfirmed).
+
+**Rubbish collection (V3-031).** The page reads four sensors from the Waste Collection
+Schedule integration (HACS, installed), whose Greater Dandenong City Council source the owner
+set up in the Home Assistant UI on 29/11/26. The property address lives only there. Each
+sensor's value template must be `{{ value.date.strftime('%Y-%m-%d') }}`; any other state reads
+"No data" on the page. The page says "Preview" until the owner has compared each bin's date
+with the council's Find my Bin Day.
 
 **How to verify, read-only, after installing:**
 
@@ -429,6 +444,8 @@ connector cannot see weather entities, so which one it uses is unconfirmed).
    in Media → My media; a touch returns to the dashboard.
 5. **Home weather:** the Weather band shows the time over DD/MM/YY, the hourly strip and five
    days, and its temperature matches the Outside reading in the chip strip above.
+6. **Rubbish collection:** each of the four bins shows a weekday and a DD/MM/YY date, not
+   "No data", and each matches Find my Bin Day for the property.
 
 **Not on the working dashboards:** Kiosk Mode (removed after the kiosk mode lockout; the
 owner's call, V3-027) and Bubble Card / Advanced Camera Card (waiting on six entity IDs). The

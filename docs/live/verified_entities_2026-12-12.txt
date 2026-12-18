@@ -1,0 +1,6 @@
+# Entities added after the 05/09/26 states export, verified by an agent on 12/12/26 (V3-037).
+# Same columns as the export: entity_id, friendly name, area, availability on the date above.
+# IDs: docs/live/entity_ids_2026-11-29.txt, the owner's own Developer Tools ID list of 29/11/26.
+# States: read live through the read-only Home Assistant connector, 12/12/26 (name, area, state).
+# Add a row only with the same two kinds of evidence; never an ID already in the export.
+light.parents_room_parents_room|Parents Room|Parents Room|ok

@@ -1,0 +1,271 @@
+# Changelog
+
+Changes to the dashboard framework, the rules and production releases. Newest first.
+
+This file starts on 17/12/2026. Earlier history is in `design/casaray-v3/DECISIONS.md` (V3),
+`docs/project-tasks/DECISION_HISTORY.md` (owner decisions) and `DASHBOARD_PROGRESS.md` (V2).
+
+**Before modifying a dashboard, determine whether the requested change concerns shared framework
+functionality or an individual dashboard's visual identity.**
+
+## 18/12/2026
+
+### [FIX] Halo and Casa: Chinese state words, tidier room pages
+
+Approved by the owner on 18/12/2026 ("Save both") after seeing a before-and-after picture.
+
+- **State words in Chinese:** in Chinese mode, tiles that showed Home Assistant's English state words (On, Off,
+  Unavailable) now show Chinese with pinyin, on both dashboards.
+- **Pinyin above names:** Casa tile names that had the pinyin on the same line, and were often cut off, now show
+  it small above the characters, as Halo does; long names wrap.
+- **Removed:** TV app buttons that did nothing when tapped and only said Unavailable or Not supported.
+- **Hidden while offline:** cards for devices that had been offline for 14 days hide until the device is back.
+  The House health, Tracked devices and Alerts pages still show them.
+- **Unchanged:** the same pages, entities and actions; both were read back after saving.
+
+### [FIX] Halo and Casa: Simplified Chinese, and one language at a time
+
+Approved by the owner on 18/12/2026 ("Simplified", then "Save both") after seeing before-and-after pictures.
+
+- **Simplified Chinese:** all Chinese on both dashboards now uses Simplified characters.
+- **One language at a time:** English mode shows English only; Chinese mode shows Chinese with pinyin and no
+  English. Labels written as "Chinese · pinyin · English" now have an English copy and a Chinese copy.
+- **Names fit:** on the room pages, tile names that were cut off now wrap, and in Chinese the pinyin sits small
+  above the characters.
+- **Hidden while missing:** cards for a ceiling switch that no longer exists in Home Assistant are hidden until
+  it is back.
+- **Unchanged:** the same pages, entities and actions; both were read back after saving. Home Assistant's own
+  words (On, Off, "4 hours ago") still follow the signed-in user's language.
+
+## 17/12/2026
+
+### [HALO] Halo iPad: room standard, both languages, and all eight Classic pages retired
+
+Asked for by the owner on 17/12/2026: bring Halo up to the Atlas PC and Casa v4 structure, keep Halo's look.
+Live board `halo-preview-ipad` only. Atlas, Casa, `casa-v4` and Home Command were read for comparison and not
+changed. Reusable helpers are in `src/halo/` (no entity IDs, no live config).
+
+- **Rooms:** Living room, Parents' room, Ray's room, Dining, Kitchen, Guest room and Garage use "01 / Room"
+  artwork with readings on the image and "02 / Room controls" beside it. Rooms without a sensor leave the
+  reading blank. The Garage freezer stays read-only.
+- **TVs:** Living room, Dad's, Ray's and the guest TV share one layout with power on the right and a
+  YouTube, Netflix and Prime row, using the action each TV supports. The guest TV shows disabled slots.
+- **Language switch:** English mode shows English; Chinese mode shows Traditional Chinese, Pinyin and
+  English across headings, cards and settings. View titles stay bilingual because HA cannot switch them.
+- **Home, Rooms, House Map, Weather and Energy:** bin reminder in the top bar, duplicate cards removed.
+- **Details sections:** plug settings, air purifier, scenes and device information moved from Classic pages.
+  Parents' room gains its LED strip, as on Atlas.
+- **Classic pages retired:** Kitchen, Living room, Ray's room, Parents' room and House health on 17/12, then
+  Garage, Dining and Security on 18/12 with the owner's yes, after every incoming link was moved and a rollback
+  copy made. Garage Details holds the freezer readings and plug settings, all read-only, and the freezer tiles
+  no longer open anything. Dining Details holds the pet feeder settings. Security and Cameras open each
+  camera switch's own controls in place, and Security now lists the entrance and parents' door sensors. The
+  north wall camera's privacy, notification, siren and direct-stream entities no longer exist in Home
+  Assistant, so there was nothing to move for them. The left menu's More list lost its eight Classic links.
+- **Checked in a browser:** every page in English mode at iPad landscape and portrait width, with no
+  sideways scrolling, and the Chinese twins by a local preview. Not yet checked on the iPad itself. No device
+  was operated.
+- **Rollback:** three full copies of the board were saved on the owner's PC, the last one just before the
+  final three Classic pages were retired.
+
+### [FIX] Halo and Casa: leftover Overview button removed
+
+Approved by the owner on 17/12/2026. On the Classic Parents' room page an old Overview button opened Home
+Assistant's own Overview page, outside the dashboard, and on Casa it sat partly under the Menu button. It is
+removed from both dashboards. Nothing else changed, and both were read back after saving.
+
+### [FRAMEWORK] The iPhone dashboard is now named Casa
+
+Approved by the owner on 17/12/2026. Closes registry gap G8.
+
+- **Name:** Home Assistant's sidebar and the stored title now say "Casa · iPhone" instead of "Halo · iPhone".
+- **Labels:** the small HALO label at the top of 36 pages now says CASA. Nothing else on those pages changed.
+- **Address unchanged:** it is still `halo-preview-iphone`, so links and bookmarks keep working.
+- **Stored configuration verified:** read back after each save. Only the title, those labels and one picture description differ.
+
+### [FIX] Halo and Casa: small layout fixes
+
+Approved by the owner on 17/12/2026 after seeing a before-and-after picture. Styling and card sizes only: no
+card, device or link changed.
+
+- **Both:** the last degree sign in the weather cards no longer fades out. The weather word on Climate fits.
+- **Casa:** on the Classic Security page the fridge door card no longer runs under the graph. Four names there
+  and one date on Home subscriptions now fit.
+- **Halo:** the house picture on Home sits higher. The door cards and graph on Classic Security fill the width,
+  and a long Chinese status on Classic House health fits.
+- **Stored configuration verified:** both boards were read back after saving and match the approved drafts.
+- **Checked in a browser:** 25 live pages per board, in the language each device uses. Nothing is cut off.
+- **Not yet checked on the devices:** the owner's iPad and iPhone.
+- Atlas, Home Command and `casa-v4`: not changed.
+
+### [FRAMEWORK] Halo and Casa: Atlas's menu on the left, and a Scenes page
+
+Decision record: V3-047. Closes registry gaps G2, G3 and G5. G4 (bills) became exception E4. The owner saw
+the drafts and approved saving both boards on 17/12/2026.
+
+- **Menu position (G2).** Halo has a bar fixed on the left. Casa has a Menu button at the top of every page,
+  and the menu slides out from the left. Each keeps its own colours, shape and icons.
+- **Menu contents (G3).** The same destinations in the same order and groups as Atlas: Home, House Map,
+  Rooms, Controls, Security, Utilities, Weather, Bin Day, Bills, Family and More. "Edit dashboard" shows to
+  administrators only, as on Atlas. The registry's note about a "Rate comparison" entry was out of date:
+  Atlas's menu no longer has one.
+- **Scenes page (G5).** The 29 scenes on Atlas's Scenes page, in the same four groups. Each asks for
+  confirmation first, as on Atlas.
+- **Bills (G4).** Owner's choice: Halo and Casa keep their own 11 bills pages (E4).
+- **Removed from both boards:** the old button menu under 39 pages, and Home's second strip (Online safety,
+  People, Automations, Tracked devices). All of those pages are in the new menu.
+- **Kept:** no Cameras buttons on the room boards (E1; Cameras is in the menu's Security group), each
+  device's language (E2) and the language switches (G6).
+- **Halo spacing:** the menu takes 76 px of width, so headers, some status tiles, the climate forecast and
+  the scene buttons were tightened. No card was removed and no page reads a different device.
+- **Stored configuration verified:** both boards were read back after saving and match the approved drafts.
+- **Checked in a browser, before saving:** all 51 pages of each board, at 1180 x 820 and 390 x 844, in
+  English and Chinese. No page scrolls sideways, every page has the menu, and the change cuts off no text.
+  One scene was pressed on Casa with device commands blocked: it asked first, then sent that scene only.
+- **Not yet checked on the devices:** the owner's iPad and iPhone.
+- Atlas, Home Command and `casa-v4`: not changed.
+
+### [FIX] Casa v4: pages no longer open without their layout
+
+Changed on the `casa-v4` preview only. Approved by the owner on 17/12/26.
+
+- Cause: `card-mod` only styles cards that load after it, and Home Assistant does not wait for it. When it
+  was late, the outermost card stayed unstyled until the page was reopened.
+- Fix: every page now sits inside `custom:mod-card`, which is part of `card-mod`. Home Assistant holds the page
+  back until that card exists, so the page is drawn once and fully styled. Nothing else on the pages changed.
+- Checked by delaying `card-mod` on purpose. The old pages lost their layout at 0.4 and 1.5 seconds. The new
+  ones came up fully styled at every delay tried, from 0.4 to 6 seconds, and all seven pages were covered.
+- Known: if `card-mod` takes more than 2 seconds, Home Assistant shows its own "Configuration error" card
+  until it arrives, then the page appears. Without `card-mod` installed, the pages would not open.
+- Not yet checked on the iPhone itself. Atlas, Halo, Casa and Home Command: not changed by this fix.
+
+### [CASA] Casa v4: "All off" in Ray's room and Dining
+
+Decision record: V3-046. Changed on the `casa-v4` preview only.
+
+- Each room has a full-width "All off" at the top of Quick actions. It turns off that room's lights only:
+  never the desk plug, TV, shade or pet feeder.
+- It names the lights it can reach, and does nothing when none of them answer.
+- Checked at iPhone size in English and Chinese: no error cards, nothing cut off. Each button was pressed
+  with device commands blocked and sent one command, for that room's lights. Not yet tried on the real lights.
+- Known, and older than this change: a Casa v4 page sometimes opens without its side margins and top bar
+  layout, because the `card-mod` styling arrives late. It stayed that way in 1 of 16 fresh loads on a PC.
+  Reopening the page clears it. Fixed later the same day, see the entry above.
+- Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
+
+### [CASA] Casa v4: Ray's room and Dining
+
+Decision record: V3-045. Changed on the `casa-v4` preview only.
+
+- Added both rooms from the owner's photos. Their cards on Home and Rooms now open in Casa v4.
+- Ray's room quick actions: Focus, Reading, Sleep and Night. Dining: Dinner, Bright, Clean and Night. Each
+  one uses a light scene that is already on the live iPhone dashboard.
+- Left out because no real device exists: Ray's air-con, speaker and timers, and Dining's sockets, speaker,
+  air-con, timers and room sensors. "All off" is in the photos but is a new control, so it waits for the owner.
+- Checked at iPhone size in English and Chinese: no error cards, nothing cut off. Buttons were pressed with
+  device commands blocked. Not yet tried on the real lights or on the iPhone itself.
+- Known: names and states on Home Assistant's own tiles, such as "Ceiling light", stay in English.
+- Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
+
+### [FIX] Atlas Ledger: editing and saving an existing bill works again
+
+Atlas Ledger is the bills app that Atlas links to. It runs on the owner's PC only. Its code and data are
+kept out of this public repository, so this entry is the only record of the change here.
+
+- **Cause:** the app makes a new page key each time it starts. A page opened before a restart kept the old
+  key, so every save was refused before it reached the bill.
+- **Fix:** an open page now gets the current key from the app and saves normally. Only the fields that were
+  changed are written, always to the same record.
+- The Edit form now holds every bill, payment, discount, source and notes field. "Amount we paid" sits
+  beside the payment status, shows in the register and counts in totals and charts.
+- The form says when changes are unsaved, saving, saved or failed, and asks before closing with unsaved edits.
+- With the owner's approval, one real bill was edited, saved, reloaded and put back. No other bill changed.
+- Atlas, Halo, Casa and Home Command: not affected. Halo and Casa have no copy of this register.
+
+### [CASA] Casa v4: Good night also turns off the ceiling lights
+
+Decision record: V3-044. Changed on the `casa-v4` preview only.
+
+- Good night on Home now also turns off the ceiling lights in Ray's room, the Parents' room and the
+  dining room. It already turned off the Hue lights in the living room, dining room and Ray's room.
+- It leaves the Parents' light strip alone, because the Sleep button uses it as a night light.
+- The button was pressed with device commands blocked, and sent one command to those six lights. Not yet
+  tried on the real lights or on the iPhone itself.
+- Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
+
+### [FIX] Unpaid bills show on Home again
+
+Decision record: V3-043. A fix to shared behaviour. No dashboard's look changed.
+
+- **Cause:** "Needs attention" took its total from `sensor.bills_unpaid_count`, which has been
+  unavailable since 12/12/2026. Gap G10 first blamed an old gas switch. That was wrong.
+- **Fix:** Home counts the same six paid switches as the Bills boards. If a switch is missing, it counts
+  as not reporting, never as paid.
+- Home Command was changed and checked first. Then Atlas, Halo and Casa, with the owner's approval.
+- Atlas, Halo, Casa and Home Command: one template changed on each Home board, each stored copy matched
+  the build, and each page now shows the unpaid bill. Backups were taken first.
+
+### [CASA] Casa v4: quick actions in the Parents' room
+
+Decision record: V3-043. Changed on the `casa-v4` preview only.
+
+- Added All off, Relax, Sleep and Reading, as in the owner's photo. They control the ceiling light and
+  the light strip only, and a button does nothing while its light is offline.
+- Each button was pressed with device commands blocked, and sent one command to the right lights. Not
+  yet tried on the real lights or on the iPhone itself.
+- Atlas, Halo, Casa and Home Command: not affected by this change.
+
+### [CASA] Casa v4: slide-out menu, photo-led Home, Parents' room and Kitchen
+
+Decision record: V3-042. Changed on the `casa-v4` preview only.
+
+- Replaced the icon strip with a menu that slides out from the left. It lists Atlas's boards in
+  Atlas's order.
+- Home now shows the cards in the owner's Casa photos (exception E3 in the registry).
+- Added the Parents' room and the Kitchen. They use only controls the live iPhone dashboard already has.
+- Checked at 390 × 844 in both languages: nothing cut off, no sideways scrolling, no error cards. The
+  stored copy matched the build. Not yet checked on the iPhone itself.
+- Found gap G10: Home on the live dashboards misses the unpaid gas bill. Fixed the same day, above.
+- Atlas, Halo, Casa and Home Command: not affected, stored configuration identical before and after.
+
+### [CASA] Casa confirmed, its design source recorded, and Casa v4 started
+
+Decision record: V3-041.
+
+- The owner confirmed that Casa is the iPhone dashboard, `halo-preview-iphone`, and supplied the
+  photos its look must follow.
+- Added `casa-v4` to Home Assistant as a separate, administrator-only preview with Home, Rooms and
+  Living room. The stored copy matched the build, and it was checked at 390 × 844 in both languages:
+  nothing cut off, no sideways scrolling, no error cards. Not yet checked on the iPhone itself.
+- Deleted `casaray-v3-next` from Home Assistant at the owner's request, after a checked backup.
+- Atlas: not affected, not opened for writing. Halo: not affected, not opened for writing. Casa: not
+  affected, stored configuration identical before and after. Home Command: not affected, stored
+  configuration identical after the deletion.
+
+### [DOCS] Atlas-led shared framework and independent visual identities
+
+Documentation and rules only. No live dashboard was changed. Decision record: V3-040.
+
+**Added**
+
+- Official names and platforms: Atlas (PC), Halo (iPad), Casa (iPhone), and Home Command for live
+  testing. See the [registry](docs/DASHBOARD_REGISTRY.md).
+- Atlas as the authority for structure, with lists of what is shared and what is independent. See the
+  [architecture](docs/DASHBOARD_ARCHITECTURE.md).
+- Rules for keeping each look separate, and responsive layout standards. See the
+  [design standards](docs/DESIGN_STANDARDS.md).
+- The Home Command testing steps, production approval, cross-platform regression checks, change
+  labels and commit conventions. See the [development workflow](docs/DEVELOPMENT_WORKFLOW.md).
+- `AGENTS.md` section 11 and a matching section in `CLAUDE.md`, so every agent reads the rules.
+
+**Changed**
+
+- Every deployment to Atlas, Halo or Casa now needs the owner's approval. The standing approval for
+  routine upgrades covers Home Command only.
+- The V3 design rules no longer put the iPad first for structure or let each device set its own
+  hierarchy.
+
+**Known gaps**
+
+- The live dashboards do not meet every rule yet. The registry lists nine gaps, including navigation
+  position, the bills pages and the shared theme.
