@@ -97,7 +97,11 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
 - `casaray-atlas-review` and `home-command-preview` are hidden, administrator-only test dashboards.
 - The release rehearsal and mockup preview dashboards were retired on 12/12/2026. Older documents
   still mention them.
-- Atlas Ledger and the family safety dashboards are separate dashboards that the four link to.
+- Atlas Ledger (`atlas-ledger`) and the family safety dashboards are separate dashboards. Since 19/12/2026
+  Atlas Ledger holds its own Water and Subscriptions bills pages and links to no other board; its bill buttons
+  open the Windows Bill Inbox app on the owner's PC. Rollback copy: `rollback-own-pages-atlas-ledger-19-12`.
+- **CasaRay · Living House** (`casaray-living-house`) holds its own copies of the 18 Atlas pages its house card
+  opens (since 19/12/2026) and links to no other board. Rollback copy: `rollback-own-pages-living-house-19-12`.
 
 ## Keeping this file true
 
