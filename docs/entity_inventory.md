@@ -196,7 +196,7 @@ they are pointing at a bridge that is not answering.
 | `switch.lg_fridge_express_mode` | LG-Fridge Express mode | Kitchen | off | LIVE |
 | `switch.lph_se_dcd9_power` | LPH-SE DCD9 Power | Ray Bedroom | on | LIVE |
 | `switch.lph_se_dcd9_pump_cycling` | LPH-SE DCD9 Pump cycling | Ray Bedroom | on | LIVE |
-| `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Parents Room | off | LIVE |
+| `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Parents Room | — | **GONE** 18/12/2026: not in the entity registry (Atlas audit) |
 | `switch.r_energy_monitor_p110m` | R/Energy Monitor P110M | Ray Bedroom | on | LIVE |
 | `switch.smart_pet_feeder_motion_alarm` | — | — | — | NOT EXPOSED |
 | `switch.smart_pet_feeder_privacy_mode` | — | — | — | NOT EXPOSED |
@@ -265,7 +265,7 @@ that way. Do not repoint them at Ray Bedroom.
 | `sensor.gas_bill_status` | — | NOT EXPOSED |
 | `sensor.living_room_living_hue_hue_sensor_illuminance` | 35 lx | LIVE |
 | `sensor.living_room_living_hue_hue_sensor_temperature` | 18.7 °C | LIVE |
-| `sensor.living_room_ringring_battery` | **21 %** | LIVE — **low** |
+| `sensor.living_room_ringring_battery` | — | **GONE** 18/12/2026: not in the entity registry (Atlas audit) |
 | `sensor.powerpal_gateway_powerpal_battery` | — | NOT EXPOSED |
 | `sensor.powerpal_gateway_powerpal_daily_energy` | — | NOT EXPOSED |
 | `sensor.powerpal_gateway_powerpal_power` | — | NOT EXPOSED |

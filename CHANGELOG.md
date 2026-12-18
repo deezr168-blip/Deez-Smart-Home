@@ -28,6 +28,29 @@ Approved by the owner on 18/12/2026 ("Carry it to casa-v4", then "Save both").
 
 ## 18/12/2026
 
+### [PRODUCTION] Atlas PC: four broken-card repairs
+
+Approved by the owner on 18/12/2026 ("All 4 fixes"), after the broken-card audit below. Saved live to
+`halo-preview-pc` through the owner's Chrome on 18/12/2026, after the live config was read back unchanged
+(hash `56efed29a4c0c123`). Read back after saving: hash `b7450b9cdb7c86d5`, 41 pages. Task TASK-047.
+
+- **Rollback copy first:** hidden, admin-only dashboard `rollback-atlas-cards-18-12` holds the exact board from
+  before this change (read back, same hash). To roll back, paste its raw config into `halo-preview-pc`.
+- **Energy:** the fossil fuel share tile now reads `sensor.electricity_maps_grid_fossil_fuel_percentage`
+  (the `_2` copy no longer exists).
+- **Language:** 64 references to the dead `input_boolean.chinese_dashboard` (Automations and four hidden V2
+  pages) now read Atlas's own `input_boolean.halo_pc_chinese`, so those cards follow Atlas's language.
+- **Alerts:** the RingRing doorbell battery check is gone from both alert summaries, since that sensor no longer
+  exists; their "all checks answered" and "No data" counts now expect 6 checks, not 7.
+- **Automations:** the Hue "Coming home" tile and its "02 / Hue automations" block are removed, with the Hue chip
+  in the page header. The Hue bridge no longer offers any automation switch.
+- **Not changed:** the parents' room main-light tiles; the owner says the switch is faulty and chose "Leave them
+  showing"; the Atlas
+  dashboard switcher change made earlier today by another agent is kept; Halo, Casa, `casa-v4` and Home Command
+  untouched.
+
+---
+
 ### [PRODUCTION] Casa · iPhone: carried-over pages restyled to the Casa v4 look
 
 Asked for by the owner on 18/12/2026 ("Update casa board alot seems to look like the halo or old pages"). Done live
@@ -80,6 +103,20 @@ make the casa v4 the new casa iphone". Done live through the owner's browser on 
   opens `/casa-v4`. No other dashboard, automation or script on record links to the old path. Home Assistant's
   default dashboard is still Solstice. Which board the owner's phone app opens is set on the phone itself.
 - Languages: both boards already used the same Simplified Chinese switch; nothing changed there.
+
+---
+### [ATLAS] [DOCS] Broken-card audit of Atlas, nothing changed live
+
+Asked for by the owner on 18/12/2026 ("You pick"). Read-only audit of `halo-preview-pc` in the owner's Chrome;
+no save. Full record: `docs/casaray-v3/ATLAS_CARD_AUDIT_2026-12-18.md`, task TASK-047.
+
+- **Checked:** 41 pages, about 2,650 cards, 303 entity IDs against the live state list and registry; every page
+  opened and searched for error cards and "No data"; 17 custom card types loaded; 29 navigation links resolve.
+- **Broken:** 5 cards show "Entity not found" (Parents' room and Lighting main light, Energy fossil fuel share,
+  Automations Hue "Coming home", plus the hidden V2 Parents' room). 23 language card pairs (Automations and four
+  hidden V2 pages) read the dead `input_boolean.chinese_dashboard`, so they stay English when Atlas is in Chinese.
+- **Proposed, waiting for the owner:** four binding repairs and one choice about the parents' room main light.
+- **Atlas, Halo, Casa, `casa-v4`, Home Command:** not changed. Halo, Casa and `casa-v4` were not read.
 
 ### [LIVE TEST] Home Command: room comfort card
 
