@@ -10,6 +10,30 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [LIVE TEST] TV now-playing cards on CasaRay, Halo, Atlas and Solstice
+
+Asked for by the owner on 19/12/2026 ("I want to have cards that show what the tv is watching"). Saved live
+through the owner's Chrome on 19/12/2026, about 01:30 Melbourne. Full record, entity table and template:
+`docs/live/tv_now_playing_2026-12-19.md`.
+
+- **What the TVs report:** the three Samsung TVs give Home Assistant on/off, volume and mute only. No app,
+  channel or title was reported in 10 days of history. A title shows only when something is cast or
+  DLNA-played to the TV, and the cards read those Cast/DLNA entities for it.
+- **Cards:** one card per TV (Living room, Parents' room, Ray's room) showing Now playing / Paused with the
+  title, or On / Off / not reporting, plus volume. Unavailable is shown as not reporting, never as Off or 0.
+- **Solstice and Halo:** the Entertainment status cards for Living and Parents+Ray were replaced by the three
+  per-TV cards. Solstice's "In use" card pointed at a Parents' TV entity that does not exist and counted the
+  Parents' Cast entity as Ray's TV; both now use the live Samsung entities.
+- **Atlas:** a now-playing line under each TV heading on Entertainment; the summary pill counts Ray's TV by its
+  own entity.
+- **CasaRay:** new TV subview and a TV shortcut on the Living House side panel.
+- **Not changed:** Casa · iPhone, English/Chinese behaviour, skins, navigation and the TV control cards. No
+  entity, helper, integration or install was added. A hidden admin-only rollback copy of each board was saved
+  first (`rollback-nowplaying-<url_path>`) and matched; each board was re-read right before saving and read back after.
+- **Follow-up, not done:** the Solstice source (`src/casaray_v3/manifest.yaml`, `views/network.yaml`) and
+  `dashboards/casaray_v2.yaml` still use `media_player.55_qled_4k_ai_qa55q7faawxxy` and treat
+  `media_player.q70f8036` as Ray's TV.
+
 ### [CASA] Casa · iPhone: mock-up layout on wide screens, own pages only
 
 Follows the owner's 16 CasaRay mock-ups ("Get my casa board looking like that mock up") and the rule "Each board
