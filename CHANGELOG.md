@@ -10,6 +10,19 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [FIX] Halo and Casa: Chinese state words, tidier room pages
+
+Approved by the owner on 18/12/2026 ("Save both") after seeing a before-and-after picture.
+
+- **State words in Chinese:** in Chinese mode, tiles that showed Home Assistant's English state words (On, Off,
+  Unavailable) now show Chinese with pinyin, on both dashboards.
+- **Pinyin above names:** Casa tile names that had the pinyin on the same line, and were often cut off, now show
+  it small above the characters, as Halo does; long names wrap.
+- **Removed:** TV app buttons that did nothing when tapped and only said Unavailable or Not supported.
+- **Hidden while offline:** cards for devices that had been offline for 14 days hide until the device is back.
+  The House health, Tracked devices and Alerts pages still show them.
+- **Unchanged:** the same pages, entities and actions; both were read back after saving.
+
 ### [FIX] Halo and Casa: Simplified Chinese, and one language at a time
 
 Approved by the owner on 18/12/2026 ("Simplified", then "Save both") after seeing before-and-after pictures.
