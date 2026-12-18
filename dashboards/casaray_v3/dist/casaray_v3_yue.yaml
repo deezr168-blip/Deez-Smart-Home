@@ -1113,6 +1113,19 @@ views:
               columns: 6
               rows: auto
             name: 雪櫃
+          - type: tile
+            entity: sensor.washing_machine_status
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/laundry
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: full
+              rows: auto
+            name: 洗衣房
       - type: grid
         column_span: 2
         cards:
@@ -27458,6 +27471,332 @@ views:
             tap_action:
               action: navigate
               navigation_path: /casaray-v3-yue/rubbish-collection
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3-yue/home
+                icon: mdi:home-variant-outline
+                label: 主頁
+              - url: /casaray-v3-yue/easy-home
+                icon: mdi:hand-heart-outline
+                label: 簡易屋企
+              - url: /casaray-v3-yue/rooms
+                icon: mdi:floor-plan
+                label: 房間
+              - url: /casaray-v3-yue/energy
+                icon: mdi:lightning-bolt-outline
+                label: 用電
+              - url: /casaray-v3-yue/cameras
+                icon: mdi:cctv
+                label: 鏡頭
+              - icon: mdi:dots-horizontal
+                label: 更多
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3-yue/security
+                    icon: mdi:shield-home-outline
+                    label: 保安
+                  - url: /casaray-v3-yue/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: 燈光
+                  - url: /casaray-v3-yue/climate
+                    icon: mdi:thermometer
+                    label: 氣候
+                  - url: /casaray-v3-yue/network
+                    icon: mdi:router-wireless
+                    label: 網絡
+                  - url: /casaray-v3-yue/house-health
+                    icon: mdi:home-heart
+                    label: 屋企狀況
+                  - url: /casaray-v3-yue/alerts
+                    icon: mdi:bell-outline
+                    label: 通知
+                  - url: /casaray-v3-yue/bills
+                    icon: mdi:receipt-text-outline
+                    label: 帳單
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
+  - title: 洗衣房
+    path: laundry
+    icon: mdi:washing-machine
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    subview: true
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## 洗衣房
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · 預覽版</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 主頁
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 燈光
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 氣候
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 鏡頭
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 用電
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 保安
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: 洗衣機 **{{ ("離線" if states('sensor.washing_machine_status') == 'unavailable' else ("狀態未知" if states('sensor.washing_machine_status') in ['unknown','none',''] else ({"off":"關","on":"開","in_use":"運行緊","programmed":"已設定","waiting_to_start":"等緊開始","pause":"暫停咗","program_ended":"完成咗","program_interrupted":"中斷咗","failure":"故障","idle":"閒置","not_connected":"未連接"}).get(states('sensor.washing_machine_status'), states('sensor.washing_machine_status')))) }}**{{ ' · ' }}仲有 **{{ ((states('sensor.washing_machine_remaining_time') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.washing_machine_remaining_time','unit_of_measurement')) if state_attr('sensor.washing_machine_remaining_time','unit_of_measurement') else '')) if states('sensor.washing_machine_remaining_time') | is_number else "冇數據" }}**{{ ' · ' }}機門 **{{ ("冇數據" if states('binary_sensor.washing_machine_door') == 'unavailable' else ("狀態未知" if states('binary_sensor.washing_machine_door') in ['unknown','none',''] else ({"on":"打開咗","off":"閂咗"}).get(states('binary_sensor.washing_machine_door'), states('binary_sensor.washing_machine_door')))) }}**
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: 洗衣機
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.washing_machine_status
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 狀態
+          - type: tile
+            entity: sensor.washing_machine_program
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 程式
+          - type: tile
+            entity: sensor.washing_machine_remaining_time
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 剩餘時間
+          - type: tile
+            entity: sensor.washing_machine_finish_at
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 完成時間
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: 洗衣詳情
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.washing_machine_program_phase
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 程式階段
+          - type: tile
+            entity: binary_sensor.washing_machine_door
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 機門
+          - type: tile
+            entity: binary_sensor.washing_machine_failure
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 故障
+          - type: tile
+            entity: sensor.washing_machine_target_temperature
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: 溫度
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: <small>只顯示狀態：開始、停止同開關機要喺洗衣機或者 Miele app 度做。Home Assistant 連唔到洗衣機嘅時候，每項都會顯示不可用。</small>
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: <small>洗衣機嘅實體 ID 同 29/11/26 嘅實體清單一致。今日有冇回報，呢個版本冇檢查到。</small>
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 更多畫面
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: button
+            name: 所有房間
+            icon: mdi:floor-plan
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/rooms
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 主頁
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/home
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 用電
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/energy
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: 屋企狀況
+            icon: mdi:home-heart
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3-yue/house-health
             grid_options:
               columns: 6
               rows: 2

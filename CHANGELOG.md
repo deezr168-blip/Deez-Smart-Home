@@ -10,6 +10,22 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [LIVE TEST] Home Command: Laundry page with the Miele washer, status only
+
+Requested by the owner on 18/12/2026 ("Add miele washer card to laundry room"). In Git only: nothing is live.
+
+- **Added:** a new Laundry page on Home Command (`casaray-v3`, all four language builds) showing the washer's
+  status, program, time remaining, finish time, program phase, door, fault and temperature, plus a chip strip
+  with status, time left and door. A Laundry tile on the Rooms board opens it.
+- **Status only:** the washer's start and stop buttons and its power switch are not on the page.
+- **Unavailable shown honestly:** native tiles show Home Assistant's own Unavailable, and the chips say Offline
+  or No data. Every washer entity was `unavailable` in the 05/09/2026 export; today's state was not checked.
+- **Entities:** all eight are in the 05/09/2026 export and the owner's 29/11/2026 entity list.
+- **Atlas, Halo, Casa:** not affected. Their configurations are not in this repository and none was changed;
+  Casa (`halo-preview-iphone`) is left to its own agent. Carrying the page to them is a production change that
+  needs the owner's approval.
+- **Strings:** Cantonese and Khmer are drafts that need a native reader, like the rest of those catalogues.
+
 ### [FIX] Halo and Casa: rows that fit, Entertainment tidied
 
 Approved by the owner on 18/12/2026 ("Save both") after seeing a before-and-after picture.

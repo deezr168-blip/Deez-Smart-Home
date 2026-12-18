@@ -42,6 +42,8 @@ sections:
       - {c: readonly_tile, entity: switch.g_monitor_freezer_p110m, name: {t: room.garage}, nav: garage}
       - {c: readonly_tile, entity: switch.g_printer_p100, name: {t: room.guest}, nav: guest-room}
       - {c: readonly_tile, entity: binary_sensor.b_contact_sensor_door, name: {t: dev.fridge}, nav: security}
+      # 18/12/26: the ninth room spans the band, so four-across rows keep no hole.
+      - {c: readonly_tile, entity: sensor.washing_machine_status, name: {t: room.laundry}, nav: laundry, columns: full}
 
   - span: 2
     heading: h.room_conditions
