@@ -32,6 +32,7 @@ a missing-entity warning or sideways scrolling.
 - **Not changed:** English/Chinese behaviour, the skin and the navigation. No entity, helper or action was
   added. A hidden admin-only rollback copy was saved first and matched, and the board was read back after
   saving. Portrait still crowds some headers and room shortcuts; that is reported, not changed.
+
 ### [ATLAS] Atlas PC: 05 Needs attention heading matches 02 to 04
 
 Follows the owner's "05 will be needs attention" task. Saved live to the Home view of `halo-preview-pc` through
