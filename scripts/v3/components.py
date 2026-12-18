@@ -1608,6 +1608,40 @@ def wallpanel(ctx, idle_time=120, temperature="sensor.bedroom_motion_sensor_temp
             "cards": [clock, temp, door_card]}
 
 
+# ---------------------------------------------------------------- CasaRay comfort card
+# Owner, 18/12/26: "Swap out the temp and humidity cards for these in every room", with a
+# photo of a gauge-style Temperature & Humidity card. No published card matched it, so
+# it is built here: src/casaray_v3/cards/casaray-comfort-card.js, read-only (no service
+# calls), tested by tests/v3/comfort_card_test.js. Like the V3-027 cards it sits in its
+# own band after the page's native readings, with a note; until the file is added to
+# Home Assistant's resources that band says "Custom element doesn't exist", and the
+# page's chip strip still shows the same readings natively.
+
+COMFORT = "custom:casaray-comfort-card"
+COMFORT_VIEWS = ("living-room", "parents-room", "dining")
+COMFORT_LABELS = {"cold": "comfort.cold", "warm": "comfort.warm", "dry": "comfort.dry",
+                  "humid": "comfort.humid", "unavailable": "comfort.unavailable",
+                  "humidity": "chip.humidity", "min": "comfort.min", "max": "comfort.max",
+                  "no_data": "s.no_data"}
+
+
+def comfort(ctx, temperature, name_key, icon, humidity=None, columns=6, rows=4):
+    """One room's comfort card: temperature (and humidity when the room has a sensor),
+    today's min and max with a trend line, and a Cold / Warm / Dry / Humid chip.
+    An entity the Green does not have is never handed to the card: the room keeps
+    a No data card instead (absent_entities.yaml)."""
+    ents = [temperature] + ([humidity] if humidity else [])
+    ctx.use(ents)
+    if ctx.is_absent(temperature):
+        return absent_card(ctx, temperature, None, columns, rows)
+    card = {"type": COMFORT, "name": ctx.t(name_key), "icon": icon, "temperature": temperature}
+    if humidity and not ctx.is_absent(humidity):
+        card["humidity"] = humidity
+    card["labels"] = {k: ctx.t(v) for k, v in COMFORT_LABELS.items()}
+    card["grid_options"] = grid(columns, rows)
+    return card
+
+
 # ---------------------------------------------------------------- Navbar card (V3-028)
 # Owner, 21/11/26: "Add in navbar for navigation". Navbar Card is installed on the
 # instance (the owner's card picker lists it). Every option below is in the card's

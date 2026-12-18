@@ -6,6 +6,28 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-048 · 18/12/26 · Room comfort card on Home Command's rooms
+
+**Status:** owner asked for it on 18/12/26 ("Swap out the temp and humidity cards for these in every room",
+with a picture of a "Temperature & Humidity Card"). Not deployed; the card file is not yet a Home Assistant
+resource. Draft PR, awaiting the owner's review.
+
+- **Built here, not installed from HACS.** No published card matching the picture was found, so
+  `custom:casaray-comfort-card` lives in `src/casaray_v3/cards/` (`docs/casaray-v3/COMFORT_CARD.md`).
+  It reads sensors only and never draws an unavailable reading as a number.
+- **Rooms:** Living room, Parents' room and Dining. Their temperature (and Parents' humidity) tiles are
+  replaced by the card in a band of its own after every native reading, with a note naming the product
+  (V3-027 rules). The chip strip at the top of each page keeps the same readings natively, so the page still
+  answers if the card is missing. The 24-hour history graphs stay.
+- **Gate:** `validate_dashboard.py` allows the card on those three views only, checks its options, that its
+  entities are sensors and that it has every label. `C.WORKING_CUSTOM` (V3-027's adopted set) is unchanged.
+- **Not changed:** Ray's room (no temperature card in Home Command, FP300 IDs not yet verified), Kitchen
+  (fridge readings), Climate (not a room), Atlas, Halo and Casa v4 (kept in Home Assistant, snippets in the
+  doc), and Casa iPhone (owned by another agent).
+
+**Open, for the owner:** add the card as a resource and look at it on the wall iPad and a phone; decide
+whether Atlas, Halo and Casa v4 get it too.
+
 ## V3-047 · 17/12/26 · Halo and Casa get Atlas's menu and a Scenes page
 
 **Status:** owner approved on 17/12/26, after seeing the drafts: save both boards, and keep the bills pages

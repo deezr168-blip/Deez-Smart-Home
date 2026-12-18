@@ -10,6 +10,19 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [LIVE TEST] Home Command: room comfort card
+
+Asked for by the owner on 18/12/2026. Not deployed, and the card file is not added to Home Assistant yet.
+
+- **New card:** `custom:casaray-comfort-card`, built in this repo because no published card matched the
+  owner's picture. Gauge with temperature, humidity where the room has a sensor, today's min and max with a
+  trend line, and a Cold, Warm, Dry, Humid or Unavailable chip. Reads sensors only.
+- **Rooms:** Living room, Parents' room and Dining, in English, Cantonese, Khmer and Simplified Chinese. The
+  old temperature and humidity tiles are gone from those pages; the top strip and history graphs stay.
+- **Not changed:** Atlas, Halo, Casa v4 and Casa iPhone. Install steps and snippets for the other boards are
+  in `docs/casaray-v3/COMFORT_CARD.md`.
+- **Checks:** a gate rule for the card (V3-048), 15 node checks and a unittest file.
+
 ### [FIX] Halo and Casa: rows that fit, Entertainment tidied
 
 Approved by the owner on 18/12/2026 ("Save both") after seeing a before-and-after picture.

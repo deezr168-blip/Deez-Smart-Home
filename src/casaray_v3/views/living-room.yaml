@@ -71,9 +71,8 @@ sections:
     heading: h.sensors
     cards:
       - {c: sensor_tile, entity: binary_sensor.living_room_living_hue_hue_sensor_motion, name: {t: chip.motion_word}}
-      - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_temperature, name: {t: chip.temperature}}
       - {c: sensor_tile, entity: sensor.living_room_living_hue_hue_sensor_illuminance, name: {t: rc.light_level}}
-      - {c: sensor_tile, entity: binary_sensor.f_contact_sensor_door, name: {t: room.front_door}}
+      - {c: sensor_tile, entity: binary_sensor.f_contact_sensor_door, name: {t: room.front_door}, columns: 12}
       - c: history
         entities: [sensor.living_room_living_hue_hue_sensor_temperature, sensor.living_room_living_hue_hue_sensor_illuminance]
         hours: 24
@@ -114,6 +113,16 @@ sections:
       - {c: readonly_tile, entity: switch.living_room_living_hue_hue_sensor_motion_sensor_enabled, name: {t: room.motion_sensing}, columns: 3, nav: v2-living-room}
       - {c: readonly_tile, entity: switch.living_room_living_hue_hue_sensor_light_sensor_enabled, name: {t: room.light_sensing}, columns: 3, nav: v2-living-room}
       - {c: note, key: room.sensing_note}
+
+  # Room comfort (owner, 18/12/26): the CasaRay comfort card replaces this room's
+  # temperature and humidity tiles. It comes after every native reading on the page
+  # (V3-027 rule); the chip strip at the top keeps the same readings natively.
+  - span: 2
+    heading: h.comfort
+    cards:
+      - {c: comfort, temperature: sensor.living_room_living_hue_hue_sensor_temperature, name_key: room.living,
+         icon: mdi:sofa-outline}
+      - {c: note, key: comfort.needs, columns: 6, rows: 4}
 
   - span: 2
     cards:

@@ -1663,18 +1663,6 @@ views:
               rows: auto
             name: Motion
           - type: tile
-            entity: sensor.living_room_living_hue_hue_sensor_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Temperature
-          - type: tile
             entity: sensor.living_room_living_hue_hue_sensor_illuminance
             tap_action:
               action: more-info
@@ -1691,7 +1679,7 @@ views:
               **Front door** · **No data**
               <!-- absent: binary_sensor.f_contact_sensor_door -->
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: history-graph
             entities:
@@ -1928,6 +1916,37 @@ views:
             grid_options:
               columns: full
               rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Room comfort
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:casaray-comfort-card
+            name: Living room
+            icon: mdi:sofa-outline
+            temperature: sensor.living_room_living_hue_hue_sensor_temperature
+            labels:
+              cold: Cold
+              warm: Warm
+              dry: Dry
+              humid: Humid
+              unavailable: Unavailable
+              humidity: Humidity
+              min: Min
+              max: Max
+              no_data: No data
+            grid_options:
+              columns: 12
+              rows: 4
+          - type: markdown
+            content: <small>This band uses the CasaRay comfort card, a file kept in this repository. Where it says “Custom element doesn't exist”, the file is not added to Home Assistant yet; the readings at the top of the page work without it.</small>
+            grid_options:
+              columns: 12
+              rows: 4
       - type: grid
         column_span: 2
         cards:
@@ -2903,18 +2922,6 @@ views:
               rows: auto
             name: Motion
           - type: tile
-            entity: sensor.living_room_living_room_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Temperature
-          - type: tile
             entity: sensor.sensor_group_illuminance
             tap_action:
               action: more-info
@@ -2975,7 +2982,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: full
+              columns: 6
               rows: auto
             name: Dining light level
           - type: tile
@@ -3128,8 +3135,39 @@ views:
       - type: grid
         column_span: 2
         cards:
+          - type: heading
+            heading: Room comfort
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:casaray-comfort-card
+            name: Dining
+            icon: mdi:table-chair
+            temperature: sensor.living_room_living_room_temperature
+            labels:
+              cold: Cold
+              warm: Warm
+              dry: Dry
+              humid: Humid
+              unavailable: Unavailable
+              humidity: Humidity
+              min: Min
+              max: Max
+              no_data: No data
+            grid_options:
+              columns: 12
+              rows: 4
           - type: markdown
-            content: '<small>Climate: the dining temperature is under Sensors; no climate device is mapped to this room.</small>'
+            content: <small>This band uses the CasaRay comfort card, a file kept in this repository. Where it says “Custom element doesn't exist”, the file is not added to Home Assistant yet; the readings at the top of the page work without it.</small>
+            grid_options:
+              columns: 12
+              rows: 4
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: '<small>Climate: the dining temperature is under Room comfort; no climate device is mapped to this room.</small>'
             grid_options:
               columns: full
               rows: auto
@@ -3568,30 +3606,6 @@ views:
               columns: 6
               rows: auto
             name: Occupancy
-          - type: tile
-            entity: sensor.bedroom_motion_sensor_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Temperature
-          - type: tile
-            entity: sensor.bedroom_motion_sensor_humidity
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: Humidity
           - type: markdown
             content: |-
               **Door** · **No data**
@@ -3947,6 +3961,38 @@ views:
             grid_options:
               columns: 12
               rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Room comfort
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:casaray-comfort-card
+            name: Parents' room
+            icon: mdi:bed-king-outline
+            temperature: sensor.bedroom_motion_sensor_temperature
+            humidity: sensor.bedroom_motion_sensor_humidity
+            labels:
+              cold: Cold
+              warm: Warm
+              dry: Dry
+              humid: Humid
+              unavailable: Unavailable
+              humidity: Humidity
+              min: Min
+              max: Max
+              no_data: No data
+            grid_options:
+              columns: 12
+              rows: 4
+          - type: markdown
+            content: <small>This band uses the CasaRay comfort card, a file kept in this repository. Where it says “Custom element doesn't exist”, the file is not added to Home Assistant yet; the readings at the top of the page work without it.</small>
+            grid_options:
+              columns: 12
+              rows: 4
       - type: grid
         column_span: 2
         cards:

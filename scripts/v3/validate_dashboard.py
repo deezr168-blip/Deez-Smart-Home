@@ -337,13 +337,16 @@ PREVIEW_ROOT = {"kiosk_mode": {"hide_header", "hide_sidebar"},
 READ_ACTIONS = {None, "none", "more-info", "navigate"}
 # V3-027: the working dashboards may carry four of the seven, each on its page,
 # in a band after the page's native readings, with a note naming what it needs.
-WORKING_CUSTOM = dict(C.WORKING_CUSTOM, home={C.CLOCK_WEATHER})
+WORKING_CUSTOM = dict(C.WORKING_CUSTOM, home={C.CLOCK_WEATHER}, **{p: {C.COMFORT} for p in C.COMFORT_VIEWS})
 WORKING_INNER = C.WORKING_INNER
 PRODUCT = {"custom:power-flow-card-plus": "Power Flow Card Plus", "custom:apexcharts-card": "ApexCharts",
-           "custom:auto-entities": "auto-entities", C.CLOCK_WEATHER: "Clock Weather Card"}
+           "custom:auto-entities": "auto-entities", C.CLOCK_WEATHER: "Clock Weather Card",
+           C.COMFORT: "CasaRay comfort card"}
 # V3-029: the owner put the weather on Home mid-page; the chip strip's Outside reading
 # (same entity, native) above it is the fallback, so the band-order rule does not apply
 ORDER_EXEMPT = {"home": {C.CLOCK_WEATHER}}
+# the comfort card reads sensors only: no actions, no service calls, no extra options
+COMFORT_KEYS = {"type", "name", "icon", "temperature", "humidity", "labels", "grid_options"}
 CWC_KEYS = {"type", "entity", "locale", "sections", "grid_options"}
 CWC_SEGMENTS = {"icon", "weather", "spacer", "time", "date"}
 DATA_TYPES = {"tile", "history-graph", "picture-entity", "weather-forecast", "todo-list", "media-control"}
@@ -517,6 +520,17 @@ def custom_problems(view, label_ok=None):
                         bad.append(f"clock weather: date must be DD/MM/YY, not {seg.get('date_pattern')!r}")
                     if seg.get("type") == "time" and seg.get("time_pattern") != "HH:mm":
                         bad.append(f"clock weather: time must be HH:mm, not {seg.get('time_pattern')!r}")
+        elif t == C.COMFORT:
+            if set(c) - COMFORT_KEYS:
+                bad.append(f"comfort card: unreviewed options {sorted(set(c) - COMFORT_KEYS)}")
+            if not str(c.get("temperature", "")).startswith("sensor."):
+                bad.append("comfort card: temperature is not a sensor")
+            if "humidity" in c and not str(c["humidity"]).startswith("sensor."):
+                bad.append("comfort card: humidity is not a sensor")
+            if not label_ok(str(c.get("name", ""))):
+                bad.append("comfort card without a name")
+            if set(c.get("labels") or {}) != set(C.COMFORT_LABELS):
+                bad.append("comfort card: every state label is set from the catalogue")
         elif t == "custom:auto-entities":
             for rule in (c.get("filter") or {}).get("include", []):
                 if set(rule) - {"domain", "state"}:

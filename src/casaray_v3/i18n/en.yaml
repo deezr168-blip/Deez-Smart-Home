@@ -328,7 +328,7 @@ dining.feeder_note: "Read-only here. The feeder's privacy, alarm, night vision a
 dining.indicator: "Indicator light"
 dining.light: "Dining light"
 dining.night_vision: "Night vision"
-dining.no_climate: "Climate: the dining temperature is under Sensors; no climate device is mapped to this room."
+dining.no_climate: "Climate: the dining temperature is under Room comfort; no climate device is mapped to this room."
 dining.room_lux: "Dining light level"
 dining.room_motion: "Dining motion"
 dining.sensitivity: "Detection sensitivity"
@@ -597,3 +597,14 @@ bill.rego: "Car registration"
 bill.this_year: "This year"
 bill.record: "Record a payment"
 bill.record_note: "Paying a bill and recording it are done on the classic Bills page, which also updates this year's totals."
+
+# CasaRay comfort card (owner, 18/12/26): room temperature and humidity gauge
+h.comfort: Room comfort
+comfort.cold: Cold
+comfort.warm: Warm
+comfort.dry: Dry
+comfort.humid: Humid
+comfort.unavailable: Unavailable
+comfort.min: Min
+comfort.max: Max
+comfort.needs: "This band uses the CasaRay comfort card, a file kept in this repository. Where it says “Custom element doesn't exist”, the file is not added to Home Assistant yet; the readings at the top of the page work without it."
