@@ -10,6 +10,28 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [PRODUCTION] Casa · iPhone: carried-over pages restyled to the Casa v4 look
+
+Asked for by the owner on 18/12/2026 ("Update casa board alot seems to look like the halo or old pages"). Done live
+through the owner's browser on 18/12/2026, about 23:20 to 23:55 Melbourne. The owner also mentioned a Casa mock-up on
+their PC; it could not be read from here, so Casa v4's own Home and room pages were used as the model.
+
+- **Rollback first:** the whole `casa-v4` board was copied to `rollback-casa-iphone-restyle-18-12` (hidden,
+  admin-only) and read back identical (43 pages). To undo one page, copy that page back from it.
+- **36 carried-over pages** (every page except Home and the six Casa v4 room pages, which are unchanged): each now
+  opens with the Casa header (slide-out menu with the current page lit, CASARAY mark, time, 中文/EN switch) and a
+  Back button with the page title and icon, in English and Chinese with pinyin. The old Halo side menu, Halo title
+  blocks, the "NN / CASA RAY" hero and Local time cards were removed. Sections pages became single-column Casa pages
+  (panel view, CasaRay V3 theme, Casa background); cards that sat half width are kept two to a row.
+- **Colours and shapes:** Halo navy cards, borders, text and accent colours were mapped to the Casa v4 palette, corners
+  to 14 px, 10.5 px labels to 12 px, on the pages and in the `halo_look_*` button-card templates. The now unused
+  `halo_left_menu` template was left in place.
+- **Back buttons:** the old full-width arrow buttons were removed; the Casa Back button now goes where they went
+  (Garage, Guest room, House health to Rooms; Security and the six camera pages to Cameras).
+- **Checks:** every save re-read the live board first, saved one page, and was read back identical; no entity was lost
+  on any page. All 43 pages were opened at phone width: no error cards and no sideways scrolling on any restyled page.
+  The one error card on the board is on the untouched Parents' room page (an entity that no longer exists).
+
 ### [PRODUCTION] Casa v4 is now Casa, the iPhone board
 
 Asked for by the owner on 18/12/2026: "Casa v4 shall be the main true casa board please remove casa iphone and
