@@ -10,6 +10,18 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [FIX] Halo and Casa: rows that fit, Entertainment tidied
+
+Approved by the owner on 18/12/2026 ("Save both") after seeing a before-and-after picture.
+
+- **Why:** Home Assistant makes a tile at least half a row wide, so tiles set narrower were pushed onto rows
+  of their own. A sweep of the pages found five that needed fixing.
+- **Halo (iPad):** the Entertainment status row fills the width again, sockets sit in a 2x2 grid, the Garage
+  power readings line up, and three long Chinese state words wrap instead of being cut off.
+- **Casa (iPhone):** on Entertainment, TV controls and Power share a row and the app buttons sit in one row.
+- **Removed:** six TV app buttons on Casa that did nothing when tapped.
+- **Unchanged:** the same pages, entities and actions; both were read back after saving.
+
 ### [FIX] Halo and Casa: Chinese state words, tidier room pages
 
 Approved by the owner on 18/12/2026 ("Save both") after seeing a before-and-after picture.
