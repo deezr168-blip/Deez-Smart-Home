@@ -10,6 +10,38 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [FIX] Solstice Room Preview and the navbar template store get their own pages
+
+Owner rule, 18/12/2026: "Each board should have its own same build for each page they shouldnt be pullung page
+from othrr build". Asked whether to fix the last two dashboards that still linked to other boards, the owner
+answered "Yes, fix them" (19/12/2026). Saved live through the owner's Chrome on 19/12/2026, about 08:55 Melbourne,
+with `scripts/own_pages_room_preview_navbar_templates.js`. Each dashboard was re-read just before saving and read
+back identical.
+
+- **Solstice Room Preview** (`solstice-room-preview`, a preview board, not a household screen): its pages are
+  copies of other boards' pages (Solstice's Parents' room, the four boards' Weather pages and four weather
+  rollbacks), and each copy kept its home board's menu. Every borrowed menu (Solstice's button list on three
+  pages, Casa's side list and top bar on one, Atlas's navbar on Atlas Weather) now lists only this board's own
+  pages: Parents' room, Atlas weather, Halo weather, Casa weather, Solstice weather, in the same button style and
+  on the same EN/中文 switch. Weather cards open this board's copy of that board's weather page.
+- **Copied in:** Solstice's air-con page (`v2-parents-room`) as a sub-page with a back arrow to Parents' room, since
+  the 20 Parents' room air-con tiles and buttons open it. Its "All rooms" and "Cameras" sections, which only opened
+  Solstice, were left out. Casa's four button templates (`casa_menu`, `casa_plain`, `casa_tile`, `casa_side_item`)
+  were copied in, so the Casa weather rollback page now renders.
+- **Removed:** the "All rooms" and "Cameras" buttons (EN and 中文) on Parents' room, which only opened Solstice.
+  The bin-day card on the Halo weather rollback opens its own details instead of Halo's bin page.
+- **Navbar Card templates** (`navbar-card-templates`, navbar-card's shared template store): its one template,
+  "Navbar template", had Home and Devices routes into Solstice. No navbar on any dashboard uses it (Atlas and Halo
+  use their own YAML templates, checked on all 32 dashboards), so those two routes were removed; Automations,
+  Settings and More stay. Atlas's and Halo's menus checked after saving: unchanged.
+- **Entities:** the copy adds two IDs, both in live HA: `input_boolean.chinese_dashboard` (the V2 page's language
+  switch, unavailable today, so the page shows English) and `media_player.dads_samsung_tv` (offline today).
+- **Left as found:** two weather rollback pages name Atlas's and Halo's menu templates, which only load on those
+  boards, so they show no menu here and lead nowhere.
+- **Rollback copies** (hidden, admin-only, read back identical): `rollback-own-pages-solstice-room-preview-19-12`,
+  `rollback-own-pages-navbar-card-templates-19-12`.
+- **Atlas, Halo, Casa, Solstice:** not changed.
+
 ### [FIX] Atlas Ledger and CasaRay · Living House get their own pages
 
 Owner rule, 18/12/2026: "Each board should have its own same build for each page they shouldnt be pullung page
@@ -38,7 +70,7 @@ from othrr build". Asked "Should I give each of them its own pages too?", the ow
 - **Rollback copies** (hidden, admin-only, read back identical): `rollback-own-pages-atlas-ledger-19-12`,
   `rollback-own-pages-living-house-19-12`.
 - **Still linking out, not in this change:** `solstice-room-preview` (a preview board) and
-  `navbar-card-templates` (navbar-card's template store, not a household board).
+  `navbar-card-templates` (navbar-card's template store, not a household board). Fixed the same day (entry above).
 
 ### [FIX] Halo: Person tracker follows the language button
 

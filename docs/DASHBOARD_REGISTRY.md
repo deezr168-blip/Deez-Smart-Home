@@ -102,6 +102,12 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
   open the Windows Bill Inbox app on the owner's PC. Rollback copy: `rollback-own-pages-atlas-ledger-19-12`.
 - **CasaRay · Living House** (`casaray-living-house`) holds its own copies of the 18 Atlas pages its house card
   opens (since 19/12/2026) and links to no other board. Rollback copy: `rollback-own-pages-living-house-19-12`.
+- **Solstice Room Preview** (`solstice-room-preview`, sidebar "Solstice Room QA") is a preview board of copied
+  Parents' room and weather pages. Since 19/12/2026 its menus list only its own pages and it links to no other
+  board. Rollback copy: `rollback-own-pages-solstice-room-preview-19-12`.
+- `navbar-card-templates` is navbar-card's shared template store, hidden, not a board; do not delete it. Its one
+  template is unused and has no routes into any board since 19/12/2026. Rollback copy:
+  `rollback-own-pages-navbar-card-templates-19-12`.
 
 ## Keeping this file true
 
