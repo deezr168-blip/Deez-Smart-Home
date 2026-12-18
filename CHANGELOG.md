@@ -10,6 +10,20 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [LIVE TEST] Home Command: Person Tracker Card on People (in Git, not live)
+
+Asked for by the owner on 18/12/2026. V3-048.
+
+- **What:** a Person Tracker Card for Raymond, Vinh and Ai Q in a new band at the end of the People page,
+  in all four language builds, with a note that names the card.
+- **Raymond's ID:** `person.raymond`, the one the Green has now. The older People tiles still use the
+  dropped `person.raymond_du` and show No data.
+- **Atlas:** not affected in Git (not stored here). The same card is ready to add live with approval
+  (`docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md`).
+- **Halo:** not affected in Git (not stored here). Same card is ready to add live with approval.
+- **Casa:** not affected. Maintained by Dot; left unchanged.
+- **Checked:** build check, validator, `ha_validate.sh` and the V3 tests. Not checked: how it renders.
+
 ### [FIX] Halo and Casa: rows that fit, Entertainment tidied
 
 Approved by the owner on 18/12/2026 ("Save both") after seeing a before-and-after picture.

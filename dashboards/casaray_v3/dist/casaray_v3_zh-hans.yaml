@@ -11177,6 +11177,71 @@ views:
         column_span: 2
         cards:
           - type: heading
+            heading: 人员追踪
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.raymond
+            layout: classic
+            state:
+              - value: home
+                name: 在家
+              - value: not_home
+                name: 外出
+              - value: unknown
+                name: 无数据
+              - value: unavailable
+                name: 离线
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.vinh_du
+            layout: classic
+            state:
+              - value: home
+                name: 在家
+              - value: not_home
+                name: 外出
+              - value: unknown
+                name: 无数据
+              - value: unavailable
+                name: 离线
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.ai_q_huang
+            layout: classic
+            state:
+              - value: home
+                name: 在家
+              - value: not_home
+                name: 外出
+              - value: unknown
+                name: 无数据
+              - value: unavailable
+                name: 离线
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>这里使用 HACS 卡片 Person Tracker Card。如果看到“Custom element doesn't exist”，说明这台设备还没有加载这张卡片；上面的所有读数照常可用。在家、外出、无数据和离线是本面板的用词；卡片自带的文字，例如多久之前有变化，仍为英文。</small>
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
             heading: 更多面板
             heading_style: title
             grid_options:

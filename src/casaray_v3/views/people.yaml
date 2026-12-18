@@ -74,6 +74,21 @@ sections:
         hours: 24
         rows: 4
 
+  # V3-048: Person Tracker Card (owner, 18/12/26), after every native reading on
+  # this page, one card per person, two across on the wall
+  # (three across left the phone with empty cells, gated), the note beside Ai Q. Raymond is `person.raymond`,
+  # the ID the Green has now (verified 18/12/26); the native tiles above still
+  # name `person.raymond_du` and draw it as No data until that rename is decided.
+  # Until the card loads on a device, Home Assistant draws "Custom element doesn't
+  # exist" in this band only, and the note says so.
+  - span: 2
+    heading: h.person_tracker
+    cards:
+      - {c: person_tracker, entity: person.raymond, columns: 6}
+      - {c: person_tracker, entity: person.vinh_du, columns: 6}
+      - {c: person_tracker, entity: person.ai_q_huang, columns: 6}
+      - {c: note, key: pp.tracker_needs, columns: 6}
+
   - c: more_boards
     classic_of: people
     items:

@@ -11177,6 +11177,71 @@ views:
         column_span: 2
         cards:
           - type: heading
+            heading: តាមដានមនុស្ស
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.raymond
+            layout: classic
+            state:
+              - value: home
+                name: នៅផ្ទះ
+              - value: not_home
+                name: ចេញក្រៅ
+              - value: unknown
+                name: គ្មានទិន្នន័យ
+              - value: unavailable
+                name: ដាច់បណ្ដាញ
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.vinh_du
+            layout: classic
+            state:
+              - value: home
+                name: នៅផ្ទះ
+              - value: not_home
+                name: ចេញក្រៅ
+              - value: unknown
+                name: គ្មានទិន្នន័យ
+              - value: unavailable
+                name: ដាច់បណ្ដាញ
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.ai_q_huang
+            layout: classic
+            state:
+              - value: home
+                name: នៅផ្ទះ
+              - value: not_home
+                name: ចេញក្រៅ
+              - value: unknown
+                name: គ្មានទិន្នន័យ
+              - value: unavailable
+                name: ដាច់បណ្ដាញ
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>ផ្នែកនេះប្រើកាត HACS គឺ Person Tracker Card។ បើឃើញ «Custom element doesn't exist» មានន័យថាឧបករណ៍នេះមិនទាន់ផ្ទុកកាតនេះទេ ហើយការអានទាំងអស់ខាងលើនៅតែដំណើរការ។ នៅផ្ទះ ចេញក្រៅ គ្មានទិន្នន័យ និងដាច់បណ្ដាញ ជាពាក្យរបស់ផ្ទាំងនេះ ចំណែកពាក្យផ្ទាល់របស់កាត ដូចជារយៈពេលតាំងពីមានការផ្លាស់ប្ដូរ នៅតែជាភាសាអង់គ្លេស។</small>
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
             heading: ទំព័រផ្សេងទៀត
             heading_style: title
             grid_options:

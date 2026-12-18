@@ -75,9 +75,12 @@ class Approved(unittest.TestCase):
         """V3-026 kept the working dashboards free of these cards. V3-027 (owner
         brief, 21/11/26) adopts four there: Power Flow Card Plus, ApexCharts,
         auto-entities and WallPanel. Bubble Card, Advanced Camera Card and Kiosk
-        Mode still never reach a working dashboard."""
+        Mode still never reach a working dashboard. V3-048 (owner, 18/12/26) adds
+        Person Tracker Card on People, which is not one of the preview's cards."""
         adopted = set().union(*C.WORKING_CUSTOM.values())
-        self.assertEqual(adopted, {"custom:power-flow-card-plus", "custom:apexcharts-card", "custom:auto-entities"})
+        self.assertEqual(adopted, {"custom:power-flow-card-plus", "custom:apexcharts-card", "custom:auto-entities",
+                                   C.PERSON_TRACKER})
+        self.assertNotIn(C.PERSON_TRACKER, C.PREVIEW_CUSTOM)
         for loc in MAN["locales"]:
             text = (ROOT / loc["output"]).read_text(encoding="utf-8")
             for t in C.PREVIEW_CUSTOM - adopted:

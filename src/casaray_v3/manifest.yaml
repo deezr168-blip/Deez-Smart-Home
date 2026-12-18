@@ -20,6 +20,7 @@ entity_authority: docs/live/states_export_2026-09-05.txt
 entity_supplements:
   - docs/live/owner_confirmed_entities_2026-11-29.txt
   - docs/live/verified_entities_2026-12-12.txt
+  - docs/live/verified_entities_2026-12-18.txt
 
 # Build-time localisation: one generated dashboard per locale, each with its
 # own url_path, so no new runtime helper is needed (helpers are out of scope).
