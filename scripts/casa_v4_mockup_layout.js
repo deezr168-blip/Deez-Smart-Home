@@ -117,9 +117,11 @@ function casaMockupLayout(input) {
       items = [r[0], r[1], wideGrid(r[2]), r[3], r[4], r[5], r[6], wrap([r[7], r[8]]), wrap([r[9], r[10]]),
                r[11], r[12], r[13], wrap([r[14], r[15]]), r[16], r[17], r[18], r[19]];
       const spans = [20, 20, 20, 12, 12, 12, 12, 12, 60, 15, 15, 15, 15, 20, 16, 14, 10];
+      const mid = [30, 30, 60, 30, 30, 30, 30, 60, 60, 30, 30, 30, 30, 20, 20, 20, 60]; // 800-1399px: two panels a row
       css = '#root{gap:9px!important} #root>*{margin:0!important}'
         + ' @media (min-width:800px){#root{display:grid!important;grid-template-columns:repeat(60,minmax(0,1fr));column-gap:0!important;row-gap:14px!important;margin:0 -7px;align-items:stretch}'
-        + ' #root>*{grid-column:span 30;min-width:0;padding:0 7px;box-sizing:border-box}}'
+        + ' #root>*{grid-column:span 30;min-width:0;padding:0 7px;box-sizing:border-box}'
+        + ' ' + mid.map((n, i) => n === 30 ? '' : `#root>:nth-child(${i + 1}){grid-column:span ${n}}`).filter(Boolean).join(' ') + '}'
         + ' @media (min-width:1400px){' + spans.map((n, i) => `#root>:nth-child(${i + 1}){grid-column:span ${n}}`).join(' ') + '}';
     } else {
       const isHead = (c) => ['casa_plain', 'casa_panel'].includes(kind(c));
