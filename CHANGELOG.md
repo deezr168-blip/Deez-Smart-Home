@@ -77,6 +77,19 @@ Asked for by the owner on 18/12/2026; he named the four boards for the live chan
   viewed (three cards, no error card from this change). Before-hashes and undo steps are in
   `docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md`.
 
+### [FIX] Halo: solar totals in kWh; Casa part held
+
+Approved by the owner on 18/12/2026 ("Save both rounds").
+
+- **Halo (iPad):** on Energy, the solar "this year" and "lifetime" tiles show kWh (for example 7,537 kWh)
+  instead of a long raw Wh number, in English and Chinese. Nothing else changed: the board had been changed
+  by another agent since the draft (Laundry page, Person Tracker), so the change was rebuilt on the current
+  board and that work was kept. Read back after saving.
+- **Casa (iPhone): not saved.** The drafted Casa changes (pinyin moved above headings, buttons, camera
+  buttons and text cards in Chinese mode; the purifier tile's pinyin) were for `halo-preview-iphone`, which
+  was merged into `casa-v4` and removed on 18/12/2026 before the save. They wait for the owner's decision.
+- **Removed:** nothing. **Unchanged:** the same pages, entities and actions.
+
 ### [FIX] Halo and Casa: rows that fit, Entertainment tidied
 
 Approved by the owner on 18/12/2026 ("Save both") after seeing a before-and-after picture.
