@@ -10,6 +10,59 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [PRODUCTION] Casa · iPhone: carried-over pages restyled to the Casa v4 look
+
+Asked for by the owner on 18/12/2026 ("Update casa board alot seems to look like the halo or old pages"). Done live
+through the owner's browser on 18/12/2026, about 23:20 to 23:55 Melbourne. The owner then pointed to their CasaRay
+mock-ups in Google Drive (folder "CasaRay Mockups"); a second pass matched the pages to them (see "Mock-up pass" below).
+
+- **Rollback first:** the whole `casa-v4` board was copied to `rollback-casa-iphone-restyle-18-12` (hidden,
+  admin-only) and read back identical (43 pages). To undo one page, copy that page back from it.
+- **36 carried-over pages** (every page except Home and the six Casa v4 room pages, which are unchanged): each now
+  opens with the Casa header (slide-out menu with the current page lit, CASARAY mark, time, 中文/EN switch) and a
+  Back button with the page title and icon, in English and Chinese with pinyin. The old Halo side menu, Halo title
+  blocks, the "NN / CASA RAY" hero and Local time cards were removed. Sections pages became single-column Casa pages
+  (panel view, CasaRay V3 theme, Casa background); cards that sat half width are kept two to a row.
+- **Colours and shapes:** Halo navy cards, borders, text and accent colours were mapped to the Casa v4 palette, corners
+  to 14 px, 10.5 px labels to 12 px, on the pages and in the `halo_look_*` button-card templates. The now unused
+  `halo_left_menu` template was left in place.
+- **Back buttons:** the old full-width arrow buttons were removed; the Casa Back button now goes where they went
+  (Garage, Guest room, House health to Rooms; Security and the six camera pages to Cameras).
+- **Checks:** every save re-read the live board first, saved one page, and was read back identical; no entity was lost
+  on any page. All 43 pages were opened at phone width: no error cards and no sideways scrolling on any restyled page.
+  The one error card on the board is on the untouched Parents' room page (an entity that no longer exists).
+- **Mock-up pass (about 23:30 to 23:55 Melbourne):** section titles on 11 pages (Garage, Security, Bill details,
+  Council bills, Gold Coast council, Entertainment, House health, People, Automations, Guest room, Scenes) now read as
+  the mock-ups do: small uppercase labels with a blue icon, without the old "01 /" numbers. Plain Home Assistant cards
+  on all 36 carried-over pages now use the Casa card look (navy gradient, thin border, 14 px corners, Casa text colours)
+  through card variables on each page. The old "CASA / room / time / weather" card was removed from Garage and Guest
+  room (the header already shows the time). Same checks as above; every page saved ok and read back identical.
+
+### [PRODUCTION] Casa v4 is now Casa, the iPhone board
+
+Asked for by the owner on 18/12/2026: "Casa v4 shall be the main true casa board please remove casa iphone and
+make the casa v4 the new casa iphone". Done live through the owner's browser on 18/12/2026, about 23:00 Melbourne.
+
+- **Rollback first:** both boards were copied to hidden, admin-only dashboards and checked identical:
+  `rollback-casa-v4-18-12` and `rollback-casa-iphone-18-12`. Atlas PC was copied to
+  `rollback-casa-switch-halo-preview-pc-18-12` before its one-link change.
+- **`casa-v4` (now "Casa · iPhone"):** keeps its own Home and six room pages unchanged. The 36 pages it lacked were
+  copied from `halo-preview-iphone` as they were (Garage, Guest room, Lighting, Climate, Cameras and the six camera
+  pages, Security, Energy, Bills and its nine sub-pages, Entertainment, House health, Network, Alerts, House map,
+  Weather, Bin day, Family, People, Automations, Tracked devices, Scenes), with the 18 button-card templates they use
+  (no name clashes). Every `/halo-preview-iphone/...` link on the board, 127 on Casa v4's own pages included, now
+  points at `/casa-v4/...`; none is left. Pages its Home menu links to became sub-pages with a back arrow to Home;
+  Entertainment and Scenes stay as tabs because nothing links to them. Dashboard title and sidebar name "Casa · iPhone",
+  phone icon, visible to all users. Saved after a fresh re-read, then read back identical. Checked at 390 px: Home,
+  Bills and the side menu open, and the menu stays on `casa-v4`.
+- **`halo-preview-iphone`:** deleted from Home Assistant on 18/12/2026 at about 23:15 Melbourne, on the owner's yes
+  ("Delete it now"). Just before, its live configuration was checked identical to `rollback-casa-iphone-18-12`, and no
+  other dashboard still linked to it. To restore it, create a dashboard at that path and paste the rollback copy in.
+- **Atlas PC:** its dashboard switcher entry "Halo · iPhone" (`/halo-preview-iphone`) now reads "Casa · iPhone" and
+  opens `/casa-v4`. No other dashboard, automation or script on record links to the old path. Home Assistant's
+  default dashboard is still Solstice. Which board the owner's phone app opens is set on the phone itself.
+- Languages: both boards already used the same Simplified Chinese switch; nothing changed there.
+
 ### [LIVE TEST] Home Command: room comfort card
 
 Asked for by the owner on 18/12/2026. Not deployed from this repo.
