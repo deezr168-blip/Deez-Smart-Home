@@ -10,6 +10,17 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [FIX] Casa: five rooms back to Simplified Chinese
+
+Approved by the owner on 19/12/2026 ("Save Casa"), following the owner's 18/12/2026 choice of Simplified.
+
+- **Living room, Parents' room, Kitchen, Ray's room and Dining:** 293 Traditional characters changed to
+  Simplified. Pinyin, English, layout, entities and actions are unchanged. Read back after saving.
+- **Not changed:** eight other Casa pages (Guest room, Garage, Lighting, Climate, Cameras, Security, North wall
+  camera and Weather) were put into Traditional by another writer on 19/12/2026. They wait for the owner's answer.
+- **Please do not convert Casa text to Traditional** unless the owner changes that choice.
+- **Removed:** nothing.
+
 ### [FIX] Halo: Weather page back to the Halo design
 
 Approved by the owner on 19/12/2026 ("Save Weather").
