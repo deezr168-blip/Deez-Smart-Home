@@ -10,6 +10,29 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [ATLAS] Atlas PC: Home page sections reordered (People 02, Room control 03, Utility 04, Needs attention 05)
+
+Asked for by the owner on 18/12/2026 ("Atlas home page move the person tracker to upper right as 02/ people
+make room control 03/ utility 04 move energy to 04", then "05 will be needs attention"). Saved live to the Home
+view of `halo-preview-pc` through the owner's Chrome on 19/12/2026, about 00:30 Melbourne, after the live config
+was read back unchanged since the broken-card repairs (hash `b7450b9cdb7c86d5`). Read back after saving: hash
+`582f66747da84050`; every other page is byte-for-byte unchanged.
+
+- **Rollback copy first:** hidden, admin-only dashboard `rollback-atlas-home-order-18-12` ("Rollback · Atlas PC ·
+  before home reorder 18/12") holds the exact board from before this change (read back, same hash). To roll back,
+  paste its raw config into `halo-preview-pc`.
+- **Right-hand column, top to bottom:** 02 People (the person tracker block, moved up from below the house map,
+  where it was 03), 03 Room control (new heading over the existing Lighting and Climate tiles), 04 Utility (new
+  heading over the existing Energy tile), 05 Needs attention (was 02; its checks are unchanged).
+- **Left-hand column:** 01 House at a glance and the house map, unchanged.
+- **Headings:** the 02, 03 and 04 headings use the 01 heading's navy card style; the new headings follow
+  `input_boolean.halo_pc_chinese` like the rest of Atlas (房间控制 · Fángjiān kòngzhì / ROOM CONTROL,
+  公用事业 · Gōngyòng shìyè / UTILITY).
+- **Removed:** nothing. **Unchanged:** every card, entity, tap action, the navbar, header band, theme and the
+  phone-width rule that puts the right-hand column first. Checked after saving: the Home page renders with no
+  error cards on the PC screen.
+- **Halo and Casa:** not changed. Their Home pages keep their own order until the owner asks to carry this over.
+
 ### [FIX] Halo and Casa: both languages finished on Laundry, pinyin above on Casa
 
 Approved by the owner on 18/12/2026 ("Carry it to casa-v4", then "Save both").
