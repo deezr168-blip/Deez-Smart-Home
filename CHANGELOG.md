@@ -44,7 +44,8 @@ Approved by the owner on 18/12/2026 ("All 4 fixes"), after the broken-card audit
   exists; their "all checks answered" and "No data" counts now expect 6 checks, not 7.
 - **Automations:** the Hue "Coming home" tile and its "02 / Hue automations" block are removed, with the Hue chip
   in the page header. The Hue bridge no longer offers any automation switch.
-- **Not changed:** the parents' room main-light tiles (the owner says the switch is faulty for now); the Atlas
+- **Not changed:** the parents' room main-light tiles; the owner says the switch is faulty and chose "Leave them
+  showing"; the Atlas
   dashboard switcher change made earlier today by another agent is kept; Halo, Casa, `casa-v4` and Home Command
   untouched.
 

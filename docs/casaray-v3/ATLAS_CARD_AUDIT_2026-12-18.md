@@ -113,7 +113,8 @@ F1 to F4 were saved live to `halo-preview-pc` on 18/12/2026 through the owner's 
   "All 6 checks".
 - The Atlas switcher change another agent made earlier the same day ("Casa · iPhone" to `/casa-v4`) is kept.
 - F5 not applied. The owner says the parents' room main-light switch is still on the wall but faulty, so its
-  three tiles still show "Entity not found". Hiding them until it is replaced waits on the owner.
+  three tiles still show "Entity not found". Asked whether to hide them, the owner chose "Leave them
+  showing" (18/12/2026), so the error stays as a reminder until the switch is fixed.
 
 ## Impact on the other boards
 
