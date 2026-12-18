@@ -27,8 +27,9 @@ make the casa v4 the new casa iphone". Done live through the owner's browser on 
   Entertainment and Scenes stay as tabs because nothing links to them. Dashboard title and sidebar name "Casa · iPhone",
   phone icon, visible to all users. Saved after a fresh re-read, then read back identical. Checked at 390 px: Home,
   Bills and the side menu open, and the menu stays on `casa-v4`.
-- **`halo-preview-iphone`:** content unchanged; sidebar name now "Casa · iPhone (old)". Deleting it waits on the
-  owner's yes.
+- **`halo-preview-iphone`:** deleted from Home Assistant on 18/12/2026 at about 23:15 Melbourne, on the owner's yes
+  ("Delete it now"). Just before, its live configuration was checked identical to `rollback-casa-iphone-18-12`, and no
+  other dashboard still linked to it. To restore it, create a dashboard at that path and paste the rollback copy in.
 - **Atlas PC:** its dashboard switcher entry "Halo · iPhone" (`/halo-preview-iphone`) now reads "Casa · iPhone" and
   opens `/casa-v4`. No other dashboard, automation or script on record links to the old path. Home Assistant's
   default dashboard is still Solstice. Which board the owner's phone app opens is set on the phone itself.

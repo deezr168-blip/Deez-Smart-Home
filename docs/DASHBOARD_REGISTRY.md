@@ -82,8 +82,8 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
 - **`casa-v4` became Casa on 18/12/2026**, at the owner's request. It keeps its own Home and six room
   pages, and now also holds the 36 other pages that used to live only on `halo-preview-iphone` (Bills and
   its sub-pages, Cameras, Security, Energy and the rest), so none of its links leave the board. Sidebar
-  name "Casa · iPhone", phone icon. The old board, `halo-preview-iphone`, is renamed "Casa · iPhone (old)"
-  and waits on the owner's decision to delete or hide it. Rollback copies:
+  name "Casa · iPhone", phone icon. The old board, `halo-preview-iphone`, was deleted on 18/12/2026 with
+  the owner's yes ("Delete it now"). Rollback copies:
   `rollback-casa-v4-18-12` and `rollback-casa-iphone-18-12` (hidden, admin-only).
 - `casaray-v3-next`, the side-by-side copy from the 15/12/2026 deploy pack, was deleted from Home
   Assistant on 17/12/2026 at the owner's request. A private backup was checked first. The deploy

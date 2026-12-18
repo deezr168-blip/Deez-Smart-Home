@@ -24,8 +24,8 @@ concerns shared framework functionality or an individual dashboard's visual iden
 - **The paths do not match the names.** `halo-preview-pc` is Atlas, not Halo. Check
   [the registry](docs/DASHBOARD_REGISTRY.md) before every write; it also holds the known gaps
   (G-numbers) and the owner exceptions (E-numbers), which are deliberate and are not "fixed" in a sync.
-- **`casa-v4` is Casa** since 18/12/2026 (owner's change-over). The old Casa, `halo-preview-iphone`, shows as
-  "Casa · iPhone (old)" until the owner decides whether to delete it; nothing links to it any more.
+- **`casa-v4` is Casa** since 18/12/2026 (owner's change-over). The old Casa, `halo-preview-iphone`, was deleted the
+  same day on the owner's yes; its hidden copy is `rollback-casa-iphone-18-12`.
 - **Bills / Atlas Ledger:** Atlas Ledger's bill list runs only on the owner's PC and is not in this
   repository. Halo and Casa keep their own 11 Bills pages (E4).
 - **Frozen:** `casaray-v2` (`dashboards/casaray_v2.yaml`) and the legacy `deez-smart-home`
