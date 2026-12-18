@@ -10,21 +10,21 @@
       "url_base": "casaray-v3",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 50
+      "views": 51
     },
     "yue": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_yue.yaml",
       "url_base": "casaray-v3-yue",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 50
+      "views": 51
     },
     "km": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_km.yaml",
       "url_base": "casaray-v3-km",
       "fallback_keys": [],
       "missing_keys": [],
-      "views": 50
+      "views": 51
     },
     "zh-Hans": {
       "output": "dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml",
@@ -387,7 +387,7 @@
         "wp.parents_temp"
       ],
       "missing_keys": [],
-      "views": 50
+      "views": 51
     }
   },
   "views": [
@@ -558,6 +558,7 @@
         "sensor.bedroom_motion_sensor_temperature",
         "sensor.living_room_living_hue_hue_sensor_temperature",
         "sensor.living_room_living_room_temperature",
+        "sensor.washing_machine_status",
         "switch.g_monitor_freezer_p110m",
         "switch.g_printer_p100"
       ],
@@ -565,7 +566,8 @@
       "unverified": [],
       "dark_at_export": [
         "binary_sensor.b_contact_sensor_door",
-        "person.raymond_du"
+        "person.raymond_du",
+        "sensor.washing_machine_status"
       ],
       "v2_entities_not_on_native": [
         "light.dining",
@@ -2887,6 +2889,34 @@
         "cover.aqara_roller_shade_driver_e1_6",
         "person.raymond_du",
         "weather.forecast_home_2"
+      ]
+    },
+    {
+      "path": "laundry",
+      "kind": "new",
+      "source": "views/laundry.yaml",
+      "v2_equivalent": null,
+      "entities": [
+        "binary_sensor.washing_machine_door",
+        "binary_sensor.washing_machine_failure",
+        "sensor.washing_machine_finish_at",
+        "sensor.washing_machine_program",
+        "sensor.washing_machine_program_phase",
+        "sensor.washing_machine_remaining_time",
+        "sensor.washing_machine_status",
+        "sensor.washing_machine_target_temperature"
+      ],
+      "band_grid": 24,
+      "unverified": [],
+      "dark_at_export": [
+        "binary_sensor.washing_machine_door",
+        "binary_sensor.washing_machine_failure",
+        "sensor.washing_machine_finish_at",
+        "sensor.washing_machine_program",
+        "sensor.washing_machine_program_phase",
+        "sensor.washing_machine_remaining_time",
+        "sensor.washing_machine_status",
+        "sensor.washing_machine_target_temperature"
       ]
     }
   ],

@@ -268,6 +268,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.tapo_camera_bcca_battery` | Tapo C420 - East Wall Battery | Network | ok | cameras, house-health |
 | `sensor.vine_s_phone_battery_level` | Vinh’s phone Battery level | - | absent | people, network |
 | `sensor.vine_s_phone_battery_state` | Vinh’s phone Battery state | - | absent | people |
+| `sensor.washing_machine_status` | Washing machine Status | - | unavailable | rooms |
 | `siren.tapo_c200_stockroom_siren` | Tapo C200 - Stockroom Siren | Network | ok | security |
 | `siren.tapo_c425_north_wall_siren` | Tapo C425 - North Wall Siren | Network | absent | security |
 | `siren.tapo_h200` | Tapo H200 | Network | ok | security |
