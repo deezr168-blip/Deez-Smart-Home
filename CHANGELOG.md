@@ -10,6 +10,29 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [HALO] [FIX] Halo: live page check, clipped labels and removed devices
+
+Asked for by the owner on 19/12/2026 ("Check live pages"). Every Halo page was opened at the wall iPad's
+sizes (1180 × 820 with and without the sidebar, and 820 × 1180 portrait). No page showed an error card,
+a missing-entity warning or sideways scrolling.
+
+- **Lighting:** the Living room and Dining scene groups each took a third of the row, so names were cut off
+  ("Concen…", "Midwin…"). Both are now full width with six buttons a row, the same as Ray's room scenes.
+- **Bills (Electricity, Gas, Water, Car insurance):** the "Update bill record" card sat alone in a third of the
+  row, so "Due date" read "D…". The section now takes two thirds of the row and the card fills it. Council
+  and VicRoads already share their row and are unchanged.
+- **Alerts:** the RingRing doorbell battery no longer exists in Home Assistant, so it was always counted as
+  "not reporting". It is removed from both battery checks, the all-dark total goes from 8 to 7 and Warnings
+  now reads "All 7 checks answered", as on Atlas on 18/12/2026.
+- **Kitchen:** the "Fridge · No data" reading pointed at the old fridge's temperature sensor, which no longer
+  exists. The new fridge reports no temperature, so the reading is removed rather than repointed.
+- **Left as they are:** the parents' room main-light tiles (owner decision of 18/12/2026), the north wall
+  camera (its stream entity is missing in the camera integration, and the page says so), the Powercalc
+  estimates that show "No reading", and the unavailable Hue scenes and solar readings.
+- **Not changed:** English/Chinese behaviour, the skin and the navigation. No entity, helper or action was
+  added. A hidden admin-only rollback copy was saved first and matched, and the board was read back after
+  saving. Portrait still crowds some headers and room shortcuts; that is reported, not changed.
+
 ### [ATLAS] Atlas PC: 05 Needs attention heading matches 02 to 04
 
 Follows the owner's "05 will be needs attention" task. Saved live to the Home view of `halo-preview-pc` through
