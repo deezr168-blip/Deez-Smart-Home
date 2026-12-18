@@ -20,7 +20,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 10 | `lighting` | native | `views/lighting.yaml` | 46 | — | 28 |
 | 11 | `climate` | native | `views/climate.yaml` | 11 | — | 1 |
 | 12 | `energy` | native | `views/energy.yaml` | 27 | — | 2 |
-| 13 | `bills` | native | `views/bills.yaml` | 27 | — | — |
+| 13 | `bills` | native | `views/bills.yaml` | 29 | — | — |
 | 14 | `bills-details` | carried | `dashboards/casaray_v2.yaml#bills-details` | 116 | — | 13 |
 | 15 | `security` | native | `views/security.yaml` | 29 | — | 12 |
 | 16 | `cameras` | native | `views/cameras.yaml` | 18 | — | 10 |
@@ -120,10 +120,19 @@ Every V2 entity of this view is on its native rebuild.
 
 Every V2 entity of this view is on its native rebuild.
 
-### bills (6: 6 retained)
+### bills (15: 15 retained)
 
 | Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
 |---|---|---|---|---|---|
+| `input_number.bills_original_ytd` | Bills Before Discounts YTD | v2-bills · `v2-bills` | retained | — | unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet |
+| `input_number.bills_paid_ytd` | Bills Paid YTD | v2-bills · `v2-bills` | retained | — | unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet |
+| `input_number.bills_saved_ytd` | Bills Saved YTD | v2-bills · `v2-bills` | retained | — | unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet |
+| `input_number.car_insurance_saving` | Car Insurance Saving | v2-bills · `v2-bills` | retained | `bills-details` | unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead |
+| `input_number.council_rates_saving` | Council Rates Saving | v2-bills · `v2-bills` | retained | `bills-details` | unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead |
+| `input_number.electricity_saving` | Electricity Saving | v2-bills · `v2-bills` | retained | `bills-details` | unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead |
+| `input_number.gas_saving` | Gas Saving | v2-bills · `v2-bills` | retained | `bills-details` | unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead |
+| `input_number.rego_saving` | VicRoads Rego Saving | v2-bills · `v2-bills` | retained | `bills-details` | unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead |
+| `input_number.water_saving` | South East Water Saving | v2-bills · `v2-bills` | retained | `bills-details` | unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead |
 | `script.record_car_insurance_bill_payment` | Record Car Insurance Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
 | `script.record_council_rates_bill_payment` | Record Council Rates Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
 | `script.record_electricity_bill_payment` | Record Electricity Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |

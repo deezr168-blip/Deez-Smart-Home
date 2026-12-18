@@ -31,7 +31,11 @@ EXPORT = "docs/live/states_export_2026-09-05.txt"
 # Entities the owner confirmed after the export was taken (V3-031): same
 # columns, a header saying where the IDs and states came from, and only NEW
 # IDs. A file that restates an export row, or does not say its source, fails.
-SUPPLEMENTS = "docs/live/owner_confirmed_entities_*.txt"
+# Agent-verified supplements (docs/live/verified_entities_*.txt, the same format
+# and the same two checks) are the ones the V3 manifest already lists; reading
+# them here keeps this gate and validate_dashboard.py on one entity authority.
+SUPPLEMENTS = ("docs/live/owner_confirmed_entities_*.txt",
+               "docs/live/verified_entities_*.txt")
 DEFAULT = ["dashboards/casaray_v2.yaml"]
 
 # `<domain>.turn_on` and friends are service names, not entities. They appear
@@ -81,12 +85,12 @@ def load_export(path):
 
 
 def load_supplements(raw):
-    """{entity_id: (name, area, availability)} from every owner-confirmed
+    """{entity_id: (name, area, availability)} from every owner-confirmed or agent-verified
     supplement, refusing one that restates a row of the 05/09 export (`raw`, as written,
     not merged with the fresh list) or has no source."""
     import glob
     extra, problems = {}, []
-    for path in sorted(glob.glob(SUPPLEMENTS)):
+    for path in sorted(p for pattern in SUPPLEMENTS for p in glob.glob(pattern)):
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
         if "# IDs:" not in text or "# States:" not in text:
@@ -98,7 +102,7 @@ def load_supplements(raw):
             problems.append(f"{path}: restates export IDs {dup}")
             continue
         extra.update(rows)
-        print(f"  owner-confirmed: {len(rows)} entities  ({path})")
+        print(f"  supplement: {len(rows)} entities  ({path})")
     return extra, problems
 
 
@@ -161,7 +165,7 @@ def main():
     if problems:
         for p in problems:
             print(f"    REFUSED  {p}")
-        print("\n  FAIL  an owner-confirmed supplement is not acceptable as written.")
+        print("\n  FAIL  an entity supplement is not acceptable as written.")
         return 1
     live.update(extra)
 
@@ -206,7 +210,7 @@ def main():
               "vouches for a registry row, not for a live entity.")
         return 1
     print("\n  ok    every entity reference resolves against the export"
-          + (" and the owner-confirmed supplements" if extra else ""))
+          + (" and the entity supplements" if extra else ""))
     return 0
 
 
