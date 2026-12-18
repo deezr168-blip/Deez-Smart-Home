@@ -9,7 +9,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | # | Path | Kind | Source | Entities | Not in export | Dark at 05/09 export |
 |---|---|---|---|---|---|---|
 | 1 | `home` | native | `views/home.yaml` | 53 | — | 11 |
-| 2 | `rooms` | native | `views/rooms.yaml` | 18 | — | 2 |
+| 2 | `rooms` | native | `views/rooms.yaml` | 19 | — | 3 |
 | 3 | `living-room` | native | `views/living-room.yaml` | 43 | — | 19 |
 | 4 | `kitchen` | native | `views/kitchen.yaml` | 22 | — | — |
 | 5 | `dining` | native | `views/dining.yaml` | 27 | — | 19 |
@@ -58,6 +58,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 48 | `weather` | new | `views/weather.yaml` | 1 | — | 1 |
 | 49 | `rubbish-collection` | new | `views/rubbish-collection.yaml` | 4 | — | — |
 | 50 | `easy-home` | new | `views/easy-home.yaml` | 10 | — | 3 |
+| 51 | `laundry` | new | `views/laundry.yaml` | 8 | — | 8 |
 
 ## Native rebuilds: where every V2 entity now lives
 
@@ -175,7 +176,7 @@ Every V2 entity of this view is on its native rebuild.
 
 | Locale | Output | url_path | Views | Keys on fallback | Missing keys |
 |---|---|---|---|---|---|
-| en | `dashboards/casaray_v3.yaml` | `/casaray-v3` | 50 | 0 | 0 |
-| yue | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `/casaray-v3-yue` | 50 | 0 | 0 |
-| km | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `/casaray-v3-km` | 50 | 0 | 0 |
-| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 50 | 355 | 0 |
+| en | `dashboards/casaray_v3.yaml` | `/casaray-v3` | 51 | 0 | 0 |
+| yue | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `/casaray-v3-yue` | 51 | 0 | 0 |
+| km | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `/casaray-v3-km` | 51 | 0 | 0 |
+| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 51 | 355 | 0 |

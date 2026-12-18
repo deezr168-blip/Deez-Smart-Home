@@ -1,0 +1,81 @@
+# V3 Laundry — new page (18/12/26, owner task "Add miele washer card to laundry
+# room"). No V2 equivalent: V2 never had a laundry board, so this is a
+# `new_views` page, linked by hand from the Rooms board.
+#
+# The Miele washing machine, STATUS ONLY. Every ID below is in the 05/09/26
+# export and in the owner's 29/11/26 entity list (docs/live/). Both lists have
+# the washer in no area, and the export has every washer entity `unavailable`;
+# whether it reports today is UNVERIFIED from this offline build (the read-only
+# connector does not expose it). Native tiles draw Home Assistant's own
+# "Unavailable" while it is dark, and the chips say No data / Offline.
+#
+# Deliberately NOT here: button.washing_machine_start / _stop and
+# switch.washing_machine_power_on. They run or power an appliance, the owner
+# asked for a status card, and no V3 view controls an appliance (the gate's
+# `controls` list carries none for this page).
+path: laundry
+# A room page reached from the Rooms board, like a V2 room subview: Home's
+# More boards band stays whole (16 cells) and Home is not changed.
+subview: true
+title: room.laundry
+icon: mdi:washing-machine
+band_grid: 24
+band_scale: 2   # V3-036: two-column sections written for 12 units, doubled by the build
+sections:
+  - topbar: true
+
+  - span: 2
+    cards:
+      - c: chips
+        parts:
+          - c: chip_state
+            label_key: chip.washer
+            entity: sensor.washing_machine_status
+            # The Miele integration's status states. Any state not listed is
+            # shown as Home Assistant reports it, never guessed.
+            words:
+              "off": s.off
+              "on": s.on
+              in_use: s.running
+              programmed: s.programmed
+              waiting_to_start: s.waiting_start
+              pause: s.paused
+              program_ended: s.finished
+              program_interrupted: s.interrupted
+              failure: s.fault
+              idle: s.idle
+              not_connected: s.not_connected
+          - {c: chip_value, label_key: chip.time_left, entity: sensor.washing_machine_remaining_time}
+          - c: chip_state
+            label_key: chip.door
+            entity: binary_sensor.washing_machine_door
+            words: {"on": s.open, "off": s.closed}
+            unavailable: s.no_data
+
+  # BAND 3 — the washer | cycle details (four tiles each, two rows)
+  - span: 1
+    heading: h.washer
+    cards:
+      - {c: sensor_tile, entity: sensor.washing_machine_status, name: {t: washer.status}}
+      - {c: sensor_tile, entity: sensor.washing_machine_program, name: {t: washer.program}}
+      - {c: sensor_tile, entity: sensor.washing_machine_remaining_time, name: {t: washer.time_left}}
+      - {c: sensor_tile, entity: sensor.washing_machine_finish_at, name: {t: washer.finish_at}}
+  - span: 1
+    heading: h.washer_details
+    cards:
+      - {c: sensor_tile, entity: sensor.washing_machine_program_phase, name: {t: washer.phase}}
+      - {c: sensor_tile, entity: binary_sensor.washing_machine_door, name: {t: washer.door}}
+      - {c: sensor_tile, entity: binary_sensor.washing_machine_failure, name: {t: washer.failure}}
+      - {c: sensor_tile, entity: sensor.washing_machine_target_temperature, name: {t: washer.temperature}}
+
+  - span: 2
+    cards:
+      - {c: note, key: washer.status_only}
+      - {c: note, key: washer.unverified}
+
+  - c: more_boards
+    items:
+      - [rooms, nav.all_rooms, mdi:floor-plan]
+      - [home, nav.home, mdi:home-variant-outline]
+      - [energy, nav.energy, mdi:lightning-bolt-outline]
+      - [house-health, nav.house_health, mdi:home-heart]

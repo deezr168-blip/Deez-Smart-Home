@@ -1113,6 +1113,19 @@ views:
               columns: 6
               rows: auto
             name: Fridge
+          - type: tile
+            entity: sensor.washing_machine_status
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/laundry
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: full
+              rows: auto
+            name: Laundry
       - type: grid
         column_span: 2
         cards:
@@ -27882,6 +27895,332 @@ views:
             tap_action:
               action: navigate
               navigation_path: /casaray-v3/rubbish-collection
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: custom:navbar-card
+            routes:
+              - url: /casaray-v3/home
+                icon: mdi:home-variant-outline
+                label: Home
+              - url: /casaray-v3/easy-home
+                icon: mdi:hand-heart-outline
+                label: Easy Home
+              - url: /casaray-v3/rooms
+                icon: mdi:floor-plan
+                label: Rooms
+              - url: /casaray-v3/energy
+                icon: mdi:lightning-bolt-outline
+                label: Energy
+              - url: /casaray-v3/cameras
+                icon: mdi:cctv
+                label: Cameras
+              - icon: mdi:dots-horizontal
+                label: More
+                tap_action:
+                  action: open-popup
+                popup:
+                  - url: /casaray-v3/security
+                    icon: mdi:shield-home-outline
+                    label: Security
+                  - url: /casaray-v3/lighting
+                    icon: mdi:lightbulb-group-outline
+                    label: Lighting
+                  - url: /casaray-v3/climate
+                    icon: mdi:thermometer
+                    label: Climate
+                  - url: /casaray-v3/network
+                    icon: mdi:router-wireless
+                    label: Network
+                  - url: /casaray-v3/house-health
+                    icon: mdi:home-heart
+                    label: House health
+                  - url: /casaray-v3/alerts
+                    icon: mdi:bell-outline
+                    label: Alerts
+                  - url: /casaray-v3/bills
+                    icon: mdi:receipt-text-outline
+                    label: Bills
+            desktop:
+              show_labels: true
+            mobile:
+              show_labels: true
+              safe_area: true
+            layout:
+              reflect_child_state: true
+            grid_options:
+              columns: full
+              rows: auto
+  - title: Laundry
+    path: laundry
+    icon: mdi:washing-machine
+    type: sections
+    max_columns: 2
+    theme: CasaRay V3
+    subview: true
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            text_only: true
+            content: |-
+              ## Laundry
+              **{{ now().strftime('%H:%M') }}**<br><small>{{ now().strftime('%d/%m/%y') }} · Preview</small>
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Home
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/home
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Lighting
+            icon: mdi:lightbulb-group-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/lighting
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Climate
+            icon: mdi:thermometer
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/climate
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Cameras
+            icon: mdi:cctv
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/cameras
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Energy
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/energy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Security
+            icon: mdi:shield-home-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/security
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: Washer **{{ ("Offline" if states('sensor.washing_machine_status') == 'unavailable' else ("State unknown" if states('sensor.washing_machine_status') in ['unknown','none',''] else ({"off":"Off","on":"On","in_use":"Running","programmed":"Programmed","waiting_to_start":"Waiting to start","pause":"Paused","program_ended":"Finished","program_interrupted":"Interrupted","failure":"Fault","idle":"Idle","not_connected":"Not connected"}).get(states('sensor.washing_machine_status'), states('sensor.washing_machine_status')))) }}**{{ ' · ' }}Time left **{{ ((states('sensor.washing_machine_remaining_time') | float) | round(0) | int ~ ((' ' ~ state_attr('sensor.washing_machine_remaining_time','unit_of_measurement')) if state_attr('sensor.washing_machine_remaining_time','unit_of_measurement') else '')) if states('sensor.washing_machine_remaining_time') | is_number else "No data" }}**{{ ' · ' }}Door **{{ ("No data" if states('binary_sensor.washing_machine_door') == 'unavailable' else ("State unknown" if states('binary_sensor.washing_machine_door') in ['unknown','none',''] else ({"on":"Open","off":"Closed"}).get(states('binary_sensor.washing_machine_door'), states('binary_sensor.washing_machine_door')))) }}**
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Washing machine
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.washing_machine_status
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Status
+          - type: tile
+            entity: sensor.washing_machine_program
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Program
+          - type: tile
+            entity: sensor.washing_machine_remaining_time
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Time remaining
+          - type: tile
+            entity: sensor.washing_machine_finish_at
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Finishes
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Cycle details
+            heading_style: title
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.washing_machine_program_phase
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Program phase
+          - type: tile
+            entity: binary_sensor.washing_machine_door
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Door
+          - type: tile
+            entity: binary_sensor.washing_machine_failure
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Fault
+          - type: tile
+            entity: sensor.washing_machine_target_temperature
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: none
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+            name: Temperature
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: '<small>Status only: start, stop and power stay on the machine or the Miele app. Each reading shows Unavailable while Home Assistant cannot reach the washer.</small>'
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: <small>The washer's entity IDs match the 29/11/26 entity list. Whether it is reporting today was not checked from this build.</small>
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: More boards
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: button
+            name: All rooms
+            icon: mdi:floor-plan
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/rooms
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Home
+            icon: mdi:home-variant-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/home
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Energy
+            icon: mdi:lightning-bolt-outline
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/energy
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: House health
+            icon: mdi:home-heart
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: navigate
+              navigation_path: /casaray-v3/house-health
             grid_options:
               columns: 6
               rows: 2
