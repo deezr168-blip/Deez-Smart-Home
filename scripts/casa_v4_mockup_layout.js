@@ -2,7 +2,7 @@
 // Run in the browser on the Home Assistant page:  cfg = casaMockupLayout(cfg)
 // Keeps every existing card, entity and EN/ZH behaviour. On phones nothing moves.
 // From 800px wide the page widens into the CasaRay mock-up layout: panels flow in
-// 2 to 4 columns, chip rows go wide, and from 1100px a CasaRay sidebar appears
+// 2 to 4 columns (3 from 1400px, 4 from 1800px), chip rows go wide, and from 1100px a CasaRay sidebar appears
 // that links only to Casa · iPhone's own pages (no other dashboard).
 function casaMockupLayout(input) {
   const cfg = JSON.parse(JSON.stringify(input));
@@ -118,9 +118,9 @@ function casaMockupLayout(input) {
                r[11], r[12], r[13], wrap([r[14], r[15]]), r[16], r[17], r[18], r[19]];
       const spans = [20, 20, 20, 12, 12, 12, 12, 12, 60, 15, 15, 15, 15, 20, 16, 14, 10];
       css = '#root{gap:9px!important} #root>*{margin:0!important}'
-        + ' @media (min-width:800px){#root{display:grid!important;grid-template-columns:repeat(60,minmax(0,1fr));gap:14px!important;align-items:stretch}'
-        + ' #root>*{grid-column:span 30;min-width:0}}'
-        + ' @media (min-width:1100px){' + spans.map((n, i) => `#root>:nth-child(${i + 1}){grid-column:span ${n}}`).join(' ') + '}';
+        + ' @media (min-width:800px){#root{display:grid!important;grid-template-columns:repeat(60,minmax(0,1fr));column-gap:0!important;row-gap:14px!important;margin:0 -7px;align-items:stretch}'
+        + ' #root>*{grid-column:span 30;min-width:0;padding:0 7px;box-sizing:border-box}}'
+        + ' @media (min-width:1400px){' + spans.map((n, i) => `#root>:nth-child(${i + 1}){grid-column:span ${n}}`).join(' ') + '}';
     } else {
       const isHead = (c) => ['casa_plain', 'casa_panel'].includes(kind(c));
       const rooms = rest.filter((c) => kind(c) === 'casa_room').length;
@@ -149,7 +149,7 @@ function casaMockupLayout(input) {
         + ' @media (min-width:800px){#root{display:block!important;column-count:2;column-gap:14px}'
         + ' #root>*{display:block;break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 14px!important}'
         + (spanAll.length ? ' ' + spanAll.map((n) => `#root>:nth-child(${n})`).join(',') + '{column-span:all;-webkit-column-span:all}' : '')
-        + '} @media (min-width:1280px){#root{column-count:3}} @media (min-width:1700px){#root{column-count:4}}';
+        + '} @media (min-width:1400px){#root{column-count:3}} @media (min-width:1800px){#root{column-count:4}}';
     }
 
     const content = { type: 'vertical-stack', card_mod: { style: css }, cards: items };
