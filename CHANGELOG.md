@@ -22,6 +22,68 @@ Approved by the owner on 19/12/2026 ("Save both").
 - **Dining:** "Pet feeder privacy" is now "Feeder privacy".
 - **Removed:** nothing. **Unchanged:** the same pages, entities and actions. Read back after saving.
 
+### [FIX] Solstice Room Preview and the navbar template store get their own pages
+
+Owner rule, 18/12/2026: "Each board should have its own same build for each page they shouldnt be pullung page
+from othrr build". Asked whether to fix the last two dashboards that still linked to other boards, the owner
+answered "Yes, fix them" (19/12/2026). Saved live through the owner's Chrome on 19/12/2026, about 08:55 Melbourne,
+with `scripts/own_pages_room_preview_navbar_templates.js`. Each dashboard was re-read just before saving and read
+back identical.
+
+- **Solstice Room Preview** (`solstice-room-preview`, a preview board, not a household screen): its pages are
+  copies of other boards' pages (Solstice's Parents' room, the four boards' Weather pages and four weather
+  rollbacks), and each copy kept its home board's menu. Every borrowed menu (Solstice's button list on three
+  pages, Casa's side list and top bar on one, Atlas's navbar on Atlas Weather) now lists only this board's own
+  pages: Parents' room, Atlas weather, Halo weather, Casa weather, Solstice weather, in the same button style and
+  on the same EN/中文 switch. Weather cards open this board's copy of that board's weather page.
+- **Copied in:** Solstice's air-con page (`v2-parents-room`) as a sub-page with a back arrow to Parents' room, since
+  the 20 Parents' room air-con tiles and buttons open it. Its "All rooms" and "Cameras" sections, which only opened
+  Solstice, were left out. Casa's four button templates (`casa_menu`, `casa_plain`, `casa_tile`, `casa_side_item`)
+  were copied in, so the Casa weather rollback page now renders.
+- **Removed:** the "All rooms" and "Cameras" buttons (EN and 中文) on Parents' room, which only opened Solstice.
+  The bin-day card on the Halo weather rollback opens its own details instead of Halo's bin page.
+- **Navbar Card templates** (`navbar-card-templates`, navbar-card's shared template store): its one template,
+  "Navbar template", had Home and Devices routes into Solstice. No navbar on any dashboard uses it (Atlas and Halo
+  use their own YAML templates, checked on all 32 dashboards), so those two routes were removed; Automations,
+  Settings and More stay. Atlas's and Halo's menus checked after saving: unchanged.
+- **Entities:** the copy adds two IDs, both in live HA: `input_boolean.chinese_dashboard` (the V2 page's language
+  switch, unavailable today, so the page shows English) and `media_player.dads_samsung_tv` (offline today).
+- **Left as found:** two weather rollback pages name Atlas's and Halo's menu templates, which only load on those
+  boards, so they show no menu here and lead nowhere.
+- **Rollback copies** (hidden, admin-only, read back identical): `rollback-own-pages-solstice-room-preview-19-12`,
+  `rollback-own-pages-navbar-card-templates-19-12`.
+- **Atlas, Halo, Casa, Solstice:** not changed.
+
+### [FIX] Atlas Ledger and CasaRay · Living House get their own pages
+
+Owner rule, 18/12/2026: "Each board should have its own same build for each page they shouldnt be pullung page
+from othrr build". Asked "Should I give each of them its own pages too?", the owner answered "You decide"
+(19/12/2026). Saved live through the owner's Chrome on 19/12/2026, about 08:40 Melbourne, with
+`scripts/own_pages_ledger_living_house.js`. Each board was re-read just before saving and read back identical.
+
+- **Atlas (PC):** checked, no change. Its menu and every link already stay on Atlas.
+- **Atlas Ledger** (`atlas-ledger`, an HA dashboard): its two "details" links opened Solstice's Water and
+  Subscriptions bills pages. Those two pages are now copied into the Ledger (`/atlas-ledger/bills-water`,
+  `/atlas-ledger/bills-subscriptions`) and the links point there. In the copies, Solstice's 11-page bills menu
+  is replaced by a "Back to Ledger" button (EN/中文 on the same language switch), the weather card opens its
+  own details instead of Solstice's weather page, and the label reads "Ledger / Money". The "Back to Atlas PC"
+  button was removed, since it opened another board. "Open Atlas Ledger" and "Scan or log a bill" still open
+  the Windows Bill Inbox app on the owner's PC (`127.0.0.1:8767`); that app is not in HA or this repository and
+  was not changed.
+- **CasaRay · Living House** (`casaray-living-house`): its menu and side panels opened six Atlas pages and
+  Solstice's Home. It now holds its own copies of the 18 Atlas pages those links reach (House map, Energy,
+  Dining, Garage, Ray's room, Parents' room, Living room, Kitchen, Guest room, Water bills, the six classic room
+  pages, the Front door and Pet feeder cameras, Network), as sub-pages with a back arrow to the house card.
+  Atlas's left menu was left out of the copies (it is Atlas's own menu); links to Atlas's Home now go to the
+  Living House home. The "Home Command" menu button, which only opened Solstice, was removed.
+- **Entities:** every entity on the copied pages exists in live HA except two already broken on Atlas:
+  `switch.mainroomlight_switch_1` and `sensor.kitchen_electrolux_fridge_temperature` (inside a guarded
+  template, shows as no reading). 24 are unavailable today, as on Atlas.
+- **Rollback copies** (hidden, admin-only, read back identical): `rollback-own-pages-atlas-ledger-19-12`,
+  `rollback-own-pages-living-house-19-12`.
+- **Still linking out, not in this change:** `solstice-room-preview` (a preview board) and
+  `navbar-card-templates` (navbar-card's template store, not a household board). Fixed the same day (entry above).
+
 ### [FIX] Halo: Person tracker follows the language button
 
 Approved by the owner on 19/12/2026 ("Save it").
@@ -169,6 +231,23 @@ Approved by the owner on 18/12/2026 ("Carry it to casa-v4", then "Save both").
 - **Removed:** nothing. **Unchanged:** the same pages, entities and actions. Read back after saving.
 
 ## 18/12/2026
+
+### [LIVE TEST] Home Command: SmartThings tiles swapped or removed
+
+Asked for by the owner on 18/12/2026 ("Swap and tidy"). SmartThings is over its API limit and all of its
+entities are unavailable.
+
+- **Living room:** the air purifier tiles now use the LocalThings entities (`fan.living_air_purifier` and
+  its PM1, PM2.5, PM10 and odour sensors). The CAQI air-quality and three health-concern tiles are gone, the
+  top strip's air-quality chip now reads PM2.5, and the purifier lamp tile is gone (V2 has no toggle for
+  the new display-light switch). The power board boot setting widens to fill the row.
+- **Parents' room:** the TV's SmartThings info tiles (power, energy, channel, light sensor) are gone. TV
+  control stays on the Samsung LAN media player.
+- **Migration map:** the retired SmartThings IDs are recorded as `blocked` with the reason.
+- **Live boards (outside the repo, 18/12/2026, owner's word):** CasaRay, Halo, Atlas and Solstice had the
+  same swap, plus the two Living room Hue motion sensors and the night light moved to their live Hue
+  copies. Hidden admin-only rollback copies `rollback-smartthings-<path>` were saved first. Casa iPhone
+  (`casa-v4`) is not touched.
 
 ### [PRODUCTION] Atlas PC: four broken-card repairs
 

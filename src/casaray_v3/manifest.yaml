@@ -139,7 +139,6 @@ controls:
   switch.k_bot_p100_led: {v2_view: kitchen, note: bottom bench plug's LED}
   switch.lg_fridge_express_mode: {v2_view: kitchen, note: fridge express (fast-cool) mode}
   switch.g_monitor_freezer_p110m_led: {v2_view: garage, note: freezer plug's LED (the plug itself stays read-only)}
-  switch.master_bedroom_light_sensor_55_qled_4k_ai: {v2_view: parents-room, note: TV's ambient light sensor}
   switch.dining_room_smart_pet_feeder_time_watermark: {v2_view: dining, note: pet feeder video timestamp overlay}
   # CR-V3-19: a helper toggle is gated exactly like a switch.
   input_boolean.guest_mode: {v2_view: people, note: "household guest mode (V2 tile: details on tap, toggle on the icon)"}
@@ -171,6 +170,42 @@ migration:
   rooms:
     zone.home:
       {to: people, status: native, note: "on native People beside the three people, a zero shown as such only while all of them answer; native Rooms counts the people instead"}
+  living-room:
+    fan.living_room_air_purifier:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows fan.living_air_purifier from LocalThings instead"}
+    select.living_room_air_purifier_lamp:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has a display-light switch, not added here because V2 has no toggle for it"}
+    sensor.living_room_air_purifier_air_quality:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has no equivalent reading"}
+    sensor.living_room_air_purifier_odor_sensor:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows sensor.living_air_purifier_odor from LocalThings instead"}
+    sensor.living_room_air_purifier_pm1:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows sensor.living_air_purifier_super_fine_dust from LocalThings instead"}
+    sensor.living_room_air_purifier_pm10:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows sensor.living_air_purifier_dust from LocalThings instead"}
+    sensor.living_room_air_purifier_pm10_health_concern:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has no equivalent reading"}
+    sensor.living_room_air_purifier_pm1_health_concern:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has no equivalent reading"}
+    sensor.living_room_air_purifier_pm2_5:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows sensor.living_air_purifier_fine_dust from LocalThings instead"}
+    sensor.living_room_air_purifier_pm2_5_health_concern:
+      {status: blocked, note: "SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has no equivalent reading"}
+  parents-room:
+    sensor.master_bedroom_55_qled_4k_ai_energy:
+      {status: blocked, note: "Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player"}
+    sensor.master_bedroom_55_qled_4k_ai_energy_saved:
+      {status: blocked, note: "Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player"}
+    sensor.master_bedroom_55_qled_4k_ai_power:
+      {status: blocked, note: "Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player"}
+    sensor.master_bedroom_55_qled_4k_ai_tv_channel_name:
+      {status: blocked, note: "Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player"}
+    sensor.master_bedroom_light_sensor_55_qled_4k_ai_brightness_intensity:
+      {status: blocked, note: "Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player"}
+    sensor.master_bedroom_light_sensor_55_qled_4k_ai_illuminance:
+      {status: blocked, note: "Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player"}
+    switch.master_bedroom_light_sensor_55_qled_4k_ai:
+      {status: blocked, note: "Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player"}
   house-health:
     sensor.house_status:
       {to: v2-house-health, status: retained, note: "summary sensor whose definition is unverified (CR-213); V3 states what the verified entities say instead"}
