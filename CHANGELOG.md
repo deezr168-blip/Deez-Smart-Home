@@ -8,6 +8,22 @@ This file starts on 17/12/2026. Earlier history is in `design/casaray-v3/DECISIO
 **Before modifying a dashboard, determine whether the requested change concerns shared framework
 functionality or an individual dashboard's visual identity.**
 
+## 18/12/2026
+
+### [FIX] Halo and Casa: Simplified Chinese, and one language at a time
+
+Approved by the owner on 18/12/2026 ("Simplified", then "Save both") after seeing before-and-after pictures.
+
+- **Simplified Chinese:** all Chinese on both dashboards now uses Simplified characters.
+- **One language at a time:** English mode shows English only; Chinese mode shows Chinese with pinyin and no
+  English. Labels written as "Chinese · pinyin · English" now have an English copy and a Chinese copy.
+- **Names fit:** on the room pages, tile names that were cut off now wrap, and in Chinese the pinyin sits small
+  above the characters.
+- **Hidden while missing:** cards for a ceiling switch that no longer exists in Home Assistant are hidden until
+  it is back.
+- **Unchanged:** the same pages, entities and actions; both were read back after saving. Home Assistant's own
+  words (On, Off, "4 hours ago") still follow the signed-in user's language.
+
 ## 17/12/2026
 
 ### [FIX] Halo and Casa: leftover Overview button removed
