@@ -10,6 +10,18 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [FIX] Halo: Person tracker follows the language button
+
+Approved by the owner on 19/12/2026 ("Save it").
+
+- **Halo (iPad):** the three Person tracker cards on Home showed mixed labels (Chinese and English together) in
+  both modes. Each is now an English card (Home, Away, No data, Offline) and a Chinese card with pinyin, shown
+  by the language button like the rest of the board. The cards' "1 hour ago" line follows Home Assistant's own
+  language and stays English.
+- **Built on the current board:** the iPad had been changed again by another agent (layout on Kitchen,
+  Lighting, Bills, Entertainment and Alerts) with no coordination entry; that work was kept.
+- **Removed:** nothing. **Unchanged:** the same pages, entities and actions. Read back after saving.
+
 ### [LIVE TEST] TV now-playing cards on CasaRay, Halo, Atlas and Solstice
 
 Asked for by the owner on 19/12/2026 ("I want to have cards that show what the tv is watching"). Saved live
