@@ -96,6 +96,25 @@ read back, then open each changed page.
 Not proposed here: restoring the lost helpers (C1, C5, C6), re-adding the North Wall camera (C3) and
 the old fridge sensor (C7). Each needs Home Assistant configuration, not a dashboard edit.
 
+## Applied 18/12/2026 (owner: "All 4 fixes")
+
+F1 to F4 were saved live to `halo-preview-pc` on 18/12/2026 through the owner's Chrome.
+
+- Board read back unchanged before the save: hash `56efed29a4c0c123`.
+- Rollback copy: hidden, admin-only dashboard `rollback-atlas-cards-18-12`, read back with the same hash.
+- Saved and read back: hash `b7450b9cdb7c86d5`, 41 pages. No references left to `chinese_dashboard`,
+  `living_room_ringring_battery`, `fossil_fuel_percentage_2` or `hue_bridge_automation_coming_home`.
+- F3 also changed the two Alerts summaries to expect 6 checks instead of 7, so "All checks answered" and
+  "No data" still mean what they say.
+- F4 removed the whole "02 / Hue automations" block (heading, tile, note) and the Hue chip with its counting
+  lines from the Automations header.
+- Render check after a page reload: Energy, Automations, Alerts, V2 Security, V2 Kitchen, V2 House health and
+  V2 Dining show 0 error cards and 0 "Entity not found"; Chinese text shows on all seven; Alerts reads
+  "All 6 checks".
+- The Atlas switcher change another agent made earlier the same day ("Casa · iPhone" to `/casa-v4`) is kept.
+- F5 not applied. The owner says the parents' room main-light switch is still on the wall but faulty, so its
+  three tiles still show "Entity not found". Hiding them until it is replaced waits on the owner.
+
 ## Impact on the other boards
 
 Structural fixes start from Atlas (`AGENTS.md` section 11). Halo, Casa, `casa-v4` and Home Command
