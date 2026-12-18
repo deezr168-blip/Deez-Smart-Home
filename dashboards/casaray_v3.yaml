@@ -11177,6 +11177,71 @@ views:
         column_span: 2
         cards:
           - type: heading
+            heading: Person tracker
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.raymond
+            layout: compact
+            state:
+              - value: home
+                name: Home
+              - value: not_home
+                name: Away
+              - value: unknown
+                name: No data
+              - value: unavailable
+                name: Offline
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.vinh_du
+            layout: compact
+            state:
+              - value: home
+                name: Home
+              - value: not_home
+                name: Away
+              - value: unknown
+                name: No data
+              - value: unavailable
+                name: Offline
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.ai_q_huang
+            layout: compact
+            state:
+              - value: home
+                name: Home
+              - value: not_home
+                name: Away
+              - value: unknown
+                name: No data
+              - value: unavailable
+                name: Offline
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>This band uses Person Tracker Card, a HACS card. Where it says “Custom element doesn't exist”, the card has not loaded on this device; every reading above works without it. Home, Away, No data and Offline are this board's words; the card's own words, such as how long ago something changed, stay in English.</small>
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
             heading: More boards
             heading_style: title
             grid_options:

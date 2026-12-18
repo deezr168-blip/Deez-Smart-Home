@@ -1,0 +1,8 @@
+# Entities added after the 05/09/26 states export, verified by an agent on 18/12/26 (V3-048).
+# Same columns as the export: entity_id, friendly name, area, availability on the date above.
+# IDs: docs/live/entity_ids_2026-11-29.txt, the owner's own Developer Tools ID list of 29/11/26,
+# and a live lookup by entity ID through the read-only Home Assistant connector, 18/12/26
+# (`person.raymond` answered; `person.raymond_du` did not).
+# States: read live through the read-only Home Assistant connector, 18/12/26 (name, state "home").
+# Add a row only with the same two kinds of evidence; never an ID already in the export.
+person.raymond|Raymond|-|ok
