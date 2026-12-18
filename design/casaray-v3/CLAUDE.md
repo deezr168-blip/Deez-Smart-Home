@@ -90,18 +90,21 @@ this file.
 
 V3 redesigns the *presentation*; it does not re-discover the house.
 
-- **Entities:** `docs/live/states_export_2026-09-05.txt` is the authority for
-  which entity IDs exist and what they are called, **but it is stale**: six IDs
-  the working dashboard uses were reported missing from the instance on 20/11
-  (see the deploy pack), and a fresh export is an open task. `docs/entity_inventory.md`
+- **Entities:** the build's authority is `docs/live/states_export_2026-09-05.txt`
+  plus the supplements listed in `src/casaray_v3/manifest.yaml`. The export is
+  **stale**: against the instance's own ID list of 29/11/2026
+  (`docs/live/entity_ids_2026-11-29.txt`), 73 IDs the V3 dashboards used were
+  missing (`docs/live/ENTITY_DIFF_2026-11-29.md`, TASK-037). `docs/entity_inventory.md`
   and `docs/CASARAY_V2_ENTITY_MAP.md` show how they are already used. Grep
   before writing any entity ID into mock data or the mapping. **Never invent
   an entity ID.** If a surface needs data no entity provides, mark it
   `no source entity` in the mapping and draw it as unavailable — do not fake
   a value for it.
-- **Current function:** `dashboards/casaray_v2.yaml` (V2, frozen reference, 28 views) and
-  `dashboards/deez_smart_home.yaml` (legacy, 36 views) define what CasaRay
-  does today. They are **read-only references** for V3.
+- **Current function:** the live production dashboards are Atlas, Halo and Casa,
+  stored in Home Assistant and not in Git (`docs/DASHBOARD_REGISTRY.md`).
+  `dashboards/casaray_v2.yaml` (V2, frozen, 28 views) and
+  `dashboards/deez_smart_home.yaml` (legacy, 36 views) record what CasaRay did
+  before them. All are **read-only references** for V3 design work.
 - **Design history:** `DESIGN_REFERENCE.md`, `docs/CASARAY_MOCKUPS_2026-09-14.md`,
   `docs/mockups/`, `docs/CASARAY_V2_ARCHITECTURE.md` and the design rules in
   the root `CLAUDE.md` record decisions already made and measured. Start from
@@ -301,13 +304,17 @@ before implementation.
 - The prototype exposes a theme switch, and respects `prefers-color-scheme`
   until one is chosen.
 
-## Language: English and Chinese (Khmer later)
+## Language: English, Chinese and Khmer
 
-The root `CLAUDE.md` bilingual conventions apply to V3 **unchanged**:
+The V3 build already generates English (`en`), Cantonese (`yue`, Traditional
+script), Simplified Chinese (`zh-Hans`) and Khmer (`km`) dashboards from the
+catalogues in `src/casaray_v3/i18n/`. The prototype below is still English and
+Chinese. The root `CLAUDE.md` bilingual conventions apply to V3 **unchanged**:
 
 1. Clock date format `DD/MM/YY`; time above date.
-2. Chinese is **Simplified**, matching the legacy dashboard's vocabulary —
-   grep `dashboards/` for an existing term before inventing one.
+2. Chinese terms are reused, not invented — grep `dashboards/` and
+   `src/casaray_v3/i18n/` first. `zh-Hans` and the prototype use **Simplified**;
+   `yue` uses Traditional.
 3. Proper nouns and device names may stay Latin (CasaRay, Hue, Fronius Primo,
    eero, Ray, Pogo…).
 4. Chinese enumerations use `、`.
@@ -321,7 +328,8 @@ toggle switches instantly without reload. In Home Assistant the toggle is
 under that same ID. Layouts must survive both languages — check that no label
 truncates in either.
 
-**Prepare for future Khmer (`km`) support** without building it yet:
+**In the prototype, keep Khmer (`km`) possible** without building it yet (the
+build has it already):
 
 - String keys, never inline copy; the dictionary is `{en, zh, km?}` and a
   missing `km` string falls back to English.
@@ -398,8 +406,9 @@ design/casaray-v3/
 2. Work in small, reviewable steps; one coherent change per commit.
 3. Before each commit: grep every newly referenced entity ID against the
    states export; check both themes, both languages, and the iPad, desktop
-   and mobile widths; confirm no file outside `design/casaray-v3/` changed
-   unless the owner asked for it; confirm no secrets.
+   and mobile widths; confirm no file outside the build-line paths in
+   `AGENTS.md` section 1 changed unless the owner asked for it; confirm no
+   secrets.
 4. Commit with a clear message, push your own branch only, and open a pull
    request into `feature/casaray-v3-build` (`AGENTS.md` section 2).
 5. Show the owner the result — a render or screenshot of the prototype, not

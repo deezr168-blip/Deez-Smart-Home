@@ -10,6 +10,23 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [DOCS] CLAUDE.md brought up to date
+
+Asked for by the owner on 18/12/2026 ("Improve claude.md file"). Rule files are Tier 3, so this waits on the
+owner's merge.
+
+- **Root `CLAUDE.md`:** cut from 522 to about 290 lines. It now opens with the dashboards and their Home
+  Assistant paths (Home Command shows as Solstice in the sidebar; CasaRay · Living House listed), a repository map and the V3 commands and gates. Entity rules point at the current lists (the
+  manifest's supplements and the 29/11 ID list) instead of only the 05/09 export. Language rules cover the four V3
+  locales and what each live board shows. Rules added from the owner's standing instructions: unavailable never
+  shows as 0 W, Off or Closed; validate before any approved reload and prefer a subsystem reload; native cards
+  first; kiosk changes are Tier 3. The V2 geometry and chip-strip conventions are kept as short rules with their
+  DR and check numbers, marked V2-only.
+- **`design/casaray-v3/CLAUDE.md`:** the entity, current-dashboard and language facts updated, and the commit
+  check now names the build-line paths in `AGENTS.md` section 1 instead of `design/casaray-v3/` alone.
+- **Unchanged:** both standing rules (Context First item numbering kept, since skills cite it), the *Do not
+  touch* list, every approval gate, and `AGENTS.md`. No dashboard, script or source file changed.
+
 ### [LIVE TEST] Home Command: Laundry page with the Miele washer, status only
 
 **Live 18/12/2026, with the owner's yes ("4 boards: CasaRay, Halo, Atlas, Solstice"):** the Laundry page was
