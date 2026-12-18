@@ -10,7 +10,7 @@ functionality or an individual dashboard's visual identity.**
 
 ## 17/12/2026
 
-### [HALO] Halo iPad: room standard, both languages, and five Classic pages retired
+### [HALO] Halo iPad: room standard, both languages, and all eight Classic pages retired
 
 Asked for by the owner on 17/12/2026: bring Halo up to the Atlas PC and Casa v4 structure, keep Halo's look.
 Live board `halo-preview-ipad` only. Atlas, Casa, `casa-v4` and Home Command were read for comparison and not
@@ -26,12 +26,18 @@ changed. Reusable helpers are in `src/halo/` (no entity IDs, no live config).
 - **Home, Rooms, House Map, Weather and Energy:** bin reminder in the top bar, duplicate cards removed.
 - **Details sections:** plug settings, air purifier, scenes and device information moved from Classic pages.
   Parents' room gains its LED strip, as on Atlas.
-- **Classic pages retired:** Kitchen, Living room, Ray's room, Parents' room and House health, after every
-  incoming link was moved and a rollback copy made. Classic Garage, Dining and Security stay: they hold the
-  freezer safeguard and camera or siren controls that need the owner's yes before moving.
-- **Checked in a browser:** all 46 pages in English mode at iPad landscape and portrait width, with no
-  sideways scrolling. Not yet checked on the iPad itself. No device was operated.
-- **Rollback:** two full copies of the board were saved on the owner's PC before the changes.
+- **Classic pages retired:** Kitchen, Living room, Ray's room, Parents' room and House health on 17/12, then
+  Garage, Dining and Security on 18/12 with the owner's yes, after every incoming link was moved and a rollback
+  copy made. Garage Details holds the freezer readings and plug settings, all read-only, and the freezer tiles
+  no longer open anything. Dining Details holds the pet feeder settings. Security and Cameras open each
+  camera switch's own controls in place, and Security now lists the entrance and parents' door sensors. The
+  north wall camera's privacy, notification, siren and direct-stream entities no longer exist in Home
+  Assistant, so there was nothing to move for them. The left menu's More list lost its eight Classic links.
+- **Checked in a browser:** every page in English mode at iPad landscape and portrait width, with no
+  sideways scrolling, and the Chinese twins by a local preview. Not yet checked on the iPad itself. No device
+  was operated.
+- **Rollback:** three full copies of the board were saved on the owner's PC, the last one just before the
+  final three Classic pages were retired.
 
 ### [FIX] Halo and Casa: leftover Overview button removed
 
