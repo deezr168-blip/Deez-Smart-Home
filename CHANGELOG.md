@@ -10,6 +10,18 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [FIX] Halo: East and South wall cameras, Security, Laundry and Dining
+
+Approved by the owner on 19/12/2026 ("Save both").
+
+- **East wall and South wall (iPad):** both pages showed "stream not found". They now use the same live picture
+  card as the North wall page, with the same cameras.
+- **Security:** the two North wall tiles said there was no video. They now use the same live check as the
+  Cameras page.
+- **Laundry:** now has the Halo header and the language button, like the other pages.
+- **Dining:** "Pet feeder privacy" is now "Feeder privacy".
+- **Removed:** nothing. **Unchanged:** the same pages, entities and actions. Read back after saving.
+
 ### [FIX] Solstice Room Preview and the navbar template store get their own pages
 
 Owner rule, 18/12/2026: "Each board should have its own same build for each page they shouldnt be pullung page
