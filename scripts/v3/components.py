@@ -1553,7 +1553,8 @@ def preview_wallpanel(ctx, idle_time=120, temperature="sensor.bedroom_motion_sen
 WORKING_CUSTOM = {"energy": {"custom:power-flow-card-plus", "custom:apexcharts-card"},
                   "house-health": {"custom:auto-entities"},
                   # 18/12/26 (Ray: "Build it as suggested"; ApexCharts confirmed installed on the Green)
-                  "bills": {"custom:apexcharts-card"}}
+                  "bills": {"custom:apexcharts-card"},
+                  "people": {"custom:person-tracker-card"}}   # V3-048
 # the native card auto-entities fills, allowed where auto-entities is
 WORKING_INNER = {"house-health": {"entities"}}
 
@@ -1711,6 +1712,34 @@ def wallpanel(ctx, idle_time=120, temperature="sensor.bedroom_motion_sensor_temp
     return {"enabled": True, "hide_toolbar": False, "hide_sidebar": False, "fullscreen": False,
             "idle_time": idle_time, "image_url": "media-source://media_source/",
             "cards": [clock, temp, door_card]}
+
+
+# ---------------------------------------------------------------- Person Tracker Card (V3-048)
+# Owner, 18/12/26: "Add person tracker to dashboards", with a photo of HACS showing Person
+# Tracker Card v1.4.21 (djdevil/person-tracker-card) installed and added to the dashboard
+# resources. Options from the card's own README (read 18/12/26): `entity`, `layout` and the
+# custom `state:` list (value + name). Everything else is left at the card's defaults, which
+# find the phone's battery, activity and connection sensors from the person's own device
+# trackers; no sensor ID is written here, so none can be wrong. Not set, on purpose:
+# `maps_provider` (no map link out of the board), weather, `extra_chips` and any action
+# beyond more-info. The card translates its own words into en/it/fr/de/nl only, so the
+# state names come from this board's catalogue; times such as "2 hours ago" stay English.
+
+PERSON_TRACKER = "custom:person-tracker-card"
+PERSON_TRACKER_STATES = (("home", "s.home"), ("not_home", "s.away"),
+                         ("unknown", "s.no_data"), ("unavailable", "s.offline"))
+
+
+def person_tracker(ctx, entity, columns=6):
+    """Person Tracker Card, Compact layout (V3-048 live check), for one person: the state in this board's
+    language, with not reporting said as No data or Offline, never as Away."""
+    if not entity.startswith("person."):
+        raise SystemExit(f"person_tracker: {entity} is not a person entity")
+    ctx.use(entity)
+    return {"type": PERSON_TRACKER, "entity": entity, "layout": "compact",
+            "state": [{"value": v, "name": ctx.t(k)} for v, k in PERSON_TRACKER_STATES],
+            "tap_action": {"action": "more-info"},
+            "grid_options": grid(columns)}
 
 
 # ---------------------------------------------------------------- Navbar card (V3-028)

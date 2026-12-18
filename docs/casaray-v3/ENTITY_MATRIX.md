@@ -118,6 +118,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `number.r_energy_monitor_p110m_power_protection` | R/Energy Monitor P110M Power protection | Ray Bedroom | ok | ray-bedroom |
 | `number.r_energy_monitor_p110m_turn_off_in` | R/Energy Monitor P110M Turn off in | Ray Bedroom | ok | ray-bedroom |
 | `person.ai_q_huang` | Ai Q Huang | - | ok | home, rooms, people |
+| `person.raymond` | Raymond | - | ok | people |
 | `person.raymond_du` | Raymond Du. | - | absent | home, rooms, people |
 | `person.vinh_du` | Vinh Du | - | ok | home, rooms, people |
 | `scene.bedroom_bedroom_amber_bloom` | Bedroom Amber bloom | Ray Bedroom | ok | lighting |

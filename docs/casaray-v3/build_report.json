@@ -1702,6 +1702,7 @@
       "entities": [
         "input_boolean.guest_mode",
         "person.ai_q_huang",
+        "person.raymond",
         "person.raymond_du",
         "person.vinh_du",
         "sensor.ais_iphone_battery_level",

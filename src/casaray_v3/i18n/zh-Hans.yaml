@@ -221,3 +221,6 @@ bill.other: "其他"
 bill.last_year: "去年"
 bill.trend: "走势"
 bill.trends_note: "这些图表来自 Bills Tracker 表格，每天早上的账单检查会发送所有账单。它们使用 HACS 的 ApexCharts 卡。如果显示“Custom element doesn't exist”，说明尚未安装；上面的账单照常可用。"
+# V3-048: Person Tracker Card band on People
+h.person_tracker: "人员追踪"
+pp.tracker_needs: "这里使用 HACS 卡片 Person Tracker Card。如果看到“Custom element doesn't exist”，说明这台设备还没有加载这张卡片；上面的所有读数照常可用。在家、外出、无数据和离线是本面板的用词；卡片自带的文字，例如多久之前有变化，仍为英文。"

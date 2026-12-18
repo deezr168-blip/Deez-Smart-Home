@@ -30,7 +30,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 20 | `camera-south-wall` | carried | `dashboards/casaray_v2.yaml#camera-south-wall` | 2 | — | 1 |
 | 21 | `camera-stockroom` | carried | `dashboards/casaray_v2.yaml#camera-stockroom` | 1 | — | — |
 | 22 | `camera-pet-feeder` | carried | `dashboards/casaray_v2.yaml#camera-pet-feeder` | 4 | — | 4 |
-| 23 | `people` | native | `views/people.yaml` | 15 | — | 9 |
+| 23 | `people` | native | `views/people.yaml` | 16 | — | 9 |
 | 24 | `automations` | carried | `dashboards/casaray_v2.yaml#automations` | 8 | — | — |
 | 25 | `entertainment` | carried | `dashboards/casaray_v2.yaml#entertainment` | 10 | — | 4 |
 | 26 | `house-health` | native | `views/house-health.yaml` | 41 | — | 13 |

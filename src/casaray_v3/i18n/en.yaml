@@ -608,3 +608,6 @@ bill.other: "Other"
 bill.last_year: "Last year"
 bill.trend: "trend"
 bill.trends_note: "These charts come from the Bills Tracker sheet; the daily bill check sends every bill each morning. They use the ApexCharts card from HACS. Where a chart says “Custom element doesn't exist”, it is not installed; every bill above works without it."
+# V3-048: Person Tracker Card band on People
+h.person_tracker: "Person tracker"
+pp.tracker_needs: "This band uses Person Tracker Card, a HACS card. Where it says “Custom element doesn't exist”, the card has not loaded on this device; every reading above works without it. Home, Away, No data and Offline are this board's words; the card's own words, such as how long ago something changed, stay in English."
