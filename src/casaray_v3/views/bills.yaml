@@ -14,8 +14,9 @@
 # shows its last bill amount instead (the *_last_* helpers the bills script
 # keeps), and the year totals moved to the Bills Tracker sheet's Totals tab.
 # Car registration hides while its amount is 0 (no rego bill on file yet).
-# NBN is not here yet: its helpers were made on 18/12 and are not in the
-# 29/11 ID export the build checks against (needs a fresh export first).
+# NBN (More Telecom, direct debit) joined the same evening: its helpers were
+# made on 18/12 and are verified in docs/live/verified_entities_2026-12-18.txt.
+# Bill trends (18/12/26): see the last band.
 path: bills
 title: nav.bills
 icon: mdi:receipt-text-outline
@@ -32,7 +33,8 @@ sections:
             label_key: bill.unpaid
             entities: [input_boolean.elec_bill_paid, input_boolean.gas_bill_paid,
                        input_boolean.water_bill_paid, input_boolean.council_rate_paid,
-                       input_boolean.car_insurance_paid, input_boolean.rego_paid]
+                       input_boolean.car_insurance_paid, input_boolean.rego_paid,
+                       input_boolean.nbn_bill_paid]
             on_states: ["off"]
 
   - span: 1
@@ -90,12 +92,32 @@ sections:
       - {c: readonly_tile, entity: input_datetime.rego_due, name: {t: bill.due}, columns: 12, nav: v2-bills}
       - {c: readonly_tile, entity: input_number.rego_amount, name: {t: bill.amount}, columns: 6, nav: v2-bills}
       - {c: readonly_tile, entity: input_number.rego_last_amount, name: {t: bill.last}, columns: 6, nav: v2-bills}
+  - span: 1
+    heading: bill.internet
+    cards:
+      - c: chips
+        parts:
+          - {c: chip_state, label_key: bill.status, entity: input_boolean.nbn_bill_paid, words: {"on": bill.is_paid, "off": bill.is_unpaid}, unavailable: s.no_data}
+      - {c: readonly_tile, entity: input_datetime.nbn_bill_due, name: {t: bill.due}, columns: 12, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.nbn_bill_amount, name: {t: bill.amount}, columns: 6, nav: v2-bills}
+      - {c: readonly_tile, entity: input_number.nbn_last_bill_amount, name: {t: bill.last}, columns: 6, nav: v2-bills}
 
   - span: 1
     heading: bill.record
     cards:
       - {c: prose, key: bill.record_note}
       - {c: nav_button, label_key: bill.record, icon: mdi:cash-check, target: v2-bills, columns: 12, rows: 2}
+
+  # 18/12/26 (Ray: "Build it as suggested"): Bill trends, four ApexCharts cards
+  # (HACS; confirmed installed on the Green 18/12) after every native reading,
+  # as V3-027 bands are. They draw from sensor.casaray_bill_history, which the
+  # casaray_bill_history package fills from the Bills Tracker's Feed tab each
+  # morning. Until a card renders, Home Assistant's error shows in this band only.
+  - span: 2
+    heading: bill.trends
+    cards:
+      - {c: bill_trend_charts, entity: sensor.casaray_bill_history}
+      - {c: note, key: bill.trends_note}
 
   - c: more_boards
     classic_of: bills

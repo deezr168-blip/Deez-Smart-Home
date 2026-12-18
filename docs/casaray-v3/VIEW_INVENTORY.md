@@ -20,7 +20,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 10 | `lighting` | native | `views/lighting.yaml` | 46 | — | 28 |
 | 11 | `climate` | native | `views/climate.yaml` | 11 | — | 1 |
 | 12 | `energy` | native | `views/energy.yaml` | 27 | — | 2 |
-| 13 | `bills` | native | `views/bills.yaml` | 24 | — | — |
+| 13 | `bills` | native | `views/bills.yaml` | 29 | — | — |
 | 14 | `bills-details` | carried | `dashboards/casaray_v2.yaml#bills-details` | 116 | — | 13 |
 | 15 | `security` | native | `views/security.yaml` | 29 | — | 12 |
 | 16 | `cameras` | native | `views/cameras.yaml` | 18 | — | 10 |

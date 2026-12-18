@@ -62,12 +62,14 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `input_boolean.elec_bill_paid` | Electricity Bill Paid | - | ok | home, bills |
 | `input_boolean.gas_bill_paid` | Gas Bill Paid | - | ok | home, bills |
 | `input_boolean.guest_mode` | Guest Mode | - | ok | people |
+| `input_boolean.nbn_bill_paid` | NBN Bill Paid | - | ok | bills |
 | `input_boolean.rego_paid` |     rego_paid | - | ok | home, bills |
 | `input_boolean.water_bill_paid` |     water_bill_paid | - | ok | home, bills |
 | `input_datetime.car_insurance_due` |     car_insurance_due | - | ok | bills |
 | `input_datetime.council_rate_due` |     council_rate_due | - | ok | bills |
 | `input_datetime.elec_bill_due` | Electricity Bill Due | - | ok | bills |
 | `input_datetime.gas_bill_due` | Gas Bill Due | - | ok | bills |
+| `input_datetime.nbn_bill_due` | NBN Bill Due | - | ok | bills |
 | `input_datetime.rego_due` |     rego_due | - | ok | bills |
 | `input_datetime.water_bill_due` |     water_bill_due | - | ok | bills |
 | `input_number.car_insurance_amount` |     car_insurance_amount | - | ok | bills |
@@ -78,6 +80,8 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `input_number.elec_last_bill_amount` | Electricity Last Bill Amount | - | ok | bills |
 | `input_number.gas_bill_amount` | Gas Bill Amount | - | ok | bills |
 | `input_number.gas_last_bill_amount` | Gas Last Bill Amount | - | ok | bills |
+| `input_number.nbn_bill_amount` | NBN Bill Amount | - | ok | bills |
+| `input_number.nbn_last_bill_amount` | NBN Last Bill Amount | - | ok | bills |
 | `input_number.rego_amount` |     rego_amount | - | ok | bills |
 | `input_number.rego_last_amount` |     rego_last_amount | - | ok | bills |
 | `input_number.water_bill_amount` |     water_bill_amount | - | ok | bills |
@@ -169,6 +173,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.casa_monitored_power` | Casa Monitored Power | - | ok | home, energy |
 | `sensor.casa_offline_devices` | Casa Offline Devices | - | ok | house-health |
 | `sensor.casa_solar_expected_today` | Casa Solar Expected Today | - | ok | home, energy |
+| `sensor.casaray_bill_history` | CasaRay bill history | - | ok | bills |
 | `sensor.deez_ssid` | Deez SSID | - | ok | network |
 | `sensor.eero_external_ip` | eero Gateway External IP | Network | ok | network |
 | `sensor.electricity_maps_co2_intensity_2` | sensor.electricity_maps_co2_intensity_2 |  | n/a | energy |

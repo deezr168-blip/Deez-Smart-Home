@@ -1551,7 +1551,9 @@ def preview_wallpanel(ctx, idle_time=120, temperature="sensor.bedroom_motion_sen
 # one language per locale, from the working catalogues.
 
 WORKING_CUSTOM = {"energy": {"custom:power-flow-card-plus", "custom:apexcharts-card"},
-                  "house-health": {"custom:auto-entities"}}
+                  "house-health": {"custom:auto-entities"},
+                  # 18/12/26 (Ray: "Build it as suggested"; ApexCharts confirmed installed on the Green)
+                  "bills": {"custom:apexcharts-card"}}
 # the native card auto-entities fills, allowed where auto-entities is
 WORKING_INNER = {"house-health": {"entities"}}
 
@@ -1576,6 +1578,109 @@ def apex_today(ctx, solar, grid_import, columns=12):
             "series": [{"entity": solar, "name": ctx.t("h.solar"), "type": "area"},
                        {"entity": grid_import, "name": ctx.t("energy.flow_grid"), "type": "area"}],
             "grid_options": grid(columns)}
+
+
+# ---------------------------------------------------------------- bill trends (18/12/26)
+# Four ApexCharts cards on the Bills page, drawn from one sensor: the
+# casaray_bill_history package stores every bill from the Bills Tracker "Feed"
+# tab as rows [date, bill type, person, amount, days in period]. Every series
+# uses data_generator, so no recorder history is read. The bill type strings
+# are the tracker's own (English) values; only the labels are translated.
+
+BILL_TYPES = [("Electricity", "bill.elec", "#257de0"), ("Gas", "bill.gas", "#f47230"),
+              ("Water", "bill.water", "#00b894"), ("Council rates", "bill.council", "#f2a600"),
+              ("Car insurance", "bill.car_insurance", "#ee7fac"), ("Internet (NBN)", "bill.internet", "#008a17")]
+_UTILITIES = BILL_TYPES[:3]
+
+_PER_YEAR_JS = """const rows = entity.attributes.rows || [];
+const sums = {};
+rows.filter(r => %s).forEach(r => {
+  const y = r[0].slice(0, 4);
+  sums[y] = (sums[y] || 0) + r[3];
+});
+return Object.keys(sums).map(y => [new Date(+y, 6, 1).getTime(), Math.round(sums[y] * 100) / 100]);
+"""
+_POINTS_JS = """const rows = entity.attributes.rows || [];
+return rows.filter(r => r[1] === "%s")
+  .map(r => [new Date(r[0] + 'T00:00:00').getTime(), r[3]]);
+"""
+_TREND_JS = """const rows = entity.attributes.rows || [];
+const p = rows.filter(r => r[1] === "%s")
+  .map(r => [new Date(r[0] + 'T00:00:00').getTime(), r[3]]);
+if (p.length < 2) return [];
+const n = p.length;
+const mx = p.reduce((a, q) => a + q[0], 0) / n;
+const my = p.reduce((a, q) => a + q[1], 0) / n;
+let sxy = 0, sxx = 0;
+p.forEach(q => { sxy += (q[0] - mx) * (q[1] - my); sxx += (q[0] - mx) ** 2; });
+const b = sxx ? sxy / sxx : 0;
+const x0 = p[0][0], x1 = p[n - 1][0];
+return [[x0, my + b * (x0 - mx)], [x1, my + b * (x1 - mx)]];
+"""
+_PER_DAY_JS = """const rows = entity.attributes.rows || [];
+return rows.filter(r => r[1] === "%s" && r[4] > 0)
+  .map(r => [new Date(r[0] + 'T00:00:00').getTime(), Math.round(r[3] / r[4] * 100) / 100]);
+"""
+_MONTHS_JS = """const rows = entity.attributes.rows || [];
+const y = new Date().getFullYear() - %d;
+const sums = new Array(12).fill(0);
+rows.filter(r => +r[0].slice(0, 4) === y)
+  .forEach(r => { sums[+r[0].slice(5, 7) - 1] += r[3]; });
+const thisYear = new Date().getFullYear();
+return sums.map((v, m) => [new Date(thisYear, m, 15).getTime(), Math.round(v * 100) / 100]);
+"""
+
+
+def _apex(title, series, columns, **extra):
+    base = {"type": "custom:apexcharts-card", "header": {"show": True, "title": title},
+            "update_interval": "1h", "series": series, "grid_options": grid(columns)}
+    base.update(extra)
+    return base
+
+
+def bill_trend_charts(ctx, entity="sensor.casaray_bill_history", columns=12):
+    """The four Bill trends charts: per year by type, each utility bill with a
+    dashed straight-line trend, cost per day of the billing period, and this
+    year's months against last year's."""
+    ctx.use(entity)
+    legend = {"show": True, "position": "bottom"}
+    hide = {"legend_value": False, "in_header": False}
+    known = ", ".join('"%s"' % k for k, _, _ in BILL_TYPES)
+    per_year = [{"entity": entity, "name": ctx.t(key), "color": col,
+                 "data_generator": _PER_YEAR_JS % ('r[1] === "%s"' % kind)} for kind, key, col in BILL_TYPES]
+    per_year.append({"entity": entity, "name": ctx.t("bill.other"), "color": "#6a4ce2",
+                     "data_generator": ("const known = [%s];\n" % known) + _PER_YEAR_JS % "!known.includes(r[1])"})
+    points = [{"entity": entity, "name": ctx.t(key), "color": col, "stroke_width": 0,
+               "data_generator": _POINTS_JS % kind} for kind, key, col in _UTILITIES]
+    trends = [{"entity": entity, "name": ctx.t(key) + " · " + ctx.t("bill.trend"), "color": col,
+               "stroke_width": 2, "stroke_dash": 4, "curve": "straight", "show": {"in_legend": False},
+               "data_generator": _TREND_JS % kind} for kind, key, col in _UTILITIES]
+    per_day = [{"entity": entity, "name": ctx.t(key), "color": col,
+                "data_generator": _PER_DAY_JS % kind} for kind, key, col in _UTILITIES]
+    months = [{"entity": entity, "name": ctx.t("bill.this_year"), "color": "#257de0", "data_generator": _MONTHS_JS % 0},
+              {"entity": entity, "name": ctx.t("bill.last_year"), "color": "#9aa4b2", "data_generator": _MONTHS_JS % 1}]
+    return [
+        _apex(ctx.t("bill.per_year"), per_year, columns, graph_span="8y", span={"end": "year"}, stacked=True,
+              yaxis=[{"min": 0, "decimals": 0}],
+              apex_config={"chart": {"height": 260}, "legend": legend, "xaxis": {"labels": {"format": "yyyy"}},
+                           "tooltip": {"x": {"format": "yyyy"}}},
+              all_series_config={"type": "column", "unit": "$", "float_precision": 2, "show": hide}),
+        _apex(ctx.t("bill.utilities"), points + trends, columns, graph_span="8y", span={"end": "year"},
+              yaxis=[{"min": 0, "decimals": 0}],
+              apex_config={"chart": {"height": 260}, "legend": legend,
+                           "markers": {"size": [5, 5, 5, 0, 0, 0], "strokeWidth": 0}},
+              all_series_config={"type": "line", "unit": "$", "float_precision": 2, "extend_to": False, "show": hide}),
+        _apex(ctx.t("bill.per_day"), per_day, columns, graph_span="8y", span={"end": "year"},
+              yaxis=[{"min": 0, "decimals": 2}],
+              apex_config={"chart": {"height": 240}, "legend": legend, "markers": {"size": 3}},
+              all_series_config={"type": "line", "unit": "$/day", "float_precision": 2, "extend_to": False,
+                                 "curve": "straight", "stroke_width": 2, "show": hide}),
+        _apex(ctx.t("bill.vs_last_year"), months, columns, graph_span="1y", span={"start": "year"},
+              yaxis=[{"min": 0, "decimals": 0}],
+              apex_config={"chart": {"height": 240}, "legend": legend, "xaxis": {"labels": {"format": "MMM"}},
+                           "tooltip": {"x": {"format": "MMMM"}}},
+              all_series_config={"type": "column", "unit": "$", "float_precision": 2, "show": hide}),
+    ]
 
 
 def unavailable_list(ctx, title_key, domains, columns=12):
