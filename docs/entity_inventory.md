@@ -400,6 +400,16 @@ examples, not runtime facts.
 - `sensor.living_room_air_purifier_odor_sensor`
 - corresponding PM1/PM2.5/PM10 health-concern sensors are also present.
 
+> **18/12/2026:** every SmartThings entity is unavailable (the SmartThings config entry reports its API
+> quota exceeded). The purifier now runs on LocalThings, a local LAN integration, under new IDs, checked
+> live 18/12/2026: `fan.living_air_purifier`, `switch.living_air_purifier_power`,
+> `switch.living_air_purifier_display_light`, `sensor.living_air_purifier_super_fine_dust` (PM1),
+> `sensor.living_air_purifier_fine_dust` (PM2.5), `sensor.living_air_purifier_dust` (PM10),
+> `sensor.living_air_purifier_odor`, `sensor.living_air_purifier_filter_progress`. There is no CAQI
+> air-quality or health-concern equivalent. The TVs' SmartThings info sensors (power, energy, channel
+> name, light sensor) and `sensor.ray_samsung_tv_estimated_*` (Powercalc) are unavailable too; TV control
+> stays on the Samsung LAN media players.
+
 **Solar forecast:**
 - `sensor.energy_production_today`
 - `sensor.energy_production_today_remaining`

@@ -28,7 +28,7 @@ sections:
             label_key: chip.light
             entity: light.living_room_living_room
             words: {"on": s.on, "off": s.off}
-          - {c: chip_value, label_key: chip.air_quality, entity: sensor.living_room_air_purifier_air_quality}
+          - {c: chip_value, label_key: chip.air_quality, entity: sensor.living_air_purifier_fine_dust}
 
   # Lighting — the room light, the four spots, then scenes
   - span: 2
@@ -58,15 +58,11 @@ sections:
   - span: 1
     heading: h.air_quality
     cards:
-      - {c: control_tile, entity: fan.living_room_air_purifier, name: {t: lr.purifier}, columns: 12, features: [fan-speed]}
-      - {c: sensor_tile, entity: sensor.living_room_air_purifier_air_quality, name: {t: lr.aq}}
-      - {c: sensor_tile, entity: sensor.living_room_air_purifier_odor_sensor, name: {t: lr.odor}}
-      - {c: sensor_tile, entity: sensor.living_room_air_purifier_pm1, name: PM1}
-      - {c: sensor_tile, entity: sensor.living_room_air_purifier_pm1_health_concern, name: {c: fmt, key: lr.pm_level, pm: PM1}}
-      - {c: sensor_tile, entity: sensor.living_room_air_purifier_pm2_5, name: PM2.5}
-      - {c: sensor_tile, entity: sensor.living_room_air_purifier_pm2_5_health_concern, name: {c: fmt, key: lr.pm_level, pm: PM2.5}}
-      - {c: sensor_tile, entity: sensor.living_room_air_purifier_pm10, name: PM10}
-      - {c: sensor_tile, entity: sensor.living_room_air_purifier_pm10_health_concern, name: {c: fmt, key: lr.pm_level, pm: PM10}}
+      - {c: control_tile, entity: fan.living_air_purifier, name: {t: lr.purifier}, columns: 12, features: [fan-speed]}
+      - {c: sensor_tile, entity: sensor.living_air_purifier_odor, name: {t: lr.odor}}
+      - {c: sensor_tile, entity: sensor.living_air_purifier_super_fine_dust, name: PM1}
+      - {c: sensor_tile, entity: sensor.living_air_purifier_fine_dust, name: PM2.5}
+      - {c: sensor_tile, entity: sensor.living_air_purifier_dust, name: PM10}
   - span: 1
     heading: h.sensors
     cards:
@@ -108,8 +104,7 @@ sections:
       - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_socket_5, name: {c: fmt, key: room.socket, n: 5}, columns: 6, nav: v2-living-room}
       - {c: readonly_tile, entity: switch.genio_power_board_with_usb_livingroom_child_lock, name: {t: lr.child_lock}, columns: 6, nav: v2-living-room}
       - {c: heading, key: h.settings, style: subtitle}
-      - {c: control_tile, entity: select.living_room_air_purifier_lamp, name: {t: lr.purifier_lamp}, columns: 3}
-      - {c: control_tile, entity: select.genio_power_board_with_usb_livingroom_power_on_behavior, name: {t: lr.board_boot}, columns: 3}
+      - {c: control_tile, entity: select.genio_power_board_with_usb_livingroom_power_on_behavior, name: {t: lr.board_boot}, columns: 6}
       - {c: readonly_tile, entity: switch.living_room_living_hue_hue_sensor_motion_sensor_enabled, name: {t: room.motion_sensing}, columns: 3, nav: v2-living-room}
       - {c: readonly_tile, entity: switch.living_room_living_hue_hue_sensor_light_sensor_enabled, name: {t: room.light_sensing}, columns: 3, nav: v2-living-room}
       - {c: note, key: room.sensing_note}

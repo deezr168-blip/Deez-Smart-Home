@@ -56,7 +56,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `climate.bedroom_parents_room_ac` | Parents Room AC | Parents Room | ok | home, rooms, parents-room, climate |
 | `cover.aqara_roller_shade_driver_e1` | Aqara Roller Shade Driver E1 | Ray Bedroom | ok | home, ray-bedroom |
 | `cover.aqara_roller_shade_driver_e1_6` | cover.aqara_roller_shade_driver_e1_6 |  | n/a | parents-room |
-| `fan.living_room_air_purifier` | Air purifier | Living Room | ok | living-room |
+| `fan.living_air_purifier` | Air purifier | Living | ok | living-room |
 | `input_boolean.car_insurance_paid` |     car_insurance_paid | - | ok | home, bills |
 | `input_boolean.council_rate_paid` |     council_rate_paid | - | ok | home, bills |
 | `input_boolean.elec_bill_paid` | Electricity Bill Paid | - | ok | home, bills |
@@ -153,7 +153,6 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `select.dining_room_smart_pet_feeder_motion_detection_sensitivity` | select.dining_room_smart_pet_feeder_motion_detection_sensitivity |  | n/a | dining |
 | `select.dining_room_smart_pet_feeder_night_vision` | select.dining_room_smart_pet_feeder_night_vision |  | n/a | dining |
 | `select.genio_power_board_with_usb_livingroom_power_on_behavior` | Genio Power Board with USB-LivingRoom Power-on behavior | Living Room | ok | living-room |
-| `select.living_room_air_purifier_lamp` | Air purifier Lamp | Living Room | ok | living-room |
 | `select.lph_se_dcd9_light_brightness` | LPH-SE DCD9 Light brightness | Ray Bedroom | unavailable | ray-bedroom |
 | `select.lph_se_dcd9_light_mode` | LPH-SE DCD9 Light mode | Ray Bedroom | unavailable | ray-bedroom |
 | `sensor.ais_iphone_battery_level` | Ai’s iPhone Battery Level | - | absent | people, network |
@@ -206,14 +205,10 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.kitchen_electrolux_fridge_battery` | Electrolux Fridge Battery | Kitchen | ok | kitchen, house-health |
 | `sensor.kitchen_electrolux_fridge_humidity` | Electrolux Fridge Humidity | Kitchen | ok | kitchen |
 | `sensor.kitchen_electrolux_fridge_temperature` | Electrolux Fridge Temperature | Kitchen | ok | kitchen |
-| `sensor.living_room_air_purifier_air_quality` | Air purifier Air quality | Living Room | ok | living-room |
-| `sensor.living_room_air_purifier_odor_sensor` | Air purifier Odor sensor | Living Room | ok | living-room |
-| `sensor.living_room_air_purifier_pm1` | Air purifier PM1 | Living Room | ok | living-room |
-| `sensor.living_room_air_purifier_pm10` | Air purifier PM10 | Living Room | ok | living-room |
-| `sensor.living_room_air_purifier_pm10_health_concern` | Air purifier PM10 health concern | Living Room | ok | living-room |
-| `sensor.living_room_air_purifier_pm1_health_concern` | Air purifier PM1 health concern | Living Room | ok | living-room |
-| `sensor.living_room_air_purifier_pm2_5` | Air purifier PM2.5 | Living Room | ok | living-room |
-| `sensor.living_room_air_purifier_pm2_5_health_concern` | Air purifier PM2.5 health concern | Living Room | ok | living-room |
+| `sensor.living_air_purifier_dust` | Air purifier Dust | Living | ok | living-room |
+| `sensor.living_air_purifier_fine_dust` | Air purifier Fine dust | Living | ok | living-room |
+| `sensor.living_air_purifier_odor` | Air purifier Odor | Living | ok | living-room |
+| `sensor.living_air_purifier_super_fine_dust` | Air purifier Super fine dust | Living | ok | living-room |
 | `sensor.living_room_living_hue_hue_sensor_battery` | Living Room Motion Sensor Battery | Living Room | ok | living-room, house-health |
 | `sensor.living_room_living_hue_hue_sensor_illuminance` | Living Room Motion Sensor Illuminance | Living Room | ok | living-room |
 | `sensor.living_room_living_hue_hue_sensor_temperature` | Living Room Motion Sensor Temperature | Living Room | ok | home, rooms, living-room, climate |
@@ -224,15 +219,9 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.living_room_livingroomswitch_battery` | Living Room Switch Battery | Living Room | ok | house-health |
 | `sensor.living_room_ringring_battery` | RingRing Battery | Living Room | absent | living-room, cameras, house-health, alerts |
 | `sensor.m_contact_sensor_signal_level` | M/Contact Sensor Signal level | Parents Room | absent | network |
-| `sensor.master_bedroom_55_qled_4k_ai_energy` | 55" QLED 4k AI Energy | Parents Room | ok | parents-room |
-| `sensor.master_bedroom_55_qled_4k_ai_energy_saved` | 55" QLED 4k AI Energy saved | Parents Room | ok | parents-room |
-| `sensor.master_bedroom_55_qled_4k_ai_power` | 55" QLED 4k AI Power | Parents Room | ok | parents-room |
-| `sensor.master_bedroom_55_qled_4k_ai_tv_channel_name` | 55" QLED 4k AI TV channel name | Parents Room | ok | parents-room |
 | `sensor.master_bedroom_bedroom_hue_sensor_battery` | Bedroom Hue Sensor Battery | Dining | absent | dining, house-health |
 | `sensor.master_bedroom_bedroom_hue_sensor_illuminance` | Bedroom Hue Sensor Illuminance | Dining | absent | dining |
 | `sensor.master_bedroom_bedroom_hue_sensor_temperature` | Bedroom Hue Sensor Temperature | Dining | absent | dining |
-| `sensor.master_bedroom_light_sensor_55_qled_4k_ai_brightness_intensity` | Light Sensor - 55" QLED 4k AI Brightness intensity | Parents Room | ok | parents-room |
-| `sensor.master_bedroom_light_sensor_55_qled_4k_ai_illuminance` | Light Sensor - 55" QLED 4k AI Illuminance | Parents Room | ok | parents-room |
 | `sensor.network_tp_linkhub_h100_signal_level` | TP-LinkHub H100 Signal level | Network | absent | network |
 | `sensor.power_highest_peak_time_today` | Solar production forecast Highest power peak time - today | Energy | ok | energy |
 | `sensor.power_highest_peak_time_tomorrow` | Solar production forecast Highest power peak time - tomorrow | Energy | ok | energy |
@@ -313,7 +302,6 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `switch.lph_se_dcd9_power` | LPH-SE DCD9 Power | Ray Bedroom | unavailable | ray-bedroom |
 | `switch.lph_se_dcd9_pump_cycling` | LPH-SE DCD9 Pump cycling | Ray Bedroom | unavailable | ray-bedroom |
 | `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Parents Room | absent | parents-room, lighting |
-| `switch.master_bedroom_light_sensor_55_qled_4k_ai` | Light Sensor - 55" QLED 4k AI | Parents Room | ok | parents-room |
 | `switch.out_door_tapo_c420_east_wall_privacy` | switch.out_door_tapo_c420_east_wall_privacy |  | n/a | cameras |
 | `switch.out_door_tapo_c420_south_wall_privacy` | switch.out_door_tapo_c420_south_wall_privacy |  | n/a | cameras |
 | `switch.parents_room_channel_1_socket` | switch.parents_room_channel_1_socket |  | n/a | parents-room |
