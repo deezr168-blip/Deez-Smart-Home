@@ -10,6 +10,19 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [ATLAS] [DOCS] Broken-card audit of Atlas, nothing changed live
+
+Asked for by the owner on 18/12/2026 ("You pick"). Read-only audit of `halo-preview-pc` in the owner's Chrome;
+no save. Full record: `docs/casaray-v3/ATLAS_CARD_AUDIT_2026-12-18.md`, task TASK-047.
+
+- **Checked:** 41 pages, about 2,650 cards, 303 entity IDs against the live state list and registry; every page
+  opened and searched for error cards and "No data"; 17 custom card types loaded; 29 navigation links resolve.
+- **Broken:** 5 cards show "Entity not found" (Parents' room and Lighting main light, Energy fossil fuel share,
+  Automations Hue "Coming home", plus the hidden V2 Parents' room). 23 language card pairs (Automations and four
+  hidden V2 pages) read the dead `input_boolean.chinese_dashboard`, so they stay English when Atlas is in Chinese.
+- **Proposed, waiting for the owner:** four binding repairs and one choice about the parents' room main light.
+- **Atlas, Halo, Casa, `casa-v4`, Home Command:** not changed. Halo, Casa and `casa-v4` were not read.
+
 ### [LIVE TEST] Home Command: room comfort card
 
 Asked for by the owner on 18/12/2026. Not deployed from this repo.
