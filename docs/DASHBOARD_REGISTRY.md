@@ -87,6 +87,10 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
   `rollback-casa-v4-18-12` and `rollback-casa-iphone-18-12` (hidden, admin-only).
   The 36 carried-over pages were restyled to the `casa-v4` look on 18/12/2026; rollback copy of the
   board just before that: `rollback-casa-iphone-restyle-18-12` (hidden, admin-only).
+  On 19/12/2026 Casa got the owner's mock-up layout for wide screens (sidebar and multi-column grid from
+  800px, phone layout unchanged) with `scripts/casa_v4_mockup_layout.js`; rollback copy of the board just
+  before that: `rollback-casa-v4-mockup-19-12` (hidden, admin-only). Casa now holds no links into any other
+  board.
 - `casaray-v3-next`, the side-by-side copy from the 15/12/2026 deploy pack, was deleted from Home
   Assistant on 17/12/2026 at the owner's request. A private backup was checked first. The deploy
   pack still describes it.

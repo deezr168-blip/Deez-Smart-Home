@@ -10,6 +10,38 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [CASA] Casa · iPhone: mock-up layout on wide screens, own pages only
+
+Follows the owner's 16 CasaRay mock-ups ("Get my casa board looking like that mock up") and the rule "Each board
+should have its own same build for each page they shouldnt be pullung page from othrr build". Saved live to
+`casa-v4` through the owner's Chrome on 19/12/2026, about 01:05 Melbourne, after the live config read back
+identical to the rollback copy. Read back after saving: identical to what was saved. All 43 pages kept.
+
+- **Rollback copy first:** hidden, admin-only dashboard `rollback-casa-v4-mockup-19-12` ("Rollback · Casa iPhone ·
+  before mock-up layout 19/12") holds the exact board from before this change (read back, identical).
+- **Layout:** `scripts/casa_v4_mockup_layout.js` rebuilds every page's body. Below 800px wide (iPhone) the page is
+  the same single column as before. From 800px the page widens to 1680px and its sections flow into 2 columns
+  (3 from 1400px, 4 from 1800px). Home follows the mock-up rows: greeting, attention and people chips; house
+  power, climate, security, sunlight and favourites; rooms; energy, attention, activity and cameras; weather,
+  forecast, next bill and Assist (two panels a row between 800px and 1399px).
+- **Sidebar:** from 1100px a sticky CasaRay sidebar (new `casa_side_item` template) lists Home, Rooms, Energy,
+  Security, Cameras, Climate, Entertainment, Bills, Automations, People, House Health and Alerts, all `/casa-v4/`
+  pages, plus an Assist button. English and Chinese follow `input_boolean.halo_iphone_chinese`; the current
+  section is highlighted.
+- **Own pages only:** removed the unused `halo_left_menu` template, the only thing on Casa that linked to Atlas,
+  Halo or Solstice. Casa now has no links into another board.
+- **Entities repaired:** purifier tiles moved from the dead SmartThings purifier to the live LocalThings one
+  (`fan.living_air_purifier`, `switch.living_air_purifier_power`, `sensor.living_air_purifier_dust`,
+  `_fine_dust`, `_super_fine_dust`); 12 Hue power and energy tiles moved to their re-registered `_2` sensors.
+- **Left out of the mock-ups, no device in Home Assistant:** home battery, alarm panel, door lock, garage door, EV
+  charger, a bathroom page, water and gas usage meters, network speed test.
+- **Still broken, not changed:** `camera.tapo_c425_north_wall_hd_stream_direct` (camera entity missing),
+  `switch.mainroomlight_switch_1` (missing), `sensor.living_room_ringring_battery` (missing),
+  `sensor.living_room_air_purifier_pm2_5_health_concern` (SmartThings, no LocalThings equivalent).
+- **Other boards, report only:** Atlas Ledger links to Solstice; CasaRay · Living House links to Solstice and Atlas;
+  Atlas links to Solstice and Atlas Ledger; `navbar-card-templates` links to Solstice. Left unchanged.
+- Impact: Atlas, Halo, Solstice not affected. No theme changed.
+
 ### [HALO] [FIX] Halo: live page check, clipped labels and removed devices
 
 Asked for by the owner on 19/12/2026 ("Check live pages"). Every Halo page was opened at the wall iPad's
