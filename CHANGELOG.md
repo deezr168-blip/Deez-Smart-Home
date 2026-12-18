@@ -10,6 +10,36 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [FIX] Atlas Ledger and CasaRay · Living House get their own pages
+
+Owner rule, 18/12/2026: "Each board should have its own same build for each page they shouldnt be pullung page
+from othrr build". Asked "Should I give each of them its own pages too?", the owner answered "You decide"
+(19/12/2026). Saved live through the owner's Chrome on 19/12/2026, about 08:40 Melbourne, with
+`scripts/own_pages_ledger_living_house.js`. Each board was re-read just before saving and read back identical.
+
+- **Atlas (PC):** checked, no change. Its menu and every link already stay on Atlas.
+- **Atlas Ledger** (`atlas-ledger`, an HA dashboard): its two "details" links opened Solstice's Water and
+  Subscriptions bills pages. Those two pages are now copied into the Ledger (`/atlas-ledger/bills-water`,
+  `/atlas-ledger/bills-subscriptions`) and the links point there. In the copies, Solstice's 11-page bills menu
+  is replaced by a "Back to Ledger" button (EN/中文 on the same language switch), the weather card opens its
+  own details instead of Solstice's weather page, and the label reads "Ledger / Money". The "Back to Atlas PC"
+  button was removed, since it opened another board. "Open Atlas Ledger" and "Scan or log a bill" still open
+  the Windows Bill Inbox app on the owner's PC (`127.0.0.1:8767`); that app is not in HA or this repository and
+  was not changed.
+- **CasaRay · Living House** (`casaray-living-house`): its menu and side panels opened six Atlas pages and
+  Solstice's Home. It now holds its own copies of the 18 Atlas pages those links reach (House map, Energy,
+  Dining, Garage, Ray's room, Parents' room, Living room, Kitchen, Guest room, Water bills, the six classic room
+  pages, the Front door and Pet feeder cameras, Network), as sub-pages with a back arrow to the house card.
+  Atlas's left menu was left out of the copies (it is Atlas's own menu); links to Atlas's Home now go to the
+  Living House home. The "Home Command" menu button, which only opened Solstice, was removed.
+- **Entities:** every entity on the copied pages exists in live HA except two already broken on Atlas:
+  `switch.mainroomlight_switch_1` and `sensor.kitchen_electrolux_fridge_temperature` (inside a guarded
+  template, shows as no reading). 24 are unavailable today, as on Atlas.
+- **Rollback copies** (hidden, admin-only, read back identical): `rollback-own-pages-atlas-ledger-19-12`,
+  `rollback-own-pages-living-house-19-12`.
+- **Still linking out, not in this change:** `solstice-room-preview` (a preview board) and
+  `navbar-card-templates` (navbar-card's template store, not a household board).
+
 ### [FIX] Halo: Person tracker follows the language button
 
 Approved by the owner on 19/12/2026 ("Save it").
