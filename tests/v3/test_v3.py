@@ -599,7 +599,11 @@ class RoomsBatch(unittest.TestCase):
         v2 = [(v3_id(c["entity"]), c["tap_action"]["navigation_path"].split("/")[2]) for c in tiles(V2_BY["rooms"])]
         want = {x for x in v2 if x[0] not in ABSENT}
         got = {(c["entity"], c["tap_action"]["navigation_path"].split("/")[2]) for c in tiles(view(dash("en"), "rooms"))}
-        self.assertEqual(got, want)
+        # A room page V2 never had (manifest `new_views`, e.g. Laundry, 18/12/26) may add a tile;
+        # every V2 tile must still be there, unchanged, and nothing else may be added.
+        new = {x for x in got if x[1] in MAN["new_views"]}
+        self.assertEqual(got - new, want)
+        self.assertEqual(new, {("sensor.washing_machine_status", "laundry")})
         for e, _ in v2:   # an entity the Green does not have keeps its place as a No data card
             if e in ABSENT:
                 self.assertEqual(len(no_data_card(view(dash("en"), "rooms"), e)), 1, e)

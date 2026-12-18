@@ -6,6 +6,42 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-048 · 18/12/26 · Person Tracker Card on People (Home Command)
+
+**Status:** owner request on 18/12/26: "Add person tracker to dashboards", with a photo of HACS showing
+Person Tracker Card v1.4.21 installed and added to the dashboard resources. Built in Git for Home Command
+only. Atlas, Halo and Casa are not in this repository, so they are not changed here; the live boards were
+changed by hand the same evening (below).
+
+**Live, 18/12/26 (owner's yes: "4 boards - CasaRay, Halo, Atlas, Solstice").** Applied from the owner's
+PC Chrome, one board at a time, each read fresh immediately before its save and read back after. Recorded in
+[PERSON_TRACKER_LIVE_2026-12-18.md](../../docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md): Solstice
+(`casaray-v3`), Atlas (`halo-preview-pc`) and Halo (`halo-preview-ipad`) each gained one section on People;
+CasaRay · Living House (`casaray-living-house`, a single panel page) gained a People page. Casa iPhone untouched.
+
+- **One card per person, three people.** `person.raymond`, `person.vinh_du` and `person.ai_q_huang`, the
+  IDs the Green has now (live lookup 18/12/26). `person.chatgpt` is left out: it is not a household member.
+- **`person.raymond`, not `person.raymond_du`.** The Green dropped `person.raymond_du` by 29/11/26 and a
+  live lookup by ID on 18/12/26 found only `person.raymond` (state home). It enters the authority through
+  `docs/live/verified_entities_2026-12-18.txt`. The native tiles above it still name `person.raymond_du`
+  and draw it as No data; renaming those is a separate decision (ENTITY_DIFF_2026-11-29 declined a
+  name-only guess).
+- **Its own band, after every native reading,** as V3-027 does for other HACS cards, with a note that names
+  the card. Two across on the wall, one across on a phone; three across left the phone with empty cells.
+- **Read-only, few options.** Compact layout (Classic was tried live first: with no person pictures in
+  Home Assistant it drew a 330 px card with an empty middle; Compact is 115 px), `tap_action` more-info, and a `state:`
+  list that names home, away, unknown and unavailable in the board's language. Not reporting reads No data
+  or Offline, never Away. No map link, weather or extra chips. The card finds each phone's battery and
+  activity sensors from the person's own trackers, so no sensor ID is written.
+- **Languages.** The card translates its own words into en, it, fr, de and nl only, so times such as
+  "2 hours ago" stay English on the Cantonese, Khmer and Simplified Chinese builds; the note says so.
+
+**Gate:** `validate_dashboard.py` allows the card on People only, with these options only
+(`tests/v3/test_person_tracker_v3_048.py`).
+
+**Open, for the owner:** applying it to Home Command; whether Atlas and Halo get the same card (a live,
+Tier 3 change); and whether the People tiles move to `person.raymond`. Casa stays with Dot.
+
 ## V3-047 · 17/12/26 · Halo and Casa get Atlas's menu and a Scenes page
 
 **Status:** owner approved on 17/12/26, after seeing the drafts: save both boards, and keep the bills pages

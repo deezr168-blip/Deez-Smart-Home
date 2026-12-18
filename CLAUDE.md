@@ -18,7 +18,8 @@ concerns shared framework functionality or an individual dashboard's visual iden
 | **Atlas** | PC | Production, master structural reference | `halo-preview-pc` | No, stored in HA |
 | **Halo** | iPad (wall) | Production, follows Atlas's structure, own look | `halo-preview-ipad` | No, stored in HA |
 | **Casa** | iPhone | Production, follows Atlas's structure, own look | `halo-preview-iphone` | No, stored in HA |
-| **Home Command** | Any | Live test environment | `casaray-v3` | Generated here, but the live copy has drifted |
+| **Home Command** | Any | Live test environment; sidebar name "Solstice" | `casaray-v3` | Generated here, but the live copy has drifted |
+| **CasaRay · Living House** | Any | Live board, one full-screen house card on Home | `casaray-living-house` | No, stored in HA |
 
 - **The paths do not match the names.** `halo-preview-pc` is Atlas, not Halo. Check
   [the registry](docs/DASHBOARD_REGISTRY.md) before every write; it also holds the known gaps

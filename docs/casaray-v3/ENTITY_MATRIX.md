@@ -117,6 +117,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `number.r_energy_monitor_p110m_power_protection` | R/Energy Monitor P110M Power protection | Ray Bedroom | ok | ray-bedroom |
 | `number.r_energy_monitor_p110m_turn_off_in` | R/Energy Monitor P110M Turn off in | Ray Bedroom | ok | ray-bedroom |
 | `person.ai_q_huang` | Ai Q Huang | - | ok | home, rooms, people |
+| `person.raymond` | Raymond | - | ok | people |
 | `person.raymond_du` | Raymond Du. | - | absent | home, rooms, people |
 | `person.vinh_du` | Vinh Du | - | ok | home, rooms, people |
 | `scene.bedroom_bedroom_amber_bloom` | Bedroom Amber bloom | Ray Bedroom | ok | lighting |
@@ -267,6 +268,7 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `sensor.tapo_camera_bcca_battery` | Tapo C420 - East Wall Battery | Network | ok | cameras, house-health |
 | `sensor.vine_s_phone_battery_level` | Vinh’s phone Battery level | - | absent | people, network |
 | `sensor.vine_s_phone_battery_state` | Vinh’s phone Battery state | - | absent | people |
+| `sensor.washing_machine_status` | Washing machine Status | - | unavailable | rooms |
 | `siren.tapo_c200_stockroom_siren` | Tapo C200 - Stockroom Siren | Network | ok | security |
 | `siren.tapo_c425_north_wall_siren` | Tapo C425 - North Wall Siren | Network | absent | security |
 | `siren.tapo_h200` | Tapo H200 | Network | ok | security |
