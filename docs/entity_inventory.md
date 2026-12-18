@@ -196,7 +196,7 @@ they are pointing at a bridge that is not answering.
 | `switch.lg_fridge_express_mode` | LG-Fridge Express mode | Kitchen | off | LIVE |
 | `switch.lph_se_dcd9_power` | LPH-SE DCD9 Power | Ray Bedroom | on | LIVE |
 | `switch.lph_se_dcd9_pump_cycling` | LPH-SE DCD9 Pump cycling | Ray Bedroom | on | LIVE |
-| `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Parents Room | off | LIVE |
+| `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Parents Room | — | **GONE** 18/12/2026: not in the entity registry (Atlas audit) |
 | `switch.r_energy_monitor_p110m` | R/Energy Monitor P110M | Ray Bedroom | on | LIVE |
 | `switch.smart_pet_feeder_motion_alarm` | — | — | — | NOT EXPOSED |
 | `switch.smart_pet_feeder_privacy_mode` | — | — | — | NOT EXPOSED |
@@ -265,7 +265,7 @@ that way. Do not repoint them at Ray Bedroom.
 | `sensor.gas_bill_status` | — | NOT EXPOSED |
 | `sensor.living_room_living_hue_hue_sensor_illuminance` | 35 lx | LIVE |
 | `sensor.living_room_living_hue_hue_sensor_temperature` | 18.7 °C | LIVE |
-| `sensor.living_room_ringring_battery` | **21 %** | LIVE — **low** |
+| `sensor.living_room_ringring_battery` | — | **GONE** 18/12/2026: not in the entity registry (Atlas audit) |
 | `sensor.powerpal_gateway_powerpal_battery` | — | NOT EXPOSED |
 | `sensor.powerpal_gateway_powerpal_daily_energy` | — | NOT EXPOSED |
 | `sensor.powerpal_gateway_powerpal_power` | — | NOT EXPOSED |
@@ -310,6 +310,12 @@ that way. Do not repoint them at Ray Bedroom.
 | `media_player.55_qled_4k_ai` | 55" QLED 4k AI | off | LIVE |
 | `media_player.living_room_tv_samsung_q9_series_65` | [TV] Samsung Q9 Series (65) | on, vol 0.28 | LIVE |
 | `media_player.pogo` | Pogo | **unavailable** | LIVE (unavail) |
+
+TV media players, verified live on 19/12/2026 (see `docs/live/tv_now_playing_2026-12-19.md`): the Samsung
+LAN entities are `media_player.living_room_tv_samsung_q9_series_65`, `media_player.55_qled_4k_ai_qa55q7faawxxy_2`
+(Parents' room) and `media_player.rays_samsung_tv_qa55q7faawxxy_2` (Ray's room). `media_player.55_qled_4k_ai_qa55q7faawxxy`
+no longer exists, and `media_player.q70f8036` is the Parents' room Cast entity ("Dad's Samsung Tv"), not Ray's.
+
 | `person.ai_q_huang` | Ai Q Huang | not_home | LIVE |
 | `person.raymond_du` | Raymond Du. | home | LIVE |
 | `person.vinh_du` | Vinh Du | home | LIVE |

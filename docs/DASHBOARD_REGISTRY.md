@@ -10,14 +10,14 @@ role it plays. Owner rule, 17/12/2026. The rules themselves are in
 |---|---|---|---|---|---|
 | **Atlas** | PC | Production | Master reference | Independent | `halo-preview-pc` |
 | **Halo** | iPad | Production | Inherits Atlas structure | Independent | `halo-preview-ipad` |
-| **Casa** | iPhone | Production | Inherits Atlas structure | Independent | `halo-preview-iphone` |
+| **Casa** | iPhone | Production | Inherits Atlas structure | Independent | `casa-v4` |
 | **Home Command** | Cross-device | Live test / development | Experimental | Undecided | `casaray-v3` |
 
 Deploying to Atlas, Halo or Casa needs the owner's approval. So does moving anything from
 Home Command into production.
 
 **The paths do not match the names.** `halo-preview-pc` is Atlas, not Halo, and
-`halo-preview-iphone` is Casa. Check this table before every write. Renaming a path breaks every
+`casa-v4` is Casa (the old Casa was `halo-preview-iphone`). Check this table before every write. Renaming a path breaks every
 link inside that dashboard, so it is a separate piece of work that needs the owner's approval.
 
 ### How sure each mapping is
@@ -30,7 +30,7 @@ dashboards were checked in live Home Assistant on 17/12/2026.
 |---|---|
 | Atlas | Log entries named `atlas-pc-*` from 14/12 and 15/12/2026 all target `halo-preview-pc` |
 | Halo | Stored title on 16/12/2026 was "Halo · iPad" |
-| Casa | Confirmed by the owner on 17/12/2026. Stored title renamed to "Casa · iPhone" the same day, with the owner's approval |
+| Casa | Confirmed by the owner on 17/12/2026 as `halo-preview-iphone`. On 18/12/2026 the owner made `casa-v4` the main Casa ("Casa v4 shall be the main true casa board"); its stored title is now "Casa · iPhone" |
 | Home Command | Stored title on 14/12/2026 was "Home Command" |
 
 ### Who maintains what
@@ -79,12 +79,18 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
 ## Not part of the four
 
 - `casaray-v2` and `deez-smart-home` are frozen: reference and recovery only (AGENTS.md section 1).
-- **`casa-v4` is the next version of Casa, in preview.** The owner asked for it on 17/12/2026. It is a
-  separate dashboard, visible to administrators only, with Home, Rooms, Living room, Parents' room,
-  Kitchen, Ray's room and Dining built so far. Its menu follows Atlas's board order, and boards not
-  built yet open on `halo-preview-iphone`. Casa stays `halo-preview-iphone` until the owner approves
-  the change-over. The two share one language switch. Like the other three, its configuration is
-  kept privately, not here.
+- **`casa-v4` became Casa on 18/12/2026**, at the owner's request. It keeps its own Home and six room
+  pages, and now also holds the 36 other pages that used to live only on `halo-preview-iphone` (Bills and
+  its sub-pages, Cameras, Security, Energy and the rest), so none of its links leave the board. Sidebar
+  name "Casa · iPhone", phone icon. The old board, `halo-preview-iphone`, was deleted on 18/12/2026 with
+  the owner's yes ("Delete it now"). Rollback copies:
+  `rollback-casa-v4-18-12` and `rollback-casa-iphone-18-12` (hidden, admin-only).
+  The 36 carried-over pages were restyled to the `casa-v4` look on 18/12/2026; rollback copy of the
+  board just before that: `rollback-casa-iphone-restyle-18-12` (hidden, admin-only).
+  On 19/12/2026 Casa got the owner's mock-up layout for wide screens (sidebar and multi-column grid from
+  800px, phone layout unchanged) with `scripts/casa_v4_mockup_layout.js`; rollback copy of the board just
+  before that: `rollback-casa-v4-mockup-19-12` (hidden, admin-only). Casa now holds no links into any other
+  board.
 - `casaray-v3-next`, the side-by-side copy from the 15/12/2026 deploy pack, was deleted from Home
   Assistant on 17/12/2026 at the owner's request. A private backup was checked first. The deploy
   pack still describes it.

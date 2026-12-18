@@ -8,6 +8,154 @@ This file starts on 17/12/2026. Earlier history is in `design/casaray-v3/DECISIO
 **Before modifying a dashboard, determine whether the requested change concerns shared framework
 functionality or an individual dashboard's visual identity.**
 
+## 19/12/2026
+
+### [FIX] Halo: Person tracker follows the language button
+
+Approved by the owner on 19/12/2026 ("Save it").
+
+- **Halo (iPad):** the three Person tracker cards on Home showed mixed labels (Chinese and English together) in
+  both modes. Each is now an English card (Home, Away, No data, Offline) and a Chinese card with pinyin, shown
+  by the language button like the rest of the board. The cards' "1 hour ago" line follows Home Assistant's own
+  language and stays English.
+- **Built on the current board:** the iPad had been changed again by another agent (layout on Kitchen,
+  Lighting, Bills, Entertainment and Alerts) with no coordination entry; that work was kept.
+- **Removed:** nothing. **Unchanged:** the same pages, entities and actions. Read back after saving.
+
+### [LIVE TEST] TV now-playing cards on CasaRay, Halo, Atlas and Solstice
+
+Asked for by the owner on 19/12/2026 ("I want to have cards that show what the tv is watching"). Saved live
+through the owner's Chrome on 19/12/2026, about 01:30 Melbourne. Full record, entity table and template:
+`docs/live/tv_now_playing_2026-12-19.md`.
+
+- **What the TVs report:** the three Samsung TVs give Home Assistant on/off, volume and mute only. No app,
+  channel or title was reported in 10 days of history. A title shows only when something is cast or
+  DLNA-played to the TV, and the cards read those Cast/DLNA entities for it.
+- **Cards:** one card per TV (Living room, Parents' room, Ray's room) showing Now playing / Paused with the
+  title, or On / Off / not reporting, plus volume. Unavailable is shown as not reporting, never as Off or 0.
+- **Solstice and Halo:** the Entertainment status cards for Living and Parents+Ray were replaced by the three
+  per-TV cards. Solstice's "In use" card pointed at a Parents' TV entity that does not exist and counted the
+  Parents' Cast entity as Ray's TV; both now use the live Samsung entities.
+- **Atlas:** a now-playing line under each TV heading on Entertainment; the summary pill counts Ray's TV by its
+  own entity.
+- **CasaRay:** new TV subview and a TV shortcut on the Living House side panel.
+- **Not changed:** Casa · iPhone, English/Chinese behaviour, skins, navigation and the TV control cards. No
+  entity, helper, integration or install was added. A hidden admin-only rollback copy of each board was saved
+  first (`rollback-nowplaying-<url_path>`) and matched; each board was re-read right before saving and read back after.
+- **Follow-up, not done:** the Solstice source (`src/casaray_v3/manifest.yaml`, `views/network.yaml`) and
+  `dashboards/casaray_v2.yaml` still use `media_player.55_qled_4k_ai_qa55q7faawxxy` and treat
+  `media_player.q70f8036` as Ray's TV.
+
+### [CASA] Casa · iPhone: mock-up layout on wide screens, own pages only
+
+Follows the owner's 16 CasaRay mock-ups ("Get my casa board looking like that mock up") and the rule "Each board
+should have its own same build for each page they shouldnt be pullung page from othrr build". Saved live to
+`casa-v4` through the owner's Chrome on 19/12/2026, about 01:05 Melbourne, after the live config read back
+identical to the rollback copy. Read back after saving: identical to what was saved. All 43 pages kept.
+
+- **Rollback copy first:** hidden, admin-only dashboard `rollback-casa-v4-mockup-19-12` ("Rollback · Casa iPhone ·
+  before mock-up layout 19/12") holds the exact board from before this change (read back, identical).
+- **Layout:** `scripts/casa_v4_mockup_layout.js` rebuilds every page's body. Below 800px wide (iPhone) the page is
+  the same single column as before. From 800px the page widens to 1680px and its sections flow into 2 columns
+  (3 from 1400px, 4 from 1800px). Home follows the mock-up rows: greeting, attention and people chips; house
+  power, climate, security, sunlight and favourites; rooms; energy, attention, activity and cameras; weather,
+  forecast, next bill and Assist (two panels a row between 800px and 1399px).
+- **Sidebar:** from 1100px a sticky CasaRay sidebar (new `casa_side_item` template) lists Home, Rooms, Energy,
+  Security, Cameras, Climate, Entertainment, Bills, Automations, People, House Health and Alerts, all `/casa-v4/`
+  pages, plus an Assist button. English and Chinese follow `input_boolean.halo_iphone_chinese`; the current
+  section is highlighted.
+- **Own pages only:** removed the unused `halo_left_menu` template, the only thing on Casa that linked to Atlas,
+  Halo or Solstice. Casa now has no links into another board.
+- **Entities repaired:** purifier tiles moved from the dead SmartThings purifier to the live LocalThings one
+  (`fan.living_air_purifier`, `switch.living_air_purifier_power`, `sensor.living_air_purifier_dust`,
+  `_fine_dust`, `_super_fine_dust`); 12 Hue power and energy tiles moved to their re-registered `_2` sensors.
+- **Left out of the mock-ups, no device in Home Assistant:** home battery, alarm panel, door lock, garage door, EV
+  charger, a bathroom page, water and gas usage meters, network speed test.
+- **Still broken, not changed:** `camera.tapo_c425_north_wall_hd_stream_direct` (camera entity missing),
+  `switch.mainroomlight_switch_1` (missing), `sensor.living_room_ringring_battery` (missing),
+  `sensor.living_room_air_purifier_pm2_5_health_concern` (SmartThings, no LocalThings equivalent).
+- **Other boards, report only:** Atlas Ledger links to Solstice; CasaRay · Living House links to Solstice and Atlas;
+  Atlas links to Solstice and Atlas Ledger; `navbar-card-templates` links to Solstice. Left unchanged.
+- Impact: Atlas, Halo, Solstice not affected. No theme changed.
+
+### [HALO] [FIX] Halo: live page check, clipped labels and removed devices
+
+Asked for by the owner on 19/12/2026 ("Check live pages"). Every Halo page was opened at the wall iPad's
+sizes (1180 × 820 with and without the sidebar, and 820 × 1180 portrait). No page showed an error card,
+a missing-entity warning or sideways scrolling.
+
+- **Lighting:** the Living room and Dining scene groups each took a third of the row, so names were cut off
+  ("Concen…", "Midwin…"). Both are now full width with six buttons a row, the same as Ray's room scenes.
+- **Bills (Electricity, Gas, Water, Car insurance):** the "Update bill record" card sat alone in a third of the
+  row, so "Due date" read "D…". The section now takes two thirds of the row and the card fills it. Council
+  and VicRoads already share their row and are unchanged.
+- **Alerts:** the RingRing doorbell battery no longer exists in Home Assistant, so it was always counted as
+  "not reporting". It is removed from both battery checks, the all-dark total goes from 8 to 7 and Warnings
+  now reads "All 7 checks answered", as on Atlas on 18/12/2026.
+- **Kitchen:** the "Fridge · No data" reading pointed at the old fridge's temperature sensor, which no longer
+  exists. The new fridge reports no temperature, so the reading is removed rather than repointed.
+- **Left as they are:** the parents' room main-light tiles (owner decision of 18/12/2026), the north wall
+  camera (its stream entity is missing in the camera integration, and the page says so), the Powercalc
+  estimates that show "No reading", and the unavailable Hue scenes and solar readings.
+- **Not changed:** English/Chinese behaviour, the skin and the navigation. No entity, helper or action was
+  added. A hidden admin-only rollback copy was saved first and matched, and the board was read back after
+  saving. Portrait still crowds some headers and room shortcuts; that is reported, not changed.
+
+### [ATLAS] Atlas PC: 05 Needs attention heading matches 02 to 04
+
+Follows the owner's "05 will be needs attention" task. Saved live to the Home view of `halo-preview-pc` through
+the owner's Chrome on 19/12/2026, about 00:50 Melbourne, after the live config read back unchanged since the
+reorder above (hash `582f66747da84050`). Read back after saving: hash `7773850ca62fe32c`; every other page is
+byte-for-byte unchanged.
+
+- **Rollback copy first:** hidden, admin-only dashboard `rollback-atlas-05-head-18-12` ("Rollback · Atlas PC ·
+  before 05 heading 18/12") holds the exact board from before this change (read back, same hash).
+- **Heading:** 05 now has its own navy heading card, styled like 04: small label "05 / NEEDS ATTENTION"
+  (需要留意 · Xūyào liúyì) over the title "House checks" (家居检查 · Jiājū jiǎnchá · House checks), following
+  `input_boolean.halo_pc_chinese`.
+- **Checks card:** the same card as before, under the heading, with only its old bold "05 / Needs attention" title
+  line taken out. Its 17 checks, wording and style are unchanged.
+- **Removed:** nothing. Checked after saving: the Home page reads 02, 03, 04, 05 in order with no error cards.
+
+### [ATLAS] Atlas PC: Home page sections reordered (People 02, Room control 03, Utility 04, Needs attention 05)
+
+Asked for by the owner on 18/12/2026 ("Atlas home page move the person tracker to upper right as 02/ people
+make room control 03/ utility 04 move energy to 04", then "05 will be needs attention"). Saved live to the Home
+view of `halo-preview-pc` through the owner's Chrome on 19/12/2026, about 00:30 Melbourne, after the live config
+was read back unchanged since the broken-card repairs (hash `b7450b9cdb7c86d5`). Read back after saving: hash
+`582f66747da84050`; every other page is byte-for-byte unchanged.
+
+- **Rollback copy first:** hidden, admin-only dashboard `rollback-atlas-home-order-18-12` ("Rollback · Atlas PC ·
+  before home reorder 18/12") holds the exact board from before this change (read back, same hash). To roll back,
+  paste its raw config into `halo-preview-pc`.
+- **Right-hand column, top to bottom:** 02 People (the person tracker block, moved up from below the house map,
+  where it was 03), 03 Room control (new heading over the existing Lighting and Climate tiles), 04 Utility (new
+  heading over the existing Energy tile), 05 Needs attention (was 02; its checks are unchanged).
+- **Left-hand column:** 01 House at a glance and the house map, unchanged.
+- **Headings:** the 02, 03 and 04 headings use the 01 heading's navy card style; the new headings follow
+  `input_boolean.halo_pc_chinese` like the rest of Atlas (房间控制 · Fángjiān kòngzhì / ROOM CONTROL,
+  公用事业 · Gōngyòng shìyè / UTILITY).
+- **Removed:** nothing. **Unchanged:** every card, entity, tap action, the navbar, header band, theme and the
+  phone-width rule that puts the right-hand column first. Checked after saving: the Home page renders with no
+  error cards on the PC screen.
+- **Halo and Casa:** not changed. Their Home pages keep their own order until the owner asks to carry this over.
+
+### [FIX] Halo and Casa: both languages finished on Laundry, pinyin above on Casa
+
+Approved by the owner on 18/12/2026 ("Carry it to casa-v4", then "Save both").
+
+- **Halo (iPad):** the Laundry page now has separate English and Chinese cards, like the rest of the board.
+  In Chinese mode the washer tiles show pinyin above the names and Chinese washer states, and the note is
+  in Mandarin. The Home page's Person tracker heading, the Rooms page's laundry tile and the two room
+  temperature cards (title, humidity, min and max labels) also read correctly in Chinese with pinyin.
+- **Casa (iPhone, `casa-v4`):** the pinyin work drafted for the old iPhone board was carried over. In Chinese
+  mode, pinyin now sits above 16 section headings, the 6 camera buttons' names and status lines, and 3 chart
+  titles, instead of beside them. The Energy solar totals show kWh. English mode is unchanged, and the new
+  heading style another agent gave Casa on 18/12/2026 is kept.
+- **Built on the current boards:** both boards had been changed by another agent since the drafts, without a
+  coordination entry, so both were rebuilt on the live versions and that work was kept.
+- **Removed:** nothing. **Unchanged:** the same pages, entities and actions. Read back after saving.
+
 ## 18/12/2026
 
 ### [LIVE TEST] Home Command: SmartThings tiles swapped or removed
@@ -26,6 +174,96 @@ entities are unavailable.
   same swap, plus the two Living room Hue motion sensors and the night light moved to their live Hue
   copies. Hidden admin-only rollback copies `rollback-smartthings-<path>` were saved first. Casa iPhone
   (`casa-v4`) is not touched.
+
+### [PRODUCTION] Atlas PC: four broken-card repairs
+
+Approved by the owner on 18/12/2026 ("All 4 fixes"), after the broken-card audit below. Saved live to
+`halo-preview-pc` through the owner's Chrome on 18/12/2026, after the live config was read back unchanged
+(hash `56efed29a4c0c123`). Read back after saving: hash `b7450b9cdb7c86d5`, 41 pages. Task TASK-047.
+
+- **Rollback copy first:** hidden, admin-only dashboard `rollback-atlas-cards-18-12` holds the exact board from
+  before this change (read back, same hash). To roll back, paste its raw config into `halo-preview-pc`.
+- **Energy:** the fossil fuel share tile now reads `sensor.electricity_maps_grid_fossil_fuel_percentage`
+  (the `_2` copy no longer exists).
+- **Language:** 64 references to the dead `input_boolean.chinese_dashboard` (Automations and four hidden V2
+  pages) now read Atlas's own `input_boolean.halo_pc_chinese`, so those cards follow Atlas's language.
+- **Alerts:** the RingRing doorbell battery check is gone from both alert summaries, since that sensor no longer
+  exists; their "all checks answered" and "No data" counts now expect 6 checks, not 7.
+- **Automations:** the Hue "Coming home" tile and its "02 / Hue automations" block are removed, with the Hue chip
+  in the page header. The Hue bridge no longer offers any automation switch.
+- **Not changed:** the parents' room main-light tiles; the owner says the switch is faulty and chose "Leave them
+  showing"; the Atlas
+  dashboard switcher change made earlier today by another agent is kept; Halo, Casa, `casa-v4` and Home Command
+  untouched.
+
+---
+
+### [PRODUCTION] Casa · iPhone: carried-over pages restyled to the Casa v4 look
+
+Asked for by the owner on 18/12/2026 ("Update casa board alot seems to look like the halo or old pages"). Done live
+through the owner's browser on 18/12/2026, about 23:20 to 23:55 Melbourne. The owner then pointed to their CasaRay
+mock-ups in Google Drive (folder "CasaRay Mockups"); a second pass matched the pages to them (see "Mock-up pass" below).
+
+- **Rollback first:** the whole `casa-v4` board was copied to `rollback-casa-iphone-restyle-18-12` (hidden,
+  admin-only) and read back identical (43 pages). To undo one page, copy that page back from it.
+- **36 carried-over pages** (every page except Home and the six Casa v4 room pages, which are unchanged): each now
+  opens with the Casa header (slide-out menu with the current page lit, CASARAY mark, time, 中文/EN switch) and a
+  Back button with the page title and icon, in English and Chinese with pinyin. The old Halo side menu, Halo title
+  blocks, the "NN / CASA RAY" hero and Local time cards were removed. Sections pages became single-column Casa pages
+  (panel view, CasaRay V3 theme, Casa background); cards that sat half width are kept two to a row.
+- **Colours and shapes:** Halo navy cards, borders, text and accent colours were mapped to the Casa v4 palette, corners
+  to 14 px, 10.5 px labels to 12 px, on the pages and in the `halo_look_*` button-card templates. The now unused
+  `halo_left_menu` template was left in place.
+- **Back buttons:** the old full-width arrow buttons were removed; the Casa Back button now goes where they went
+  (Garage, Guest room, House health to Rooms; Security and the six camera pages to Cameras).
+- **Checks:** every save re-read the live board first, saved one page, and was read back identical; no entity was lost
+  on any page. All 43 pages were opened at phone width: no error cards and no sideways scrolling on any restyled page.
+  The one error card on the board is on the untouched Parents' room page (an entity that no longer exists).
+- **Mock-up pass (about 23:30 to 23:55 Melbourne):** section titles on 11 pages (Garage, Security, Bill details,
+  Council bills, Gold Coast council, Entertainment, House health, People, Automations, Guest room, Scenes) now read as
+  the mock-ups do: small uppercase labels with a blue icon, without the old "01 /" numbers. Plain Home Assistant cards
+  on all 36 carried-over pages now use the Casa card look (navy gradient, thin border, 14 px corners, Casa text colours)
+  through card variables on each page. The old "CASA / room / time / weather" card was removed from Garage and Guest
+  room (the header already shows the time). Same checks as above; every page saved ok and read back identical.
+
+### [PRODUCTION] Casa v4 is now Casa, the iPhone board
+
+Asked for by the owner on 18/12/2026: "Casa v4 shall be the main true casa board please remove casa iphone and
+make the casa v4 the new casa iphone". Done live through the owner's browser on 18/12/2026, about 23:00 Melbourne.
+
+- **Rollback first:** both boards were copied to hidden, admin-only dashboards and checked identical:
+  `rollback-casa-v4-18-12` and `rollback-casa-iphone-18-12`. Atlas PC was copied to
+  `rollback-casa-switch-halo-preview-pc-18-12` before its one-link change.
+- **`casa-v4` (now "Casa · iPhone"):** keeps its own Home and six room pages unchanged. The 36 pages it lacked were
+  copied from `halo-preview-iphone` as they were (Garage, Guest room, Lighting, Climate, Cameras and the six camera
+  pages, Security, Energy, Bills and its nine sub-pages, Entertainment, House health, Network, Alerts, House map,
+  Weather, Bin day, Family, People, Automations, Tracked devices, Scenes), with the 18 button-card templates they use
+  (no name clashes). Every `/halo-preview-iphone/...` link on the board, 127 on Casa v4's own pages included, now
+  points at `/casa-v4/...`; none is left. Pages its Home menu links to became sub-pages with a back arrow to Home;
+  Entertainment and Scenes stay as tabs because nothing links to them. Dashboard title and sidebar name "Casa · iPhone",
+  phone icon, visible to all users. Saved after a fresh re-read, then read back identical. Checked at 390 px: Home,
+  Bills and the side menu open, and the menu stays on `casa-v4`.
+- **`halo-preview-iphone`:** deleted from Home Assistant on 18/12/2026 at about 23:15 Melbourne, on the owner's yes
+  ("Delete it now"). Just before, its live configuration was checked identical to `rollback-casa-iphone-18-12`, and no
+  other dashboard still linked to it. To restore it, create a dashboard at that path and paste the rollback copy in.
+- **Atlas PC:** its dashboard switcher entry "Halo · iPhone" (`/halo-preview-iphone`) now reads "Casa · iPhone" and
+  opens `/casa-v4`. No other dashboard, automation or script on record links to the old path. Home Assistant's
+  default dashboard is still Solstice. Which board the owner's phone app opens is set on the phone itself.
+- Languages: both boards already used the same Simplified Chinese switch; nothing changed there.
+
+---
+### [ATLAS] [DOCS] Broken-card audit of Atlas, nothing changed live
+
+Asked for by the owner on 18/12/2026 ("You pick"). Read-only audit of `halo-preview-pc` in the owner's Chrome;
+no save. Full record: `docs/casaray-v3/ATLAS_CARD_AUDIT_2026-12-18.md`, task TASK-047.
+
+- **Checked:** 41 pages, about 2,650 cards, 303 entity IDs against the live state list and registry; every page
+  opened and searched for error cards and "No data"; 17 custom card types loaded; 29 navigation links resolve.
+- **Broken:** 5 cards show "Entity not found" (Parents' room and Lighting main light, Energy fossil fuel share,
+  Automations Hue "Coming home", plus the hidden V2 Parents' room). 23 language card pairs (Automations and four
+  hidden V2 pages) read the dead `input_boolean.chinese_dashboard`, so they stay English when Atlas is in Chinese.
+- **Proposed, waiting for the owner:** four binding repairs and one choice about the parents' room main light.
+- **Atlas, Halo, Casa, `casa-v4`, Home Command:** not changed. Halo, Casa and `casa-v4` were not read.
 
 ### [LIVE TEST] Home Command: room comfort card
 

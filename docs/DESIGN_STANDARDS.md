@@ -11,7 +11,7 @@ not repeated here.
 |---|---|---|
 | Atlas | The Atlas board designs applied on 14/12/2026 | Own layout and artwork, shared theme |
 | Halo | The owner's Halo board designs, applied from 08/12/2026 | Own layout, shared theme |
-| Casa | The owner's 20 Casa design photos of 17/12/2026 | Live: a single-column port of Halo, shared theme. The new look is being built separately as `casa-v4` |
+| Casa | The owner's 20 Casa design photos of 17/12/2026 | Live since 18/12/2026: `casa-v4`; the old Casa pages it carried over were restyled to its look on 18/12/2026; shared theme |
 | Home Command | Undecided | Carries Atlas boards from the 14/12/2026 cutover |
 
 **Casa's look comes from the owner's photos.** They show a near-black blue background, glass cards
