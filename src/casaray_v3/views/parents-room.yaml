@@ -97,21 +97,11 @@ sections:
       - {c: sensor_tile, entity: sensor.emergency_button_mum_signal_level, name: {t: parents.mum_signal}}
       - {c: note, key: parents.emergency_note}
 
-  # Entertainment | television
+  # Entertainment (the TV's SmartThings info tiles were removed 18/12/26: SmartThings is over its API limit)
   - span: 1
     heading: h.entertainment
     cards:
       - {c: media, entity: media_player.55_qled_4k_ai_qa55q7faawxxy_2}
-  - span: 1
-    heading: h.television
-    cards:
-      - {c: sensor_tile, entity: sensor.master_bedroom_55_qled_4k_ai_power, name: {t: plug.drawing}}
-      - {c: sensor_tile, entity: sensor.master_bedroom_55_qled_4k_ai_energy, name: {t: parents.tv_energy}}
-      - {c: sensor_tile, entity: sensor.master_bedroom_55_qled_4k_ai_energy_saved, name: {t: parents.tv_saved}}
-      - {c: sensor_tile, entity: sensor.master_bedroom_55_qled_4k_ai_tv_channel_name, name: {t: parents.tv_channel}}
-      - {c: sensor_tile, entity: sensor.master_bedroom_light_sensor_55_qled_4k_ai_illuminance, name: {t: parents.room_light}}
-      - {c: sensor_tile, entity: sensor.master_bedroom_light_sensor_55_qled_4k_ai_brightness_intensity, name: {t: parents.tv_brightness}}
-      - {c: control_tile, entity: switch.master_bedroom_light_sensor_55_qled_4k_ai, name: {t: parents.tv_light_sensor}, columns: 12}
 
   # Power point | air-con maintenance and sensor health
   - span: 1

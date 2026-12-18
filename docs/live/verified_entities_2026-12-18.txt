@@ -20,3 +20,14 @@ sensor.casaray_bill_history|CasaRay bill history|-|ok
 # States: read live through the read-only Home Assistant connector, 18/12/26 (name, state "home").
 # Add a row only with the same two kinds of evidence; never an ID already in the export.
 person.raymond|Raymond|-|ok
+# Air purifier on LocalThings (local LAN integration), added 18/12/26 after SmartThings stopped answering
+# (its config entry reports the SmartThings API quota exceeded). IDs and states read live in the owner's
+# signed-in browser, 18/12/26 (entity registry + state list); device reports ARTIK051_TVTL_18K, Samsung Electronics.
+fan.living_air_purifier|Air purifier|Living|ok
+switch.living_air_purifier_power|Air purifier Power|Living|ok
+switch.living_air_purifier_display_light|Air purifier Display light|Living|ok
+sensor.living_air_purifier_dust|Air purifier Dust|Living|ok
+sensor.living_air_purifier_fine_dust|Air purifier Fine dust|Living|ok
+sensor.living_air_purifier_super_fine_dust|Air purifier Super fine dust|Living|ok
+sensor.living_air_purifier_odor|Air purifier Odor|Living|ok
+sensor.living_air_purifier_filter_progress|Air purifier Filter progress|Living|ok

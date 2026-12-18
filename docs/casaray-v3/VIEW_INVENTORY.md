@@ -10,10 +10,10 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 |---|---|---|---|---|---|---|
 | 1 | `home` | native | `views/home.yaml` | 53 | — | 11 |
 | 2 | `rooms` | native | `views/rooms.yaml` | 19 | — | 3 |
-| 3 | `living-room` | native | `views/living-room.yaml` | 43 | — | 19 |
+| 3 | `living-room` | native | `views/living-room.yaml` | 38 | — | 19 |
 | 4 | `kitchen` | native | `views/kitchen.yaml` | 22 | — | — |
 | 5 | `dining` | native | `views/dining.yaml` | 27 | — | 19 |
-| 6 | `parents-room` | native | `views/parents-room.yaml` | 37 | — | 13 |
+| 6 | `parents-room` | native | `views/parents-room.yaml` | 30 | — | 13 |
 | 7 | `ray-bedroom` | native | `views/ray-bedroom.yaml` | 30 | — | 8 |
 | 8 | `garage` | native | `views/garage.yaml` | 12 | — | — |
 | 9 | `guest-room` | native | `views/guest-room.yaml` | 9 | — | 3 |
@@ -80,9 +80,20 @@ For each rebuilt view, every V2 entity that is not on the rebuild itself, or tha
 |---|---|---|---|---|---|
 | `zone.home` | Home | People · `people` | native | — | on native People beside the three people, a zero shown as such only while all of them answer; native Rooms counts the people instead |
 
-### living-room (0: none)
+### living-room (10: 10 blocked)
 
-Every V2 entity of this view is on its native rebuild.
+| Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
+|---|---|---|---|---|---|
+| `fan.living_room_air_purifier` | Air purifier | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows fan.living_air_purifier from LocalThings instead |
+| `select.living_room_air_purifier_lamp` | Air purifier Lamp | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has a display-light switch, not added here because V2 has no toggle for it |
+| `sensor.living_room_air_purifier_air_quality` | Air purifier Air quality | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has no equivalent reading |
+| `sensor.living_room_air_purifier_odor_sensor` | Air purifier Odor sensor | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows sensor.living_air_purifier_odor from LocalThings instead |
+| `sensor.living_room_air_purifier_pm1` | Air purifier PM1 | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows sensor.living_air_purifier_super_fine_dust from LocalThings instead |
+| `sensor.living_room_air_purifier_pm10` | Air purifier PM10 | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows sensor.living_air_purifier_dust from LocalThings instead |
+| `sensor.living_room_air_purifier_pm10_health_concern` | Air purifier PM10 health concern | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has no equivalent reading |
+| `sensor.living_room_air_purifier_pm1_health_concern` | Air purifier PM1 health concern | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has no equivalent reading |
+| `sensor.living_room_air_purifier_pm2_5` | Air purifier PM2.5 | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); native Living room shows sensor.living_air_purifier_fine_dust from LocalThings instead |
+| `sensor.living_room_air_purifier_pm2_5_health_concern` | Air purifier PM2.5 health concern | — | blocked | — | SmartThings copy, unavailable since its API limit (checked 18/12/26); LocalThings has no equivalent reading |
 
 ### kitchen (0: none)
 
@@ -92,9 +103,17 @@ Every V2 entity of this view is on its native rebuild.
 
 Every V2 entity of this view is on its native rebuild.
 
-### parents-room (0: none)
+### parents-room (7: 7 blocked)
 
-Every V2 entity of this view is on its native rebuild.
+| Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
+|---|---|---|---|---|---|
+| `sensor.master_bedroom_55_qled_4k_ai_energy` | 55" QLED 4k AI Energy | — | blocked | — | Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player |
+| `sensor.master_bedroom_55_qled_4k_ai_energy_saved` | 55" QLED 4k AI Energy saved | — | blocked | — | Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player |
+| `sensor.master_bedroom_55_qled_4k_ai_power` | 55" QLED 4k AI Power | — | blocked | — | Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player |
+| `sensor.master_bedroom_55_qled_4k_ai_tv_channel_name` | 55" QLED 4k AI TV channel name | — | blocked | — | Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player |
+| `sensor.master_bedroom_light_sensor_55_qled_4k_ai_brightness_intensity` | Light Sensor - 55" QLED 4k AI Brightness intensity | — | blocked | — | Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player |
+| `sensor.master_bedroom_light_sensor_55_qled_4k_ai_illuminance` | Light Sensor - 55" QLED 4k AI Illuminance | — | blocked | — | Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player |
+| `switch.master_bedroom_light_sensor_55_qled_4k_ai` | Light Sensor - 55" QLED 4k AI | — | blocked | — | Dad's TV SmartThings info, unavailable since the SmartThings API limit (checked 18/12/26); TV control stays on the Samsung LAN media player |
 
 ### ray-bedroom (0: none)
 
@@ -179,4 +198,4 @@ Every V2 entity of this view is on its native rebuild.
 | en | `dashboards/casaray_v3.yaml` | `/casaray-v3` | 51 | 0 | 0 |
 | yue | `dashboards/casaray_v3/dist/casaray_v3_yue.yaml` | `/casaray-v3-yue` | 51 | 0 | 0 |
 | km | `dashboards/casaray_v3/dist/casaray_v3_km.yaml` | `/casaray-v3-km` | 51 | 0 | 0 |
-| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 51 | 355 | 0 |
+| zh-Hans | `dashboards/casaray_v3/dist/casaray_v3_zh-hans.yaml` | `/casaray-v3-zh` | 51 | 346 | 0 |

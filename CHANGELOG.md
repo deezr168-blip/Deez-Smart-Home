@@ -10,6 +10,23 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [LIVE TEST] Home Command: SmartThings tiles swapped or removed
+
+Asked for by the owner on 18/12/2026 ("Swap and tidy"). SmartThings is over its API limit and all of its
+entities are unavailable.
+
+- **Living room:** the air purifier tiles now use the LocalThings entities (`fan.living_air_purifier` and
+  its PM1, PM2.5, PM10 and odour sensors). The CAQI air-quality and three health-concern tiles are gone, the
+  top strip's air-quality chip now reads PM2.5, and the purifier lamp tile is gone (V2 has no toggle for
+  the new display-light switch). The power board boot setting widens to fill the row.
+- **Parents' room:** the TV's SmartThings info tiles (power, energy, channel, light sensor) are gone. TV
+  control stays on the Samsung LAN media player.
+- **Migration map:** the retired SmartThings IDs are recorded as `blocked` with the reason.
+- **Live boards (outside the repo, 18/12/2026, owner's word):** CasaRay, Halo, Atlas and Solstice had the
+  same swap, plus the two Living room Hue motion sensors and the night light moved to their live Hue
+  copies. Hidden admin-only rollback copies `rollback-smartthings-<path>` were saved first. Casa iPhone
+  (`casa-v4`) is not touched.
+
 ### [LIVE TEST] Home Command: room comfort card
 
 Asked for by the owner on 18/12/2026. Not deployed from this repo.

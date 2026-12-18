@@ -548,7 +548,6 @@ class RoomsBatch(unittest.TestCase):
     def test_ordinary_settings_keep_v2_toggles(self):
         for p, e in [("kitchen", "switch.k_coffee_p100_led"), ("kitchen", "switch.lg_fridge_express_mode"),
                      ("garage", "switch.g_monitor_freezer_p110m_led"),
-                     ("parents-room", "switch.master_bedroom_light_sensor_55_qled_4k_ai"),
                      ("dining", "switch.dining_room_smart_pet_feeder_time_watermark")]:
             self.assertEqual(self.acts(p, e), ("more-info", "toggle"), e)
             self.assertIn(e, MAN["controls"])
@@ -579,8 +578,8 @@ class RoomsBatch(unittest.TestCase):
 
     def test_ordinary_room_controls_unchanged_from_v2(self):
         # lights, fan, fridge setpoints, scenes, media: same entity, same features, same actions
-        self.assertEqual(self.acts("living-room", "fan.living_room_air_purifier"), ("more-info", "toggle"))
-        fan = next(c for c in tiles(view(dash("en"), "living-room")) if c["entity"] == "fan.living_room_air_purifier")
+        self.assertEqual(self.acts("living-room", "fan.living_air_purifier"), ("more-info", "toggle"))
+        fan = next(c for c in tiles(view(dash("en"), "living-room")) if c["entity"] == "fan.living_air_purifier")
         self.assertEqual([f["type"] for f in fan["features"]], ["fan-speed"])
         for e in ("number.lg_fridge_fridge_temperature", "number.lg_fridge_freezer_temperature"):
             c = next(c for c in tiles(view(dash("en"), "kitchen")) if c["entity"] == e)
