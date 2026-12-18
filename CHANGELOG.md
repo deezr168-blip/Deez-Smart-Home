@@ -8,6 +8,24 @@ This file starts on 17/12/2026. Earlier history is in `design/casaray-v3/DECISIO
 **Before modifying a dashboard, determine whether the requested change concerns shared framework
 functionality or an individual dashboard's visual identity.**
 
+## 19/12/2026
+
+### [FIX] Halo and Casa: both languages finished on Laundry, pinyin above on Casa
+
+Approved by the owner on 18/12/2026 ("Carry it to casa-v4", then "Save both").
+
+- **Halo (iPad):** the Laundry page now has separate English and Chinese cards, like the rest of the board.
+  In Chinese mode the washer tiles show pinyin above the names and Chinese washer states, and the note is
+  in Mandarin. The Home page's Person tracker heading, the Rooms page's laundry tile and the two room
+  temperature cards (title, humidity, min and max labels) also read correctly in Chinese with pinyin.
+- **Casa (iPhone, `casa-v4`):** the pinyin work drafted for the old iPhone board was carried over. In Chinese
+  mode, pinyin now sits above 16 section headings, the 6 camera buttons' names and status lines, and 3 chart
+  titles, instead of beside them. The Energy solar totals show kWh. English mode is unchanged, and the new
+  heading style another agent gave Casa on 18/12/2026 is kept.
+- **Built on the current boards:** both boards had been changed by another agent since the drafts, without a
+  coordination entry, so both were rebuilt on the live versions and that work was kept.
+- **Removed:** nothing. **Unchanged:** the same pages, entities and actions. Read back after saving.
+
 ## 18/12/2026
 
 ### [PRODUCTION] Casa · iPhone: carried-over pages restyled to the Casa v4 look
