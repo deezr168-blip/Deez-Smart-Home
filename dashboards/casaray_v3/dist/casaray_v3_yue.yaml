@@ -11190,6 +11190,71 @@ views:
         column_span: 2
         cards:
           - type: heading
+            heading: 人物追蹤
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.raymond
+            layout: compact
+            state:
+              - value: home
+                name: 喺屋企
+              - value: not_home
+                name: 出咗街
+              - value: unknown
+                name: 冇數據
+              - value: unavailable
+                name: 離線
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.vinh_du
+            layout: compact
+            state:
+              - value: home
+                name: 喺屋企
+              - value: not_home
+                name: 出咗街
+              - value: unknown
+                name: 冇數據
+              - value: unavailable
+                name: 離線
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:person-tracker-card
+            entity: person.ai_q_huang
+            layout: compact
+            state:
+              - value: home
+                name: 喺屋企
+              - value: not_home
+                name: 出咗街
+              - value: unknown
+                name: 冇數據
+              - value: unavailable
+                name: 離線
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: <small>呢度用咗 HACS 卡 Person Tracker Card。如果見到「Custom element doesn't exist」，即係呢部機仲未載入呢張卡；上面所有讀數照樣用得。喺屋企、出咗街、冇數據同離線係呢個版面嘅字；卡自己嘅字，例如幾耐之前有變化，會保留英文。</small>
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
             heading: 更多畫面
             heading_style: title
             grid_options:

@@ -42,6 +42,23 @@ Requested by the owner on 18/12/2026 ("Add miele washer card to laundry room"). 
   Casa (`halo-preview-iphone`) is left to its own agent. Carrying the page to them is a production change that
   needs the owner's approval.
 - **Strings:** Cantonese and Khmer are drafts that need a native reader, like the rest of those catalogues.
+### [PRODUCTION] Person Tracker Card live on Solstice, Atlas, Halo and CasaRay · Living House
+
+Asked for by the owner on 18/12/2026; he named the four boards for the live change. V3-048.
+
+- **What:** a Person Tracker Card for Raymond, Vinh and Ai Q, Compact layout, with a heading and a note
+  that names the card. In Git it is a new band at the end of Home Command's People page, in all four
+  language builds.
+- **Solstice (`casaray-v3`, Home Command's sidebar name now):** one section added live on People.
+- **Atlas:** one section added live on People (not stored in Git).
+- **Halo:** one section added live on People, before the navbar (not stored in Git).
+- **CasaRay · Living House:** a new People page, since its Home page is a single full-screen card.
+- **Casa:** not affected. Maintained by Dot; left unchanged.
+- **Raymond's ID:** `person.raymond`. The Git build's older People tiles still use the dropped
+  `person.raymond_du`; live Solstice already uses `person.raymond`.
+- **Checked:** build check, validator, `ha_validate.sh`, the V3 tests, and each live board read back and
+  viewed (three cards, no error card from this change). Before-hashes and undo steps are in
+  `docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md`.
 
 ### [FIX] Halo and Casa: rows that fit, Entertainment tidied
 
