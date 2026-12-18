@@ -10,6 +10,30 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
+### [PRODUCTION] Casa v4 is now Casa, the iPhone board
+
+Asked for by the owner on 18/12/2026: "Casa v4 shall be the main true casa board please remove casa iphone and
+make the casa v4 the new casa iphone". Done live through the owner's browser on 18/12/2026, about 23:00 Melbourne.
+
+- **Rollback first:** both boards were copied to hidden, admin-only dashboards and checked identical:
+  `rollback-casa-v4-18-12` and `rollback-casa-iphone-18-12`. Atlas PC was copied to
+  `rollback-casa-switch-halo-preview-pc-18-12` before its one-link change.
+- **`casa-v4` (now "Casa · iPhone"):** keeps its own Home and six room pages unchanged. The 36 pages it lacked were
+  copied from `halo-preview-iphone` as they were (Garage, Guest room, Lighting, Climate, Cameras and the six camera
+  pages, Security, Energy, Bills and its nine sub-pages, Entertainment, House health, Network, Alerts, House map,
+  Weather, Bin day, Family, People, Automations, Tracked devices, Scenes), with the 18 button-card templates they use
+  (no name clashes). Every `/halo-preview-iphone/...` link on the board, 127 on Casa v4's own pages included, now
+  points at `/casa-v4/...`; none is left. Pages its Home menu links to became sub-pages with a back arrow to Home;
+  Entertainment and Scenes stay as tabs because nothing links to them. Dashboard title and sidebar name "Casa · iPhone",
+  phone icon, visible to all users. Saved after a fresh re-read, then read back identical. Checked at 390 px: Home,
+  Bills and the side menu open, and the menu stays on `casa-v4`.
+- **`halo-preview-iphone`:** content unchanged; sidebar name now "Casa · iPhone (old)". Deleting it waits on the
+  owner's yes.
+- **Atlas PC:** its dashboard switcher entry "Halo · iPhone" (`/halo-preview-iphone`) now reads "Casa · iPhone" and
+  opens `/casa-v4`. No other dashboard, automation or script on record links to the old path. Home Assistant's
+  default dashboard is still Solstice. Which board the owner's phone app opens is set on the phone itself.
+- Languages: both boards already used the same Simplified Chinese switch; nothing changed there.
+
 ### [DOCS] CLAUDE.md brought up to date
 
 Asked for by the owner on 18/12/2026 ("Improve claude.md file"). Rule files are Tier 3, so this waits on the
