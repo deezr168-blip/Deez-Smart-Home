@@ -328,7 +328,7 @@ dining.feeder_note: "នៅទីនេះសម្រាប់មើលតែ�
 dining.indicator: "ភ្លើងសញ្ញា"
 dining.light: "ភ្លើងបន្ទប់បាយ"
 dining.night_vision: "ការមើលពេលយប់"
-dining.no_climate: "អាកាសធាតុ៖ សីតុណ្ហភាពបន្ទប់បាយនៅក្រោម «ឧបករណ៍ចាប់សញ្ញា»; មិនមានឧបករណ៍អាកាសធាតុភ្ជាប់នឹងបន្ទប់នេះទេ។"
+dining.no_climate: "អាកាសធាតុ៖ សីតុណ្ហភាពបន្ទប់បាយនៅក្រោម «ភាពស្រួលក្នុងបន្ទប់»; មិនមានឧបករណ៍អាកាសធាតុភ្ជាប់នឹងបន្ទប់នេះទេ។"
 dining.room_lux: "ពន្លឺបន្ទប់បាយ"
 dining.room_motion: "ចលនាបន្ទប់បាយ"
 dining.sensitivity: "ភាពរសើបនៃការចាប់សញ្ញា"
@@ -609,6 +609,14 @@ bill.last_year: "ឆ្នាំមុន"
 bill.trend: "និន្នាការ"
 bill.trends_note: "ក្រាហ្វទាំងនេះមកពីសន្លឹក Bills Tracker ដែលការពិនិត្យវិក្កយបត្រប្រចាំថ្ងៃផ្ញើរៀងរាល់ព្រឹក។ វាប្រើកាត ApexCharts ពី HACS។ បើឃើញ «Custom element doesn't exist» មានន័យថាមិនទាន់ដំឡើងទេ ហើយវិក្កយបត្រខាងលើនៅតែដំណើរការ។"
 
+# Room comfort card (owner, 18/12/26) — draft, not native-reviewed
+h.comfort: ភាពស្រួលក្នុងបន្ទប់
+comfort.cold: ត្រជាក់
+comfort.warm: ក្ដៅ
+comfort.dry: ស្ងួត
+comfort.humid: សើម
+comfort.unavailable: មិនអាចប្រើបាន
+comfort.needs: "ផ្នែកនេះប្រើ Temperature & Humidity Card ដែលបានដំឡើងតាម HACS។ បើវាបង្ហាញ «Custom element doesn't exist» សូមពិនិត្យថាកាតនេះនៅតែបានដំឡើង។ តម្លៃនៅខាងលើទំព័រនៅតែដំណើរការ។ កាតនេះបង្ហាញ Humidity, Min និង Max ជាភាសាអង់គ្លេស។"
 # Laundry (new page, 18/12/26): the Miele washing machine, status only. Draft, needs a Khmer reader.
 room.laundry: "បន្ទប់បោកគក់"
 h.washer: "ម៉ាស៊ីនបោកខោអាវ"

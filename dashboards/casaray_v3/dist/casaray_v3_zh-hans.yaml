@@ -1676,18 +1676,6 @@ views:
               rows: auto
             name: 动作
           - type: tile
-            entity: sensor.living_room_living_hue_hue_sensor_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: 温度
-          - type: tile
             entity: sensor.living_room_living_hue_hue_sensor_illuminance
             tap_action:
               action: more-info
@@ -1704,7 +1692,7 @@ views:
               **Front door** · **无数据**
               <!-- absent: binary_sensor.f_contact_sensor_door -->
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: history-graph
             entities:
@@ -1941,6 +1929,32 @@ views:
             grid_options:
               columns: full
               rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 房间舒适度
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:temperature-humidity-card
+            title: 客厅
+            icon: mdi:sofa-outline
+            temperature_entity: sensor.living_room_living_hue_hue_sensor_temperature
+            cold_label: 冷
+            warm_label: 热
+            dry_label: 干燥
+            humid_label: 潮湿
+            unavailable_label: 离线
+            grid_options:
+              columns: 12
+              rows: 6
+          - type: markdown
+            content: <small>此区域使用通过 HACS 安装的 Temperature & Humidity Card。如显示“Custom element doesn't exist”，请检查该卡片是否仍已安装；页面顶部的读数不受影响。卡片中的 Humidity、Min、Max 以英文显示。</small>
+            grid_options:
+              columns: 12
+              rows: 6
       - type: grid
         column_span: 2
         cards:
@@ -2916,18 +2930,6 @@ views:
               rows: auto
             name: 动作
           - type: tile
-            entity: sensor.living_room_living_room_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: 温度
-          - type: tile
             entity: sensor.sensor_group_illuminance
             tap_action:
               action: more-info
@@ -2988,7 +2990,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: full
+              columns: 6
               rows: auto
             name: Dining light level
           - type: tile
@@ -3141,8 +3143,34 @@ views:
       - type: grid
         column_span: 2
         cards:
+          - type: heading
+            heading: 房间舒适度
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:temperature-humidity-card
+            title: 餐厅
+            icon: mdi:table-chair
+            temperature_entity: sensor.living_room_living_room_temperature
+            cold_label: 冷
+            warm_label: 热
+            dry_label: 干燥
+            humid_label: 潮湿
+            unavailable_label: 离线
+            grid_options:
+              columns: 12
+              rows: 6
           - type: markdown
-            content: '<small>Climate: the dining temperature is under Sensors; no climate device is mapped to this room.</small>'
+            content: <small>此区域使用通过 HACS 安装的 Temperature & Humidity Card。如显示“Custom element doesn't exist”，请检查该卡片是否仍已安装；页面顶部的读数不受影响。卡片中的 Humidity、Min、Max 以英文显示。</small>
+            grid_options:
+              columns: 12
+              rows: 6
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: '<small>Climate: the dining temperature is under Room comfort; no climate device is mapped to this room.</small>'
             grid_options:
               columns: full
               rows: auto
@@ -3581,30 +3609,6 @@ views:
               columns: 6
               rows: auto
             name: Occupancy
-          - type: tile
-            entity: sensor.bedroom_motion_sensor_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: 温度
-          - type: tile
-            entity: sensor.bedroom_motion_sensor_humidity
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: 湿度
           - type: markdown
             content: |-
               **Door** · **无数据**
@@ -3960,6 +3964,33 @@ views:
             grid_options:
               columns: 12
               rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 房间舒适度
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:temperature-humidity-card
+            title: 父母房
+            icon: mdi:bed-king-outline
+            temperature_entity: sensor.bedroom_motion_sensor_temperature
+            humidity_entity: sensor.bedroom_motion_sensor_humidity
+            cold_label: 冷
+            warm_label: 热
+            dry_label: 干燥
+            humid_label: 潮湿
+            unavailable_label: 离线
+            grid_options:
+              columns: 12
+              rows: 6
+          - type: markdown
+            content: <small>此区域使用通过 HACS 安装的 Temperature & Humidity Card。如显示“Custom element doesn't exist”，请检查该卡片是否仍已安装；页面顶部的读数不受影响。卡片中的 Humidity、Min、Max 以英文显示。</small>
+            grid_options:
+              columns: 12
+              rows: 6
       - type: grid
         column_span: 2
         cards:

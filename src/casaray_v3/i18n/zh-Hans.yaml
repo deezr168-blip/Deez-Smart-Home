@@ -222,6 +222,14 @@ bill.last_year: "去年"
 bill.trend: "走势"
 bill.trends_note: "这些图表来自 Bills Tracker 表格，每天早上的账单检查会发送所有账单。它们使用 HACS 的 ApexCharts 卡。如果显示“Custom element doesn't exist”，说明尚未安装；上面的账单照常可用。"
 
+# Room comfort card (owner, 18/12/26)
+h.comfort: 房间舒适度
+comfort.cold: 冷
+comfort.warm: 热
+comfort.dry: 干燥
+comfort.humid: 潮湿
+comfort.unavailable: 离线
+comfort.needs: "此区域使用通过 HACS 安装的 Temperature & Humidity Card。如显示“Custom element doesn't exist”，请检查该卡片是否仍已安装；页面顶部的读数不受影响。卡片中的 Humidity、Min、Max 以英文显示。"
 # Laundry (new page, 18/12/26): the Miele washing machine, status only. No V2 term existed.
 room.laundry: "洗衣房"
 h.washer: "洗衣机"

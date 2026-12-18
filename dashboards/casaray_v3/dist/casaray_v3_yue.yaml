@@ -1676,18 +1676,6 @@ views:
               rows: auto
             name: 郁動
           - type: tile
-            entity: sensor.living_room_living_hue_hue_sensor_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: 溫度
-          - type: tile
             entity: sensor.living_room_living_hue_hue_sensor_illuminance
             tap_action:
               action: more-info
@@ -1704,7 +1692,7 @@ views:
               **前門** · **冇數據**
               <!-- absent: binary_sensor.f_contact_sensor_door -->
             grid_options:
-              columns: 6
+              columns: 12
               rows: auto
           - type: history-graph
             entities:
@@ -1941,6 +1929,32 @@ views:
             grid_options:
               columns: full
               rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 房間舒適度
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:temperature-humidity-card
+            title: 客廳
+            icon: mdi:sofa-outline
+            temperature_entity: sensor.living_room_living_hue_hue_sensor_temperature
+            cold_label: 凍
+            warm_label: 熱
+            dry_label: 乾
+            humid_label: 潮濕
+            unavailable_label: 離線
+            grid_options:
+              columns: 12
+              rows: 6
+          - type: markdown
+            content: <small>呢度用 Temperature & Humidity Card，經 HACS 安裝。如果顯示「Custom element doesn't exist」，請檢查張卡仲喺唔喺度；頁頂嘅讀數唔使佢都照樣顯示。張卡嘅 Humidity、Min、Max 係英文。</small>
+            grid_options:
+              columns: 12
+              rows: 6
       - type: grid
         column_span: 2
         cards:
@@ -2916,18 +2930,6 @@ views:
               rows: auto
             name: 郁動
           - type: tile
-            entity: sensor.living_room_living_room_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: 溫度
-          - type: tile
             entity: sensor.sensor_group_illuminance
             tap_action:
               action: more-info
@@ -2988,7 +2990,7 @@ views:
             hold_action:
               action: none
             grid_options:
-              columns: full
+              columns: 6
               rows: auto
             name: 飯廳光度
           - type: tile
@@ -3141,8 +3143,34 @@ views:
       - type: grid
         column_span: 2
         cards:
+          - type: heading
+            heading: 房間舒適度
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:temperature-humidity-card
+            title: 飯廳
+            icon: mdi:table-chair
+            temperature_entity: sensor.living_room_living_room_temperature
+            cold_label: 凍
+            warm_label: 熱
+            dry_label: 乾
+            humid_label: 潮濕
+            unavailable_label: 離線
+            grid_options:
+              columns: 12
+              rows: 6
           - type: markdown
-            content: <small>氣候：飯廳溫度喺「感應器」入面；呢間房未配對任何氣候裝置。</small>
+            content: <small>呢度用 Temperature & Humidity Card，經 HACS 安裝。如果顯示「Custom element doesn't exist」，請檢查張卡仲喺唔喺度；頁頂嘅讀數唔使佢都照樣顯示。張卡嘅 Humidity、Min、Max 係英文。</small>
+            grid_options:
+              columns: 12
+              rows: 6
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: <small>氣候：飯廳溫度喺「房間舒適度」入面；呢間房未配對任何氣候裝置。</small>
             grid_options:
               columns: full
               rows: auto
@@ -3581,30 +3609,6 @@ views:
               columns: 6
               rows: auto
             name: 有冇人
-          - type: tile
-            entity: sensor.bedroom_motion_sensor_temperature
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: 溫度
-          - type: tile
-            entity: sensor.bedroom_motion_sensor_humidity
-            tap_action:
-              action: more-info
-            icon_tap_action:
-              action: none
-            hold_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: auto
-            name: 濕度
           - type: markdown
             content: |-
               **門** · **冇數據**
@@ -3960,6 +3964,33 @@ views:
             grid_options:
               columns: 12
               rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: 房間舒適度
+            heading_style: title
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:temperature-humidity-card
+            title: 爸媽房
+            icon: mdi:bed-king-outline
+            temperature_entity: sensor.bedroom_motion_sensor_temperature
+            humidity_entity: sensor.bedroom_motion_sensor_humidity
+            cold_label: 凍
+            warm_label: 熱
+            dry_label: 乾
+            humid_label: 潮濕
+            unavailable_label: 離線
+            grid_options:
+              columns: 12
+              rows: 6
+          - type: markdown
+            content: <small>呢度用 Temperature & Humidity Card，經 HACS 安裝。如果顯示「Custom element doesn't exist」，請檢查張卡仲喺唔喺度；頁頂嘅讀數唔使佢都照樣顯示。張卡嘅 Humidity、Min、Max 係英文。</small>
+            grid_options:
+              columns: 12
+              rows: 6
       - type: grid
         column_span: 2
         cards:
