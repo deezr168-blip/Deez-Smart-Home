@@ -194,6 +194,24 @@ migration:
       {to: v2-bills, status: retained, note: "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"}
     script.record_rego_bill_payment:
       {to: v2-bills, status: retained, note: "records a payment and changes this year's totals; stays on the classic page, linked from native Bills"}
+    input_number.electricity_saving:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"}
+    input_number.gas_saving:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"}
+    input_number.water_saving:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"}
+    input_number.council_rates_saving:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"}
+    input_number.car_insurance_saving:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"}
+    input_number.rego_saving:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"}
+    input_number.bills_paid_ytd:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet"}
+    input_number.bills_saved_ytd:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet"}
+    input_number.bills_original_ytd:
+      {to: v2-bills, status: retained, note: "unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet"}
 
 # Bilingual design preview (V3-025): the 19/11/26 mockups' Home, Rooms,
 # Lighting, Climate and Cameras overview, plus the More page their tab bar

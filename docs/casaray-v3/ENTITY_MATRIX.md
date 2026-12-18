@@ -70,21 +70,18 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `input_datetime.gas_bill_due` | Gas Bill Due | - | ok | bills |
 | `input_datetime.rego_due` |     rego_due | - | ok | bills |
 | `input_datetime.water_bill_due` |     water_bill_due | - | ok | bills |
-| `input_number.bills_original_ytd` | Bills Before Discounts YTD | - | ok | bills |
-| `input_number.bills_paid_ytd` | Bills Paid YTD | - | ok | bills |
-| `input_number.bills_saved_ytd` | Bills Saved YTD | - | ok | bills |
 | `input_number.car_insurance_amount` |     car_insurance_amount | - | ok | bills |
-| `input_number.car_insurance_saving` | Car Insurance Saving | - | ok | bills |
+| `input_number.car_insurance_last_amount` |     car_insurance_last_amount | - | ok | bills |
 | `input_number.council_rate_amount` |     council_rate_amount | - | ok | bills |
-| `input_number.council_rates_saving` | Council Rates Saving | - | ok | bills |
+| `input_number.council_rate_last_amount` |     council_rate_last_amount | - | ok | bills |
 | `input_number.elec_bill_amount` | Electricity Bill Amount | - | ok | bills |
-| `input_number.electricity_saving` | Electricity Saving | - | ok | bills |
+| `input_number.elec_last_bill_amount` | Electricity Last Bill Amount | - | ok | bills |
 | `input_number.gas_bill_amount` | Gas Bill Amount | - | ok | bills |
-| `input_number.gas_saving` | Gas Saving | - | ok | bills |
+| `input_number.gas_last_bill_amount` | Gas Last Bill Amount | - | ok | bills |
 | `input_number.rego_amount` |     rego_amount | - | ok | bills |
-| `input_number.rego_saving` | VicRoads Rego Saving | - | ok | bills |
+| `input_number.rego_last_amount` |     rego_last_amount | - | ok | bills |
 | `input_number.water_bill_amount` |     water_bill_amount | - | ok | bills |
-| `input_number.water_saving` | South East Water Saving | - | ok | bills |
+| `input_number.water_last_bill_amount` |     water_last_bill_amount | - | ok | bills |
 | `light.bedroom_bedroom` | Bedroom | Ray Bedroom | ok | home, rooms, ray-bedroom, lighting, house-health |
 | `light.bedroom_nightlight` | NightLight | Ray Bedroom | ok | ray-bedroom, lighting |
 | `light.dining_dining` | Dining | Dining | ok | home, rooms, dining, lighting, house-health |
