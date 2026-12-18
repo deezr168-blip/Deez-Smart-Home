@@ -11,12 +11,25 @@ function casaMockupLayout(input) {
 
   // 1. Purifier tiles: SmartThings entities are dead, LocalThings ones are live.
   let s = JSON.stringify(cfg);
+  // Purifier tiles move to the LocalThings purifier; Hue power and energy sensors were re-registered with a _2 suffix.
   const swaps = [
     ['fan.living_room_air_purifier', 'fan.living_air_purifier'],
     ['switch.living_room_air_purifier', 'switch.living_air_purifier_power'],
     ['sensor.living_room_air_purifier_pm2_5', 'sensor.living_air_purifier_fine_dust'],
     ['sensor.living_room_air_purifier_pm10', 'sensor.living_air_purifier_dust'],
     ['sensor.living_room_air_purifier_pm1', 'sensor.living_air_purifier_super_fine_dust'],
+    ['sensor.parents_hue_strip_power', 'sensor.parents_hue_strip_power_2'],
+    ['sensor.parents_hue_strip_energy', 'sensor.parents_hue_strip_energy_2'],
+    ['sensor.dining_light_left_power', 'sensor.dining_light_left_power_2'],
+    ['sensor.dining_light_left_energy', 'sensor.dining_light_left_energy_2'],
+    ['sensor.dining_light_right_power', 'sensor.dining_light_right_power_2'],
+    ['sensor.dining_light_right_energy', 'sensor.dining_light_right_energy_2'],
+    ['sensor.living_room_inner_left_power', 'sensor.living_room_inner_left_power_2'],
+    ['sensor.living_room_inner_left_energy', 'sensor.living_room_inner_left_energy_2'],
+    ['sensor.living_room_outter_left_power', 'sensor.living_room_outter_left_power_2'],
+    ['sensor.living_room_outter_left_energy', 'sensor.living_room_outter_left_energy_2'],
+    ['sensor.living_room_outter_right_power', 'sensor.living_room_outter_right_power_2'],
+    ['sensor.living_room_outter_right_energy', 'sensor.living_room_outter_right_energy_2'],
   ];
   for (const [a, b] of swaps) s = s.replace(new RegExp(a.replace(/\./g, '\\.') + '(?![a-z0-9_])', 'g'), b);
   const out = JSON.parse(s);
