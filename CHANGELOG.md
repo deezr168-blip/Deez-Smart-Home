@@ -13,8 +13,8 @@ functionality or an individual dashboard's visual identity.**
 ### [PRODUCTION] Casa · iPhone: carried-over pages restyled to the Casa v4 look
 
 Asked for by the owner on 18/12/2026 ("Update casa board alot seems to look like the halo or old pages"). Done live
-through the owner's browser on 18/12/2026, about 23:20 to 23:55 Melbourne. The owner also mentioned a Casa mock-up on
-their PC; it could not be read from here, so Casa v4's own Home and room pages were used as the model.
+through the owner's browser on 18/12/2026, about 23:20 to 23:55 Melbourne. The owner then pointed to their CasaRay
+mock-ups in Google Drive (folder "CasaRay Mockups"); a second pass matched the pages to them (see "Mock-up pass" below).
 
 - **Rollback first:** the whole `casa-v4` board was copied to `rollback-casa-iphone-restyle-18-12` (hidden,
   admin-only) and read back identical (43 pages). To undo one page, copy that page back from it.
@@ -31,6 +31,12 @@ their PC; it could not be read from here, so Casa v4's own Home and room pages w
 - **Checks:** every save re-read the live board first, saved one page, and was read back identical; no entity was lost
   on any page. All 43 pages were opened at phone width: no error cards and no sideways scrolling on any restyled page.
   The one error card on the board is on the untouched Parents' room page (an entity that no longer exists).
+- **Mock-up pass (about 23:30 to 23:55 Melbourne):** section titles on 11 pages (Garage, Security, Bill details,
+  Council bills, Gold Coast council, Entertainment, House health, People, Automations, Guest room, Scenes) now read as
+  the mock-ups do: small uppercase labels with a blue icon, without the old "01 /" numbers. Plain Home Assistant cards
+  on all 36 carried-over pages now use the Casa card look (navy gradient, thin border, 14 px corners, Casa text colours)
+  through card variables on each page. The old "CASA / room / time / weather" card was removed from Garage and Guest
+  room (the header already shows the time). Same checks as above; every page saved ok and read back identical.
 
 ### [PRODUCTION] Casa v4 is now Casa, the iPhone board
 
