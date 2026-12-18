@@ -524,7 +524,7 @@ def custom_problems(view, label_ok=None):
                 bad.append(f"person tracker: unreviewed options {sorted(set(c) - PTC_KEYS)}")
             if not str(c.get("entity", "")).startswith("person."):
                 bad.append("person tracker: entity is not a person entity")
-            if c.get("layout") != "classic":
+            if c.get("layout") != "compact":
                 bad.append(f"person tracker: layout {c.get('layout')!r} not reviewed")
             if (c.get("tap_action") or {}).get("action") not in READ_ACTIONS:
                 bad.append(f"person tracker: tap_action {c.get('tap_action')!r} acts")

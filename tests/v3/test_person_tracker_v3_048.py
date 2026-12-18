@@ -61,7 +61,7 @@ class PersonTracker(unittest.TestCase):
             self.assertFalse(V.working_custom_problems(people), loc["code"])
 
     def test_the_gate_refuses_an_unreviewed_option(self):
-        card = {"type": C.PERSON_TRACKER, "entity": "person.vinh_du", "layout": "classic",
+        card = {"type": C.PERSON_TRACKER, "entity": "person.vinh_du", "layout": "compact",
                 "state": [{"value": v, "name": "x" + v} for v, _ in C.PERSON_TRACKER_STATES],
                 "tap_action": {"action": "call-service"}, "maps_provider": "google",
                 "grid_options": {"columns": 12, "rows": "auto"}}

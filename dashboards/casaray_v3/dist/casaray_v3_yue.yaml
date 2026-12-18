@@ -11184,7 +11184,7 @@ views:
               rows: auto
           - type: custom:person-tracker-card
             entity: person.raymond
-            layout: classic
+            layout: compact
             state:
               - value: home
                 name: 喺屋企
@@ -11201,7 +11201,7 @@ views:
               rows: auto
           - type: custom:person-tracker-card
             entity: person.vinh_du
-            layout: classic
+            layout: compact
             state:
               - value: home
                 name: 喺屋企
@@ -11218,7 +11218,7 @@ views:
               rows: auto
           - type: custom:person-tracker-card
             entity: person.ai_q_huang
-            layout: classic
+            layout: compact
             state:
               - value: home
                 name: 喺屋企

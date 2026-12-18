@@ -10,7 +10,14 @@ and `ha-deploy` are unaffected by everything here.
 
 **Status:** owner request on 18/12/26: "Add person tracker to dashboards", with a photo of HACS showing
 Person Tracker Card v1.4.21 installed and added to the dashboard resources. Built in Git for Home Command
-only; nothing is live. Atlas, Halo and Casa are not in this repository, so they are not changed here.
+only. Atlas, Halo and Casa are not in this repository, so they are not changed here; the live boards were
+changed by hand the same evening (below).
+
+**Live, 18/12/26 (owner's yes: "4 boards - CasaRay, Halo, Atlas, Solstice").** Applied from the owner's
+PC Chrome, one board at a time, each read fresh immediately before its save and read back after. Recorded in
+[PERSON_TRACKER_LIVE_2026-12-18.md](../../docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md): Solstice
+(`casaray-v3`), Atlas (`halo-preview-pc`) and Halo (`halo-preview-ipad`) each gained one section on People;
+CasaRay · Living House (`casaray-living-house`, a single panel page) gained a People page. Casa iPhone untouched.
 
 - **One card per person, three people.** `person.raymond`, `person.vinh_du` and `person.ai_q_huang`, the
   IDs the Green has now (live lookup 18/12/26). `person.chatgpt` is left out: it is not a household member.
@@ -21,7 +28,8 @@ only; nothing is live. Atlas, Halo and Casa are not in this repository, so they 
   name-only guess).
 - **Its own band, after every native reading,** as V3-027 does for other HACS cards, with a note that names
   the card. Two across on the wall, one across on a phone; three across left the phone with empty cells.
-- **Read-only, few options.** Classic layout (the owner's photo), `tap_action` more-info, and a `state:`
+- **Read-only, few options.** Compact layout (Classic was tried live first: with no person pictures in
+  Home Assistant it drew a 330 px card with an empty middle; Compact is 115 px), `tap_action` more-info, and a `state:`
   list that names home, away, unknown and unavailable in the board's language. Not reporting reads No data
   or Offline, never Away. No map link, weather or extra chips. The card finds each phone's battery and
   activity sensors from the person's own trackers, so no sensor ID is written.

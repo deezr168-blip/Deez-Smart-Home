@@ -1626,12 +1626,12 @@ PERSON_TRACKER_STATES = (("home", "s.home"), ("not_home", "s.away"),
 
 
 def person_tracker(ctx, entity, columns=6):
-    """Person Tracker Card, Classic layout, for one person: the state in this board's
+    """Person Tracker Card, Compact layout (V3-048 live check), for one person: the state in this board's
     language, with not reporting said as No data or Offline, never as Away."""
     if not entity.startswith("person."):
         raise SystemExit(f"person_tracker: {entity} is not a person entity")
     ctx.use(entity)
-    return {"type": PERSON_TRACKER, "entity": entity, "layout": "classic",
+    return {"type": PERSON_TRACKER, "entity": entity, "layout": "compact",
             "state": [{"value": v, "name": ctx.t(k)} for v, k in PERSON_TRACKER_STATES],
             "tap_action": {"action": "more-info"},
             "grid_options": grid(columns)}

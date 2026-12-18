@@ -10,19 +10,23 @@ functionality or an individual dashboard's visual identity.**
 
 ## 18/12/2026
 
-### [LIVE TEST] Home Command: Person Tracker Card on People (in Git, not live)
+### [PRODUCTION] Person Tracker Card live on Solstice, Atlas, Halo and CasaRay · Living House
 
-Asked for by the owner on 18/12/2026. V3-048.
+Asked for by the owner on 18/12/2026; he named the four boards for the live change. V3-048.
 
-- **What:** a Person Tracker Card for Raymond, Vinh and Ai Q in a new band at the end of the People page,
-  in all four language builds, with a note that names the card.
-- **Raymond's ID:** `person.raymond`, the one the Green has now. The older People tiles still use the
-  dropped `person.raymond_du` and show No data.
-- **Atlas:** not affected in Git (not stored here). The same card is ready to add live with approval
-  (`docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md`).
-- **Halo:** not affected in Git (not stored here). Same card is ready to add live with approval.
+- **What:** a Person Tracker Card for Raymond, Vinh and Ai Q, Compact layout, with a heading and a note
+  that names the card. In Git it is a new band at the end of Home Command's People page, in all four
+  language builds.
+- **Solstice (`casaray-v3`, Home Command's sidebar name now):** one section added live on People.
+- **Atlas:** one section added live on People (not stored in Git).
+- **Halo:** one section added live on People, before the navbar (not stored in Git).
+- **CasaRay · Living House:** a new People page, since its Home page is a single full-screen card.
 - **Casa:** not affected. Maintained by Dot; left unchanged.
-- **Checked:** build check, validator, `ha_validate.sh` and the V3 tests. Not checked: how it renders.
+- **Raymond's ID:** `person.raymond`. The Git build's older People tiles still use the dropped
+  `person.raymond_du`; live Solstice already uses `person.raymond`.
+- **Checked:** build check, validator, `ha_validate.sh`, the V3 tests, and each live board read back and
+  viewed (three cards, no error card from this change). Before-hashes and undo steps are in
+  `docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md`.
 
 ### [FIX] Halo and Casa: rows that fit, Entertainment tidied
 
