@@ -47,14 +47,13 @@ sections:
     heading: h.sensors
     cards:
       - {c: sensor_tile, entity: binary_sensor.sensor_group_motion, name: {t: chip.motion_word}, columns: 3}
-      - {c: sensor_tile, entity: sensor.living_room_living_room_temperature, name: {t: chip.temperature}, columns: 3}
       - {c: sensor_tile, entity: sensor.sensor_group_illuminance, name: {t: rc.light_level}, columns: 3}
       - {c: sensor_tile, entity: binary_sensor.master_bedroom_bedroom_hue_sensor_motion, name: {t: dining.bedroom_motion}, columns: 3}
       - {c: sensor_tile, entity: sensor.master_bedroom_bedroom_hue_sensor_temperature, name: {t: dining.bedroom_temp}, columns: 3}
       - {c: sensor_tile, entity: sensor.master_bedroom_bedroom_hue_sensor_illuminance, name: {t: dining.bedroom_lux}, columns: 3}
       - {c: sensor_tile, entity: sensor.master_bedroom_bedroom_hue_sensor_battery, name: {t: dining.bedroom_battery}, columns: 3}
       - {c: sensor_tile, entity: binary_sensor.living_room_living_room_motion, name: {t: dining.room_motion}, columns: 3}
-      - {c: sensor_tile, entity: sensor.living_room_living_room_illuminance, name: {t: dining.room_lux}, columns: full}
+      - {c: sensor_tile, entity: sensor.living_room_living_room_illuminance, name: {t: dining.room_lux}, columns: 3}
       - {c: readonly_tile, entity: switch.living_room_living_room_motion_sensor_enabled, name: {t: room.motion_sensing}, columns: 6, nav: v2-dining}
       - {c: readonly_tile, entity: switch.living_room_living_room_light_sensor_enabled, name: {t: room.light_sensing}, columns: 6, nav: v2-dining}
       - {c: note, key: room.sensing_note}
@@ -75,6 +74,16 @@ sections:
       - {c: readonly_tile, entity: select.dining_room_smart_pet_feeder_night_vision, name: {t: dining.night_vision}, nav: v2-dining}
       - {c: readonly_tile, entity: select.dining_room_smart_pet_feeder_motion_detection_sensitivity, name: {t: dining.sensitivity}, columns: 12, nav: v2-dining}
       - {c: note, key: dining.feeder_note}
+
+  # Room comfort (owner, 18/12/26): the Temperature & Humidity Card (HACS) replaces this room's
+  # temperature tile. It comes after every native reading on the page (V3-027 rule);
+  # the chip strip at the top keeps the same reading natively. No humidity sensor here.
+  - span: 2
+    heading: h.comfort
+    cards:
+      - {c: comfort, temperature: sensor.living_room_living_room_temperature, name_key: room.dining,
+         icon: mdi:table-chair}
+      - {c: note, key: comfort.needs, columns: 6, rows: 6}
 
   - span: 2
     cards:

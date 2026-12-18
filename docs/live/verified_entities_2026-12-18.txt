@@ -1,3 +1,17 @@
+# Entities added on the Green on 18/12/26, after the 29/11/26 ID list, verified by an agent on 18/12/26.
+# Same columns as the export: entity_id, friendly name, area, availability on the date above.
+# IDs: Home Assistant's own state list and entity registry, read in the owner's signed-in browser
+#      (admin session, Ray: "Cant you do all the task without asking me"), 18/12/26.
+# States: read live in the same session, 18/12/26 (name, area, state). The NBN helpers were made in
+#      the UI on 18/12/26; the bill history script and sensor come from packages/casaray_bill_history.yaml,
+#      installed and reloaded the same evening (Check configuration: valid).
+# Add a row only with the same two kinds of evidence; never an ID already in the export.
+input_number.nbn_bill_amount|NBN Bill Amount|-|ok
+input_number.nbn_last_bill_amount|NBN Last Bill Amount|-|ok
+input_datetime.nbn_bill_due|NBN Bill Due|-|ok
+input_boolean.nbn_bill_paid|NBN Bill Paid|-|ok
+script.casaray_publish_bill_history|CasaRay publish bill history|-|ok
+sensor.casaray_bill_history|CasaRay bill history|-|ok
 # Entities added after the 05/09/26 states export, verified by an agent on 18/12/26 (V3-048).
 # Same columns as the export: entity_id, friendly name, area, availability on the date above.
 # IDs: docs/live/entity_ids_2026-11-29.txt, the owner's own Developer Tools ID list of 29/11/26,

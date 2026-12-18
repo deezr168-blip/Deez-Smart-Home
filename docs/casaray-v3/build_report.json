@@ -1128,34 +1128,45 @@
         "input_boolean.council_rate_paid",
         "input_boolean.elec_bill_paid",
         "input_boolean.gas_bill_paid",
+        "input_boolean.nbn_bill_paid",
         "input_boolean.rego_paid",
         "input_boolean.water_bill_paid",
         "input_datetime.car_insurance_due",
         "input_datetime.council_rate_due",
         "input_datetime.elec_bill_due",
         "input_datetime.gas_bill_due",
+        "input_datetime.nbn_bill_due",
         "input_datetime.rego_due",
         "input_datetime.water_bill_due",
-        "input_number.bills_original_ytd",
-        "input_number.bills_paid_ytd",
-        "input_number.bills_saved_ytd",
         "input_number.car_insurance_amount",
-        "input_number.car_insurance_saving",
+        "input_number.car_insurance_last_amount",
         "input_number.council_rate_amount",
-        "input_number.council_rates_saving",
+        "input_number.council_rate_last_amount",
         "input_number.elec_bill_amount",
-        "input_number.electricity_saving",
+        "input_number.elec_last_bill_amount",
         "input_number.gas_bill_amount",
-        "input_number.gas_saving",
+        "input_number.gas_last_bill_amount",
+        "input_number.nbn_bill_amount",
+        "input_number.nbn_last_bill_amount",
         "input_number.rego_amount",
-        "input_number.rego_saving",
+        "input_number.rego_last_amount",
         "input_number.water_bill_amount",
-        "input_number.water_saving"
+        "input_number.water_last_bill_amount",
+        "sensor.casaray_bill_history"
       ],
       "band_grid": 24,
       "unverified": [],
       "dark_at_export": [],
       "v2_entities_not_on_native": [
+        "input_number.bills_original_ytd",
+        "input_number.bills_paid_ytd",
+        "input_number.bills_saved_ytd",
+        "input_number.car_insurance_saving",
+        "input_number.council_rates_saving",
+        "input_number.electricity_saving",
+        "input_number.gas_saving",
+        "input_number.rego_saving",
+        "input_number.water_saving",
         "script.record_car_insurance_bill_payment",
         "script.record_council_rates_bill_payment",
         "script.record_electricity_bill_payment",
@@ -1164,6 +1175,99 @@
         "script.record_water_bill_payment"
       ],
       "migration": [
+        {
+          "entity": "input_number.bills_original_ytd",
+          "name": "Bills Before Discounts YTD",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [],
+          "note": "unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet"
+        },
+        {
+          "entity": "input_number.bills_paid_ytd",
+          "name": "Bills Paid YTD",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [],
+          "note": "unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet"
+        },
+        {
+          "entity": "input_number.bills_saved_ytd",
+          "name": "Bills Saved YTD",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [],
+          "note": "unavailable since its YAML went (checked 18/12/26); yearly totals by person are in the Bills Tracker sheet"
+        },
+        {
+          "entity": "input_number.car_insurance_saving",
+          "name": "Car Insurance Saving",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"
+        },
+        {
+          "entity": "input_number.council_rates_saving",
+          "name": "Council Rates Saving",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"
+        },
+        {
+          "entity": "input_number.electricity_saving",
+          "name": "Electricity Saving",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"
+        },
+        {
+          "entity": "input_number.gas_saving",
+          "name": "Gas Saving",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"
+        },
+        {
+          "entity": "input_number.rego_saving",
+          "name": "VicRoads Rego Saving",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"
+        },
+        {
+          "entity": "input_number.water_saving",
+          "name": "South East Water Saving",
+          "to": "v2-bills",
+          "destination": "v2-bills",
+          "status": "retained",
+          "also_on": [
+            "bills-details"
+          ],
+          "note": "unavailable since its YAML went (checked 18/12/26); native Bills shows the last bill amount instead"
+        },
         {
           "entity": "script.record_car_insurance_bill_payment",
           "name": "Record Car Insurance Bill Payment",

@@ -6,6 +6,26 @@ and `ha-deploy` are unaffected by everything here.
 
 ---
 
+## V3-049 · 18/12/26 · Room comfort card on Home Command's rooms
+
+**Status:** owner asked for it on 18/12/26 ("Swap out the temp and humidity cards for these in every room",
+with a picture of a "Temperature & Humidity Card"). Draft PR. The same card went live the same evening on
+Solstice, Halo and Atlas at the owner's word ("4 boards - CasaRay - Halo - Atlas - Solstice"), outside this repo.
+
+- **The installed card, not a repo copy.** The card in the picture is already installed through HACS
+  (`custom:temperature-humidity-card`). A first draft built a look-alike in `src/casaray_v3/cards/`; the owner
+  chose the installed card ("Switch to installed card") and the copy and its node checks were removed.
+  Details and options: `docs/casaray-v3/COMFORT_CARD.md`.
+- **Rooms:** Living room, Parents' room and Dining. Their temperature (and Parents' humidity) tiles are
+  replaced by the card in a band of its own after every native reading, with a note naming the product
+  (V3-027 rules). The chip strip at the top of each page keeps the same readings natively, so the page still
+  answers if the card is missing. The 24-hour history graphs stay.
+- **Language:** title and the five state labels come from the catalogue in all four languages. The card draws
+  "Humidity", "Min" and "Max" in English; the band's note says so.
+- **Gate:** `validate_dashboard.py` allows the card on those three views only, checks its options, that its
+  entities are sensors and that every state label is set. `C.WORKING_CUSTOM` (V3-027's adopted set) is unchanged.
+- **Not changed:** Ray's room (no temperature card in Home Command, FP300 IDs not in the verified list),
+  Kitchen (fridge readings), Climate (not a room), and Casa iPhone (owned by another agent).
 ## V3-048 · 18/12/26 · Person Tracker Card on People (Home Command)
 
 **Status:** owner request on 18/12/26: "Add person tracker to dashboards", with a photo of HACS showing

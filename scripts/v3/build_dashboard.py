@@ -456,7 +456,12 @@ def build_native(spec, ctx):
         if scale == 2:
             body = [_as_drawn(c) for c in body]
         cards.extend(body)
-        sections.append({"type": "grid", "column_span": sec.get("span", 1), "cards": cards})
+        grid_sec = {"type": "grid", "column_span": sec.get("span", 1), "cards": cards}
+        if sec.get("visibility"):
+            # Optional section-level `visibility` (HA section conditions), passed
+            # through unchanged: e.g. hide a bill with no data yet.
+            grid_sec["visibility"] = sec["visibility"]
+        sections.append(grid_sec)
     view["sections"] = sections
     return view
 

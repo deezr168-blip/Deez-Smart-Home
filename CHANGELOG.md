@@ -63,6 +63,21 @@ make the casa v4 the new casa iphone". Done live through the owner's browser on 
   default dashboard is still Solstice. Which board the owner's phone app opens is set on the phone itself.
 - Languages: both boards already used the same Simplified Chinese switch; nothing changed there.
 
+### [LIVE TEST] Home Command: room comfort card
+
+Asked for by the owner on 18/12/2026. Not deployed from this repo.
+
+- **Card:** the Temperature & Humidity Card (`custom:temperature-humidity-card`), already installed through
+  HACS. The owner chose it over a copy first built in this repo ("Switch to installed card"), so that copy
+  and its node checks are gone. Gauge with temperature, humidity where the room has a sensor, 24-hour min and
+  max with a trend line, and a Cold, Warm, Dry, Humid or unavailable label. Reads sensors only.
+- **Rooms:** Living room, Parents' room and Dining, in English, Cantonese, Khmer and Simplified Chinese. The
+  old temperature and humidity tiles are gone from those pages; the top strip and history graphs stay.
+  The card draws "Humidity", "Min" and "Max" in English.
+- **Live boards (outside the repo, 18/12/2026, owner's word):** Solstice parents' room; Halo Ray's room and
+  parents' room; Atlas Ray's room and parents' room. CasaRay Living House unchanged. Rollback copies are in
+  Chrome on the owner's PC, not here. See `docs/casaray-v3/COMFORT_CARD.md`.
+- **Checks:** a gate rule for the card (V3-049) and a unittest file.
 ### [DOCS] CLAUDE.md brought up to date
 
 Asked for by the owner on 18/12/2026 ("Improve claude.md file"). Rule files are Tier 3, so this waits on the
@@ -129,6 +144,19 @@ Asked for by the owner on 18/12/2026; he named the four boards for the live chan
 - **Checked:** build check, validator, `ha_validate.sh`, the V3 tests, and each live board read back and
   viewed (three cards, no error card from this change). Before-hashes and undo steps are in
   `docs/casaray-v3/PERSON_TRACKER_LIVE_2026-12-18.md`.
+
+### [FIX] Halo: solar totals in kWh; Casa part held
+
+Approved by the owner on 18/12/2026 ("Save both rounds").
+
+- **Halo (iPad):** on Energy, the solar "this year" and "lifetime" tiles show kWh (for example 7,537 kWh)
+  instead of a long raw Wh number, in English and Chinese. Nothing else changed: the board had been changed
+  by another agent since the draft (Laundry page, Person Tracker), so the change was rebuilt on the current
+  board and that work was kept. Read back after saving.
+- **Casa (iPhone): not saved.** The drafted Casa changes (pinyin moved above headings, buttons, camera
+  buttons and text cards in Chinese mode; the purifier tile's pinyin) were for `halo-preview-iphone`, which
+  was merged into `casa-v4` and removed on 18/12/2026 before the save. They wait for the owner's decision.
+- **Removed:** nothing. **Unchanged:** the same pages, entities and actions.
 
 ### [FIX] Halo and Casa: rows that fit, Entertainment tidied
 

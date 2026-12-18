@@ -31,8 +31,8 @@ EXPORT = B.load_export(ROOT / MAN["entity_authority"])
 LOCS = {l["code"]: l for l in MAN["locales"]}
 SOLAR, GRID = "sensor.primo_5_0_1_1_ac_power", "sensor.powerpal_gateway_powerpal_power"
 TEMP, DOOR = "sensor.bedroom_motion_sensor_temperature", "binary_sensor.f_contact_sensor_door"
-BANDS = {"energy": "h.power_flow", "house-health": "h.not_answering"}   # the V3-027 band's heading key
-PRODUCTS = {"energy": ["Power Flow Card Plus", "ApexCharts"], "house-health": ["auto-entities"]}
+BANDS = {"energy": "h.power_flow", "house-health": "h.not_answering", "bills": "bill.trends"}   # the V3-027 band's heading key
+PRODUCTS = {"energy": ["Power Flow Card Plus", "ApexCharts"], "house-health": ["auto-entities"], "bills": ["ApexCharts"]}
 BLOCKED = {"custom:bubble-card", "custom:advanced-camera-card"}
 
 

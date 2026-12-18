@@ -327,7 +327,7 @@ dining.feeder_note: "呢度只可以睇。餵食器嘅私隱、警報、夜視�
 dining.indicator: "指示燈"
 dining.light: "飯廳燈"
 dining.night_vision: "夜視"
-dining.no_climate: "氣候：飯廳溫度喺「感應器」入面；呢間房未配對任何氣候裝置。"
+dining.no_climate: "氣候：飯廳溫度喺「房間舒適度」入面；呢間房未配對任何氣候裝置。"
 dining.room_lux: "飯廳光度"
 dining.room_motion: "飯廳郁動"
 dining.sensitivity: "偵測靈敏度"
@@ -587,6 +587,7 @@ bill.is_unpaid: "未交"
 bill.due: "到期"
 bill.amount: "金額"
 bill.saved: "慳咗"
+bill.last: "上次帳單"
 bill.elec: "電費"
 bill.gas: "煤氣費"
 bill.water: "水費"
@@ -595,8 +596,26 @@ bill.car_insurance: "汽車保險"
 bill.rego: "車牌登記"
 bill.this_year: "今年"
 bill.record: "登記付款"
-bill.record_note: "交費同登記付款喺舊版帳單頁做，嗰度亦會更新今年嘅總數。"
+bill.record_note: "交費同登記付款喺舊版帳單頁做。按人同按年嘅總數喺 Bills Tracker 試算表。"
+bill.trends: "帳單走勢"
+bill.per_year: "每年帳單"
+bill.utilities: "電費、煤氣費同水費"
+bill.per_day: "每日費用"
+bill.vs_last_year: "今年對比舊年"
+bill.internet: "上網 (NBN)"
+bill.other: "其他"
+bill.last_year: "舊年"
+bill.trend: "走勢"
+bill.trends_note: "呢啲圖嚟自 Bills Tracker 試算表，每朝嘅帳單檢查會送晒所有帳單過嚟。佢哋用 HACS 嘅 ApexCharts 卡。如果見到「Custom element doesn't exist」，即係仲未安裝；上面啲帳單照樣用得。"
 
+# Room comfort card (owner, 18/12/26)
+h.comfort: 房間舒適度
+comfort.cold: 凍
+comfort.warm: 熱
+comfort.dry: 乾
+comfort.humid: 潮濕
+comfort.unavailable: 離線
+comfort.needs: "呢度用 Temperature & Humidity Card，經 HACS 安裝。如果顯示「Custom element doesn't exist」，請檢查張卡仲喺唔喺度；頁頂嘅讀數唔使佢都照樣顯示。張卡嘅 Humidity、Min、Max 係英文。"
 # Laundry (new page, 18/12/26): the Miele washing machine, status only.
 room.laundry: "洗衣房"
 h.washer: "洗衣機"
