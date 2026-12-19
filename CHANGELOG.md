@@ -10,6 +10,16 @@ functionality or an individual dashboard's visual identity.**
 
 ## 19/12/2026
 
+### [FIX] Casa: the other eight pages back to Simplified Chinese
+
+Approved by the owner on 19/12/2026 ("Change all eight").
+
+- **Guest room, Garage, Lighting, Climate, Cameras, Security, North wall camera and Weather:** 407 Traditional
+  characters changed to Simplified. With the five rooms in the entry below, all of Casa is Simplified again.
+- **Unchanged:** pinyin, English, layout, entities and actions. **Removed:** nothing. Read back after saving.
+- **For every agent:** Casa and Halo use Simplified Chinese. Do not convert text to Traditional unless the owner
+  changes that choice.
+
 ### [FIX] Casa: five rooms back to Simplified Chinese
 
 Approved by the owner on 19/12/2026 ("Save Casa"), following the owner's 18/12/2026 choice of Simplified.
