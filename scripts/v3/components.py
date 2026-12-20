@@ -1862,3 +1862,51 @@ def bin_card(ctx, entity, name_key, columns=6):
         "{{ " + jstr(ctx.t("rubbish.today")) + " if n == 0 else (" + jstr(ctx.t("rubbish.tomorrow"))
         + " if n == 1 else " + in_n + ") }}{%- endif %}")
     return markdown(content, columns)
+
+
+def bin_calendar(ctx, columns="full"):
+    """Rolling two-month, read-only calendar of confirmed next-date sensor states."""
+    bins = (
+        ("sensor.waste_collection_schedule_bin_garbage", "🔴", "rubbish.garbage"),
+        ("sensor.waste_collection_schedule_bin_recycling", "🟡", "rubbish.recycling"),
+        ("sensor.waste_collection_schedule_bin_garden", "🟢", "rubbish.garden"),
+        ("sensor.waste_collection_schedule_bin_street_sweep", "🟦", "rubbish.street_sweep"),
+    )
+    for entity, _, _ in bins:
+        ctx.use(entity)
+    rows = "[" + ", ".join("[" + ", ".join(jstr(v) for v in (e, icon, ctx.t(key))) + "]"
+                           for e, icon, key in bins) + "]"
+    weekdays = "| " + " | ".join(ctx.t("day." + d) for d in WEEKDAYS) + " |"
+    content = (
+        "{%- set bins = " + rows + " -%}\n"
+        "{%- set today = now().date() -%}\n"
+        "{%- set ns = namespace(dates=[], missing=[], next=none) -%}\n"
+        "{%- for e, icon, label in bins -%}\n"
+        "{%- set s = states(e) | string -%}\n"
+        "{%- set d = as_datetime(s, none) if s|length == 10 and s[4] == '-' and s[7] == '-' else none -%}\n"
+        "{%- if d is not none and d.date() >= today -%}\n"
+        "{%- set ns.dates = ns.dates + [(d.date(), icon, label)] -%}\n"
+        "{%- if ns.next is none or d.date() < ns.next -%}{%- set ns.next = d.date() -%}{%- endif -%}\n"
+        "{%- else -%}{%- set ns.missing = ns.missing + [label] -%}{%- endif -%}\n"
+        "{%- endfor -%}\n"
+        "**" + ctx.t("rubbish.calendar") + "**\n\n"
+        + " · ".join(icon + " " + ctx.t(key) for _, icon, key in bins) + "\n\n"
+        + ctx.t("rubbish.calendar_note") + "\n\n"
+        "{% if ns.missing %}**" + ctx.t("s.no_data") + ":** {{ ns.missing | join(', ') }}\n\n{% endif %}"
+        "{% for delta in [0, 1] %}"
+        "{% set m = today.replace(day=1) %}"
+        "{% if delta %}{% set m = (m + timedelta(days=32)).replace(day=1) %}{% endif %}"
+        "{% set end = (m + timedelta(days=32)).replace(day=1) %}"
+        "**{{ m.strftime('%m/%Y') }}**\n\n"
+        + weekdays + "\n|---|---|---|---|---|---|---|\n"
+        "{% for week in range(((end - m).days + m.weekday() + 6) // 7) %}"
+        "|{% for weekday in range(7) %}"
+        "{% set day = m + timedelta(days=week * 7 + weekday - m.weekday()) %}"
+        "{% if day.month == m.month %}"
+        "{% if day == today or day == ns.next %}**{{ day.day }}**{% else %}{{ day.day }}{% endif %}"
+        "{% if day == today %} •{% endif %}"
+        "{% for due, icon, label in ns.dates if due == day %}<br>{{ icon }}{% endfor %}"
+        "{% endif %}|{% endfor %}\n"
+        "{% endfor %}\n{% endfor %}"
+    )
+    return markdown(content, columns)

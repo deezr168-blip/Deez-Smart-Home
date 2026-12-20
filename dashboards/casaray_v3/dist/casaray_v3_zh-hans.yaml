@@ -27333,7 +27333,7 @@ views:
               columns: full
               rows: auto
           - type: markdown
-            content: '<small>Preview: these dates are not yet checked against the council''s Find my Bin Day.</small>'
+            content: <small>预览：这些日期尚未与市议会的 Find my Bin Day 核对。</small>
             grid_options:
               columns: full
               rows: auto
@@ -27343,7 +27343,7 @@ views:
               {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
               {%- set d = as_datetime(s, none) if ok else none -%}
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
-              **Garbage**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+              **一般垃圾**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "今天" if n == 0 else ("明天" if n == 1 else "" ~ n ~ " 天后") }}{%- endif %}
             grid_options:
               columns: 6
               rows: auto
@@ -27353,7 +27353,7 @@ views:
               {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
               {%- set d = as_datetime(s, none) if ok else none -%}
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
-              **Recycling**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+              **回收垃圾**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "今天" if n == 0 else ("明天" if n == 1 else "" ~ n ~ " 天后") }}{%- endif %}
             grid_options:
               columns: 6
               rows: auto
@@ -27363,7 +27363,7 @@ views:
               {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
               {%- set d = as_datetime(s, none) if ok else none -%}
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
-              **Garden**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+              **园林垃圾**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "今天" if n == 0 else ("明天" if n == 1 else "" ~ n ~ " 天后") }}{%- endif %}
             grid_options:
               columns: 6
               rows: auto
@@ -27373,7 +27373,7 @@ views:
               {%- set ok = s | length == 10 and s[4] == '-' and s[7] == '-' -%}
               {%- set d = as_datetime(s, none) if ok else none -%}
               {%- set n = (d.date() - now().date()).days if d is not none else none -%}
-              **Street sweep**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "Today" if n == 0 else ("Tomorrow" if n == 1 else "in " ~ n ~ " days") }}{%- endif %}
+              **街道清扫**<br>{%- if n is none or n < 0 %}无数据{%- else %}{{ ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][d.weekday()] }} {{ d.strftime('%d/%m/%y') }} · {{ "今天" if n == 0 else ("明天" if n == 1 else "" ~ n ~ " 天后") }}{%- endif %}
             grid_options:
               columns: 6
               rows: auto
@@ -27381,7 +27381,38 @@ views:
         column_span: 2
         cards:
           - type: markdown
-            content: <small>Read from the council once a day. Only each bin's next date comes from the council; later dates are calculated, so public-holiday changes don't show.</small>
+            content: |-
+              {%- set bins = [["sensor.waste_collection_schedule_bin_garbage", "🔴", "一般垃圾"], ["sensor.waste_collection_schedule_bin_recycling", "🟡", "回收垃圾"], ["sensor.waste_collection_schedule_bin_garden", "🟢", "园林垃圾"], ["sensor.waste_collection_schedule_bin_street_sweep", "🟦", "街道清扫"]] -%}
+              {%- set today = now().date() -%}
+              {%- set ns = namespace(dates=[], missing=[], next=none) -%}
+              {%- for e, icon, label in bins -%}
+              {%- set s = states(e) | string -%}
+              {%- set d = as_datetime(s, none) if s|length == 10 and s[4] == '-' and s[7] == '-' else none -%}
+              {%- if d is not none and d.date() >= today -%}
+              {%- set ns.dates = ns.dates + [(d.date(), icon, label)] -%}
+              {%- if ns.next is none or d.date() < ns.next -%}{%- set ns.next = d.date() -%}{%- endif -%}
+              {%- else -%}{%- set ns.missing = ns.missing + [label] -%}{%- endif -%}
+              {%- endfor -%}
+              **收集日历**
+
+              🔴 一般垃圾 · 🟡 回收垃圾 · 🟢 园林垃圾 · 🟦 街道清扫
+
+              只标记每种垃圾下一次已报告的日期；空白不表示当天一定没有收集。粗体为今天或下一次收集；• 为今天。
+
+              {% if ns.missing %}**无数据:** {{ ns.missing | join(', ') }}
+
+              {% endif %}{% for delta in [0, 1] %}{% set m = today.replace(day=1) %}{% if delta %}{% set m = (m + timedelta(days=32)).replace(day=1) %}{% endif %}{% set end = (m + timedelta(days=32)).replace(day=1) %}**{{ m.strftime('%m/%Y') }}**
+
+              | 周一 | 周二 | 周三 | 周四 | 周五 | 周六 | 周日 |
+              |---|---|---|---|---|---|---|
+              {% for week in range(((end - m).days + m.weekday() + 6) // 7) %}|{% for weekday in range(7) %}{% set day = m + timedelta(days=week * 7 + weekday - m.weekday()) %}{% if day.month == m.month %}{% if day == today or day == ns.next %}**{{ day.day }}**{% else %}{{ day.day }}{% endif %}{% if day == today %} •{% endif %}{% for due, icon, label in ns.dates if due == day %}<br>{{ icon }}{% endfor %}{% endif %}|{% endfor %}
+              {% endfor %}
+              {% endfor %}
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: <small>每天从市议会读取一次。仅每种垃圾的下一次日期来自市议会；后续日期为推算，不反映公共假期的变动。</small>
             grid_options:
               columns: full
               rows: auto
