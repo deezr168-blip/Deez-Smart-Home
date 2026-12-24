@@ -9,33 +9,26 @@ recorded state; do not re-audit from scratch.
 
 ## The dashboards
 
-Owner rule, 17/12/2026: **"One shared framework, three unique visual identities, one dedicated
-live-testing environment."** **Before modifying a dashboard, determine whether the requested change
-concerns shared framework functionality or an individual dashboard's visual identity.**
+The owner-approved baseline (24/12/2026) is the current live CasaRay PC and iPad configuration.
+Preserve each board independently. Git is a reference, not a deployment source for either board.
 
-| Name | Device | Role | Home Assistant path | In this repo? |
-|---|---|---|---|---|
-| **Atlas** | PC | Production, master structural reference | `halo-preview-pc` | No, stored in HA |
-| **Halo** | iPad (wall) | Production, follows Atlas's structure, own look | `halo-preview-ipad` | No, stored in HA |
-| **Casa** | iPhone | Production, follows Atlas's structure, own look | `casa-v4` (sidebar "Casa · iPhone") | No, stored in HA |
-| **Home Command** | Any | Live test environment; sidebar name "Solstice" | `casaray-v3` | Generated here, but the live copy has drifted |
-| **CasaRay · Living House** | Any | Live board, one full-screen house card on Home | `casaray-living-house` | No, stored in HA |
+| Board | Home Assistant path | Role |
+|---|---|---|
+| **CasaRay PC** | `casa-v4` | Active live PC board, stored in Home Assistant |
+| **CasaRay iPad** | `casaray-ipad` | Active live iPad board, stored in Home Assistant |
+| **Home Command / Solstice** | `casaray-v3` | Separate V3 test lane; generated here, not a live CasaRay build |
+| **CasaRay · Living House** | `casaray-living-house` | Separate board; work paused |
 
-- **The paths do not match the names.** `halo-preview-pc` is Atlas, not Halo. Check
-  [the registry](docs/DASHBOARD_REGISTRY.md) before every write; it also holds the known gaps
-  (G-numbers) and the owner exceptions (E-numbers), which are deliberate and are not "fixed" in a sync.
-- **`casa-v4` is Casa** since 18/12/2026 (owner's change-over). The old Casa, `halo-preview-iphone`, was deleted the
-  same day on the owner's yes; its hidden copy is `rollback-casa-iphone-18-12`.
-- **Bills / Atlas Ledger:** Atlas Ledger's bill list runs only on the owner's PC and is not in this
-  repository. Halo and Casa keep their own 11 Bills pages (E4).
-- **Frozen:** `casaray-v2` (`dashboards/casaray_v2.yaml`) and the legacy `deez-smart-home`
-  (`dashboards/deez_smart_home.yaml`) are reference, rollback and recovery only (`AGENTS.md` section 1).
-  Do not delete, overwrite or restructure the legacy file; it is the reference for confirmed entity IDs.
-- A merge changes nothing on a household screen. Deploying to Atlas, Halo or Casa is Tier 3 and needs
-  the owner's approval for the named change on the named dashboard (`AGENTS.md` sections 4 and 11).
-- Structural changes start from Atlas and record the impact on Atlas, Halo and Casa, even "not
-  affected". Visual changes stay on the dashboard they were asked for. All three share the same HA
-  themes, so never edit a theme to restyle one of them.
+- The `casa-v4` slug previously served Casa iPhone. It now resolves to CasaRay PC. Never use the
+  old label or an archived preview to infer a write target. Atlas (`halo-preview-pc`) and Halo
+  (`halo-preview-ipad`) are separate historical board identities; check their paths in HA before use.
+- Check [the registry](docs/DASHBOARD_REGISTRY.md) and read the exact live board before proposing a
+  change. If Git and live disagree, report the difference and preserve live by default. A PR or merge
+  is not approval to change live. Production changes require owner approval for the exact board.
+- Bin calendar PR #93 stays deferred. Do not apply it to live or alter reminders as part of Git
+  alignment. Do not deploy a V3 build to either active live board.
+- The legacy boards `casaray-v2` and `deez-smart-home` are reference, rollback and recovery only.
+  Keep them and the legacy deployment path unchanged.
 
 Deeper reading as the task needs it: [architecture](docs/DASHBOARD_ARCHITECTURE.md),
 [design standards](docs/DESIGN_STANDARDS.md), [development workflow](docs/DEVELOPMENT_WORKFLOW.md),

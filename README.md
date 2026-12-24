@@ -1,4 +1,11 @@
-# `ha-deploy` — Home Assistant dashboard deployment branch
+# Deez Smart Home — Home Command build and legacy deployment reference
+
+> **Current scope (24 December 2026):** The [dashboard registry](docs/DASHBOARD_REGISTRY.md) identifies the live
+> CasaRay PC (`casa-v4`) and iPad (`casaray-ipad`) boards. Their separate Home Assistant
+> configurations are authoritative. Git alignment is documentation-only and does not deploy to
+> either board. Home Command (`casaray-v3`) is a separate test lane. References below to
+> Atlas/Halo/Casa or `ha-deploy` describe the earlier framework or legacy recovery, not the
+> deployment path or approval for either active CasaRay board.
 
 > **Working on the V3 line? Start at `AGENTS.md`.** It is the single rule set for
 > every agent (GPT and Claude). This README describes the V2 `ha-deploy`
@@ -6,7 +13,7 @@
 > owner names. V2 is no longer the build target (V3-009), and which dashboard is
 > live now is the owner's report, not this file's.
 
-## The household dashboards
+## Historical Atlas / Halo / Casa framework
 
 "One shared framework, three unique visual identities, one dedicated live-testing environment."
 
@@ -33,7 +40,7 @@ Everything below this point describes the frozen V2 branch.
 This branch mirrors the layout of Home Assistant's `/config` directory. Its
 root corresponds to `/config`, with no `ha-config/` wrapper.
 
-**It is the live deployment source for the Deez Smart Home dashboard.** A
+**This was the deployment source for the legacy Deez Smart Home dashboard, not for CasaRay PC or iPad.** A
 deployment script on the Home Assistant host watches this branch, validates
 what it finds and applies the dashboard. It remains the rollback baseline as
 well — those two roles are not in conflict.
@@ -69,7 +76,7 @@ well — those two roles are not in conflict.
   It is where "does this entity exist?" is answered, and it records the limits
   of what this environment can confirm.
 
-## Deployment architecture (current)
+## Legacy deployment architecture
 
 <a id="deployment-architecture-current"></a>
 

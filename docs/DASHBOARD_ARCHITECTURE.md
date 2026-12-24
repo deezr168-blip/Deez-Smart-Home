@@ -1,5 +1,12 @@
 # Dashboard architecture
 
+> **Current scope (24 December 2026):** The [dashboard registry](DASHBOARD_REGISTRY.md) identifies the live
+> CasaRay PC (`casa-v4`) and iPad (`casaray-ipad`) boards. Their separate Home Assistant
+> configurations are authoritative. Git alignment is documentation-only and does not deploy to
+> either board. Home Command (`casaray-v3`) is a separate test lane. References below to
+> Atlas/Halo/Casa or `ha-deploy` describe the earlier framework or legacy recovery, not the
+> deployment path or approval for either active CasaRay board.
+
 > "One shared framework, three unique visual identities, one dedicated live-testing environment."
 > — owner rule, 17/12/2026
 
