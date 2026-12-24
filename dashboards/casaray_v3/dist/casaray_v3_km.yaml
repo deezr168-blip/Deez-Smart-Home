@@ -27381,6 +27381,37 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            content: |-
+              {%- set bins = [["sensor.waste_collection_schedule_bin_garbage", "🔴", "សំរាមទូទៅ"], ["sensor.waste_collection_schedule_bin_recycling", "🟡", "កែច្នៃ"], ["sensor.waste_collection_schedule_bin_garden", "🟢", "សំរាមសួនច្បារ"], ["sensor.waste_collection_schedule_bin_street_sweep", "🟦", "បោសសម្អាតផ្លូវ"]] -%}
+              {%- set today = now().date() -%}
+              {%- set ns = namespace(dates=[], missing=[], next=none) -%}
+              {%- for e, icon, label in bins -%}
+              {%- set s = states(e) | string -%}
+              {%- set d = as_datetime(s, none) if s|length == 10 and s[4] == '-' and s[7] == '-' else none -%}
+              {%- if d is not none and d.date() >= today -%}
+              {%- set ns.dates = ns.dates + [(d.date(), icon, label)] -%}
+              {%- if ns.next is none or d.date() < ns.next -%}{%- set ns.next = d.date() -%}{%- endif -%}
+              {%- else -%}{%- set ns.missing = ns.missing + [label] -%}{%- endif -%}
+              {%- endfor -%}
+              **ប្រតិទិនប្រមូលសំរាម**
+
+              🔴 សំរាមទូទៅ · 🟡 កែច្នៃ · 🟢 សំរាមសួនច្បារ · 🟦 បោសសម្អាតផ្លូវ
+
+              បង្ហាញតែកាលបរិច្ឆេទបន្ទាប់ដែលបានរាយការណ៍សម្រាប់ប្រភេទនីមួយៗ។ ថ្ងៃទទេមិនបញ្ជាក់ថាគ្មានការប្រមូលទេ។ អក្សរដិត៖ ថ្ងៃនេះ ឬថ្ងៃប្រមូលបន្ទាប់។ • ថ្ងៃនេះ។
+
+              {% if ns.missing %}**គ្មានទិន្នន័យ:** {{ ns.missing | join(', ') }}
+
+              {% endif %}{% for delta in [0, 1] %}{% set m = today.replace(day=1) %}{% if delta %}{% set m = (m + timedelta(days=32)).replace(day=1) %}{% endif %}{% set end = (m + timedelta(days=32)).replace(day=1) %}**{{ m.strftime('%m/%Y') }}**
+
+              | ច័ន្ទ | អង្គារ | ពុធ | ព្រហស្បតិ៍ | សុក្រ | សៅរ៍ | អាទិត្យ |
+              |---|---|---|---|---|---|---|
+              {% for week in range(((end - m).days + m.weekday() + 6) // 7) %}|{% for weekday in range(7) %}{% set day = m + timedelta(days=week * 7 + weekday - m.weekday()) %}{% if day.month == m.month %}{% if day == today or day == ns.next %}**{{ day.day }}**{% else %}{{ day.day }}{% endif %}{% if day == today %} •{% endif %}{% for due, icon, label in ns.dates if due == day %}<br>{{ icon }}{% endfor %}{% endif %}|{% endfor %}
+              {% endfor %}
+              {% endfor %}
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
             content: <small>អានពីក្រុងម្តងក្នុងមួយថ្ងៃ។ មានតែកាលបរិច្ឆេទបន្ទាប់នៃធុងនីមួយៗប៉ុណ្ណោះដែលមកពីក្រុង។ កាលបរិច្ឆេទក្រោយៗត្រូវបានគណនា ដូច្នេះការផ្លាស់ប្តូរថ្ងៃឈប់សម្រាកសាធារណៈមិនបង្ហាញទេ។</small>
             grid_options:
               columns: full

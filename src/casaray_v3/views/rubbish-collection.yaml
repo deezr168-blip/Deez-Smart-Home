@@ -43,6 +43,7 @@ sections:
 
   - span: 2
     cards:
+      - {c: bin_calendar, columns: full}
       - {c: note, key: rubbish.caveat, columns: full}
 
   - c: more_boards

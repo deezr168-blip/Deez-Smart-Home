@@ -27381,6 +27381,37 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            content: |-
+              {%- set bins = [["sensor.waste_collection_schedule_bin_garbage", "🔴", "一般垃圾"], ["sensor.waste_collection_schedule_bin_recycling", "🟡", "回收"], ["sensor.waste_collection_schedule_bin_garden", "🟢", "園林垃圾"], ["sensor.waste_collection_schedule_bin_street_sweep", "🟦", "掃街"]] -%}
+              {%- set today = now().date() -%}
+              {%- set ns = namespace(dates=[], missing=[], next=none) -%}
+              {%- for e, icon, label in bins -%}
+              {%- set s = states(e) | string -%}
+              {%- set d = as_datetime(s, none) if s|length == 10 and s[4] == '-' and s[7] == '-' else none -%}
+              {%- if d is not none and d.date() >= today -%}
+              {%- set ns.dates = ns.dates + [(d.date(), icon, label)] -%}
+              {%- if ns.next is none or d.date() < ns.next -%}{%- set ns.next = d.date() -%}{%- endif -%}
+              {%- else -%}{%- set ns.missing = ns.missing + [label] -%}{%- endif -%}
+              {%- endfor -%}
+              **收集日曆**
+
+              🔴 一般垃圾 · 🟡 回收 · 🟢 園林垃圾 · 🟦 掃街
+
+              只標示每類垃圾下一個已回報嘅日期；空白唔代表當日一定冇收集。粗體係今日或下一次收集；• 係今日。
+
+              {% if ns.missing %}**冇數據:** {{ ns.missing | join(', ') }}
+
+              {% endif %}{% for delta in [0, 1] %}{% set m = today.replace(day=1) %}{% if delta %}{% set m = (m + timedelta(days=32)).replace(day=1) %}{% endif %}{% set end = (m + timedelta(days=32)).replace(day=1) %}**{{ m.strftime('%m/%Y') }}**
+
+              | 星期一 | 星期二 | 星期三 | 星期四 | 星期五 | 星期六 | 星期日 |
+              |---|---|---|---|---|---|---|
+              {% for week in range(((end - m).days + m.weekday() + 6) // 7) %}|{% for weekday in range(7) %}{% set day = m + timedelta(days=week * 7 + weekday - m.weekday()) %}{% if day.month == m.month %}{% if day == today or day == ns.next %}**{{ day.day }}**{% else %}{{ day.day }}{% endif %}{% if day == today %} •{% endif %}{% for due, icon, label in ns.dates if due == day %}<br>{{ icon }}{% endfor %}{% endif %}|{% endfor %}
+              {% endfor %}
+              {% endfor %}
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
             content: <small>每日向市議會讀取一次。只有每個垃圾桶嘅下一個日期係市議會提供；之後嘅日期係推算出嚟，所以公眾假期嘅改動唔會顯示。</small>
             grid_options:
               columns: full

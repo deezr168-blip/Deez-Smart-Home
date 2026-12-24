@@ -27381,6 +27381,37 @@ views:
         column_span: 2
         cards:
           - type: markdown
+            content: |-
+              {%- set bins = [["sensor.waste_collection_schedule_bin_garbage", "🔴", "Garbage"], ["sensor.waste_collection_schedule_bin_recycling", "🟡", "Recycling"], ["sensor.waste_collection_schedule_bin_garden", "🟢", "Garden"], ["sensor.waste_collection_schedule_bin_street_sweep", "🟦", "Street sweep"]] -%}
+              {%- set today = now().date() -%}
+              {%- set ns = namespace(dates=[], missing=[], next=none) -%}
+              {%- for e, icon, label in bins -%}
+              {%- set s = states(e) | string -%}
+              {%- set d = as_datetime(s, none) if s|length == 10 and s[4] == '-' and s[7] == '-' else none -%}
+              {%- if d is not none and d.date() >= today -%}
+              {%- set ns.dates = ns.dates + [(d.date(), icon, label)] -%}
+              {%- if ns.next is none or d.date() < ns.next -%}{%- set ns.next = d.date() -%}{%- endif -%}
+              {%- else -%}{%- set ns.missing = ns.missing + [label] -%}{%- endif -%}
+              {%- endfor -%}
+              **Collection calendar**
+
+              🔴 Garbage · 🟡 Recycling · 🟢 Garden · 🟦 Street sweep
+
+              Only the next reported date per collection type is marked; blank dates are not a confirmed absence of collection. Bold = today or next collection; • = today.
+
+              {% if ns.missing %}**No data:** {{ ns.missing | join(', ') }}
+
+              {% endif %}{% for delta in [0, 1] %}{% set m = today.replace(day=1) %}{% if delta %}{% set m = (m + timedelta(days=32)).replace(day=1) %}{% endif %}{% set end = (m + timedelta(days=32)).replace(day=1) %}**{{ m.strftime('%m/%Y') }}**
+
+              | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+              |---|---|---|---|---|---|---|
+              {% for week in range(((end - m).days + m.weekday() + 6) // 7) %}|{% for weekday in range(7) %}{% set day = m + timedelta(days=week * 7 + weekday - m.weekday()) %}{% if day.month == m.month %}{% if day == today or day == ns.next %}**{{ day.day }}**{% else %}{{ day.day }}{% endif %}{% if day == today %} •{% endif %}{% for due, icon, label in ns.dates if due == day %}<br>{{ icon }}{% endfor %}{% endif %}|{% endfor %}
+              {% endfor %}
+              {% endfor %}
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
             content: <small>Read from the council once a day. Only each bin's next date comes from the council; later dates are calculated, so public-holiday changes don't show.</small>
             grid_options:
               columns: full
