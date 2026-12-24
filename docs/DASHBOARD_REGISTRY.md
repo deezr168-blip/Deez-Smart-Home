@@ -1,37 +1,25 @@
 # Dashboard registry
 
-The official list of CasaRay dashboards: what each one is called, where it lives and what
-role it plays. Owner rule, 17/12/2026. The rules themselves are in
-[AGENTS.md](../AGENTS.md) section 11.
+## Active mappings — verified 24 December 2026
 
-## The four dashboards
+| Board | Platform | Home Assistant path | Role |
+|---|---|---|---|
+| **CasaRay PC** | PC | `casa-v4` | Live, stored in Home Assistant; 45 views at the baseline |
+| **CasaRay iPad** | iPad | `casaray-ipad` | Separate live board; 45 views at the baseline |
+| **Home Command / Solstice** | Cross-device | `casaray-v3` | Separate V3 test lane |
+| **CasaRay · Living House** | Cross-device | `casaray-living-house` | Separate board; work paused |
 
-| Name | Platform | Environment | Framework role | Visual identity | Home Assistant path |
-|---|---|---|---|---|---|
-| **Atlas** | PC | Production | Master reference | Independent | `halo-preview-pc` |
-| **Halo** | iPad | Production | Inherits Atlas structure | Independent | `halo-preview-ipad` |
-| **Casa** | iPhone | Production | Inherits Atlas structure | Independent | `casa-v4` |
-| **Home Command** | Cross-device | Live test / development | Experimental | Undecided | `casaray-v3` |
+The two live CasaRay configurations are authoritative as-is. The private GitHub layout exports
+are a reference, not deployable or restorable configurations. GitHub alignment must not change
+Home Assistant. Read the exact board path before any approved live edit. See [AGENTS.md](../AGENTS.md)
+for approval rules. PR #93 is deferred; keep the live bin calendar and reminders unchanged.
 
-Deploying to Atlas, Halo or Casa needs the owner's approval. So does moving anything from
-Home Command into production.
+## Earlier Atlas / Halo / Casa framework — historical
 
-**The paths do not match the names.** `halo-preview-pc` is Atlas, not Halo, and
-`casa-v4` is Casa (the old Casa was `halo-preview-iphone`). Check this table before every write. Renaming a path breaks every
-link inside that dashboard, so it is a separate piece of work that needs the owner's approval.
-
-### How sure each mapping is
-
-The first version came from the coordination log, the dashboard handoff and stored-configuration
-backups dated 08/12 to 17/12/2026. The Casa row, the Home Command links in G1 and the list of other
-dashboards were checked in live Home Assistant on 17/12/2026.
-
-| Name | Evidence |
-|---|---|
-| Atlas | Log entries named `atlas-pc-*` from 14/12 and 15/12/2026 all target `halo-preview-pc` |
-| Halo | Stored title on 16/12/2026 was "Halo · iPad" |
-| Casa | Confirmed by the owner on 17/12/2026 as `halo-preview-iphone`. On 18/12/2026 the owner made `casa-v4` the main Casa ("Casa v4 shall be the main true casa board"); its stored title is now "Casa · iPhone" |
-| Home Command | Stored title on 14/12/2026 was "Home Command" |
+The notes below describe the earlier framework, not the source of truth for the active CasaRay boards.
+Atlas used `halo-preview-pc`; Halo used `halo-preview-ipad`. On 18 December 2026 `casa-v4` was used
+for Casa iPhone; **it now serves CasaRay PC**. Do not infer a current iPhone write target from
+the older slug, historical exceptions or readbacks.
 
 ### Who maintains what
 
