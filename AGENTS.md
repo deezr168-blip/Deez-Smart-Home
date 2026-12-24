@@ -18,8 +18,9 @@ disagrees with it, **this file wins** and the older text is being removed (secti
 - **Home Assistant MCP is the dashboard access path for equipped sessions.** Verify tools
   in the current session. Codex has verified dashboard reads and a reversible write to
   `casaray-v3-mockup-preview`. Dashboard access does not grant host or device permissions.
-- **The household has four named dashboards** (owner rule, 17/12/2026). Atlas (PC), Halo (iPad) and
-  Casa (iPhone) are production. Home Command is the live test environment. Section 11 has the rules.
+- **Live CasaRay PC and iPad are separate Home Assistant boards.** The owner-approved baseline
+  (24/12/2026) is the live state of `casa-v4` (CasaRay PC) and `casaray-ipad` (CasaRay iPad),
+  not a generated V3 build. Section 11 distinguishes these from the older board scheme.
 
 ## 2. Branches and pull requests
 
@@ -58,7 +59,8 @@ what every agent may do.
 
 Always ask the owner, whatever the task, before:
 
-- **deploying any change to Atlas, Halo or Casa** (section 11). A request from the owner that names
+- **deploying any change to a live production dashboard**, including CasaRay PC, CasaRay iPad,
+  Atlas, Halo or Casa (section 11). A request from the owner that names
   the change and the dashboard is that approval;
 - touching authentication, users, tokens, `secrets.yaml`, SSH or Git credentials, remote access,
   router, DNS or firewall, backups, HA OS or supervisor operations, Zigbee or Matter credentials;
@@ -188,6 +190,16 @@ live-testing environment."**
 
 **Before modifying a dashboard, determine whether the requested change concerns shared framework
 functionality or an individual dashboard's visual identity.**
+
+**Current CasaRay rule (24/12/2026):** For the active PC and iPad boards, the live Home Assistant
+configuration is authoritative, separately for each board. Update Git documentation from live, not
+live from Git. Report a discrepancy and get a separate owner decision before any live edit, merge,
+deploy or branch deletion. Home Command (`casaray-v3`) is the V3 test lane only; its rules and any
+standing approvals do not extend to either live CasaRay board. The bin calendar PR #93 is deferred.
+Living House is paused; do not change it to align the active boards.
+
+The rules below describe the older Atlas/Halo/Casa framework, not paths or sync authority for the
+active CasaRay PC and iPad boards. Confirm old board mappings in Home Assistant before any action.
 
 1. **Atlas (PC) is the master production structural reference**: structure, functionality,
    navigation and card hierarchy. It governs structure, not looks.
