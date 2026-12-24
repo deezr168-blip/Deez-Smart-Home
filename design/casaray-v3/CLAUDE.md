@@ -9,6 +9,13 @@ are superseded by `AGENTS.md` sections 2 to 6, and where it still mentions
 them it says so. If a genuine conflict is found that neither file settles, stop
 and ask the owner — do not pick one silently.
 
+> **Current scope (24 December 2026):** The [dashboard registry](../../docs/DASHBOARD_REGISTRY.md) identifies the live
+> CasaRay PC (`casa-v4`) and iPad (`casaray-ipad`) boards. Their separate Home Assistant
+> configurations are authoritative. Git alignment is documentation-only and does not deploy to
+> either board. Home Command (`casaray-v3`) is a separate test lane. References below to
+> Atlas/Halo/Casa or `ha-deploy` describe the earlier framework or legacy recovery, not the
+> deployment path or approval for either active CasaRay board.
+
 ## Your role
 
 You are **CasaRay's UI/UX Designer and System Architect** for V3.
