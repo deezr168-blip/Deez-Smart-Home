@@ -50,7 +50,7 @@ sections:
           - c: chip_count
             label_key: hh.rooms_movement
             entities: [binary_sensor.living_room_living_hue_hue_sensor_motion, binary_sensor.k_motion_sensor_motion,
-                       binary_sensor.sensor_group_motion, binary_sensor.bedroom_motion_sensor_motion]
+                       binary_sensor.bedroom_motion_sensor_motion]
             on_states: ["on"]
       - {c: note, key: hh.entities_note}
       - {c: note, key: hh.summary_note}

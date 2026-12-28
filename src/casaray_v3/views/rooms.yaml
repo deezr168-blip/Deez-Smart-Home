@@ -55,7 +55,7 @@ sections:
           - {name_key: room.living, temp: sensor.living_room_living_hue_hue_sensor_temperature,
              motion: binary_sensor.living_room_living_hue_hue_sensor_motion}
           - {name_key: room.kitchen, motion: binary_sensor.k_motion_sensor_motion}
-          - {name_key: room.dining, temp: sensor.living_room_living_room_temperature, motion: binary_sensor.sensor_group_motion}
+          - {name_key: room.dining, temp: sensor.living_room_living_room_temperature}
           - {name_key: room.parents, temp: sensor.bedroom_motion_sensor_temperature, motion: binary_sensor.bedroom_motion_sensor_motion}
           - {name_key: room.ray}
           - {name_key: room.garage}

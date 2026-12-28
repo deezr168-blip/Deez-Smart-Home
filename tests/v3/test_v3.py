@@ -255,7 +255,7 @@ class MigratedEntities(unittest.TestCase):
         # V3-013: eleven of the sixteen came back to native Home with the wall
         # render's room lines, Right now and Who's home; five still live elsewhere.
         returned = {"binary_sensor.bedroom_parents_room_ac_room_occupied", "binary_sensor.k_motion_sensor_motion",
-                    "binary_sensor.living_room_living_hue_hue_sensor_motion", "binary_sensor.sensor_group_motion",
+                    "binary_sensor.living_room_living_hue_hue_sensor_motion",
                     "cover.aqara_roller_shade_driver_e1", "sensor.casa_monitored_power",
                     "sensor.casa_solar_expected_today", "sensor.g_monitor_freezer_p110m_current_consumption",
                     "sensor.living_room_living_room_temperature",
@@ -263,6 +263,10 @@ class MigratedEntities(unittest.TestCase):
         self.assertLessEqual(returned, set(rows["home"]["entities"]))
         self.assertEqual(len(home) + len(returned), 16)
         # CR-V3-17: the six that were carried are native now, so all are.
+        # 28/12/26: the Dining motion group is gone from Home Assistant, so it is the one blocked entry.
+        gone = "binary_sensor.sensor_group_motion"
+        self.assertEqual(home[gone]["status"], "blocked")
+        home = {e: m for e, m in home.items() if e != gone}
         self.assertEqual({m["status"] for m in home.values()}, {"native"})
         for e, m in home.items():
             self.assertIn(e, rows[m["to"]]["entities"], e)
@@ -673,9 +677,12 @@ class RoomsBatch(unittest.TestCase):
         out = render(dash("en"), "rooms", self.dark)
         self.assertNotIn("quiet", out)
         self.assertNotRegex(out, r"\d+(\.\d)?°")
+        # 28/12/26: the Dining motion group is gone from Home Assistant, so Dining shows temperature only.
         s = dict(self.states, **{"sensor.living_room_living_room_temperature": "unknown",
-                                 "binary_sensor.sensor_group_motion": "on"})
-        self.assertIn("**Dining** temperature No data · movement", render(dash("en"), "rooms", s))
+                                 "binary_sensor.k_motion_sensor_motion": "on"})
+        out = render(dash("en"), "rooms", s)
+        self.assertIn("- **Dining** temperature No data\n", out)
+        self.assertIn("- **Kitchen** movement", out)
 
     def test_counts_state_what_answered(self):
         s = dict(self.states, **{"switch.k_coffee_p100": "on", "switch.k_top_p100": "unavailable", "switch.k_bot_p100": "off"})

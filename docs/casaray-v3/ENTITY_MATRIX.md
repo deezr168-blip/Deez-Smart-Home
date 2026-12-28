@@ -45,7 +45,6 @@ Authority: `docs/live/states_export_2026-09-05.txt` — proves an ID **exists**.
 | `binary_sensor.r_energy_monitor_p110m_cloud_connection` | R/Energy Monitor P110M Cloud connection | Ray Bedroom | ok | network |
 | `binary_sensor.r_energy_monitor_p110m_overloaded` | R/Energy Monitor P110M Overloaded | Ray Bedroom | ok | ray-bedroom |
 | `binary_sensor.remote_ui` | Remote UI | - | ok | house-health, network |
-| `binary_sensor.sensor_group_motion` | Sensor group Motion | Dining | ok | home, rooms, dining, security, house-health |
 | `button.bedroom_parents_room_ac_reset_filter` | Parents Room AC Reset filter | Parents Room | unknown | parents-room |
 | `camera.dining_room_smart_pet_feeder` | camera.dining_room_smart_pet_feeder |  | n/a | home, dining, security, cameras, network |
 | `camera.front_door_live_view` | Front Door Live view | Living Room | ok | home, living-room, security, cameras, network |

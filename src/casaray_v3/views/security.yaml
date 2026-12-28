@@ -39,7 +39,7 @@ sections:
           - c: chip_count
             label_key: chip.motion
             entities: [binary_sensor.living_room_living_hue_hue_sensor_motion, binary_sensor.k_motion_sensor_motion,
-                       binary_sensor.sensor_group_motion, binary_sensor.bedroom_motion_sensor_motion]
+                       binary_sensor.bedroom_motion_sensor_motion]
             on_states: ["on"]
           - c: chip_cameras
             ents: [camera.front_door_live_view, camera.tapo_c425_north_wall_hd_stream_direct,
@@ -118,11 +118,10 @@ sections:
     cards:
       - {c: sensor_tile, entity: binary_sensor.living_room_living_hue_hue_sensor_motion, name: {t: room.living}}
       - {c: sensor_tile, entity: binary_sensor.k_motion_sensor_motion, name: {t: room.kitchen}}
-      - {c: sensor_tile, entity: binary_sensor.sensor_group_motion, name: {t: room.dining}}
-      - {c: sensor_tile, entity: binary_sensor.bedroom_motion_sensor_motion, name: {t: room.parents}}
+      - {c: sensor_tile, entity: binary_sensor.bedroom_motion_sensor_motion, name: {t: room.parents}, columns: 12}
       - c: history
         entities: [binary_sensor.living_room_living_hue_hue_sensor_motion, binary_sensor.k_motion_sensor_motion,
-                   binary_sensor.sensor_group_motion, binary_sensor.bedroom_motion_sensor_motion]
+                   binary_sensor.bedroom_motion_sensor_motion]
         hours: 12
         rows: 3
   - span: 1

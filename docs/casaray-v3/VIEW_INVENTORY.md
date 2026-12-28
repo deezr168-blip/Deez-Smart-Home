@@ -8,11 +8,11 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 
 | # | Path | Kind | Source | Entities | Not in export | Dark at 05/09 export |
 |---|---|---|---|---|---|---|
-| 1 | `home` | native | `views/home.yaml` | 53 | — | 11 |
-| 2 | `rooms` | native | `views/rooms.yaml` | 19 | — | 3 |
+| 1 | `home` | native | `views/home.yaml` | 52 | — | 11 |
+| 2 | `rooms` | native | `views/rooms.yaml` | 18 | — | 3 |
 | 3 | `living-room` | native | `views/living-room.yaml` | 38 | — | 19 |
 | 4 | `kitchen` | native | `views/kitchen.yaml` | 22 | — | — |
-| 5 | `dining` | native | `views/dining.yaml` | 27 | — | 19 |
+| 5 | `dining` | native | `views/dining.yaml` | 26 | — | 19 |
 | 6 | `parents-room` | native | `views/parents-room.yaml` | 30 | — | 13 |
 | 7 | `ray-bedroom` | native | `views/ray-bedroom.yaml` | 30 | — | 8 |
 | 8 | `garage` | native | `views/garage.yaml` | 12 | — | — |
@@ -22,7 +22,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 12 | `energy` | native | `views/energy.yaml` | 27 | — | 2 |
 | 13 | `bills` | native | `views/bills.yaml` | 29 | — | — |
 | 14 | `bills-details` | carried | `dashboards/casaray_v2.yaml#bills-details` | 116 | — | 13 |
-| 15 | `security` | native | `views/security.yaml` | 29 | — | 12 |
+| 15 | `security` | native | `views/security.yaml` | 28 | — | 12 |
 | 16 | `cameras` | native | `views/cameras.yaml` | 18 | — | 10 |
 | 17 | `camera-front-door` | carried | `dashboards/casaray_v2.yaml#camera-front-door` | 3 | — | 1 |
 | 18 | `camera-north-wall` | carried | `dashboards/casaray_v2.yaml#camera-north-wall` | 2 | — | 2 |
@@ -33,7 +33,7 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 | 23 | `people` | native | `views/people.yaml` | 16 | — | 9 |
 | 24 | `automations` | carried | `dashboards/casaray_v2.yaml#automations` | 8 | — | — |
 | 25 | `entertainment` | carried | `dashboards/casaray_v2.yaml#entertainment` | 10 | — | 4 |
-| 26 | `house-health` | native | `views/house-health.yaml` | 41 | — | 13 |
+| 26 | `house-health` | native | `views/house-health.yaml` | 40 | — | 13 |
 | 27 | `network` | native | `views/network.yaml` | 56 | — | 20 |
 | 28 | `alerts` | native | `views/alerts.yaml` | 15 | — | 6 |
 | 29 | `v2-home` | classic | `dashboards/casaray_v2.yaml#home` | 51 | — | 12 |
@@ -64,20 +64,22 @@ Baseline: `dashboards/casaray_v2.yaml` ha-deploy@18a4e5d sha256 `77a4991626d6f8a
 
 For each rebuilt view, every V2 entity that is not on the rebuild itself, or that the migration moved onto it, with its destination and coverage. Source: `src/casaray_v3/manifest.yaml` `migration`; the build checks every row against the generated dashboard and refuses to run on a false or missing one. `native` = on a V3-native view; `carried` = on a carried V2 board, so it still renders as V2 until that board is rebuilt; `retained` / `blocked` = only on the classic `v2-<path>` subview, for the reason given. Every entity also stays on its classic subview, linked from the native view's More boards band, until native parity is verified on a device.
 
-### home (5: 5 native)
+### home (6: 5 native, 1 blocked)
 
 | Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
 |---|---|---|---|---|---|
 | `binary_sensor.g_printer_p100_cloud_connection` | G/Printer P100 Cloud connection | Network · `network` | native | — | printer plug's cloud link, in device connectivity |
+| `binary_sensor.sensor_group_motion` | Sensor group Motion | — | blocked | — | Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place |
 | `sensor.bills_unpaid_count` | Bills Unpaid Count | Home · `home` | native | — | Needs attention; a zero counts only while the six paid flags answer |
 | `sensor.living_room_ringring_battery` | RingRing Battery | Cameras · `cameras` | native | `alerts`, `house-health`, `living-room` | doorbell battery; also on House health |
 | `sensor.tapo_camera_bcca_battery` | Tapo C420 - East Wall Battery | Cameras · `cameras` | native | `camera-east-wall`, `house-health` | east-wall camera battery; also on House health |
 | `switch.mainroomlight_switch_1` | MainRoomLight Switch 1 | Lighting · `lighting` | native | `parents-room` | bulb-power switch, read-only (owner rule on bulb power) |
 
-### rooms (1: 1 native)
+### rooms (2: 1 native, 1 blocked)
 
 | Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
 |---|---|---|---|---|---|
+| `binary_sensor.sensor_group_motion` | Sensor group Motion | — | blocked | — | Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place |
 | `zone.home` | Home | People · `people` | native | — | on native People beside the three people, a zero shown as such only while all of them answer; native Rooms counts the people instead |
 
 ### living-room (10: 10 blocked)
@@ -99,9 +101,11 @@ For each rebuilt view, every V2 entity that is not on the rebuild itself, or tha
 
 Every V2 entity of this view is on its native rebuild.
 
-### dining (0: none)
+### dining (1: 1 blocked)
 
-Every V2 entity of this view is on its native rebuild.
+| Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
+|---|---|---|---|---|---|
+| `binary_sensor.sensor_group_motion` | Sensor group Motion | — | blocked | — | Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place |
 
 ### parents-room (7: 7 blocked)
 
@@ -159,9 +163,11 @@ Every V2 entity of this view is on its native rebuild.
 | `script.record_rego_bill_payment` | Record VicRoads Rego Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
 | `script.record_water_bill_payment` | Record South East Water Bill Payment | v2-bills · `v2-bills` | retained | `bills-details` | records a payment and changes this year's totals; stays on the classic page, linked from native Bills |
 
-### security (0: none)
+### security (1: 1 blocked)
 
-Every V2 entity of this view is on its native rebuild.
+| Entity | Friendly name (export) | Destination | Coverage | Also on | Note |
+|---|---|---|---|---|---|
+| `binary_sensor.sensor_group_motion` | Sensor group Motion | — | blocked | — | Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place |
 
 ### cameras (2: 2 native)
 
