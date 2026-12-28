@@ -127,7 +127,6 @@ sections:
           - {entity: light.dining_dining, words: {"on": rs.lights_on, "off": rs.lights_off}}
           # export: "Dining Room Motion Sensor Temperature", area Dining
           - {entity: sensor.living_room_living_room_temperature, deg: 1}
-          - {entity: binary_sensor.sensor_group_motion, words: {"on": rc.movement_word, "off": rc.quiet_word}}
       - c: room_tile
         name_key: room.kitchen
         target: kitchen

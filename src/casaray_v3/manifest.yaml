@@ -156,9 +156,17 @@ controls:
 #   blocked  cannot be placed yet                                 (needs reason)
 # An entity left out while missing from its native rebuild fails the build.
 migration:
+  security:
+    binary_sensor.sensor_group_motion:
+      {status: blocked, note: "Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place"}
+  dining:
+    binary_sensor.sensor_group_motion:
+      {status: blocked, note: "Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place"}
   home:
     binary_sensor.g_printer_p100_cloud_connection:
       {to: network, status: native, note: "printer plug's cloud link, in device connectivity"}
+    binary_sensor.sensor_group_motion:
+      {status: blocked, note: "Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place"}
     sensor.bills_unpaid_count:
       {to: home, status: native, note: "Needs attention; a zero counts only while the six paid flags answer"}
     sensor.living_room_ringring_battery:
@@ -168,6 +176,8 @@ migration:
     switch.mainroomlight_switch_1:
       {to: lighting, status: native, note: "bulb-power switch, read-only (owner rule on bulb power)"}
   rooms:
+    binary_sensor.sensor_group_motion:
+      {status: blocked, note: "Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place"}
     zone.home:
       {to: people, status: native, note: "on native People beside the three people, a zero shown as such only while all of them answer; native Rooms counts the people instead"}
   living-room:

@@ -18,10 +18,6 @@ sections:
     cards:
       - c: chips
         parts:
-          - c: chip_state
-            label_key: chip.motion_word
-            entity: binary_sensor.sensor_group_motion
-            words: {"on": rc.movement_word, "off": rc.quiet_word}
           - {c: chip_value, label_key: chip.temperature, entity: sensor.living_room_living_room_temperature, digits: 1}
           - c: chip_state
             label_key: chip.light
@@ -46,8 +42,7 @@ sections:
   - span: 2
     heading: h.sensors
     cards:
-      - {c: sensor_tile, entity: binary_sensor.sensor_group_motion, name: {t: chip.motion_word}, columns: 3}
-      - {c: sensor_tile, entity: sensor.sensor_group_illuminance, name: {t: rc.light_level}, columns: 3}
+      - {c: sensor_tile, entity: sensor.sensor_group_illuminance, name: {t: rc.light_level}, columns: 6}
       - {c: sensor_tile, entity: binary_sensor.master_bedroom_bedroom_hue_sensor_motion, name: {t: dining.bedroom_motion}, columns: 3}
       - {c: sensor_tile, entity: sensor.master_bedroom_bedroom_hue_sensor_temperature, name: {t: dining.bedroom_temp}, columns: 3}
       - {c: sensor_tile, entity: sensor.master_bedroom_bedroom_hue_sensor_illuminance, name: {t: dining.bedroom_lux}, columns: 3}

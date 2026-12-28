@@ -8,6 +8,22 @@ This file starts on 17/12/2026. Earlier history is in `design/casaray-v3/DECISIO
 **Before modifying a dashboard, determine whether the requested change concerns shared framework
 functionality or an individual dashboard's visual identity.**
 
+## 28/12/2026
+
+### [FIX] V3 build: dead Dining motion group taken off Security and four other pages
+
+Asked by the owner on 28/12/2026 ("Fix motion tile").
+
+- **Why:** `binary_sensor.sensor_group_motion` no longer exists in Home Assistant, so its tile showed
+  "Entity not found". The live instance (read through the Home Assistant connector, 28/12/2026) shows
+  motion sensors for the kitchen and the parents' room but none for the Dining room, so nothing replaces it.
+- **Changed in `src/casaray_v3/`:** Security (motion chip count, Dining tile, 12-hour history), Home (Dining room
+  tile), Rooms (Dining motion), Dining (motion chip and tile) and House health (movement count). Parents' motion
+  tile on Security and the light-level tile on Dining widened so their rows still fill. The manifest records the
+  group as `blocked` with the reason.
+- **Not changed:** the frozen V2 pages carried verbatim inside the build, and every live board. This is a
+  repository fix only; CasaRay PC, CasaRay iPad and Home Command were not read or written.
+
 ## 19/12/2026
 
 ### [FIX] Casa: the other eight pages back to Simplified Chinese

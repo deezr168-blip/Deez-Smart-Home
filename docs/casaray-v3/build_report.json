@@ -398,7 +398,6 @@
         "binary_sensor.lg_fridge_door",
         "binary_sensor.living_room_living_hue_hue_sensor_motion",
         "binary_sensor.m_contact_sensor_door",
-        "binary_sensor.sensor_group_motion",
         "camera.dining_room_smart_pet_feeder",
         "camera.front_door_live_view",
         "camera.out_door_tapo_c420_east_wall_hd_stream_direct",
@@ -459,6 +458,7 @@
       ],
       "v2_entities_not_on_native": [
         "binary_sensor.g_printer_p100_cloud_connection",
+        "binary_sensor.sensor_group_motion",
         "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
         "camera.tapo_c420_south_wall_hd_stream_direct",
@@ -479,6 +479,15 @@
           "status": "native",
           "also_on": [],
           "note": "printer plug's cloud link, in device connectivity"
+        },
+        {
+          "entity": "binary_sensor.sensor_group_motion",
+          "name": "Sensor group Motion",
+          "to": null,
+          "destination": "",
+          "status": "blocked",
+          "also_on": [],
+          "note": "Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place"
         },
         {
           "entity": "sensor.bills_unpaid_count",
@@ -538,7 +547,6 @@
         "binary_sensor.eero_wan_status",
         "binary_sensor.k_motion_sensor_motion",
         "binary_sensor.living_room_living_hue_hue_sensor_motion",
-        "binary_sensor.sensor_group_motion",
         "climate.bedroom_parents_room_ac",
         "light.bedroom_bedroom",
         "light.dining_dining",
@@ -561,11 +569,21 @@
         "sensor.washing_machine_status"
       ],
       "v2_entities_not_on_native": [
+        "binary_sensor.sensor_group_motion",
         "light.dining",
         "light.living_room",
         "zone.home"
       ],
       "migration": [
+        {
+          "entity": "binary_sensor.sensor_group_motion",
+          "name": "Sensor group Motion",
+          "to": null,
+          "destination": "",
+          "status": "blocked",
+          "also_on": [],
+          "note": "Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place"
+        },
         {
           "entity": "zone.home",
           "name": "Home",
@@ -798,7 +816,6 @@
       "entities": [
         "binary_sensor.living_room_living_room_motion",
         "binary_sensor.master_bedroom_bedroom_hue_sensor_motion",
-        "binary_sensor.sensor_group_motion",
         "camera.dining_room_smart_pet_feeder",
         "light.dining_dining",
         "light.dining_room_smart_pet_feeder_indicator_light",
@@ -848,6 +865,7 @@
         "switch.dinning_light_switch_1"
       ],
       "v2_entities_not_on_native": [
+        "binary_sensor.sensor_group_motion",
         "camera.smart_pet_feeder",
         "light.dining",
         "light.smart_pet_feeder_indicator_light",
@@ -858,7 +876,17 @@
         "switch.smart_pet_feeder_privacy_mode",
         "switch.smart_pet_feeder_time_watermark"
       ],
-      "migration": []
+      "migration": [
+        {
+          "entity": "binary_sensor.sensor_group_motion",
+          "name": "Sensor group Motion",
+          "to": null,
+          "destination": "",
+          "status": "blocked",
+          "also_on": [],
+          "note": "Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place"
+        }
+      ]
     },
     {
       "path": "parents-room",
@@ -1640,7 +1668,6 @@
         "binary_sensor.k_motion_sensor_motion",
         "binary_sensor.living_room_living_hue_hue_sensor_motion",
         "binary_sensor.m_contact_sensor_door",
-        "binary_sensor.sensor_group_motion",
         "camera.dining_room_smart_pet_feeder",
         "camera.front_door_live_view",
         "camera.out_door_tapo_c420_east_wall_hd_stream_direct",
@@ -1680,13 +1707,24 @@
         "switch.tapo_c425_north_wall_privacy"
       ],
       "v2_entities_not_on_native": [
+        "binary_sensor.sensor_group_motion",
         "camera.smart_pet_feeder",
         "camera.tapo_c420_east_wall_hd_stream_direct",
         "camera.tapo_c420_south_wall_hd_stream_direct",
         "switch.smart_pet_feeder_motion_alarm",
         "switch.smart_pet_feeder_privacy_mode"
       ],
-      "migration": []
+      "migration": [
+        {
+          "entity": "binary_sensor.sensor_group_motion",
+          "name": "Sensor group Motion",
+          "to": null,
+          "destination": "",
+          "status": "blocked",
+          "also_on": [],
+          "note": "Dining motion group gone from Home Assistant (tile showed Entity not found, 28/12/26); no live Dining motion sensor to put in its place"
+        }
+      ]
     },
     {
       "path": "cameras",
@@ -1941,7 +1979,6 @@
         "binary_sensor.living_room_living_hue_hue_sensor_motion",
         "binary_sensor.living_room_matter_zigbee_hub_problem",
         "binary_sensor.remote_ui",
-        "binary_sensor.sensor_group_motion",
         "camera.out_door_tapo_c420_east_wall_hd_stream_direct",
         "camera.out_door_tapo_c420_south_wall_hd_stream_direct",
         "light.bedroom_bedroom",
