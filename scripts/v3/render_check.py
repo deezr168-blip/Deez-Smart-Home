@@ -54,6 +54,7 @@ def env_for(states: dict, attrs: dict | None = None):
     g["is_state"] = lambda e, s: states.get(e, "unknown") == s
     g["state_attr"] = lambda e, a: attrs.get(e, {}).get(a)
     g["now"] = lambda: FIXED_NOW
+    g["timedelta"] = dt.timedelta
     # Home Assistant's time helpers, with its own rule: invalid input and no
     # default is a template ERROR (a broken card), so a template that forgets
     # the default for a dark sensor fails here too.

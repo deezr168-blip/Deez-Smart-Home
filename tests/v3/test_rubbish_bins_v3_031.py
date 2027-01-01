@@ -108,7 +108,7 @@ def page(code="en"):
 
 def bin_cards(code="en"):
     return [c for s in page(code)["sections"] for c in s.get("cards", [])
-            if c.get("type") == "markdown" and "waste_collection_schedule_bin_" in c.get("content", "")]
+            if c.get("type") == "markdown" and "strftime('%d/%m/%y')" in c.get("content", "") and "waste_collection_schedule_bin_" in c.get("content", "")]
 
 
 def say(code, key):
@@ -154,6 +154,39 @@ class Page(unittest.TestCase):
         for c in bin_cards():
             self.assertIn("strftime('%d/%m/%y')", c["content"])
             self.assertNotIn("%Y", c["content"].replace("%Y-%m-%d", ""))
+
+
+class Calendar(unittest.TestCase):
+    def card(self, code="en"):
+        return next(c for s in page(code)["sections"] for c in s.get("cards", [])
+                    if c.get("type") == "markdown" and "ns.dates" in c.get("content", ""))
+
+    def test_two_months_and_multiple_bins_on_same_date(self):
+        now = dt.datetime(2026, 12, 20, 12)
+        out = render(self.card(), {BINS[0]: "2026-12-24", BINS[1]: "2026-12-24",
+                                   BINS[2]: "2026-12-31", BINS[3]: "2027-01-12"}, now)
+        self.assertIn("**12/2026**", out)
+        self.assertIn("**01/2027**", out)
+        self.assertIn("**24**<br>🔴<br>🟡", out)
+        self.assertIn("31<br>🟢", out)
+        self.assertIn("12<br>🟦", out)
+        self.assertIn("**20** •", out)
+
+    def test_invalid_and_stale_states_not_marked(self):
+        now = dt.datetime(2026, 12, 20, 12)
+        out = render(self.card(), {BINS[0]: "2026-12-19", BINS[1]: "Recycling in 4 days",
+                                   BINS[2]: "unavailable", BINS[3]: "unknown"}, now)
+        self.assertIn("**No data:** Garbage, Recycling, Garden, Street sweep", out)
+        self.assertNotIn("<br>", out)
+
+    def test_calendar_renders_in_every_locale(self):
+        for code in LOCS:
+            card = self.card(code)
+            out = render(card, LIVE)
+            self.assertIn(say(code, "rubbish.calendar"), out)
+            self.assertIn(say(code, "rubbish.calendar_note"), out)
+            self.assertIn("**11/2026**", out)
+            self.assertIn("**12/2026**", out)
 
 
 class Render(unittest.TestCase):
