@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CasaRay Lotto</title>
+<meta name="claude:search" content="Working preview of a Lotto page for the CasaRay Home Assistant dashboard. Shows Australian lottery draws, winning numbers, division prizes and upcoming jackpots, with a by-day view and a number checker. Dark blue glass panels, English and Chinese.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;min-height:100vh;color-scheme:dark;background:#07101c radial-gradient(900px 500px at 80% -10%,#15365c,transparent) no-repeat;color:#eef3fa;font:16px/1.4 Inter,system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:14px 16px 40px}header{display:flex;gap:10px;align-items:center;margin-bottom:22px}header b{font-size:20px;margin-right:auto}
+header button{font:inherit;color:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ffffff2b;background:#101c2d;cursor:pointer}header time{text-align:right;font-size:14px;color:#a9b7c9}header time strong{display:block;font-size:18px;color:#eef3fa}</style></head>
+<body><main><header><b>CasaRay</b><button id="lang">中文</button><time id="clock"></time></header><casaray-lotto-card id="card"></casaray-lotto-card></main>
+<script src="casaray-lotto-card.js"></script><script>{
+const c=document.getElementById('card'),b=document.getElementById('lang');let on=false;
+const set=()=>{c.hass={states:{'input_boolean.chinese_dashboard':{state:on?'on':'off'}}};b.textContent=on?'English':'中文'};
+c.setConfig({source:'results.json'});c.load();set();b.onclick=()=>{on=!on;set()};
+const tick=()=>{const d=new Date(),k=document.getElementById('clock');k.innerHTML='<strong></strong><span></span>';k.firstChild.textContent=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});k.lastChild.textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'})};tick();setInterval(tick,20000)}</script></body></html>
