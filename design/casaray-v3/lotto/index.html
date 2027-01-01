@@ -9,4 +9,4 @@ header button{font:inherit;color:inherit;min-height:44px;padding:0 16px;border-r
 const c=document.getElementById('card'),b=document.getElementById('lang');let on=false;
 const set=()=>{c.hass={states:{'input_boolean.chinese_dashboard':{state:on?'on':'off'}}};b.textContent=on?'English':'中文'};
 c.setConfig({source:'results.json'});c.load();set();b.onclick=()=>{on=!on;set()};
-const tick=()=>{const d=new Date(),k=document.getElementById('clock');k.innerHTML='<strong></strong><span></span>';k.firstChild.textContent=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});k.lastChild.textContent=d.toLocaleDateString('en-AU',{day:'numeric',month:'short'})};tick();setInterval(tick,20000)}</script></body></html>
+const tick=()=>{const d=new Date(),k=document.getElementById('clock');k.innerHTML='<strong></strong><span></span>';k.firstChild.textContent=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});k.lastChild.textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'})};tick();setInterval(tick,20000)}</script></body></html>
