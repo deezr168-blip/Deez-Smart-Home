@@ -1,5 +1,7 @@
 # CasaRay Lotto page
 
+**Integration is with Codex: start at [HANDOVER.md](HANDOVER.md).**
+
 Status: **built and previewed; install approved, not yet applied.** Owner request, 01/01/2027.
 
 - `casaray-lotto-card.js`: read-only custom card. No HACS dependency, no service calls.
