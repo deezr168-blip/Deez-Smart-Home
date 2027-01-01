@@ -51,7 +51,7 @@ const CSS = `
 *{box-sizing:border-box;min-width:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 h2,h3,p{margin:0}h2{font-size:28px;line-height:1.1;font-weight:700}h3{font-size:20px;line-height:1.2;font-weight:650}
-.cap{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:22px 0 10px}
+.cap{font-size:16px;color:var(--dim);font-weight:600;margin:22px 0 10px}
 .dim{color:var(--dim);font-size:14px}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .seg{display:flex;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:4px}.seg button{padding:0 18px;border-radius:10px;white-space:nowrap}
 [aria-pressed=true]{background:var(--blue)!important;color:#06182c!important;font-weight:650}
