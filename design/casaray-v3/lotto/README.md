@@ -3,7 +3,8 @@
 Status: **built and previewed; install approved, not yet applied.** Owner request, 01/01/2027.
 
 - `casaray-lotto-card.js`: read-only custom card. No HACS dependency, no service calls.
-  Ten original scenes, one per game, are drawn in the file as SVG; no image files or lottery logos.
+  Ten realistic scenes, one per game, are AI-generated (Figma, 01/01/2027) and embedded as WebP;
+  no separate image files or lottery logos.
 - `results.json`: the draws shown, checked by `check_results.py`. A missing figure reads "not recorded".
 - `lotto_view.yaml`: the page. `index.html`: standalone preview.
 
