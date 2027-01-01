@@ -1,0 +1,10 @@
+# CasaRay Lotto page. Add to casa-v4 and casaray-ipad separately; each board keeps its own copy.
+# Wrap the card in that board's own shared header, as its other panel pages are.
+title: Lotto
+path: lotto
+icon: mdi:ticket-confirmation-outline
+type: panel
+cards:
+  - type: custom:casaray-lotto-card
+    source: https://raw.githubusercontent.com/deezr168-blip/Deez-Smart-Home/casaray-v3/agent-lotto-20270101/design/casaray-v3/lotto/results.json
+    language_entity: input_boolean.chinese_dashboard
