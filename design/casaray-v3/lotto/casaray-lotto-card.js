@@ -15,13 +15,13 @@ const GAMES = {
 };
 const ORDER = Object.keys(GAMES);
 const T = {
-  en: { title: 'Lotto results', latest: 'Latest', others: 'Other games', day: 'By day', mine: 'My numbers', next: 'Next draws', tonight: 'Today', tomorrow: 'Tomorrow', wait: 'Awaiting result',
+  en: { title: 'The Lotto', latest: 'Latest', others: 'Other games', day: 'By day', mine: 'My numbers', next: 'Next draws', tonight: 'Today', tomorrow: 'Tomorrow', wait: 'Awaiting result',
     life: '$20,000 a month for 20 years', d1: 'Division 1', each: 'each', winner: 'winner', winners: 'winners', nowin: 'No division 1 winner', pool: 'Division 1 prize', norec: 'Prize not recorded',
     nowrec: 'Winners not recorded', all: 'See all prizes', past: 'See past draws', draw: 'Draw', div: 'Div', match: 'Match', paid: 'Each winner', wins: 'Winners', total: 'Total paid out', earlier: 'Earlier draws', close: 'Close',
     notable: 'The full prize table for this draw has not been recorded.', supp: 'Supplementary', pball: 'Powerball', checked: 'Last checked', stale: 'Results have not been checked for over a day, so a newer draw may be missing.',
     off: 'Results file not reachable. Nothing is shown rather than old numbers.', loading: 'Loading results', official: 'Always confirm a win with your official ticket seller.', help: 'Gambling Help Online: 1800 858 858, free, 24 hours.',
     choose: 'Tap your numbers', choosepb: 'Then tap your Powerball', clear: 'Clear', left: 'to go', your: 'Your game against recent draws', matched: 'matched', nil: 'No prize', onegame: 'Checks one standard game. Saved on this device only.', listed: 'Numbers in the order published', from: 'Sources', amt: 'amount not recorded' },
-  zh: { title: '乐透开奖结果', latest: '最新', others: '其他游戏', day: '按日期', mine: '我的号码', next: '下期开奖', tonight: '今天', tomorrow: '明天', wait: '等待结果',
+  zh: { title: '乐透', latest: '最新', others: '其他游戏', day: '按日期', mine: '我的号码', next: '下期开奖', tonight: '今天', tomorrow: '明天', wait: '等待结果',
     life: '每月 $20,000,共20年', d1: '一等奖', each: '每注', winner: '注中奖', winners: '注中奖', nowin: '一等奖无人中', pool: '一等奖奖金', norec: '奖金无记录',
     nowrec: '中奖注数无记录', all: '查看所有奖金', past: '查看往期', draw: '第', div: '奖级', match: '号码', paid: '每注奖金', wins: '中奖注数', total: '总派彩', earlier: '往期开奖', close: '关闭',
     notable: '本期完整奖金表尚无记录。', supp: '附加号', pball: '强力球', checked: '上次更新', stale: '结果已超过一天未更新,可能缺少最新一期。',

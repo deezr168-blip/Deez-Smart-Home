@@ -1,23 +1,26 @@
 # CasaRay Lotto page
 
-Status: **built and previewed, not installed on any live board.** Owner request, 01/01/2027.
+Status: **built and previewed; install approved, not yet applied.** Owner request, 01/01/2027.
 
 - `casaray-lotto-card.js`: read-only custom card. No HACS dependency, no service calls.
   Ten original scenes, one per game, are drawn in the file as SVG; no image files or lottery logos.
 - `results.json`: the draws shown, checked by `check_results.py`. A missing figure reads "not recorded".
 - `lotto_view.yaml`: the page. `index.html`: standalone preview.
 
-## Install (Tier 3, needs owner approval for each board)
+## Install
 
-1. Copy the card to `/config/www/casaray-lotto-card.js`.
-2. Settings > Dashboards > Resources: add `/local/casaray-lotto-card.js?v=2` as a JavaScript module.
-3. Add the view to `casaray-ipad` first (owner's choice, 01/01/2027), then `casa-v4`, each inside its own header.
-4. Add a Lotto entry to the slide-out menu. Suggested: Daily group, number 14, so 01 to 13 do not move.
+Owner approved 01/01/2027: both `casa-v4` and `casaray-ipad`, menu entry 14, "The Lotto". **Not applied yet.**
+
+`casaray-lotto-setup.js` is a tap-to-run installer card for an administrator. Add it as a JavaScript module
+resource from jsDelivr, pinned to a commit, put `type: custom:casaray-lotto-setup` on a spare dashboard,
+then tap Check and Install. It adds the page, entry 14 after Alerts on every page with the menu, and the card
+resource. It refuses a board whose menu is not the expected shape, puts both boards back if a save fails, and
+Undo removes only what it added. Tested on mock boards built from the sanitized layouts, not on live.
 
 Optional Home tile: same card with `compact: true` and `navigation_path: /casa-v4/lotto`
 (or `/casaray-ipad/lotto`).
 
-Rollback: remove the view, the menu entry and the resource. Nothing else is touched.
+Rollback: tap Undo in the installer.
 
 ## Results feed
 

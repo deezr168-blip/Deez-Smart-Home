@@ -1,6 +1,6 @@
 # CasaRay Lotto page. Add to casa-v4 and casaray-ipad separately; each board keeps its own copy.
 # Wrap the card in that board's own shared header, as its other panel pages are.
-title: Lotto
+title: The Lotto
 path: lotto
 icon: mdi:ticket-confirmation-outline
 type: panel
