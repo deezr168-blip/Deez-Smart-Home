@@ -5,7 +5,7 @@ Status: **built and previewed with made-up parcels. Not installed.** Owner appro
 | File | What it is |
 |---|---|
 | `casaray-deliveries-card.js` | The page. Uses only Home Assistant's 17TRACK actions: read, add, archive |
-| `doorstep.webp`, `doorstep-empty.webp` | AI-generated artwork (Figma, 03/01/2027), no logos |
+| Six `.webp` pictures | AI-generated artwork (Figma, 03/01/2027), no logos. The main picture follows the most urgent parcel |
 | `index.html`, `sample-parcels.json` | Preview with made-up parcels |
 | `casaray-deliveries-setup.js` | Check, Install and Undo, one board at a time |
 | `alerts_automation.yaml` | Phone alert, one per status change |

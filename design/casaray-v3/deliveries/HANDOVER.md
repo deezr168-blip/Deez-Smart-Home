@@ -17,7 +17,8 @@
 3. CasaRay PC: Check, then Install. Test the page, menu, both languages, adding a parcel, and Undo.
 4. Alert: test the template in Home Assistant's template tool, create the text helper, fill in the three values, then send one agreed test message.
 5. **CasaRay iPad only after the owner confirms the real iPad loads CasaRay normally.** A blank page with red cards was reported on 01/01/2027, and no cause or fix is recorded.
-6. Remove the installer card and its resource. Update the changelog here, and the navigation file and worklog in the private repository.
+6. Home page tile: the installer does not add it. Read each live Home page first, show the owner where it would go, then add it by hand with a backup.
+7. Remove the installer card and its resource. Update the changelog here, and the navigation file and worklog in the private repository.
 
 ## Not yet proven
 

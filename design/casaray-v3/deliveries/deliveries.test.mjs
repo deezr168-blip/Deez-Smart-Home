@@ -2,7 +2,7 @@
    Every parcel and number here is made up. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { packName, unpackName, group, mask, when, viewState, esc, addParcel, TEXT, COURIERS, STATUS } from './casaray-deliveries-card.js';
+import { packName, unpackName, group, mask, when, viewState, esc, addParcel, TEXT, COURIERS, STATUS, steps, staleDays, scene, splitUrgent } from './casaray-deliveries-card.js';
 
 test('a parcel name survives the round trip', () => {
   const name = packName({ who: 'A', courier: 'auspost', item: 'Running shoes' });
@@ -59,6 +59,39 @@ test('text from 17TRACK cannot become markup', () => {
   const out = esc('<img src=x onerror="alert(1)">&\'');
   assert.ok(!/[<>"']/.test(out));
   assert.equal(esc(null), '');
+});
+
+test('the progress line never claims more than the status says', () => {
+  const at = s => { const x = steps(s); return [x.at, x.keys[1], x.keys[2], x.bad]; };
+  assert.deepEqual(at('Not Found'), [0, 'way', 'done', false]);
+  assert.deepEqual(at('Something new'), [0, 'way', 'done', false]);
+  assert.deepEqual(at('In Transit'), [1, 'way', 'done', false]);
+  assert.deepEqual(at('Ready to be Picked Up'), [2, 'way', 'collect', false]);
+  assert.deepEqual(at('Delivered'), [2, 'way', 'done', false]);
+  for (const s of ['Undelivered', 'Alert', 'Expired']) assert.deepEqual(at(s), [1, 'attention', 'done', true], s);
+});
+
+test('a parcel counts as quiet only after five full days, and never without a time', () => {
+  const now = new Date('2027-01-10T12:00:00Z'), d = (timestamp, status = 'In Transit') => staleDays({ timestamp, status }, now);
+  assert.equal(d('2027-01-05T12:00:00+00:00'), 5); assert.equal(d('2027-01-05T12:01:00+00:00'), 0); assert.equal(d('2027-01-02T12:00:00+00:00'), 8);
+  assert.equal(d('2026-12-01T00:00:00+00:00', 'Delivered'), 0);
+  for (const t of ['1970-01-01T00:00:00+00:00', undefined, null, '2027-01-12T00:00:00+00:00']) assert.equal(d(t), 0);
+});
+
+test('the main picture follows the most urgent parcel, or the chosen filter', () => {
+  const P = (...s) => s.map(status => ({ status }));
+  assert.equal(scene('ready', P('In Transit', 'Delivered', 'Alert', 'Ready to be Picked Up')), 'missed.webp');
+  assert.equal(scene('ready', P('In Transit', 'Ready to be Picked Up')), 'locker.webp');
+  assert.equal(scene('ready', P('Delivered', 'In Transit')), 'van.webp');
+  assert.equal(scene('ready', P('Not Found')), 'doorstep-empty.webp');
+  assert.equal(scene('ready', P('Delivered')), 'doorstep.webp');
+  assert.equal(scene('ready', P('Alert', 'Delivered'), 'done'), 'opened.webp');
+  for (const s of ['empty', 'loading', 'unavailable', 'notsetup']) assert.equal(scene(s, []), 'doorstep-empty.webp');
+});
+
+test('only parcels to collect or fix are made large', () => {
+  const P = ['In Transit', 'Alert', 'Ready to be Picked Up', 'Not Found'].map(status => ({ status }));
+  const { big, rest } = splitUrgent(P); assert.deepEqual(big.map(p => p.status), ['Alert', 'Ready to be Picked Up']); assert.equal(rest.length, 2);
 });
 
 const ask = { number: ' fake 0000 1234 ', who: 'A', courier: 'auspost', item: 'Shoes' };

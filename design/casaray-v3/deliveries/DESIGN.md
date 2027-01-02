@@ -19,6 +19,14 @@ Read from Home Assistant core and `pyseventeentrack` on 03/01/2027. Re-check aga
 - A missing time arrives as 1970 and is shown as not recorded.
 - Unknown statuses count as "No tracking yet" with the raw word beside them, never as on the way or delivered.
 
+## Visual upgrades, approved 03/01/2027
+
+- **Progress line:** three steps from the status alone. A problem replaces the middle step, because how far the parcel got is not known.
+- **Needs you:** failed deliveries, problems and parcels to collect are shown large, above the rest.
+- **No update for N days:** from five full days since the last update. It can be out by part of a day, because courier times carry no time zone.
+- **Home page tile:** the same card with `compact: true` and `navigation_path`. It shows counts only.
+- No HACS add-ons. Parcel (`jmdevita/parcel-ha`) is the suggested backup if 17TRACK proves unreliable; it needs a paid account.
+
 ## Privacy
 
 Only the last four characters of a number are shown. Nothing is saved in the browser. The alert's memory holds scrambled codes, and its run records are off because they would contain full numbers.

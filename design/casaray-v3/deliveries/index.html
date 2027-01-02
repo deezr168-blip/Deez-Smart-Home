@@ -4,7 +4,8 @@
 main{max-width:1320px;margin:auto;padding:14px 16px 40px}header{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}header b{font-size:20px}header span{margin-right:auto;color:#a9b7c9}
 header button,header select{font:inherit;color:inherit;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff2b;background:#101c2d;cursor:pointer}</style></head>
 <body><main><header><b>CasaRay</b><span>Preview, made-up parcels</span><select id="mode" aria-label="What to show"><option value="ready">With parcels</option><option value="empty">No parcels</option><option value="notsetup">Not set up</option><option value="unavailable">Unavailable</option><option value="noname">Name not saved</option><option value="failed">Adding fails</option></select><button id="lang">中文</button></header>
-<casaray-deliveries-card id="card"></casaray-deliveries-card></main>
+<casaray-deliveries-card id="card"></casaray-deliveries-card>
+<p style="margin:34px 0 10px;color:#a9b7c9">Small tile for the Home page</p><div style="max-width:460px"><casaray-deliveries-card id="tile"></casaray-deliveries-card></div></main>
 <script type="module">
 import './casaray-deliveries-card.js';
 /* Address options for screenshots: ?mode=empty&lang=zh */
@@ -24,9 +25,10 @@ const hass = () => ({
     if (service === 'archive_package') parcels = parcels.filter(p => p.tracking_number !== d.package_tracking_number);
   }
 });
-const go = () => { $('card').hass = hass(); $('lang').textContent = on ? 'English' : '中文'; };
+const go = () => { $('card').hass = $('tile').hass = hass(); $('lang').textContent = on ? 'English' : '中文'; };
 const reset = () => { parcels = mode === 'empty' ? [] : structuredClone(sample); $('mode').value = mode; go(); };
 $('card').setConfig({ recipients: ['A', 'B', 'C'], language_entity: 'input_boolean.preview', front_door_path: '#front-door-camera' });
+$('tile').setConfig({ compact: true, language_entity: 'input_boolean.preview', navigation_path: '#deliveries' });
 $('lang').onclick = () => { on = !on; go(); }; $('mode').onchange = e => { mode = e.target.value; reset(); }; reset();
-window.addEventListener('location-changed', () => alert('On the live board this opens the front door camera page.'));
+window.addEventListener('location-changed', () => alert(location.hash === '#deliveries' ? 'On the live board this opens the Deliveries page.' : 'On the live board this opens the front door camera page.'));
 </script></body></html>
