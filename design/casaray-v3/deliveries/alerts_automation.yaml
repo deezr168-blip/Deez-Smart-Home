@@ -1,0 +1,73 @@
+# Delivery alerts. NOT INSTALLED. Needs the owner's yes, because it sends messages to a phone.
+# Before use: create a text helper (maximum length 255), then replace the three REPLACE values.
+# Duplicate prevention: the helper keeps 8 scrambled characters plus one status letter per parcel,
+# never the tracking number. A parcel is recorded silently the first time it is seen, and an alert
+# goes out only when a recorded parcel changes status. The helper is written before anything is sent,
+# so a fault can miss an alert but cannot repeat one.
+# A failed 17TRACK read stops the run before the helper is touched.
+alias: CasaRay delivery alerts
+description: One phone alert each time a parcel changes status. Never includes the tracking number.
+mode: single
+max_exceeded: silent
+trace:
+  stored_traces: 0 # run records would otherwise hold full tracking numbers
+triggers:
+  - trigger: time_pattern
+    minutes: /10
+conditions:
+  - condition: template
+    value_template: "{{ states('input_text.REPLACE_MEMORY') not in ['unknown', 'unavailable'] }}"
+actions:
+  - action: seventeentrack.get_packages
+    data:
+      config_entry_id: REPLACE_CONFIG_ENTRY
+    response_variable: found
+  - variables:
+      memory: "{{ states('input_text.REPLACE_MEMORY') }}"
+      result: >-
+        {%- set code = {'Not Found': 'N', 'In Transit': 'T', 'Expired': 'E', 'Ready to be Picked Up': 'R', 'Undelivered': 'U', 'Delivered': 'D', 'Alert': 'A'} -%}
+        {%- set words = {'T': 'In transit', 'E': 'Tracking expired', 'R': 'Ready to collect', 'U': 'Delivery attempt failed', 'D': 'Delivered', 'A': 'Problem reported'} -%}
+        {%- set done = found.packages | selectattr('status', 'eq', 'Delivered') | list -%}
+        {%- set order = (found.packages | rejectattr('status', 'eq', 'Delivered') | list)
+          + (done | selectattr('timestamp', 'defined') | sort(attribute='timestamp', reverse=true) | list)
+          + (done | rejectattr('timestamp', 'defined') | list) -%}
+        {%- set ns = namespace(keys=[], alerts=[]) -%}
+        {%- for p in order -%}
+          {%- set id = (p.tracking_number | sha256)[:8] -%}
+          {%- set at = memory.find(id) -%}
+          {%- set was = memory[at + 8] if at >= 0 else '' -%}
+          {%- set now_is = code.get(p.status, 'N') -%}
+          {%- set keep = was if now_is == 'N' and was else now_is -%}
+          {%- set ns.keys = ns.keys + [id ~ keep] -%}
+          {%- if was and keep != was -%}
+            {%- set name = (p.friendly_name or '') -%}
+            {%- set parts = name.split(' · ') -%}
+            {%- set item = parts[2:] | join(' · ') if parts | length > 2 else name -%}
+            {%- set ns.alerts = ns.alerts + [{'item': item or 'Unnamed parcel', 'status': words[keep]}] -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {{ {'memory': ns.keys[:28] | join(''), 'alerts': ns.alerts, 'over': ns.keys | length > 28} }}
+  - condition: template
+    value_template: "{{ found.packages | length > 0 }}"
+  - action: input_text.set_value
+    target:
+      entity_id: input_text.REPLACE_MEMORY
+    data:
+      value: "{{ result.memory }}"
+  - if:
+      - condition: template
+        value_template: "{{ result.over }}"
+    then:
+      - action: persistent_notification.create
+        data:
+          notification_id: casaray_deliveries_full # fixed, so it is one notice and not many
+          title: Delivery alerts
+          message: There are more than 28 parcels, so the oldest delivered ones are not covered. Archive some on the Deliveries page.
+  - repeat:
+      for_each: "{{ result.alerts }}"
+      sequence:
+        - action: notify.REPLACE_PHONE
+          continue_on_error: true
+          data:
+            title: "{{ repeat.item.status }}"
+            message: "{{ repeat.item.item }}"

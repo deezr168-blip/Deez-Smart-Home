@@ -1,0 +1,11 @@
+# CasaRay Deliveries page, for reference. The installer builds this inside each board's own header and menu.
+# Replace every REPLACE value from the live board. Never commit the real values.
+title: Deliveries
+path: deliveries
+icon: mdi:package-variant-closed
+type: panel
+cards:
+  - type: custom:casaray-deliveries-card
+    language_entity: input_boolean.REPLACE_THIS_BOARDS_LANGUAGE_HELPER
+    front_door_path: /REPLACE_BOARD/REPLACE_FRONT_DOOR_PAGE
+    recipients: [A, B, C] # short labels only: they are saved in the 17track.net account
