@@ -3,8 +3,8 @@
 > **Current scope (24 December 2026):** The [dashboard registry](DASHBOARD_REGISTRY.md) identifies the live
 > CasaRay PC (`casa-v4`) and iPad (`casaray-ipad`) boards. Their separate Home Assistant
 > configurations are authoritative. Git alignment is documentation-only and does not deploy to
-> either board. Home Command (`casaray-v3`) is a separate test lane. References below to
-> Atlas/Halo/Casa or `ha-deploy` describe the earlier framework or legacy recovery, not the
+> either board. Home Command / Solstice (`casaray-v3`), Atlas PC and Atlas Ledger were terminated on
+> 02/01/2027, so there is no live test lane. References below to them, to Atlas/Halo/Casa or `ha-deploy` describe the earlier framework or legacy recovery, not the
 > deployment path or approval for either active CasaRay board.
 
 How a dashboard change is classified, tested, approved, released and recorded. Claiming tasks,

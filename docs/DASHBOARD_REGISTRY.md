@@ -1,13 +1,28 @@
 # Dashboard registry
 
-## Active mappings — verified 24 December 2026
+## Active mappings — verified 2 January 2027
 
 | Board | Platform | Home Assistant path | Role |
 |---|---|---|---|
 | **CasaRay PC** | PC | `casa-v4` | Live, stored in Home Assistant; 45 views at the baseline |
 | **CasaRay iPad** | iPad | `casaray-ipad` | Separate live board; 45 views at the baseline |
-| **Home Command / Solstice** | Cross-device | `casaray-v3` | Separate V3 test lane |
 | **CasaRay · Living House** | Cross-device | `casaray-living-house` | Separate board; work paused |
+
+## Terminated dashboards — 2 January 2027
+
+Deleted from Home Assistant at the owner's request ("Remove atlas ledger/ atlas pc", "Delete them",
+"And solstice"). Do not recreate them, link to them or write to their paths.
+
+| Board | Former path | Views when deleted | Rollback copy (hidden, admin-only) |
+|---|---|---|---|
+| **Atlas PC** | `halo-preview-pc` | 46 | `rollback-deleted-halo-preview-pc-2027-01-02` |
+| **Atlas Ledger** | `atlas-ledger` | 3 | `rollback-deleted-atlas-ledger-2027-01-02` |
+| **Solstice** (Home Command) | `casaray-v3` | 61 | `rollback-deleted-casaray-v3-2027-01-02` |
+
+Each copy was read back identical before the delete. Just before it, the house's default dashboard was
+`casa-v4` and no remaining board (rollback copies not checked) linked to any of the three. Anything below
+that describes these boards as live is history. The generated V3 files in `dashboards/casaray_v3*` stay
+in the repository, but no live board uses them.
 
 The two live CasaRay configurations are authoritative as-is. The private GitHub layout exports
 are a reference, not deployable or restorable configurations. GitHub alignment must not change
@@ -44,7 +59,7 @@ change and needs approval.
 
 | # | Gap | What the records show | What it needs |
 |---|---|---|---|
-| G1 | Home Command is not yet isolated | On 14/12/2026 the owner approved a production cutover that put the Atlas boards on Home Command. The 17/12/2026 rule makes it the test environment instead | Owner to confirm that no household device still uses it every day. On 17/12/2026 it was still Home Assistant's default dashboard for the whole house, and five other dashboards linked to it, so its path must not be renamed or removed |
+| G1 | Home Command is not yet isolated (closed 02/01/2027: the board was terminated) | On 14/12/2026 the owner approved a production cutover that put the Atlas boards on Home Command. The 17/12/2026 rule makes it the test environment instead | Owner to confirm that no household device still uses it every day. On 17/12/2026 it was still Home Assistant's default dashboard for the whole house, and five other dashboards linked to it, so its path must not be renamed or removed |
 | G6 | Second language | Each dashboard has its own switch. Atlas's is labelled EN/YUE (Cantonese). Halo and Casa use Simplified Chinese with pinyin | Owner to confirm whether this should be the same everywhere |
 | G7 | Visual independence | All three use the same `CasaRay V3` and `CasaRay` themes, and Casa began as a port of Halo. See [design standards](DESIGN_STANDARDS.md) | Separate styling before either look changes |
 | G10 | Unpaid bills on two old pages | `sensor.bills_unpaid_count` has been unavailable since 12/12/2026, so no unpaid bill could show. The four Home boards were fixed on 17/12/2026 and now count the same six paid switches as the Bills boards. Home Command's older `v2-home` page and the hidden `home-command-preview` dashboard still read the dead sensor | Same fix on those two pages, or retire them |
@@ -85,12 +100,13 @@ An exception here is deliberate, not drift. Do not "fix" it during a sync.
 - `casaray-atlas-review` and `home-command-preview` are hidden, administrator-only test dashboards.
 - The release rehearsal and mockup preview dashboards were retired on 12/12/2026. Older documents
   still mention them.
-- Atlas Ledger (`atlas-ledger`) and the family safety dashboards are separate dashboards. Since 19/12/2026
+- **Terminated 02/01/2027:** Atlas Ledger. Before that: Atlas Ledger (`atlas-ledger`) and the family safety dashboards are separate dashboards. Since 19/12/2026
   Atlas Ledger holds its own Water and Subscriptions bills pages and links to no other board; its bill buttons
   open the Windows Bill Inbox app on the owner's PC. Rollback copy: `rollback-own-pages-atlas-ledger-19-12`.
 - **CasaRay · Living House** (`casaray-living-house`) holds its own copies of the 18 Atlas pages its house card
   opens (since 19/12/2026) and links to no other board. Rollback copy: `rollback-own-pages-living-house-19-12`.
-- **Solstice Room Preview** (`solstice-room-preview`, sidebar "Solstice Room QA") is a preview board of copied
+- **Solstice Room Preview** (`solstice-room-preview`, sidebar "Solstice Room QA"; no longer in Home Assistant
+  when read on 02/01/2027, removed before this change) was a preview board of copied
   Parents' room and weather pages. Since 19/12/2026 its menus list only its own pages and it links to no other
   board. Rollback copy: `rollback-own-pages-solstice-room-preview-19-12`.
 - `navbar-card-templates` is navbar-card's shared template store, hidden, not a board; do not delete it. Its one

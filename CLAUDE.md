@@ -16,12 +16,13 @@ Preserve each board independently. Git is a reference, not a deployment source f
 |---|---|---|
 | **CasaRay PC** | `casa-v4` | Active live PC board, stored in Home Assistant |
 | **CasaRay iPad** | `casaray-ipad` | Active live iPad board, stored in Home Assistant |
-| **Home Command / Solstice** | `casaray-v3` | Separate V3 test lane; generated here, not a live CasaRay build |
 | **CasaRay · Living House** | `casaray-living-house` | Separate board; work paused |
 
+- **Terminated on 02/01/2027, do not recreate or write to:** Atlas PC (`halo-preview-pc`), Atlas Ledger
+  (`atlas-ledger`) and Home Command / Solstice (`casaray-v3`). The V3 sources here have no live board.
 - The `casa-v4` slug previously served Casa iPhone. It now resolves to CasaRay PC. Never use the
-  old label or an archived preview to infer a write target. Atlas (`halo-preview-pc`) and Halo
-  (`halo-preview-ipad`) are separate historical board identities; check their paths in HA before use.
+  old label or an archived preview to infer a write target. Halo (`halo-preview-ipad`)
+  is a historical board identity; check its path in HA before use.
 - Check [the registry](docs/DASHBOARD_REGISTRY.md) and read the exact live board before proposing a
   change. If Git and live disagree, report the difference and preserve live by default. A PR or merge
   is not approval to change live. Production changes require owner approval for the exact board.
