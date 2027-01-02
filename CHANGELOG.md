@@ -30,6 +30,7 @@ owner chose to move the pictures into files when saving failed.
   each board as it was before the brightness change (already using the image files). Verified by reading
   back both boards and checking every picture loads on Home, Rooms and two room pages.
 - **Not verified:** how it looks on the wall iPad itself; owner to confirm.
+
 ## 02/01/2027
 
 ### [RELEASE] Atlas PC, Atlas Ledger and Solstice terminated
