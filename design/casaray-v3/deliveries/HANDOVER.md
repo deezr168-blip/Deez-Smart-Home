@@ -22,7 +22,9 @@
 
 ## Not yet proven
 
-- The installer has only run on mock boards. Check may refuse the live menu; if so, adapt it and do not force it.
+- The installer has never saved anything live. On 03/01/2027 its planning step was tried in memory on both live boards: menu 15 drew correctly in every copy, and undo gave back each board exactly. If Check refuses later, adapt it and do not force it.
+- On 03/01/2027 both boards already had rollback copies from that day made by other work that was not in the coordination log. Confirm that work is finished before installing.
+- 17TRACK was not set up in Home Assistant on 03/01/2027.
 - The card has not run inside Home Assistant.
 - Jyutping was written by an agent and needs a reader's check.
 

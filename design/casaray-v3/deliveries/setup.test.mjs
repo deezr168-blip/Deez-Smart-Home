@@ -4,28 +4,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { plan, unplan, install, undo, ROUTES } from './casaray-deliveries-setup.js';
 
-const LABEL = { home: 'Home', weather: 'Weather', 'rubbish-collection': 'Bin Day', bills: 'Bills', family: 'Family', rooms: 'Rooms', climate: 'Climate', security: 'Security', entertainment: 'Entertainment', energy: 'Energy', 'house-health': 'House Health', automations: 'Automations', alerts: 'Alerts' };
-const ZH = { ruby: '<ruby>自<rt>zi6</rt></ruby><ruby>動<rt>dung6</rt></ruby>', plain: '自動', none: '' };
 const CARD = { language_entity: 'input_boolean.preview', front_door_path: '/casa-v4/camera-front-door', recipients: ['A'] };
-const entry = (b, r, i, zh, on) => ({ type: 'custom:button-card', name: `[[[ return '${String(i + 1).padStart(2, '0')} ${LABEL[r]}' ]]]`, label: ZH[zh], tap_action: { action: 'navigate', navigation_path: `/${b}/${r}` }, styles: { card: [{ background: on ? '#5aa9ff' : 'none' }] } });
-const board = ({ b = 'casa-v4', zh = 'ruby', lotto = false } = {}) => ({
-  title: 'Mock', views: [...ROUTES, ...Array.from({ length: 29 }, (_, i) => 'room-' + i), 'camera-front-door'].map(path => ({
-    path, title: path, type: 'panel', cards: [{ type: 'custom:layout-card', cards: [
-      { type: 'vertical-stack', cards: [...ROUTES.map((r, i) => entry(b, r, i, zh, r === path)), ...(lotto ? [{ type: 'custom:button-card', name: '14 The Lotto', tap_action: { action: 'navigate', navigation_path: `/${b}/lotto` } }] : [])] },
-      { type: 'markdown', content: 'page ' + path }] }] }))
+const code = (b, lotto) => `[[[ const zh=false; const menuIds={${ROUTES.map((r, i) => `"${r}":"${String(i + 1).padStart(2, '0')}"`).join(',')}${lotto ? ',"lotto":"14"' : ''}}; const ic=i=>i; const item=(k,i,p,l)=>'<a href="'+p+'">'+menuIds[k]+' '+l+'</a>';\nreturn '<nav class="ml">'\n${ROUTES.map(r => `+item('${r}','x','/${b}/${r}',(zh?"<ruby>甲<rt>gaap3</rt></ruby>":"${r}"))`).join('')}${lotto ? `+item('lotto','x','/${b}/lotto',"Lotto")` : ''}\n+'</nav>'; ]]]`;
+/* Same shape as the live boards read on 03/01/2027: header, then side menu and content. Some pages carry their own copy of the menu. */
+const board = ({ b = 'casa-v4', lotto = false } = {}) => ({
+  title: 'Mock', button_card_templates: { casa_menu: { custom_fields: { body: code(b, lotto) } } },
+  views: [...ROUTES, 'camera-front-door'].map(path => ({ path, title: path, type: 'panel', subview: true, cards: [{ type: 'custom:mod-card', card: { type: 'vertical-stack', cards: [{ type: 'vertical-stack', cards: [
+    { type: 'grid', cards: [{ type: 'custom:button-card', template: 'casa_menu', ...(path === 'bills' ? { custom_fields: { body: code(b, lotto) } } : {}) }] },
+    { type: 'horizontal-stack', cards: [{ type: 'vertical-stack', cards: [{ type: 'custom:button-card', variables: { active: path === 'alerts' } }] }, { type: 'markdown', content: 'page ' + path }] }] }] } }] }))
 });
-const S = o => JSON.stringify(o), menu = v => v.cards[0].cards[0].cards;
+const S = o => JSON.stringify(o), draw = s => Function(s.slice(3, -3))();
 
-for (const lotto of [false, true]) for (const zh of ['ruby', 'plain', 'none']) test(`adds one page and entry 15 last (Lotto ${lotto}, Chinese ${zh})`, () => {
-  const before = board({ lotto, zh }), copy = S(before), { cfg, pages } = plan(before, 'casa-v4', CARD);
-  assert.equal(S(before), copy, 'the original is not touched');
-  assert.equal(cfg.views.length, before.views.length + 1); assert.equal(pages, before.views.length);
-  for (const v of cfg.views) { const e = menu(v).at(-1); assert.match(S(e), /15 Deliveries/); assert.match(S(e), /\/casa-v4\/deliveries"/); assert.equal(menu(v).filter(c => S(c).includes('/deliveries')).length, 1); }
-  const e = S(menu(cfg.views[0]).at(-1));
-  if (zh === 'ruby') assert.ok(e.includes('<ruby>包<rt>baau1</rt></ruby><ruby>裹<rt>gwo2</rt></ruby>') && !/自|動|zi6|dung6/.test(e));
-  if (zh === 'plain') assert.ok(e.includes('"包裹"'));
-  const page = cfg.views.at(-1); assert.equal(page.path, 'deliveries');
-  assert.deepEqual(page.cards[0].cards[1], { type: 'vertical-stack', cards: [{ type: 'custom:casaray-deliveries-card', ...CARD }] });
+for (const lotto of [false, true]) test(`adds one page, and entry 15 last in every copy of the menu (Lotto ${lotto})`, () => {
+  const before = board({ lotto }), same = S(before), { cfg, menus } = plan(before, 'casa-v4', CARD);
+  assert.equal(S(before), same, 'the original is not touched'); assert.equal(menus, 2); assert.equal(cfg.views.length, before.views.length + 1);
+  for (const body of [cfg.button_card_templates.casa_menu.custom_fields.body, cfg.views.find(v => v.path === 'bills').cards[0].card.cards[0].cards[0].cards[0].custom_fields.body]) {
+    const html = draw(body); assert.ok(html.endsWith('<a href="/casa-v4/deliveries">15 Deliveries</a></nav>')); assert.equal(html.split('<a ').length - 1, ROUTES.length + 1 + lotto);
+    assert.ok(draw(body.replace('zh=false', 'zh=true')).includes('15 <ruby>包裹<rt>baau1 gwo2</rt></ruby>'));
+  }
+  const page = cfg.views.at(-1), row = page.cards[0].card.cards[0].cards[1]; assert.equal(page.path, 'deliveries'); assert.ok(!S(row).includes('"active":true'));
+  assert.deepEqual(row.cards[1], { type: 'vertical-stack', cards: [{ type: 'custom:casaray-deliveries-card', ...CARD }] });
 });
 
 test('undo gives back exactly the original board', () => {
@@ -38,9 +36,13 @@ test('running it twice changes nothing', () => {
 
 test('it refuses boards and settings it does not understand', () => {
   const go = (f, c = CARD) => { const b = board(); f(b); return () => plan(b, 'casa-v4', c); };
-  assert.throws(go(b => { b.views = b.views.slice(0, 5); }, { ...CARD, front_door_path: '' }), /pages/);
+  const body = (f) => b => { const m = b.button_card_templates.casa_menu.custom_fields; m.body = f(m.body); };
+  assert.throws(go(b => { b.views = b.views.filter(v => v.path !== 'alerts'); }), /Alerts page/);
+  assert.throws(go(body(s => s.replace('/casa-v4/weather', '/casa-v4/sky'))), /expected form/);
+  assert.throws(go(body(s => s.replace('"13"', '"15"'))), /15/);
+  assert.throws(go(b => { b.button_card_templates = {}; b.views.forEach(v => { delete v.cards[0].card.cards[0].cards[0].cards[0].custom_fields; }); }), /not found/);
+  assert.throws(go(b => { b.pad = '包'.repeat(1400000); }), /too large/);
   assert.throws(go(b => b.views.push({ path: 'deliveries', cards: [] })), /already/);
-  assert.throws(go(b => b.views.forEach(v => menu(v).forEach(c => { c.label = '自動 zi6 dung6'; }))), /copied safely/);
   assert.throws(go(() => {}, { ...CARD, language_entity: '' }), /language/);
   assert.throws(go(() => {}, { ...CARD, front_door_path: '/casa-v4/nowhere' }), /front door/);
 });
