@@ -198,6 +198,11 @@ deploy or branch deletion. Home Command (`casaray-v3`) is the V3 test lane only;
 standing approvals do not extend to either live CasaRay board. The bin calendar PR #93 is deferred.
 Living House is paused; do not change it to align the active boards.
 
+**Terminated 02/01/2027, at the owner's request:** Atlas PC (`halo-preview-pc`), Atlas Ledger
+(`atlas-ledger`) and Home Command / Solstice (`casaray-v3`). Do not recreate them or write to those
+paths. There is no live test lane until the owner names a new one, so the standing approval in
+section 6 has no target.
+
 The rules below describe the older Atlas/Halo/Casa framework, not paths or sync authority for the
 active CasaRay PC and iPad boards. Confirm old board mappings in Home Assistant before any action.
 
