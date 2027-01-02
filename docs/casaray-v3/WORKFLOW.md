@@ -59,6 +59,9 @@ inspection for device controls unless the owner separately authorizes a test.
 
 ## Promote and recover
 
+> **Home Command (`casaray-v3`) was terminated on 02/01/2027.** There is no live test board to promote to
+> until the owner names one. See the [registry](../DASHBOARD_REGISTRY.md).
+
 Here "live" means `casaray-v3`, which is Home Command, the live test environment. Releases to
 Atlas, Halo and Casa are production: follow the
 [dashboard development workflow](../DEVELOPMENT_WORKFLOW.md), and get the owner's approval for each.

@@ -8,6 +8,23 @@ This file starts on 17/12/2026. Earlier history is in `design/casaray-v3/DECISIO
 **Before modifying a dashboard, determine whether the requested change concerns shared framework
 functionality or an individual dashboard's visual identity.**
 
+## 02/01/2027
+
+### [RELEASE] Atlas PC, Atlas Ledger and Solstice terminated
+
+Asked by the owner on 02/01/2027 ("Remove atlas ledger/ atlas pc", "Delete them", "And solstice").
+
+- **Deleted from Home Assistant:** Atlas PC (`halo-preview-pc`, 46 views), Atlas Ledger (`atlas-ledger`, 3 views)
+  and Solstice, also called Home Command (`casaray-v3`, 61 views). Nothing else was deleted.
+- **Rollback copies** (hidden, admin-only, read back identical before the delete):
+  `rollback-deleted-halo-preview-pc-2027-01-02`, `rollback-deleted-atlas-ledger-2027-01-02`,
+  `rollback-deleted-casaray-v3-2027-01-02`. Older rollback copies of these boards were left in place.
+- **Checked:** the house default dashboard is `casa-v4`. No remaining board linked to the three (rollback copies
+  not checked), and neither did any automation or script whose configuration could be read. 18 automations and
+  scripts could not be read this way.
+- **Consequence:** Solstice was the V3 live test lane, so V3 builds now have no live board to go to. The generator,
+  its outputs and its tests are unchanged.
+
 ## 28/12/2026
 
 ### [FIX] V3 build: dead Dining motion group taken off Security and four other pages
