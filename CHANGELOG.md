@@ -8,6 +8,29 @@ This file starts on 17/12/2026. Earlier history is in `design/casaray-v3/DECISIO
 **Before modifying a dashboard, determine whether the requested change concerns shared framework
 functionality or an individual dashboard's visual identity.**
 
+## 03/01/2027
+
+### [RELEASE] CasaRay PC and iPad: room pictures on Home brought to one brightness; pictures moved into files
+
+Asked by the owner on 03/01/2027 ("brighten the artworks so they're roughly same brightness"), and the
+owner chose to move the pictures into files when saving failed.
+
+- **Why the move:** all 126 pictures were embedded in the boards as base64, making `casa-v4` 8.4 MB and
+  `casaray-ipad` 8.1 MB. Home Assistant dropped the websocket on every save of either board ("Connection
+  lost"), so no edit could be saved from a browser. Each picture was uploaded through Home Assistant's own
+  image upload (`/api/image/upload`, served at `/api/image/serve/<id>/original`), checked byte for byte, and
+  the boards now point at those files. Boards are now about 3.2 MB and save normally. Four CSS selectors
+  that matched `img[src^="data:image/"]` now match `img[src*="/api/image/serve/"]`.
+- **Brightness:** the eight Home room cards (Living room, Kitchen, Parents' room, Ray's room, Dining, Garage,
+  Guest room, Laundry) now share one treatment (picture opacity .98, the lighter left-to-right shade) with a
+  per-picture `brightness()` chosen so each card's picture side averages the same level (about 70 of 255):
+  1.84, 1.8, 0.69, 2.09, 1.85, 2.3, 1.48, 1.26. Before, they ranged from 33 (Dining) to 102 (Parents' room).
+  Same values on both boards. Rooms and the room pages are unchanged apart from the file move.
+- **Rollback:** hidden `rollback-brightness-casaray-ipad-03-01` and `rollback-brightness-casa-v4-03-01` hold
+  each board as it was before the brightness change (already using the image files). Verified by reading
+  back both boards and checking every picture loads on Home, Rooms and two room pages.
+- **Not verified:** how it looks on the wall iPad itself; owner to confirm.
+
 ## 28/12/2026
 
 ### [FIX] V3 build: dead Dining motion group taken off Security and four other pages
